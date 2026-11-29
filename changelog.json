@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T17:53:16.465449Z",
-  "last_processed_sha": "a0b2ba5b20704f7613f3f8477725b87377de5a37",
+  "updated_at": "2026-11-29T17:53:36.289580Z",
+  "last_processed_sha": "1954f5749aafd061b502ec40138af9a86f3558d0",
   "entries": [
+    {
+      "id": "1954f5749aafd061b502ec40138af9a86f3558d0",
+      "timestamp": "2026-11-29T18:53:21+01:00",
+      "category": "FIX",
+      "component": "Creative Archive",
+      "title": "More reliable Creative Archive",
+      "description": "This update brings together fix: wire dynamically rendered metric cards. It updates index.html.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/index.html"
+      ],
+      "commits": [
+        {
+          "message": "fix: wire dynamically rendered metric cards",
+          "url": "https://github.com/iYakuza/landing-page/commit/1954f5749aafd061b502ec40138af9a86f3558d0",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "a0b2ba5b20704f7613f3f8477725b87377de5a37",
       "timestamp": "2026-11-29T18:52:58+01:00",
@@ -1220,35 +1241,6 @@
         {
           "message": "Test code block class preservation in Chamber sanitizers",
           "url": "https://github.com/iYakuza/landing-page/commit/9ae55c2dce058c89013add9bfd07a1a9560ba136",
-          "files": [
-            "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ecd8e4f217c19eabe5d5e1fb937aaf2b76ff22e2",
-      "timestamp": "2026-11-26T09:47:30+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Style code blocks as boxed monospace content in public Chambers; Test boxed code styling and add-versus-duplicate controls. It updates archive.css, github-store-media.test.js.",
-      "commit_count": 2,
-      "files": [
-        "human-archive/archive.css",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Style code blocks as boxed monospace content in public Chambers",
-          "url": "https://github.com/iYakuza/landing-page/commit/5fd9d0da425b3e091aec4846d3ad6bfaf4230a9b",
-          "files": [
-            "human-archive/archive.css"
-          ]
-        },
-        {
-          "message": "Test boxed code styling and add-versus-duplicate controls",
-          "url": "https://github.com/iYakuza/landing-page/commit/ecd8e4f217c19eabe5d5e1fb937aaf2b76ff22e2",
           "files": [
             "tests/github-store-media.test.js"
           ]
