@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T14:14:36.299640Z",
-  "last_processed_sha": "9687a770aec73d7fbacc88904bb29cd3fba3e8a4",
+  "updated_at": "2026-11-29T14:41:44.885503Z",
+  "last_processed_sha": "0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
   "entries": [
+    {
+      "id": "0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
+      "timestamp": "2026-11-29T15:41:24+01:00",
+      "category": "FIX",
+      "component": "Website",
+      "title": "More reliable Website",
+      "description": "This update brings together Fix Crystal storybook startup synchronization. It updates storybook.js, site-performance.test.js.",
+      "commit_count": 1,
+      "files": [
+        "shared/storybook/storybook.js",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Crystal storybook startup synchronization",
+          "url": "https://github.com/iYakuza/landing-page/commit/0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
+          "files": [
+            "shared/storybook/storybook.js",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "9687a770aec73d7fbacc88904bb29cd3fba3e8a4",
       "timestamp": "2026-11-29T15:14:19+01:00",
@@ -1118,75 +1141,6 @@
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ae521dd5f3b91c18ac19cf2ccb5c2f04bd217a74",
-      "timestamp": "2026-11-26T00:44:52+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Experience",
-      "title": "A refined Website Experience",
-      "description": "This update brings together Preserve shared asset version prefixes with block-style cache key. It updates index.html and related project files.",
-      "commit_count": 7,
-      "files": [
-        "human-archive/index.html",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/f02ec4c8fe42efd28168522b151e0a84a88c84f3",
-          "files": [
-            "human-archive/index.html"
-          ]
-        },
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/da0f1510b785d1f9b2966b3f119bc762305eee8f",
-          "files": [
-            "transmissions/index.html"
-          ]
-        },
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/5d5654427859150521623ea46cca703615933989",
-          "files": [
-            "transmissions/the-awakening/index.html"
-          ]
-        },
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/6cb173a5adbeb5c4c2d671c30c0f8a19af5f9f31",
-          "files": [
-            "transmissions/the-descent/index.html"
-          ]
-        },
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/f01c7771c8fed0df4f79c30b763ddc987a9845c7",
-          "files": [
-            "transmissions/the-reconnection/index.html"
-          ]
-        },
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/3b0126968d681a2508774adeea6087c3aaef08bb",
-          "files": [
-            "transmissions/the-transformation/index.html"
-          ]
-        },
-        {
-          "message": "Preserve shared asset version prefixes with block-style cache key",
-          "url": "https://github.com/iYakuza/landing-page/commit/ae521dd5f3b91c18ac19cf2ccb5c2f04bd217a74",
-          "files": [
-            "transmissions/the-return/index.html"
           ]
         }
       ]
