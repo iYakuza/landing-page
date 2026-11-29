@@ -1,8 +1,166 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T16:59:50.206669Z",
-  "last_processed_sha": "08d1e2659a409baca446273e73935a81721d0db3",
+  "updated_at": "2026-11-29T17:39:54.028737Z",
+  "last_processed_sha": "dcc5083d69a54591cbaf9b11365ebe3126957067",
   "entries": [
+    {
+      "id": "dcc5083d69a54591cbaf9b11365ebe3126957067",
+      "timestamp": "2026-11-29T18:38:38+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Crystal Experience",
+      "title": "A smoother Crystal interaction experience",
+      "description": "Updated the Crystal interface styling to keep the relevant panels clear and usable while the surrounding page is dimmed.",
+      "commit_count": 17,
+      "files": [
+        "404.html",
+        "cms/index.html",
+        "cv/index.html",
+        "game-ui.js",
+        "green-dream/index.html",
+        "human-archive/index.html",
+        "index.html",
+        "secure-your-soul/index.html",
+        "shared/crystal/crystal-loader.js",
+        "shared/crystal/tools/constellation.js",
+        "shared/crystal/tools/star-patterns.js",
+        "shared/storybook/storybook.js",
+        "signals/index.html",
+        "tests/site-performance.test.js",
+        "transmissions/index.html",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Restore Crystal as an SVG constellation navigation",
+          "url": "https://github.com/iYakuza/landing-page/commit/0329cec7fdefd87f410f3a2a2fbdf6e9ee0f9b0d",
+          "files": [
+            "game-ui.js",
+            "index.html",
+            "shared/crystal/crystal-loader.js",
+            "shared/crystal/tools/constellation.js",
+            "shared/crystal/tools/star-patterns.js",
+            "shared/storybook/storybook.js",
+            "tests/site-performance.test.js"
+          ]
+        },
+        {
+          "message": "Fix SVG constellation stylesheet line breaks",
+          "url": "https://github.com/iYakuza/landing-page/commit/ffe04a07311f4b071392fe4f301601cf1647dca9",
+          "files": [
+            "shared/crystal/tools/constellation.js"
+          ]
+        },
+        {
+          "message": "Fix Crystal constellation visibility state handler",
+          "url": "https://github.com/iYakuza/landing-page/commit/f1f892426f881168311f4944bf808afe03029420",
+          "files": [
+            "shared/crystal/tools/constellation.js"
+          ]
+        },
+        {
+          "message": "Restore Crystal blur and runtime state synchronization",
+          "url": "https://github.com/iYakuza/landing-page/commit/053e469502fe6a9a9507c9029099b3320bff7fa5",
+          "files": [
+            "shared/crystal/tools/constellation.js"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/0d9d571c3b57cc5aa2fb3556a4a6dd0c9697eaf7",
+          "files": [
+            "transmissions/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/29eb0766070cb4fdaa0796cc7915eac830889182",
+          "files": [
+            "signals/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/179d14ef358965d46c06972e8f1ee976f663b8bb",
+          "files": [
+            "transmissions/the-awakening/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/774bd24a422c6d1fde192955328891f41822fd85",
+          "files": [
+            "transmissions/the-descent/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/9fe320a6d6333164b1657f0c92a7c9c97d993f04",
+          "files": [
+            "transmissions/the-reconnection/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/e27565b9bde19f4e8a5205d47633087bfe08aaf4",
+          "files": [
+            "transmissions/the-transformation/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/e7d820111a8437c1a6027831c30576b098b3e0ef",
+          "files": [
+            "transmissions/the-return/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/9c04c115a55412e280aeb6e97a1f5dda22455806",
+          "files": [
+            "green-dream/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/8e728c53d7a36698ad5483ce7fb6b78855812120",
+          "files": [
+            "human-archive/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/76f3d01fc8a1be676517bc9c013755372eea44a4",
+          "files": [
+            "cv/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/fecd451edda118966fe1522c230da41494f69e66",
+          "files": [
+            "secure-your-soul/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/3ac700962d8574d0b539e5705a0c9d86cd15c575",
+          "files": [
+            "cms/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh Crystal constellation assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/64b4a93bdca28cd15fba7dc2589a36a13669300b",
+          "files": [
+            "404.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "08d1e2659a409baca446273e73935a81721d0db3",
       "timestamp": "2026-11-29T17:59:29+01:00",
@@ -1026,43 +1184,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/1a093ddf741096273dc143ecfc4dd6f94d37b97b",
           "files": [
             "editor-ui/block-editor.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6191e8d3b44d6e60a8ef7b70cdb368c075d659a2",
-      "timestamp": "2026-11-26T09:41:28+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together Make block style dropdown transform content types; Prevent duplicate Transmission body text in redesign; Add redesign duplication and block transform regression tests. It updates block-editor.js, archive.js, github-store-media.test.js.",
-      "commit_count": 3,
-      "files": [
-        "editor-ui/block-editor.js",
-        "human-archive/archive.js",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Make block style dropdown transform content types",
-          "url": "https://github.com/iYakuza/landing-page/commit/e90cebadc220a77c82610268fa731cb386569d14",
-          "files": [
-            "editor-ui/block-editor.js"
-          ]
-        },
-        {
-          "message": "Prevent duplicate Transmission body text in redesign",
-          "url": "https://github.com/iYakuza/landing-page/commit/5fbc05fbfe7d1af3f46fb4c96ae5ef5156a12f10",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Add redesign duplication and block transform regression tests",
-          "url": "https://github.com/iYakuza/landing-page/commit/6191e8d3b44d6e60a8ef7b70cdb368c075d659a2",
-          "files": [
-            "tests/github-store-media.test.js"
           ]
         }
       ]
