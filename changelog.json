@@ -1,8 +1,149 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T17:53:36.289580Z",
-  "last_processed_sha": "1954f5749aafd061b502ec40138af9a86f3558d0",
+  "updated_at": "2026-11-29T18:02:41.295024Z",
+  "last_processed_sha": "304501612070f562e659dc72959ed1f584f8a3b4",
   "entries": [
+    {
+      "id": "304501612070f562e659dc72959ed1f584f8a3b4",
+      "timestamp": "2026-11-29T18:58:33+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Star Patterns",
+      "title": "Ursa Major now welcomes first-time visitors",
+      "description": "New visitors now enter Crystal mode with Ursa Major selected by default. Existing saved constellation arrangements are preserved.",
+      "commit_count": 16,
+      "files": [
+        "404.html",
+        "cms/index.html",
+        "cv/index.html",
+        "green-dream/index.html",
+        "human-archive/index.html",
+        "index.html",
+        "secure-your-soul/index.html",
+        "shared/crystal/crystal-loader.js",
+        "shared/crystal/tools/constellation.js",
+        "signals/index.html",
+        "transmissions/index.html",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "fix: restore Ursa Major as default constellation layout",
+          "url": "https://github.com/iYakuza/landing-page/commit/54396e3bc2cf950fec68fd4e38e546e2037d2cff",
+          "files": [
+            "shared/crystal/tools/constellation.js"
+          ]
+        },
+        {
+          "message": "chore: bust Crystal module cache for star alignment fix",
+          "url": "https://github.com/iYakuza/landing-page/commit/7757d4e2452023f84d464ad26e07856e831bd924",
+          "files": [
+            "shared/crystal/crystal-loader.js"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/b9cd47edd9372bdc011bd089367ca63f5b0acbd4",
+          "files": [
+            "index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/a612e28edcfa1c1b79b85b4319825b000bef2dbd",
+          "files": [
+            "green-dream/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/3eeb4905d6e659f985e183babf5c55bde6b0c76e",
+          "files": [
+            "transmissions/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/27d3cc864d166b54328d2e5657bce3afe7d571af",
+          "files": [
+            "signals/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/39e3d16adeb4cf7747330f07913d629066ec4bb6",
+          "files": [
+            "human-archive/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/7c3593efd7da2f007af3ce45c805a63163189057",
+          "files": [
+            "cv/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/a5c626a3acb78d55a8fee755876843fac38b7624",
+          "files": [
+            "secure-your-soul/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/ff81c88047b31831824a5f49e49b31d740bf2849",
+          "files": [
+            "cms/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/b321ed559db8a353d5d26e30395ecd2fa63a06de",
+          "files": [
+            "transmissions/the-awakening/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/67145fb383cc9bae2132d3698370a1c41fdbbe3e",
+          "files": [
+            "transmissions/the-descent/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/34cee913618917788cca9badbf267a783b24aed7",
+          "files": [
+            "transmissions/the-reconnection/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/477c43e81941768179973be9d69f1d09786e9778",
+          "files": [
+            "transmissions/the-transformation/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/da9af0df7f76cd99bd4cab972eab8a45d2070fa8",
+          "files": [
+            "transmissions/the-return/index.html"
+          ]
+        },
+        {
+          "message": "chore: refresh Crystal interface asset versions",
+          "url": "https://github.com/iYakuza/landing-page/commit/819c74532f92a50f3758747142283f2ea321a475",
+          "files": [
+            "404.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "1954f5749aafd061b502ec40138af9a86f3558d0",
       "timestamp": "2026-11-29T18:53:21+01:00",
@@ -1214,35 +1355,6 @@
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "9ae55c2dce058c89013add9bfd07a1a9560ba136",
-      "timestamp": "2026-11-26T09:49:02+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Preserve code block styling through Chamber sanitization; Test code block class preservation in Chamber sanitizers. It updates archive.js, github-store-media.test.js.",
-      "commit_count": 2,
-      "files": [
-        "human-archive/archive.js",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Preserve code block styling through Chamber sanitization",
-          "url": "https://github.com/iYakuza/landing-page/commit/ebdd220c70b7f43748bbc65adebd1e201bc69e25",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Test code block class preservation in Chamber sanitizers",
-          "url": "https://github.com/iYakuza/landing-page/commit/9ae55c2dce058c89013add9bfd07a1a9560ba136",
-          "files": [
-            "tests/github-store-media.test.js"
           ]
         }
       ]
