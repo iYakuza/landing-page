@@ -121,7 +121,7 @@ jobs:
           # Crystal constellation contract: 640x430 SVG, draggable stars, connected routes and saved layouts.
           grep -Fq 'viewBox="0 0 640 430"' shared/crystal/tools/constellation.js
           grep -Fq 'constellationRoutes={' shared/crystal/tools/constellation.js
-          grep -Fq 'constellationPositionKey="stars-v4-svg-640x430"' shared/crystal/tools/constellation.js
+          grep -Fq 'constellationPositionKey="stars-v5-svg-640x430-ursa-major"' shared/crystal/tools/constellation.js
           grep -Fq 'getScreenCTM()' shared/crystal/tools/constellation.js
           grep -Fq 'updateConstellationRoute();' shared/crystal/tools/constellation.js
           grep -Fq 'data-node":key' shared/crystal/tools/constellation.js
