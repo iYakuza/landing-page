@@ -1,8 +1,60 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T18:20:48.978347Z",
-  "last_processed_sha": "9c98a630ac45f3b9bfa8543cc65b5888715a12e4",
+  "updated_at": "2026-11-29T19:48:58.326303Z",
+  "last_processed_sha": "aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
   "entries": [
+    {
+      "id": "aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
+      "timestamp": "2026-11-29T20:48:34+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together revert: restore Crystal mode before constellation-first redesign. It updates site-safety.yml, 404.html, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/site-safety.yml",
+        "404.html",
+        "cms/index.html",
+        "cv/index.html",
+        "game-ui.js",
+        "green-dream/index.html",
+        "human-archive/index.html",
+        "index.html",
+        "secure-your-soul/index.html",
+        "shared/crystal/crystal-loader.js",
+        "shared/crystal/tools/constellation.js",
+        "shared/crystal/tools/star-patterns.js",
+        "shared/storybook/storybook.js",
+        "signals/index.html",
+        "tests/site-performance.test.js",
+        "transmissions/index.html",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "revert: restore Crystal mode before constellation-first redesign",
+          "url": "https://github.com/iYakuza/landing-page/commit/aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
+          "files": [
+            ".github/workflows/site-safety.yml",
+            "404.html",
+            "cms/index.html",
+            "cv/index.html",
+            "game-ui.js",
+            "green-dream/index.html",
+            "human-archive/index.html",
+            "index.html",
+            "secure-your-soul/index.html",
+            "shared/crystal/crystal-loader.js",
+            "shared/crystal/tools/constellation.js",
+            "shared/crystal/tools/star-patterns.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "9c98a630ac45f3b9bfa8543cc65b5888715a12e4",
       "timestamp": "2026-11-29T19:16:24+01:00",
@@ -1455,29 +1507,6 @@
         {
           "message": "Publish Transmission T-0001",
           "url": "https://github.com/iYakuza/landing-page/commit/30435e709c1f4985f39867c81727a625d2a0616d",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "dfc6bbf1dfde703c605761aa3f9f129bd89eb6eb",
-      "timestamp": "2026-11-26T10:14:39+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0008. It updates human-archive.json, transmissions.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0008",
-          "url": "https://github.com/iYakuza/landing-page/commit/dfc6bbf1dfde703c605761aa3f9f129bd89eb6eb",
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
