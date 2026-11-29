@@ -1,8 +1,69 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T17:46:59.559235Z",
-  "last_processed_sha": "5c6998d4308869714f88e479bf5c021a1e1af443",
+  "updated_at": "2026-11-29T17:47:30.377840Z",
+  "last_processed_sha": "6fbb6d2c6515ff7fefa8fc0ef4ec3cb183e11b10",
   "entries": [
+    {
+      "id": "6fbb6d2c6515ff7fefa8fc0ef4ec3cb183e11b10",
+      "timestamp": "2026-11-29T18:47:13+01:00",
+      "category": "FIX",
+      "component": "Website Experience",
+      "title": "More reliable Website Experience",
+      "description": "This update brings together fix: refresh shared Crystal entry point. It updates 404.html, index.html and related project files.",
+      "commit_count": 6,
+      "files": [
+        "404.html",
+        "cms/index.html",
+        "cv/index.html",
+        "green-dream/index.html",
+        "human-archive/index.html",
+        "secure-your-soul/index.html"
+      ],
+      "commits": [
+        {
+          "message": "fix: refresh shared Crystal entry point",
+          "url": "https://github.com/iYakuza/landing-page/commit/df200f961f780fae823e935e6bcaa2c14ffdbaf1",
+          "files": [
+            "green-dream/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh shared Crystal entry point",
+          "url": "https://github.com/iYakuza/landing-page/commit/a3efdf976bb7e32b9a12964fe26e79a90eb93af3",
+          "files": [
+            "human-archive/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh shared Crystal entry point",
+          "url": "https://github.com/iYakuza/landing-page/commit/15853921cdb211ca946fd4d57fe93e79922fa60e",
+          "files": [
+            "cv/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh shared Crystal entry point",
+          "url": "https://github.com/iYakuza/landing-page/commit/6f1b598c352d22669e5a9ec129a001bf0791ca48",
+          "files": [
+            "secure-your-soul/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh shared Crystal entry point",
+          "url": "https://github.com/iYakuza/landing-page/commit/99f0d8b777182c3c0b10d1ff327b18c8a074ee27",
+          "files": [
+            "cms/index.html"
+          ]
+        },
+        {
+          "message": "fix: refresh shared Crystal entry point",
+          "url": "https://github.com/iYakuza/landing-page/commit/cbda11b167f5b8b353183fd140cbef07abcfc5af",
+          "files": [
+            "404.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "5c6998d4308869714f88e479bf5c021a1e1af443",
       "timestamp": "2026-11-29T18:46:39+01:00",
@@ -1198,64 +1259,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/7530a4bb05c78810ffdef8a2eec0e9ca915920ba",
           "files": [
             "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "c6cd38dc13786c46be2e7e5e566e520c98d7d947",
-      "timestamp": "2026-11-26T09:45:03+01:00",
-      "category": "FIX",
-      "component": "Website Experience",
-      "title": "More reliable Website Experience",
-      "description": "This update brings together Fix Chamber redesign duplication and block style transforms. It updates creator-posting.js, index.html, block-editor.css, block-editor.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "creator-posting.js",
-        "cv/index.html",
-        "editor-ui/block-editor.css",
-        "editor-ui/block-editor.js",
-        "green-dream/guest-notes/architecture-of-harm/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
-        "green-dream/guest-notes/ethical-framework/index.html",
-        "green-dream/guest-notes/ethical-framework/ro/index.html",
-        "green-dream/guest-notes/index.html",
-        "green-dream/index.html",
-        "human-archive/index.html",
-        "index.html",
-        "secure-your-soul/index.html",
-        "signals/index.html",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Fix Chamber redesign duplication and block style transforms",
-          "url": "https://github.com/iYakuza/landing-page/commit/c6cd38dc13786c46be2e7e5e566e520c98d7d947",
-          "files": [
-            "creator-posting.js",
-            "cv/index.html",
-            "editor-ui/block-editor.css",
-            "editor-ui/block-editor.js",
-            "green-dream/guest-notes/architecture-of-harm/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/index.html"
           ]
         }
       ]
