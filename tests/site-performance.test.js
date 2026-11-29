@@ -48,11 +48,11 @@ test('Crystal opens the live 640 by 430 SVG constellation as its primary interfa
   assert.ok(storybookSource.includes("if (VAH_root) VAH_root.hidden = true;"), 'the full-screen story overlay must not cover the constellation');
 });
 
-test('homepage requests the refreshed Crystal storybook assets', () => {
+test('homepage requests the refreshed Crystal constellation assets', () => {
   assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-svg-constellation-1'));
   assert.ok(gameUiSource.includes('storybook.js?v=20261129-svg-constellation-1'));
   assert.ok(gameUiSource.includes('crystal-loader.js?v=20261129-svg-constellation-1'));
-  assert.ok(storybookSource.includes('storybook.css?v=20261129-guide-v22-3'));
+  assert.ok(storybookSource.includes('The full-screen story overlay is intentionally not mounted'), 'Crystal must remain constellation-first instead of loading the retired story overlay');
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
