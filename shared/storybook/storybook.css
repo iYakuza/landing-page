@@ -99,3 +99,7 @@ body.vha-crystal-open > .VAH-storybook-overlay:not(#vha-viewer-tools):not(#vha-w
 /* The old entry veil belongs to the cover, not to the Crystal story. */
 body.vha-entry-intro.vha-crystal-open::after{content:none!important;display:none!important}
 body.vha-entry-intro.vha-crystal-open #vha-entry-prompt{display:none!important}
+/* In the Living Sky, let pointer input pass through to the constellation. */
+body.vha-crystal-open.VAH-storybook-sky > .VAH-storybook-overlay:not(#vha-viewer-tools):not(#vha-world-map):not(#vha-entry-prompt):not(.vha-constellation-presets):not(#gd-radio):not(.vha-changelog-panel) {
+  pointer-events:none!important;
+}
