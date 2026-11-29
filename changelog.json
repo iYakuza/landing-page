@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T17:47:30.377840Z",
-  "last_processed_sha": "6fbb6d2c6515ff7fefa8fc0ef4ec3cb183e11b10",
+  "updated_at": "2026-11-29T17:48:59.365666Z",
+  "last_processed_sha": "e00784ed1a65bc3f5082b8f7515a8c08d1356b40",
   "entries": [
+    {
+      "id": "e00784ed1a65bc3f5082b8f7515a8c08d1356b40",
+      "timestamp": "2026-11-29T18:48:42+01:00",
+      "category": "FIX",
+      "component": "Crystal Experience",
+      "title": "More reliable Crystal Experience",
+      "description": "This update brings together fix: align storybook cache with Crystal entry. It updates game-ui.js.",
+      "commit_count": 1,
+      "files": [
+        "game-ui.js"
+      ],
+      "commits": [
+        {
+          "message": "fix: align storybook cache with Crystal entry",
+          "url": "https://github.com/iYakuza/landing-page/commit/62e5135955363df76ba28b16585beca94b427df4",
+          "files": [
+            "game-ui.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "6fbb6d2c6515ff7fefa8fc0ef4ec3cb183e11b10",
       "timestamp": "2026-11-29T18:47:13+01:00",
@@ -1236,27 +1257,6 @@
         {
           "message": "Cover canonical HTML loading for all redesign records",
           "url": "https://github.com/iYakuza/landing-page/commit/c855ffdd557796700776d96fa35f3267d541ab97",
-          "files": [
-            "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "7530a4bb05c78810ffdef8a2eec0e9ca915920ba",
-      "timestamp": "2026-11-26T09:45:38+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together Correct the buttons transform regression assertion. It updates github-store-media.test.js.",
-      "commit_count": 1,
-      "files": [
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Correct the buttons transform regression assertion",
-          "url": "https://github.com/iYakuza/landing-page/commit/7530a4bb05c78810ffdef8a2eec0e9ca915920ba",
           "files": [
             "tests/github-store-media.test.js"
           ]
