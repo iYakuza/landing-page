@@ -85,3 +85,17 @@ body:not(.VAH-storybook-sky) .VAH-storybook-progress{--VAH-progress:var(--VAH-sc
 @media(prefers-reduced-motion:reduce){.VAH-storybook-overlay *,.VAH-journey-dock *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .VAH-storybook-sky-guide select{margin:0 0 7px}.VAH-storybook-sky-guide .VAH-direct-label{margin-top:11px}.VAH-storybook-sky-guide .VAH-sky-actions{margin-top:13px}.VAH-storybook-overlay[data-scene=entering] .VAH-protagonist{animation:VAH-protagonist-enter 1.3s ease-out both}@keyframes VAH-protagonist-enter{0%{transform:translateY(38px);opacity:0}100%{transform:translateY(0);opacity:.86}}
+
+/* Crystal storybook foreground: keep the guide crisp above the glass layer. */
+body.vha-entry-intro > .VAH-storybook-overlay:not(#vha-viewer-tools):not(#vha-world-map):not(#vha-entry-prompt):not(.vha-constellation-presets),
+body.vha-crystal-open > .VAH-storybook-overlay:not(#vha-viewer-tools):not(#vha-world-map):not(#vha-entry-prompt):not(.vha-constellation-presets):not(#gd-radio):not(.vha-changelog-panel) {
+  position:fixed!important;
+  z-index:2147482997!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  pointer-events:auto!important;
+  user-select:auto!important;
+}
+/* The old entry veil belongs to the cover, not to the Crystal story. */
+body.vha-entry-intro.vha-crystal-open::after{content:none!important;display:none!important}
+body.vha-entry-intro.vha-crystal-open #vha-entry-prompt{display:none!important}
