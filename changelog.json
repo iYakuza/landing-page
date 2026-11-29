@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T19:48:58.326303Z",
-  "last_processed_sha": "aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
+  "updated_at": "2026-11-29T19:52:58.919371Z",
+  "last_processed_sha": "71df830e5acdfe50688b767a71008bfd61337c4e",
   "entries": [
+    {
+      "id": "71df830e5acdfe50688b767a71008bfd61337c4e",
+      "timestamp": "2026-11-29T20:52:44+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Crystal Experience",
+      "title": "A refined Crystal Experience",
+      "description": "This update brings together revert: restore original Crystal mode before Storybook. It updates game-ui.js, constellation.js.",
+      "commit_count": 1,
+      "files": [
+        "game-ui.js",
+        "shared/crystal/tools/constellation.js"
+      ],
+      "commits": [
+        {
+          "message": "revert: restore original Crystal mode before Storybook",
+          "url": "https://github.com/iYakuza/landing-page/commit/71df830e5acdfe50688b767a71008bfd61337c4e",
+          "files": [
+            "game-ui.js",
+            "shared/crystal/tools/constellation.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
       "timestamp": "2026-11-29T20:48:34+01:00",
@@ -1487,29 +1510,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/dcec9d743d5640b0435c7e1b5987547bf4d4b288",
           "files": [
             "human-archive/archive.css"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "30435e709c1f4985f39867c81727a625d2a0616d",
-      "timestamp": "2026-11-26T11:04:42+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0001. It updates human-archive.json, transmissions.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0001",
-          "url": "https://github.com/iYakuza/landing-page/commit/30435e709c1f4985f39867c81727a625d2a0616d",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json"
           ]
         }
       ]
