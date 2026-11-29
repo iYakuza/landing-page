@@ -78,6 +78,24 @@
     : '<div class="vha-journey-note" hidden><span>THE JOURNEY CONTINUES</span><strong>Choose the next trace.</strong><p>Follow a point in the constellation to continue exploring.</p></div>';
   map.innerHTML='<div class="vha-constellation-heading"><span>GREEN DREAM / LIVE NAVIGATION</span><strong>THE LIVING SKY</strong><small>12 STARS · 12 DESTINATIONS · DRAG TO REPOSITION</small></div><div class="vha-constellation-field" aria-label="Website constellation"><svg class="vha-constellation-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Twelve interconnected website destinations"><defs><filter id="vha-star-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="vha-star-fill"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".38" stop-color="#EFF000" stop-opacity=".94"/><stop offset="1" stop-color="#EFF000" stop-opacity=".26"/></radialGradient></defs><g class="vha-constellation-lines"><polyline class="vha-constellation-route vha-route-main" points=""/><polyline class="vha-constellation-route vha-route-movements" points=""/></g><g class="vha-map-destinations"></g></svg></div>' + journeyMarkup;
   document.body.appendChild(map);
+
+  // Keep the SVG map, Crystal dock, body state and storybook listener in sync.
+  // This is the single visibility switch used by every map interaction.
+  function setConstellationVisible(visible){
+    const open=Boolean(visible);
+    map.hidden=!open;
+    map.dataset.open=String(open);
+    mapButton.setAttribute("aria-expanded",String(open));
+    mapButton.setAttribute("aria-label",open?"Close website constellation":"Open website constellation");
+    mapButton.title=open?"Close website constellation":"Open website constellation";
+    const tools=document.getElementById("vha-viewer-tools");
+    if(tools){
+      tools.dataset.open=String(open);
+      tools.setAttribute("aria-expanded",String(open));
+    }
+    document.body.classList.toggle("vha-crystal-open",open);
+    document.dispatchEvent(new CustomEvent("vha-crystal-mode-change",{detail:{open}}));
+  }
   const constellationStyle=document.createElement("style");
   constellationStyle.id="vha-svg-constellation-style";
   constellationStyle.textContent=[
