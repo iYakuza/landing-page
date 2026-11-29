@@ -100,10 +100,11 @@ function showMetricGuide(key){
  box.hidden=false;$('closeMetricDetail').addEventListener('click',()=>{box.hidden=true});
  box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-document.querySelectorAll('[data-metric]').forEach(el=>{
- const activate=()=>showMetricGuide(el.dataset.metric);
- el.addEventListener('click',activate);
- el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-metric]');if(el)showMetricGuide(el.dataset.metric);
+});
+document.addEventListener('keydown',e=>{
+ const el=e.target.closest('[data-metric]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showMetricGuide(el.dataset.metric)}
 });
 $('metrics').innerHTML=metrics.map((m,i)=>{let v=m[1],p=i===7?v*100:Math.min(100,v*100),val=i===7?(v?'Flagged':'Clear'):v.toFixed(3);return '<article class="metric" data-metric="detail-'+i+'" role="button" tabindex="0"><strong>'+m[0]+'</strong><span class="value">'+val+'</span><div class="bar"><i style="width:'+p+'%"></i></div><small>'+m[2]+'</small></article>'}).join('');
 $('lineanalysis').innerHTML=lines.length?'<table class="line-table"><thead><tr><th>#</th><th>Line</th><th>Syllables*</th><th>Words</th><th>End word</th></tr></thead><tbody>'+lines.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.trim())+'</td><td>'+ls[i]+'</td><td>'+ll[i]+'</td><td>'+esc(ends[i])+'</td></tr>').join('')+'</tbody></table>':'<span class="hint">Add a poem to begin.</span>';
