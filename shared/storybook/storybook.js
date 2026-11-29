@@ -33,9 +33,6 @@
   function VAH_writeJourney(value) {
     try { sessionStorage.setItem(VAH_STORAGE_KEY, JSON.stringify(value)); } catch (_) { /* Private browsing can disable storage. */ }
   }
-  function VAH_clearJourney() {
-    try { sessionStorage.removeItem(VAH_STORAGE_KEY); } catch (_) {}
-  }
   function VAH_ensureAttribution() {
     if (!document.body || document.querySelector('.VAH-site-attribution')) return;
     let footer = document.querySelector('footer');
