@@ -1,8 +1,157 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T18:02:41.295024Z",
-  "last_processed_sha": "304501612070f562e659dc72959ed1f584f8a3b4",
+  "updated_at": "2026-11-29T18:20:48.978347Z",
+  "last_processed_sha": "9c98a630ac45f3b9bfa8543cc65b5888715a12e4",
   "entries": [
+    {
+      "id": "9c98a630ac45f3b9bfa8543cc65b5888715a12e4",
+      "timestamp": "2026-11-29T19:16:24+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together restore: return Crystal assets to approved baseline. It updates 404.html, index.html, game-ui.js and related project files.",
+      "commit_count": 17,
+      "files": [
+        "404.html",
+        "cms/index.html",
+        "cv/index.html",
+        "game-ui.js",
+        "green-dream/index.html",
+        "human-archive/index.html",
+        "index.html",
+        "secure-your-soul/index.html",
+        "shared/crystal/crystal-loader.js",
+        "shared/crystal/tools/constellation.js",
+        "signals/index.html",
+        "transmissions/index.html",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/8d1318ed50387a72593434a2ab8e8560f31b3be3",
+          "files": [
+            "404.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/f82dbd4d087f99b504525d6c49cc162661b5c40e",
+          "files": [
+            "cms/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/11bff7c2fe73869957e7f695b0a859a9ca85ef83",
+          "files": [
+            "cv/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/51790b84bbf197d12428cabeb59d5003bd890013",
+          "files": [
+            "game-ui.js"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/1edc04bf562983a81bc3e501ca85204d32ce89f8",
+          "files": [
+            "green-dream/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/da3d29d3dfbcac91edf2dc921f4d2fcb73164884",
+          "files": [
+            "human-archive/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/ca27a47d258716b21bb8c55a29e9c801c9eb3013",
+          "files": [
+            "index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/6d14f181792fdd6571a5abe820eed9364dfbbece",
+          "files": [
+            "secure-your-soul/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/91e994a4c2d935f318d0d5a7d8f75ccf510c574c",
+          "files": [
+            "shared/crystal/crystal-loader.js"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/ffc9e55008522efebcb74dddea200ca55d1c8dea",
+          "files": [
+            "shared/crystal/tools/constellation.js"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/d6c71545237de67af08b67265ba769a4b5325af5",
+          "files": [
+            "signals/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/e4ec238eb68c1cbfb9a645ffa91234bb5ad1f68c",
+          "files": [
+            "transmissions/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/cf21858dd32998a2c675a0b902867781c8d14531",
+          "files": [
+            "transmissions/the-awakening/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/bdf822c1fdd4cea9539ae30a706612289d5278aa",
+          "files": [
+            "transmissions/the-descent/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/54f0e990722ba8649078cc78d138020eedb624c0",
+          "files": [
+            "transmissions/the-reconnection/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/4b1363e33e11f0e0a41b9200aa2abd6d6c79ee91",
+          "files": [
+            "transmissions/the-return/index.html"
+          ]
+        },
+        {
+          "message": "restore: return Crystal assets to approved baseline",
+          "url": "https://github.com/iYakuza/landing-page/commit/9c98a630ac45f3b9bfa8543cc65b5888715a12e4",
+          "files": [
+            "transmissions/the-transformation/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "304501612070f562e659dc72959ed1f584f8a3b4",
       "timestamp": "2026-11-29T18:58:33+01:00",
@@ -1329,29 +1478,6 @@
         {
           "message": "Publish Transmission T-0008",
           "url": "https://github.com/iYakuza/landing-page/commit/dfc6bbf1dfde703c605761aa3f9f129bd89eb6eb",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "451a702b2bf93baf9daf113785c2646e1e6287bc",
-      "timestamp": "2026-11-26T10:09:08+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0008. It updates human-archive.json, transmissions.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0008",
-          "url": "https://github.com/iYakuza/landing-page/commit/451a702b2bf93baf9daf113785c2646e1e6287bc",
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
