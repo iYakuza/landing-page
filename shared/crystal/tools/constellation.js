@@ -106,7 +106,7 @@
     '#vha-world-map .vha-journey-note{z-index:5}',
     '@media(max-width:640px){#vha-world-map .vha-constellation-heading{top:12px;left:14px;gap:4px}#vha-world-map .vha-constellation-heading span{font-size:7px}#vha-world-map .vha-constellation-heading strong{font-size:22px}#vha-world-map .vha-constellation-heading small{font-size:6px;letter-spacing:.07em}#vha-world-map .vha-star-label{font-size:10px!important;letter-spacing:.5px!important}}',
     '@media(prefers-reduced-motion:reduce){#vha-world-map .vha-star-shape,#vha-world-map .vha-star-label{transition:none!important}}'
-  ].join("\\n");
+  ].join("\n");
   document.head.appendChild(constellationStyle);
   const destinationList=map.querySelector(".vha-map-destinations");
   const constellationField=map.querySelector(".vha-constellation-field");
