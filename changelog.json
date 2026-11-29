@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T17:48:59.365666Z",
-  "last_processed_sha": "e00784ed1a65bc3f5082b8f7515a8c08d1356b40",
+  "updated_at": "2026-11-29T17:53:16.465449Z",
+  "last_processed_sha": "a0b2ba5b20704f7613f3f8477725b87377de5a37",
   "entries": [
+    {
+      "id": "a0b2ba5b20704f7613f3f8477725b87377de5a37",
+      "timestamp": "2026-11-29T18:52:58+01:00",
+      "category": "FEATURE",
+      "component": "Creative Archive",
+      "title": "New capabilities for Creative Archive",
+      "description": "This update brings together feat: show practical examples when poetry metrics are selected. It updates index.html.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/index.html"
+      ],
+      "commits": [
+        {
+          "message": "feat: show practical examples when poetry metrics are selected",
+          "url": "https://github.com/iYakuza/landing-page/commit/a0b2ba5b20704f7613f3f8477725b87377de5a37",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "e00784ed1a65bc3f5082b8f7515a8c08d1356b40",
       "timestamp": "2026-11-29T18:48:42+01:00",
@@ -1228,35 +1249,6 @@
         {
           "message": "Test boxed code styling and add-versus-duplicate controls",
           "url": "https://github.com/iYakuza/landing-page/commit/ecd8e4f217c19eabe5d5e1fb937aaf2b76ff22e2",
-          "files": [
-            "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "c855ffdd557796700776d96fa35f3267d541ab97",
-      "timestamp": "2026-11-26T09:46:54+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Use the public Chamber HTML as redesign source for every record; Cover canonical HTML loading for all redesign records. It updates archive.js, github-store-media.test.js.",
-      "commit_count": 2,
-      "files": [
-        "human-archive/archive.js",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Use the public Chamber HTML as redesign source for every record",
-          "url": "https://github.com/iYakuza/landing-page/commit/ea3ac9baa7b3e130bda9ea91a06e063612f86fa7",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Cover canonical HTML loading for all redesign records",
-          "url": "https://github.com/iYakuza/landing-page/commit/c855ffdd557796700776d96fa35f3267d541ab97",
           "files": [
             "tests/github-store-media.test.js"
           ]
