@@ -39,6 +39,7 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
   assert.ok(storybookCssSource.includes('z-index:2147482997!important'), 'the storybook must render above the Crystal glass layer');
   assert.ok(storybookCssSource.includes('body.vha-entry-intro.vha-crystal-open::after{content:none!important;display:none!important}'), 'the old entry veil must be disabled while Crystal is open');
   assert.ok(storybookCssSource.includes('body.vha-entry-intro.vha-crystal-open #vha-entry-prompt{display:none!important}'), 'the cover prompt must not cover the storybook');
+  assert.ok(storybookCssSource.includes('body.vha-crystal-open.VAH-storybook-sky > .VAH-storybook-overlay'), 'the Living Sky overlay must let star clicks pass through');
 });
 
 test('homepage requests the refreshed Crystal storybook assets', () => {
