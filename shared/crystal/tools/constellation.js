@@ -113,7 +113,7 @@
     '#vha-world-map .vha-constellation-route{fill:none!important;stroke:#EFF000!important;stroke-width:1.35!important;stroke-opacity:.66!important;stroke-dasharray:3 7!important;vector-effect:non-scaling-stroke!important;filter:drop-shadow(0 0 4px rgba(239,240,0,.3))}',
     '#vha-world-map .vha-route-movements{stroke:#d9e86a!important;stroke-opacity:.58!important;stroke-dasharray:2 6!important}',
     '#vha-world-map .vha-map-destinations{position:static!important;inset:auto!important;display:inline!important;width:auto!important;height:auto!important;max-width:none!important;pointer-events:none!important}',
-    '#vha-world-map .vha-map-node{position:static!important;left:auto!important;top:auto!important;display:inline!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;pointer-events:all!important;cursor:grab!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;color:#EFF000!important}',
+    '#vha-world-map .vha-map-node{position:static!important;left:auto!important;top:auto!important;transform:none!important;display:inline!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;pointer-events:all!important;cursor:grab!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;color:#EFF000!important}',
     '#vha-world-map .vha-map-node.is-dragging{cursor:grabbing!important}',
     '#vha-world-map .vha-star-hit{fill:transparent!important;stroke:transparent!important;stroke-width:24!important}',
     '#vha-world-map .vha-star-shape{fill:url(#vha-star-fill)!important;stroke:#EFF000!important;stroke-width:1.25!important;filter:url(#vha-star-glow)!important;transition:filter .15s,transform .15s}',
@@ -138,14 +138,12 @@
     main:map.querySelector(".vha-route-main"),
     movements:map.querySelector(".vha-route-movements")
   };
-  // Ursa Major is the default layout. Coordinates are SVG viewBox units
-  // (640 x 430), matching the order in shared/storybook/routes.js.
   const defaultStarPositions={
-    ego:{x:128,y:124.7},archive:{x:192,y:98.9},garden:{x:262.4,y:116.1},transmissions:{x:332.8,y:150.5},
-    awakening:{x:403.2,y:184.9},descent:{x:460.8,y:236.5},reconnection:{x:512,y:292.4},transformation:{x:390.4,y:275.2},return:{x:307.2,y:236.5},
-    circle:{x:230.4,y:210.7},secure:{x:160,y:189.2},cv:{x:121.6,y:249.4}
+    ego:{x:118,y:124},archive:{x:187,y:91},garden:{x:263,y:116},transmissions:{x:333,y:156},
+    awakening:{x:414,y:180},descent:{x:482,y:226},reconnection:{x:520,y:300},transformation:{x:390,y:321},return:{x:307,y:268},
+    circle:{x:225,y:213},secure:{x:156,y:184},cv:{x:102,y:258}
   };
-  const constellationPositionKey="stars-v5-svg-640x430-ursa-major";
+  const constellationPositionKey="stars-v4-svg-640x430";
   let savedStarPositions={};
   try{
     savedStarPositions=JSON.parse(localStorage.getItem(constellationPositionKey)||"{}")||{};
