@@ -1,8 +1,36 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T16:25:00.959513Z",
-  "last_processed_sha": "1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
+  "updated_at": "2026-11-29T16:25:54.064603Z",
+  "last_processed_sha": "bd49369a468426fbb5d833c30c0e6332b4e7f598",
   "entries": [
+    {
+      "id": "bd49369a468426fbb5d833c30c0e6332b4e7f598",
+      "timestamp": "2026-11-29T17:25:52+01:00",
+      "category": "FIX",
+      "component": "Creative Archive",
+      "title": "More reliable Creative Archive",
+      "description": "This update brings together Refine stress hints and align syllable gutter with blank verse lines; Fix newline and function-word tokenisation in live scansion. It updates index.html.",
+      "commit_count": 2,
+      "files": [
+        "poetry-scorecard/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Refine stress hints and align syllable gutter with blank verse lines",
+          "url": "https://github.com/iYakuza/landing-page/commit/b5fca2990d3fec1bc546428136f458a23f53a4fa",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        },
+        {
+          "message": "Fix newline and function-word tokenisation in live scansion",
+          "url": "https://github.com/iYakuza/landing-page/commit/bd49369a468426fbb5d833c30c0e6332b4e7f598",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
       "timestamp": "2026-11-29T17:24:45+01:00",
@@ -1028,27 +1056,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/fef74a7a616c2fec3ef28d09f9937ec9368b8cdd",
           "files": [
             "tests/site-performance.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "e8d37d4783b895f7feb8e16952f3fcbdbf3204f6",
-      "timestamp": "2026-11-26T02:08:44+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together Correct version-loader regression assertion. It updates github-store-media.test.js.",
-      "commit_count": 1,
-      "files": [
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Correct version-loader regression assertion",
-          "url": "https://github.com/iYakuza/landing-page/commit/e8d37d4783b895f7feb8e16952f3fcbdbf3204f6",
-          "files": [
-            "tests/github-store-media.test.js"
           ]
         }
       ]
