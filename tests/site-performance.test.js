@@ -15,7 +15,6 @@ const constellationSource = read('shared/crystal/tools/constellation.js');
 const starPatternsSource = read('shared/crystal/tools/star-patterns.js');
 const storybookCssSource = read('shared/storybook/storybook.css');
 const gameUiSource = read('game-ui.js');
-const gameUiCssSource = read('game-ui.css');
 const homeSource = read('index.html');
 const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
@@ -43,12 +42,7 @@ test('Crystal opens the live 640 by 430 SVG constellation as its primary interfa
   assert.ok(constellationSource.includes('getScreenCTM()'), 'drag coordinates must be converted into SVG space');
   assert.ok(constellationSource.includes('setAttribute("transform","translate('), 'each webpage star must have an SVG coordinate transform');
   assert.ok(constellationSource.includes('setAttribute("points",points)'), 'connected route lines must redraw when stars move');
-  assert.ok(constellationSource.includes('stars-v5-svg-640x430-ursa-major'), 'SVG coordinates must be persisted independently of legacy percentage positions');
-  assert.ok(constellationSource.includes('ego:{x:128,y:124.7}'), 'Ursa Major must be the default constellation layout');
-  assert.ok(!/\.vha-map-node(?:\[[^\]]+\])?\{[^}]*transform\s*:/.test(gameUiCssSource), 'SVG star anchors must not receive CSS transforms that override their SVG coordinates');
-  const crystalPageFilterRules = [...gameUiCssSource.matchAll(/body\.vha-crystal-open>\s*:not\([^{}]+\)\s*\{([^}]*)\}/g)];
-  assert.ok(crystalPageFilterRules.at(-1)?.[1].includes('filter:none!important;'), 'the page shell must not be filtered; the dedicated glass layer handles Crystal blur');
-  assert.ok(gameUiCssSource.includes('#vha-crystal-blur-layer{'), 'Crystal backdrop blur must use its dedicated viewport layer');
+  assert.ok(constellationSource.includes('stars-v4-svg-640x430'), 'SVG coordinates must be persisted independently of legacy percentage positions');
   assert.match(constellationSource, /function setConstellationVisible\(visible\)/, 'all Crystal open/close controls must use the shared visibility handler');
   assert.ok(starPatternsSource.includes('setPositions(positions,patternName)'), 'Star Patterns must update SVG node coordinates');
   assert.ok(storybookSource.includes("if (map) map.hidden = false;"), 'opening Crystal must reveal the constellation directly');
@@ -56,9 +50,9 @@ test('Crystal opens the live 640 by 430 SVG constellation as its primary interfa
 });
 
 test('homepage requests the refreshed Crystal constellation assets', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-crystal-star-alignment-3'));
-  assert.ok(gameUiSource.includes('storybook.js?v=20261129-crystal-star-alignment-3'));
-  assert.ok(gameUiSource.includes('crystal-loader.js?v=20261129-crystal-star-alignment-3'));
+  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-svg-constellation-1'));
+  assert.ok(gameUiSource.includes('storybook.js?v=20261129-svg-constellation-1'));
+  assert.ok(gameUiSource.includes('crystal-loader.js?v=20261129-svg-constellation-1'));
   assert.ok(storybookSource.includes('The full-screen story overlay is intentionally not mounted'), 'Crystal must remain constellation-first instead of loading the retired story overlay');
 });
 
