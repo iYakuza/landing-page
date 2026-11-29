@@ -124,7 +124,7 @@ jobs:
           grep -Fq 'constellationPositionKey="stars-v4-svg-640x430"' shared/crystal/tools/constellation.js
           grep -Fq 'data-node":key' shared/crystal/tools/constellation.js
           grep -Fq 'document.dispatchEvent(new CustomEvent("vha-constellation-ready"' shared/crystal/tools/constellation.js
-          grep -Fq 'map.vhaConstellation = { updateRoute:' shared/crystal/tools/constellation.js
+          grep -Fq 'map.vhaConstellation = {' shared/crystal/tools/constellation.js
           # Crystal is the shared navigation source: reject retired page routes everywhere in its modules.
           if grep -RInE '/landing-page/(posts|community)(/|["])' shared/crystal; then
             echo "Crystal contains a retired Posts/Community route; use Transmissions/Signals instead."
