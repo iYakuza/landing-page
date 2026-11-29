@@ -47,9 +47,11 @@ Creator Workshop remains outside the public constellation route. Its existing pa
 
 ## Test evidence and remaining verification
 
-A Playwright browser harness exercised the story state machine in a controlled mock-page context. It passed: Crystal entry; radio scene and channel selection; existing radio event; Living Sky scene; 12 direct destination options; pattern forwarding; rocket boarding and launch; Home start; Next, Previous, Skip, direct CV selection, progress, Restart, return to constellation, exit; touch activation; and reduced-motion launch.
+The repository CI workflows check JavaScript syntax, static-site invariants, static security controls, and repository history for exposed secrets. These checks do not constitute an end-to-end browser test.
 
-The repository JavaScript files were syntax-checked before packaging. The test harness simulates page navigation in memory so it can test route state without depending on external navigation. It does not prove that the live GitHub Pages deployment has completed or that every target page renders correctly after deployment. After merge/deployment, verify the real page-to-page links in a normal browser and check the official emblem loads from `assets/va-logo-green-dream.svg`.
+A reproducible browser-level test against a preview or deployed GitHub Pages build is still outstanding. Use the following QA sequence after deployment: open the Crystal from the persistent dock; enter V/A Radio and select channels using pointer, keyboard, and touch; open the existing radio player; enter the Living Sky, switch patterns, drag a star, and follow a real map link; board and launch the rocket; verify the 12 chapter destinations, Previous, Next, Skip, Direct Access, progress, Restart, Return to Constellation, and exit controls; check reduced-motion behavior, narrow mobile layouts, keyboard focus, and the official emblem at `assets/va-logo-green-dream.svg`.
+
+Until that browser pass is completed, the implementation should be treated as CI-validated source code rather than a verified live experience. The feature branch does not alter the published GitHub Pages site.
 
 ## Known boundaries
 
