@@ -49,11 +49,6 @@
     footer.appendChild(signature);
   }
 
-  const VAH_css = document.createElement('link');
-  VAH_css.rel = 'stylesheet';
-  VAH_css.href = VAH_BASE + '/shared/storybook/storybook.css?v=20261129-guide-v22-3';
-  document.head.appendChild(VAH_css);
-
   function VAH_svgCrystal() {
     return `<svg viewBox="0 0 640 430" role="img" aria-label="A luminous crystal portal opening into deep space" class="VAH-crystal-art">
       <defs>
@@ -277,9 +272,12 @@
   }
 
   function VAH_showStory() {
-    if (!VAH_root) return;
-    const journey = VAH_readJourney();
-    VAH_setScene(journey ? 'sky' : 'entering');
+    // Crystal mode is the constellation itself; never cover it with the legacy
+    // full-screen "Entering the Crystal" story scene.
+    if (VAH_root) VAH_root.hidden = true;
+    document.body.classList.remove('VAH-storybook-sky');
+    const map = document.getElementById('vha-world-map');
+    if (map) map.hidden = false;
   }
 
   function VAH_closeStory() {
@@ -434,7 +432,7 @@
 
   function VAH_init() {
     VAH_ensureAttribution();
-    VAH_createShell();
+    // The full-screen story overlay is intentionally not mounted: the live constellation is the Crystal interface.
     const existingJourney = VAH_readJourney();
     if (existingJourney && VAH_CURRENT_INDEX >= 0) {
       existingJourney.index = VAH_CURRENT_INDEX;
@@ -452,7 +450,7 @@
     // before this listener is registered, otherwise the blur layer can remain
     // active without the storybook receiving its opening event.
     if (document.body.classList.contains('vha-crystal-open')) VAH_showStory();
-    VAH_root.addEventListener('keydown', event => {
+    VAH_root?.addEventListener('keydown', event => {
       if (event.key === 'Escape' && VAH_scene !== 'sky') {
         event.preventDefault();
         VAH_closeStory();

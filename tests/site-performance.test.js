@@ -11,6 +11,8 @@ const radioSource = read('shared/crystal/tools/radio.js');
 const crystalSource = read('shared/crystal/crystal.js');
 const postsSource = read('transmissions/posts.js');
 const storybookSource = read('shared/storybook/storybook.js');
+const constellationSource = read('shared/crystal/tools/constellation.js');
+const starPatternsSource = read('shared/crystal/tools/star-patterns.js');
 const storybookCssSource = read('shared/storybook/storybook.css');
 const gameUiSource = read('game-ui.js');
 const homeSource = read('index.html');
@@ -34,24 +36,30 @@ const pages = [
 ];
 const movementPages = pages.filter(page => /^transmissions\//.test(page));
 
-test('Crystal storybook remains crisp and above the blur layer during first entry', () => {
-  assert.ok(storybookCssSource.includes('body.vha-entry-intro > .VAH-storybook-overlay'), 'the storybook must escape the homepage entry blur');
-  assert.ok(storybookCssSource.includes('z-index:2147482997!important'), 'the storybook must render above the Crystal glass layer');
-  assert.ok(storybookCssSource.includes('body.vha-entry-intro.vha-crystal-open::after{content:none!important;display:none!important}'), 'the old entry veil must be disabled while Crystal is open');
-  assert.ok(storybookCssSource.includes('body.vha-entry-intro.vha-crystal-open #vha-entry-prompt{display:none!important}'), 'the cover prompt must not cover the storybook');
-  assert.ok(storybookCssSource.includes('body.vha-crystal-open.VAH-storybook-sky > .VAH-storybook-overlay'), 'the Living Sky overlay must let star clicks pass through');
+test('Crystal opens the live 640 by 430 SVG constellation as its primary interface', () => {
+  assert.ok(constellationSource.includes('viewBox="0 0 640 430"'), 'the navigation field must use the fixed SVG coordinate system');
+  assert.ok(constellationSource.includes('class="vha-constellation-lines"'), 'the constellation connection layer must exist');
+  assert.ok(constellationSource.includes('getScreenCTM()'), 'drag coordinates must be converted into SVG space');
+  assert.ok(constellationSource.includes('setAttribute("transform","translate('), 'each webpage star must have an SVG coordinate transform');
+  assert.ok(constellationSource.includes('setAttribute("points",points)'), 'connected route lines must redraw when stars move');
+  assert.ok(constellationSource.includes('stars-v4-svg-640x430'), 'SVG coordinates must be persisted independently of legacy percentage positions');
+  assert.match(constellationSource, /function setConstellationVisible\(visible\)/, 'all Crystal open/close controls must use the shared visibility handler');
+  assert.ok(starPatternsSource.includes('setPositions(positions,patternName)'), 'Star Patterns must update SVG node coordinates');
+  assert.ok(storybookSource.includes("if (map) map.hidden = false;"), 'opening Crystal must reveal the constellation directly');
+  assert.ok(storybookSource.includes("if (VAH_root) VAH_root.hidden = true;"), 'the full-screen story overlay must not cover the constellation');
 });
 
-test('homepage requests the refreshed Crystal storybook assets', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-guide-v22-3'));
-  assert.ok(gameUiSource.includes('storybook.js?v=20261129-guide-v22-3'));
-  assert.ok(storybookSource.includes('storybook.css?v=20261129-guide-v22-3'));
+test('homepage requests the refreshed Crystal constellation assets', () => {
+  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-svg-constellation-1'));
+  assert.ok(gameUiSource.includes('storybook.js?v=20261129-svg-constellation-1'));
+  assert.ok(gameUiSource.includes('crystal-loader.js?v=20261129-svg-constellation-1'));
+  assert.ok(storybookSource.includes('The full-screen story overlay is intentionally not mounted'), 'Crystal must remain constellation-first instead of loading the retired story overlay');
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
   const listener = storybookSource.indexOf("document.addEventListener('vha-crystal-mode-change'");
   const recovery = storybookSource.indexOf("if (document.body.classList.contains('vha-crystal-open')) VAH_showStory();", listener);
-  const focusTrap = storybookSource.indexOf("VAH_root.addEventListener('keydown', event => {", listener);
+  const focusTrap = storybookSource.indexOf("VAH_root?.addEventListener('keydown', event => {", listener);
   assert.ok(listener >= 0, 'Crystal mode listener must exist');
   assert.ok(recovery > listener && recovery < focusTrap, 'an already-open Crystal must initialise the storybook after the listener is registered');
 });

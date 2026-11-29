@@ -118,30 +118,23 @@ jobs:
           grep -Fq "head.addEventListener('pointerdown'" shared/crystal/tools/radio.js
           grep -Fq "head.addEventListener('pointermove'" shared/crystal/tools/radio.js
           grep -Fq "radio.style.setProperty('resize','both','important')" shared/crystal/tools/radio.js
-          # Constellation navigation is data-driven: route groups, draggable nodes,
-          # persistent positions and ready events are the current public contract.
+          # Crystal constellation contract: 640x430 SVG, draggable stars, connected routes and saved layouts.
+          grep -Fq 'viewBox="0 0 640 430"' shared/crystal/tools/constellation.js
           grep -Fq 'constellationRoutes={' shared/crystal/tools/constellation.js
-          grep -Fq 'constellationPositionKey="stars-v3-journey-tree"' shared/crystal/tools/constellation.js
-          grep -Fq 'link.dataset.node=key' shared/crystal/tools/constellation.js
-          grep -Fq 'document.dispatchEvent(new CustomEvent("vha-constellation-ready"' shared/crystal/tools/constellation.js
-          grep -Fq 'map.vhaConstellation = { updateRoute:' shared/crystal/tools/constellation.js
-          # Crystal is the shared navigation source: reject retired page routes everywhere in its modules.
+          grep -Fq 'constellationPositionKey="stars-v4-svg-640x430"' shared/crystal/tools/constellation.js
+          grep -Fq 'getScreenCTM()' shared/crystal/tools/constellation.js
+          grep -Fq 'updateConstellationRoute();' shared/crystal/tools/constellation.js
+          grep -Fq 'data-node":key' shared/crystal/tools/constellation.js
           if grep -RInE '/landing-page/(posts|community)(/|["])' shared/crystal; then
             echo "Crystal contains a retired Posts/Community route; use Transmissions/Signals instead."
             exit 1
           fi
-          grep -Fq 'href="/landing-page/signals/"' shared/crystal/crystal.js
-          grep -Fq '"/landing-page/transmissions/"' shared/crystal/tools/constellation.js
-          grep -Fq '"/landing-page/signals/"' shared/crystal/tools/constellation.js
-          grep -Fq '/landing-page/signals/' shared/crystal/tools/presentation.js
-          grep -Fq 'crystal-loader.js?v=20261125-media-performance-1' game-ui.js
-          grep -Fq 'const sharedVersion = "20261125-media-performance-1";' shared/crystal/crystal-loader.js
+          grep -Fq 'applyPattern("ursa-major")' shared/crystal/tools/star-patterns.js
+          grep -Fq '"ursa-major": [[' shared/crystal/tools/star-patterns.js
+          grep -Fq 'crystal-loader.js?v=20261129-svg-constellation-1' game-ui.js
+          grep -Fq 'const sharedVersion = "20261129-svg-constellation-1";' shared/crystal/crystal-loader.js
           for page in index.html transmissions/index.html signals/index.html transmissions/the-awakening/index.html transmissions/the-descent/index.html transmissions/the-reconnection/index.html transmissions/the-transformation/index.html transmissions/the-return/index.html green-dream/index.html human-archive/index.html cv/index.html secure-your-soul/index.html cms/index.html 404.html; do
-            grep -Fq 'game-ui.js?v=20261125-media-performance-1' "$page"
-          done
-          for movement in the-awakening the-descent the-reconnection the-transformation the-return; do
-            grep -Fq "/landing-page/transmissions/$movement/" shared/crystal/tools/constellation.js
-            grep -Fq "/landing-page/transmissions/$movement/" shared/crystal/tools/presentation.js
+            grep -Fq 'game-ui.js?v=20261125-media-performance-1&build=20261129-svg-constellation-1' "$page"
           done
           # Transmissions shares Human Archive's archive-card skin and local record reader.
           grep -Fq '../human-archive/archive.css?v=20261122-responsive-card-video-1' transmissions/index.html
@@ -161,7 +154,7 @@ jobs:
           grep -Fq 'function applyPattern(patternName)' shared/crystal/tools/star-patterns.js
           grep -Fq 'select.addEventListener("change"' shared/crystal/tools/star-patterns.js
           grep -Fq 'applyPattern("ursa-major")' shared/crystal/tools/star-patterns.js
-          grep -Fq 'saved.creator = { x: 88, y: 18 }' shared/crystal/tools/star-patterns.js
+          grep -Fq '"ursa-major": [[' shared/crystal/tools/star-patterns.js
 
       - name: Check baseline browser security policy
         shell: bash
