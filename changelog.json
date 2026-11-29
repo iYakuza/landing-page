@@ -1,8 +1,43 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T16:38:30.150032Z",
-  "last_processed_sha": "8efc7c47f8073ed09d52dd1b610c3f2661daada0",
+  "updated_at": "2026-11-29T16:44:23.974105Z",
+  "last_processed_sha": "ce6b9fd162515c577a82ea95cde05ccd460a9aa8",
   "entries": [
+    {
+      "id": "ce6b9fd162515c577a82ea95cde05ccd460a9aa8",
+      "timestamp": "2026-11-29T17:44:21+01:00",
+      "category": "FIX",
+      "component": "Creative Archive",
+      "title": "More reliable Creative Archive",
+      "description": "This update brings together Add live stress-weighted poem editor styling; Correct live syllable overlay rendering and repeated-line mapping; Keep unparsed text readable in stress overlay. It updates index.html.",
+      "commit_count": 3,
+      "files": [
+        "poetry-scorecard/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Add live stress-weighted poem editor styling",
+          "url": "https://github.com/iYakuza/landing-page/commit/a873bf9d4d30d71618b5165224467837b0f63cc6",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        },
+        {
+          "message": "Correct live syllable overlay rendering and repeated-line mapping",
+          "url": "https://github.com/iYakuza/landing-page/commit/8e0dc32422051bfcbb11325d659a0bb4c3687887",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        },
+        {
+          "message": "Keep unparsed text readable in stress overlay",
+          "url": "https://github.com/iYakuza/landing-page/commit/ce6b9fd162515c577a82ea95cde05ccd460a9aa8",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "8efc7c47f8073ed09d52dd1b610c3f2661daada0",
       "timestamp": "2026-11-29T17:38:09+01:00",
@@ -1027,29 +1062,6 @@
         {
           "message": "Publish Transmission T-0008",
           "url": "https://github.com/iYakuza/landing-page/commit/b65fd004dc26e58ee7411fa09c060db420e919b4",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "73b31fa215065385cec2ea05fddb730721c9e710",
-      "timestamp": "2026-11-26T09:27:15+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0008. It updates human-archive.json, transmissions.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0008",
-          "url": "https://github.com/iYakuza/landing-page/commit/73b31fa215065385cec2ea05fddb730721c9e710",
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
