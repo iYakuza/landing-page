@@ -11,5 +11,5 @@
   };
   load('/landing-page/shared/storybook/routes.js?v=20261129-guide-v22-1');
   load('/landing-page/shared/crystal/crystal-loader.js?v=20261125-media-performance-1');
-  load('/landing-page/shared/storybook/storybook.js?v=20261129-guide-v22-1');
+  load('/landing-page/shared/storybook/storybook.js?v=20261129-guide-v22-3');
 })();

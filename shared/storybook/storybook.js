@@ -51,7 +51,7 @@
 
   const VAH_css = document.createElement('link');
   VAH_css.rel = 'stylesheet';
-  VAH_css.href = VAH_BASE + '/shared/storybook/storybook.css?v=20261129-guide-v22-1';
+  VAH_css.href = VAH_BASE + '/shared/storybook/storybook.css?v=20261129-guide-v22-3';
   document.head.appendChild(VAH_css);
 
   function VAH_svgCrystal() {
