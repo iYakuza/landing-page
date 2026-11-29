@@ -42,9 +42,9 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
 });
 
 test('homepage requests the refreshed Crystal storybook assets', () => {
-  assert.match(homeSource, /game-ui\\.js\\?v=[^"]*&build=20261129-guide-v22-3/);
-  assert.match(gameUiSource, /storybook\\.js\\?v=20261129-guide-v22-3/);
-  assert.match(storybookSource, /storybook\\.css\\?v=20261129-guide-v22-3/);
+  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-guide-v22-3'));
+  assert.ok(gameUiSource.includes('storybook.js?v=20261129-guide-v22-3'));
+  assert.ok(storybookSource.includes('storybook.css?v=20261129-guide-v22-3'));
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
