@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T16:01:57.883636Z",
-  "last_processed_sha": "d2858fccd8bdd17ee34b9ce6842a65e05d0cee7a",
+  "updated_at": "2026-11-29T16:25:00.959513Z",
+  "last_processed_sha": "1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
   "entries": [
+    {
+      "id": "1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
+      "timestamp": "2026-11-29T17:24:45+01:00",
+      "category": "FEATURE",
+      "component": "Creative Archive",
+      "title": "New capabilities for Creative Archive",
+      "description": "This update brings together Add live syllable gutter and editable stress scansion. It updates index.html.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Add live syllable gutter and editable stress scansion",
+          "url": "https://github.com/iYakuza/landing-page/commit/1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "d2858fccd8bdd17ee34b9ce6842a65e05d0cee7a",
       "timestamp": "2026-11-29T17:01:44+01:00",
@@ -1026,27 +1047,6 @@
         {
           "message": "Correct version-loader regression assertion",
           "url": "https://github.com/iYakuza/landing-page/commit/e8d37d4783b895f7feb8e16952f3fcbdbf3204f6",
-          "files": [
-            "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ee2dff4cc1eacf709d4b594716e4a0e6a8416a28",
-      "timestamp": "2026-11-26T02:08:30+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together Add regression coverage for stale chamber editor assets. It updates github-store-media.test.js.",
-      "commit_count": 1,
-      "files": [
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add regression coverage for stale chamber editor assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/ee2dff4cc1eacf709d4b594716e4a0e6a8416a28",
           "files": [
             "tests/github-store-media.test.js"
           ]
