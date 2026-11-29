@@ -131,10 +131,10 @@ jobs:
           fi
           grep -Fq 'applyPattern("ursa-major")' shared/crystal/tools/star-patterns.js
           grep -Fq '"ursa-major": [[' shared/crystal/tools/star-patterns.js
-          grep -Fq 'crystal-loader.js?v=20261129-svg-constellation-1' game-ui.js
-          grep -Fq 'const sharedVersion = "20261129-svg-constellation-1";' shared/crystal/crystal-loader.js
+          grep -Fq 'crystal-loader.js?v=20261129-svg-star-transform-2' game-ui.js
+          grep -Fq 'const sharedVersion = "20261129-svg-star-transform-2";' shared/crystal/crystal-loader.js
           for page in index.html transmissions/index.html signals/index.html transmissions/the-awakening/index.html transmissions/the-descent/index.html transmissions/the-reconnection/index.html transmissions/the-transformation/index.html transmissions/the-return/index.html green-dream/index.html human-archive/index.html cv/index.html secure-your-soul/index.html cms/index.html 404.html; do
-            grep -Fq 'game-ui.js?v=20261125-media-performance-1&build=20261129-svg-constellation-1' "$page"
+            grep -Fq 'game-ui.js?v=20261125-media-performance-1&build=20261129-svg-star-transform-2' "$page"
           done
           # Transmissions shares Human Archive's archive-card skin and local record reader.
           grep -Fq '../human-archive/archive.css?v=20261122-responsive-card-video-1' transmissions/index.html
