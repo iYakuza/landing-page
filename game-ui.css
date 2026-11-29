@@ -155,7 +155,7 @@ body.vha-game-interface :is(header,.masthead,.mast,.ha-nav,.gd-nav,.toplinks,.vh
 .vha-map-node{
   position:absolute;z-index:1;display:flex;flex-direction:column;gap:3px;align-items:center;
   min-width:88px;padding:8px 10px;border:1px solid var(--game-line);background:rgba(5,13,8,.94);
-  color:var(--game-ink);text-decoration:none;text-align:center;
+  color:var(--game-ink);text-decoration:none;text-align:center;transform:translate(-50%,-50%);
   transition:border-color .2s,background .2s,box-shadow .2s
 }
 .vha-map-node:hover,.vha-map-node:focus-visible{border-color:var(--game-line-hot);background:#17271a;box-shadow:0 0 22px rgba(185,215,122,.13)}
@@ -396,7 +396,7 @@ body.vha-game-interface{padding-bottom:76px!important}
   gap:9px;width:100%;max-width:850px;
 }
 .vha-map-node{
-  position:relative!important;left:auto!important;top:auto!important;
+  position:relative!important;left:auto!important;top:auto!important;transform:none!important;
   display:flex!important;min-width:0!important;min-height:58px;justify-content:center;align-items:center;
   gap:5px;padding:10px 8px!important;border:1px solid rgba(160,194,126,.27)!important;
   background:rgba(5,13,8,.91)!important;color:var(--game-ink)!important;
@@ -454,7 +454,7 @@ body.vha-game-interface{padding-bottom:76px!important}
 .vha-constellation-lines{position:absolute;inset:0;width:100%;height:100%;opacity:.34;pointer-events:none}
 .vha-constellation-lines path{fill:none;stroke:rgba(185,215,122,.5);stroke-width:1.1;stroke-dasharray:2 8;vector-effect:non-scaling-stroke}
 .vha-map-destinations{position:absolute;inset:0;display:block!important;max-width:none!important;pointer-events:none}
-.vha-map-node{position:absolute!important;left:var(--star-x)!important;top:var(--star-y)!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:auto!important;color:#d8edb4!important;text-decoration:none!important;overflow:visible!important}
+.vha-map-node{position:absolute!important;left:var(--star-x)!important;top:var(--star-y)!important;transform:translate(-50%,-50%)!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;pointer-events:auto!important;color:#d8edb4!important;text-decoration:none!important;overflow:visible!important}
 .vha-map-node svg{width:27px;height:27px;overflow:visible;fill:rgba(190,222,144,.48);stroke:#d7efb0;stroke-width:.9;filter:drop-shadow(0 0 5px rgba(194,230,144,.7)) drop-shadow(0 0 13px rgba(194,230,144,.32));transition:transform .2s,filter .2s}
 .vha-map-node:hover svg,.vha-map-node:focus-visible svg{transform:scale(1.55);fill:#e7ffc0;filter:drop-shadow(0 0 8px rgba(220,255,175,.95)) drop-shadow(0 0 22px rgba(194,230,144,.65))}
 .vha-star-tooltip{position:absolute;left:50%;top:calc(100% + 5px);z-index:4;padding:5px 8px;border:1px solid rgba(185,215,122,.3);background:rgba(4,12,7,.92);color:#e2edcf;font:9px/1.2 var(--game-mono);letter-spacing:.11em;white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,-3px);transition:opacity .16s,transform .16s;pointer-events:none;text-shadow:0 1px 3px #000}
@@ -1800,11 +1800,7 @@ body.vha-crystal-open > .vha-constellation-presets{z-index:2147483647!important}
 #vha-viewer-tools>.ego-bottom-hud.vha-universal-nav{grid-column:2!important;grid-row:1!important;margin-inline:0!important}
 #vha-viewer-tools>.vha-tools-side.vha-tools-right{grid-column:3!important;grid-row:1!important}
 body.vha-crystal-open> :not(#vha-viewer-tools):not(#vha-world-map):not(#vha-entry-prompt):not(.vha-constellation-presets):not(#gd-radio):not(.vha-changelog-panel){
-  /* The dedicated #vha-crystal-blur-layer supplies the glass effect. Do not
-     filter the page shell itself: filtered ancestors create new containing
-     blocks and can shift fixed-position page content in Crystal mode. */
-  filter:none!important;
-  -webkit-filter:none!important;
+  filter:blur(7px) brightness(.48)!important;
   pointer-events:none!important;
   user-select:none!important;
 }
@@ -1848,9 +1844,8 @@ body.vha-crystal-open>#gd-radio *{pointer-events:auto}
 /* Journey hierarchy: one ordered spine and a nested five-movement branch. */
 .vha-constellation-lines .vha-route-main{stroke:rgba(185,215,122,.76)!important;stroke-width:1.5!important;stroke-dasharray:none!important}
 .vha-constellation-lines .vha-route-movements{stroke:rgba(0,234,245,.56)!important;stroke-width:1.15!important;stroke-dasharray:4 6!important}
-.vha-map-node[data-route-group="movement"]{opacity:.88}
-.vha-map-node[data-route-group="movement"] .vha-star-mark{transform:scale(.82);transform-box:fill-box;transform-origin:center}
-.vha-map-node[data-route-group="movement"] .vha-star-shape{stroke-width:1.35}
+.vha-map-node[data-route-group="movement"]{transform:translate(-50%,-50%) scale(.82)!important;opacity:.88}
+.vha-map-node[data-route-group="movement"] svg{width:23px;height:23px}
 .vha-map-node[data-node="transmissions"] .vha-star-tooltip:after{content:" · PARENT"}
 
 
