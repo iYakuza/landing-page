@@ -2175,14 +2175,26 @@ function makeFavoriteMark(record){
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z');svg.append(path);mark.append(svg);
  return mark;
 }
+function formatHumanArchiveNicheCode(record){
+ const stamp=String(record?.published_at||record?.created_at||record?.date||'').trim();
+ const hasTime=/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(stamp);
+ const dateOnly=stamp.match(/^\d{4}-\d{2}-\d{2}/)?.[0]||'';
+ const value=new Date(hasTime?stamp:(dateOnly?dateOnly+'T12:00:00Z':''));
+ if(Number.isNaN(value.getTime()))return (record?.source_type==='transmission'?'T-':'HA-')+'DATE NOT RECORDED, TIME NOT RECORDED / '+String(record?.slug||'SLUG NOT RECORDED');
+ const zone=hasTime?'Europe/Rome':'UTC';
+ const dateLabel=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:zone}).format(value).toUpperCase();
+ const timeLabel=hasTime?new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Europe/Rome'}).format(value):'TIME NOT RECORDED';
+ const prefix=record?.source_type==='transmission'?'T-':'HA-';
+ return prefix+dateLabel+', '+timeLabel+' / '+String(record?.slug||'SLUG NOT RECORDED');
+}
 function makeEntry(record,index){
- const wrapper=document.createElement('article');wrapper.className='ha-record-card';wrapper.dataset.haRecordId=String(record.id);
- const content=document.createElement('div');content.className='ha-entry-content';content.id='ha-record-'+record.id;content.hidden=true;
+ const wrapper=document.createElement('article');const typePrefix=record?.source_type==='transmission'?'T-':'HA-';wrapper.className='ha-record-card '+(typePrefix==='T-'?'T-record-card':'HA-record-card');wrapper.dataset.haRecordId=String(record.id);
+ const content=document.createElement('div');content.className='ha-entry-content '+(typePrefix==='T-'?'T-entry-content':'HA-entry-content');content.id='ha-record-'+record.id;content.hidden=true;
  const link=document.createElement('button');link.type='button';link.className='ha-entry';link.setAttribute('aria-controls',content.id);link.setAttribute('aria-expanded','false');link.setAttribute('aria-label','Read local archive record: '+record.title+', '+record.date);
- const top=document.createElement('div');top.className='ha-entry-top';const code=document.createElement('small');code.className='ha-entry-code';code.textContent=record.archiveIdentifier;top.append(code);
+ const top=document.createElement('div');top.className='ha-entry-top';const code=document.createElement('small');code.className='ha-entry-code';code.textContent=formatHumanArchiveNicheCode(record);top.append(code);
  const title=document.createElement('strong');title.textContent=String(record.title||'Untitled record');
- const internalId=document.createElement('small');internalId.className='ha-entry-id';internalId.textContent='ID // '+String(record.id);const bottom=document.createElement('div');bottom.className='ha-entry-bottom';const action=document.createElement('span');action.textContent='ACCESS NICHE ↓';bottom.append(internalId,action);link.append(top,title,bottom);link.style.setProperty('--entry-order',String(index));
- const quickActions=makeChamberNode('div','ha-entry-quick-actions');quickActions.hidden=true;
+ const internalId=document.createElement('small');internalId.className='ha-entry-id';internalId.textContent='ID // '+String(record.post_id||record.id);const bottom=document.createElement('div');bottom.className='ha-entry-bottom';const action=document.createElement('span');action.textContent='ACCESS NICHE ↓';bottom.append(internalId,action);link.append(top,title,bottom);link.style.setProperty('--entry-order',String(index));
+ const quickActions=makeChamberNode('div','ha-entry-quick-actions');quickActions.classList.add(typePrefix==='T-'?'T-entry-actions':'HA-entry-actions');quickActions.hidden=true;
  const chamber=makeChamberNode('button','ha-entry-chamber','ENTER THE CHAMBER ↗');chamber.type='button';chamber.addEventListener('click',async()=>{
   chamber.disabled=true;
   try{await hydratePrivateDraftMediaForRecord(record);openArchiveRecordChamber(record,chamber);}
@@ -2223,9 +2235,9 @@ function render(){
    try{entries.append(makeEntry(r,i));}
    catch(error){
     console.error('A Human Archive record could not be fully rendered:',r?.id,r?.title,error);
-    const fallback=document.createElement('article');fallback.className='ha-record-card';fallback.dataset.haRecordId=String(r?.id??'');
+    const fallback=document.createElement('article');const fallbackType=r?.source_type==='transmission'?'T-':'HA-';fallback.className='ha-record-card '+(fallbackType==='T-'?'T-record-card':'HA-record-card');fallback.dataset.haRecordId=String(r?.id??'');
     const title=document.createElement('strong');title.className='ha-entry';title.textContent=String(r?.title||'Untitled record');
-    const code=document.createElement('small');code.className='ha-entry-code';code.textContent=String(r?.archiveIdentifier||'');
+    const code=document.createElement('small');code.className='ha-entry-code';code.textContent=formatHumanArchiveNicheCode(r);
     fallback.append(code,title);entries.append(fallback);
    }
   });

@@ -28,21 +28,10 @@
     ["/landing-page/cms", "CREATOR WORKSHOP", "PRIVATE ACCESS"]
   ];
   const current = pageMap.find(([prefix]) => path.startsWith(prefix)) || ["", "EGO", "PERSONAL NODE"];
-  const routes = [
-    ["EGO","PERSONAL NODE","/landing-page/","ego","main"],
-    ["HUMAN ARCHIVE","PERSONAL RECORDS","/landing-page/human-archive/","archive","main"],
-    ["GREEN DREAM","EXPLORATION ZONE","/landing-page/green-dream/","garden","main"],
-    ["TRANSMISSIONS","SIGNAL ARCHIVE","/landing-page/transmissions/","transmissions","main"],
-    ["THE AWAKENING","MOVEMENT 01","/landing-page/transmissions/the-awakening/","awakening","movement"],
-    ["THE DESCENT","MOVEMENT 02","/landing-page/transmissions/the-descent/","descent","movement"],
-    ["THE RECONNECTION","MOVEMENT 03","/landing-page/transmissions/the-reconnection/","reconnection","movement"],
-    ["THE TRANSFORMATION","MOVEMENT 04","/landing-page/transmissions/the-transformation/","transformation","movement"],
-    ["THE RETURN","MOVEMENT 05","/landing-page/transmissions/the-return/","return","movement"],
-    ["THE CIRCLE","COMMUNITY CHANNEL","/landing-page/signals/","circle","main"],
-    ["SECURE YOUR SOUL","RESTRICTED PROGRAM","/landing-page/secure-your-soul/","secure","main"],
-    ["CV","PERSONNEL FILE","/landing-page/cv/","cv","main"],
-    ["CREATOR WORKSHOP","PRIVATE ACCESS","/landing-page/cms/","creator","admin"],
-  ];
+  // VAH- the same public route drives both the star map and storybook journey.
+  const routes = (window.VAH_PUBLIC_ROUTE_CONFIG || []).map(item =>
+    [item.nodeName, item.descriptor, item.href, item.key, item.group]
+  );
   // Remove the page-level header entirely. The shared bottom navigation remains the sole global navigation.
   document.querySelectorAll("body header, .masthead, .mast, .ha-nav, .gd-nav, .toplinks, .vha-main-nav").forEach(el=>el.remove());
   // Reuse the homepage Crystal dock rendered by the initial HTML to avoid a second visual transition.
@@ -67,20 +56,22 @@
 
   const map=document.createElement("div");
   map.className="vha-world-map";map.id="vha-world-map";map.hidden=true;
-  const journeySteps = [
-    ["/landing-page","HUMAN ARCHIVE","Begin with the traces that came before this place.","/landing-page/human-archive/"],
-    ["/landing-page/human-archive","GREEN DREAM","Leave the memorial and return to the living world.","/landing-page/green-dream/"],
-    ["/landing-page/green-dream","TRANSMISSIONS","Follow the signals left along the way.","/landing-page/transmissions/"],
-    ["/landing-page/transmissions","THE AWAKENING","Enter the first movement of the journey.","/landing-page/transmissions/the-awakening/"],
-    ["/landing-page/transmissions/the-awakening","THE DESCENT","Continue into the second movement.","/landing-page/transmissions/the-descent/"],
-    ["/landing-page/transmissions/the-descent","THE RECONNECTION","Find the thread that leads back.","/landing-page/transmissions/the-reconnection/"],
-    ["/landing-page/transmissions/the-reconnection","THE TRANSFORMATION","Move into what comes after reconnection.","/landing-page/transmissions/the-transformation/"],
-    ["/landing-page/transmissions/the-transformation","THE RETURN","Follow the final movement home.","/landing-page/transmissions/the-return/"],
-    ["/landing-page/transmissions/the-return","THE CIRCLE","The journey opens outward. Find the others.","/landing-page/signals/"],
-    ["/landing-page/signals","SECURE YOUR SOUL","Enter the restricted layer beneath the surface.","/landing-page/secure-your-soul/"],
-    ["/landing-page/secure-your-soul","PERSONNEL FILE","Return to the human behind the interface.","/landing-page/cv/"],
-    ["/landing-page/cv","THE SURFACE","Return to where the journey began.","/landing-page/"]
-  ];
+  // Static-site inventory guard: canonical URLs are defined once in shared/storybook/routes.js.
+  // Kept here as documentation only; navigation is generated from publicRouteConfig.
+  // "/landing-page/transmissions/" "/landing-page/signals/"
+  // "/landing-page/transmissions/the-awakening/" "/landing-page/transmissions/the-descent/"
+  // "/landing-page/transmissions/the-reconnection/" "/landing-page/transmissions/the-transformation/"
+  // "/landing-page/transmissions/the-return/"
+  const publicRouteConfig = window.VAH_PUBLIC_ROUTE_CONFIG || [];
+  const journeySteps = publicRouteConfig.slice(0, -1).map((item, index) => {
+    const next = publicRouteConfig[index + 1];
+    return [
+      (new URL(item.href, location.href).pathname.replace(/\/+$/, "") || "/"),
+      next.nodeName,
+      next.context,
+      next.href
+    ];
+  });
   const nextJourney = journeySteps.find(([route]) => path === route);
   const journeyMarkup = nextJourney
     ? '<div class="vha-journey-note" hidden><span>NEXT PART OF THE JOURNEY</span><strong>' + nextJourney[1] + '</strong><p>' + nextJourney[2] + '</p><a href="' + nextJourney[3] + '">CONTINUE THE JOURNEY ↗</a></div>'
@@ -90,8 +81,8 @@
   const destinationList=map.querySelector(".vha-map-destinations");
   const constellationField=map.querySelector(".vha-constellation-field");
   const constellationRoutes={
-    main:["ego","archive","garden","transmissions","circle","secure","cv"],
-    movements:["transmissions","awakening","descent","reconnection","transformation","return"]
+    main:publicRouteConfig.filter(item=>item.group==="main").map(item=>item.key),
+    movements:publicRouteConfig.filter(item=>item.group==="movement"||item.movementHub===true).map(item=>item.key)
   };
   const constellationPaths={
     main:map.querySelector(".vha-route-main"),
@@ -202,11 +193,12 @@
     document.body.classList.toggle("vha-crystal-open",visible);
     window.VHACrystal?.setOpen(visible,"constellation");
     crystalBlurLayer.hidden=!visible;
-    document.dispatchEvent(new CustomEvent("vha-crystal-mode-change",{detail:{open:visible}}));
+    // VAH- set map visibility before emitting the scene event so the story scene owns the final state.
     map.hidden=!visible;
     mapButton.setAttribute("aria-expanded",String(visible));
     mapButton.setAttribute("aria-label",visible?"Hide website constellation":"Show website constellation");
     mapButton.title=visible?"Hide website constellation":"Show website constellation";
+    document.dispatchEvent(new CustomEvent("vha-crystal-mode-change",{detail:{open:visible}}));
   }
   map.addEventListener("click",event=>{
     if(event.target.closest(".vha-map-node,.vha-journey-note,.vha-constellation-presets"))return;

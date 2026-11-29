@@ -93,6 +93,20 @@
   }
   function postDate(post){const stamp=String(post.published_at||post.created_at||'');return /^\d{4}-\d{2}-\d{2}/.test(stamp)?stamp.slice(0,10):'UNDATED';}
   function postYear(post){const date=postDate(post);return date==='UNDATED'?'UNDATED':date.slice(0,4);}
+  function columbariumTimestamp(value){
+    const stamp=String(value||'').trim();
+    const hasTime=/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(stamp);
+    const dateOnly=stamp.match(/^\d{4}-\d{2}-\d{2}/)?.[0]||'';
+    const date=new Date(hasTime?stamp:(dateOnly?dateOnly+'T12:00:00Z':''));
+    if(Number.isNaN(date.getTime()))return 'DATE NOT RECORDED, TIME NOT RECORDED';
+    const zone=hasTime?'Europe/Rome':'UTC';
+    const dateLabel=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:zone}).format(date).toUpperCase();
+    const timeLabel=hasTime?new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Europe/Rome'}).format(date):'TIME NOT RECORDED';
+    return dateLabel+', '+timeLabel;
+  }
+  function columbariumCode(prefix,post){
+    return prefix+columbariumTimestamp(post.published_at||post.created_at||post.date)+' / '+String(post.slug||'SLUG NOT RECORDED');
+  }
   function renderYears(){
     if(!yearFilter)return;
     const selected=yearFilter.value;
@@ -138,34 +152,32 @@
     const media=renderPostMedia(post),body=post.content_html?'<div class="ha-entry-body post-body">'+cleanHtml(post.content_html,attachedMediaUrls(post))+'</div>':'';
     const isSuno=/class=["']suno-post-layout["']/.test(post.content_html||'');
     const sections=(isSuno||/<details\b/i.test(post.content_html||''))?'<button type="button" class="post-sections-toggle" data-post-sections-toggle aria-expanded="false">EXPAND ALL SECTIONS</button>':'';
-    const date=postDate(post),year=postYear(post),archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
-    const recordId=hasId?String(archiveId):String(post.id||'UNKNOWN');
-    const code=hasId?'HA-'+year+'-'+String(archiveId).padStart(4,'0'):'HA-'+year+'-'+String(post.slug||'record').trim();
-    const favoriteId=hasId?String(archiveId):'',isFavorite=favoriteId&&favoriteRecordIds.has(favoriteId);
-    const mark=hasId?'<span class="ha-favorite-mark" data-ha-favorite-mark="'+favoriteId+'"'+(isFavorite?'':' hidden')+' aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z"></path></svg></span>':'';
-    const kind=post.community?'COMMUNITY SIGNAL':'TRANSMISSION'+(post.status==='draft'?' // DRAFT':'');
-    const entry='<button type="button" class="ha-entry post-record-entry" data-post-toggle="'+safe(post.slug)+'" aria-expanded="false" aria-controls="post-content-'+safe(post.slug)+'" aria-label="Read local archive record: '+safe(post.title)+', '+safe(date)+'"><span class="ha-entry-top"><small class="ha-entry-code">'+safe(code)+'</small><small class="ha-entry-id">ID // '+safe(recordId)+'</small></span><strong>'+safe(post.title)+'</strong><span class="ha-entry-bottom"><small>'+safe(date)+' // '+safe(kind)+'</small><span data-post-read-label>READ LOCAL TEXT ↓</span></span>'+mark+'</button>';
+    const date=postDate(post),archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
+    const recordId=String(post.id||'UNKNOWN');
+    const code=columbariumCode('S-',post);
+    const favoriteId=hasId?String(archiveId):'',isFavorite=Boolean(post.admin_hearted===true||(favoriteId&&favoriteRecordIds.has(favoriteId)));
+    const mark=isFavorite?'<span class="ha-favorite-mark"'+(favoriteId?' data-ha-favorite-mark="'+favoriteId+'"':'')+' aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z"></path></svg></span>':'';
+    const entry='<button type="button" class="ha-entry post-record-entry" data-post-toggle="'+safe(post.slug)+'" aria-expanded="false" aria-controls="post-content-'+safe(post.slug)+'" aria-label="Read local archive record: '+safe(post.title)+', '+safe(date)+'"><span class="ha-entry-top"><small class="ha-entry-code">'+safe(code)+'</small></span><strong>'+safe(post.title)+'</strong><span class="ha-entry-bottom"><small class="ha-entry-id">ID // '+safe(recordId)+'</small><span data-post-read-label>ACCESS NICHE ↓</span></span>'+mark+'</button>';
     const chamber=!post.community?'<div class="post-chamber-actions"><button type="button" class="post-chamber-button" data-vha-open-transmission="'+safe(post.slug)+'" aria-label="Enter the chamber for '+safe(post.title)+'">ENTER THE CHAMBER ↗</button><button type="button" class="post-chamber-button post-redesign-button" data-vha-edit-transmission="'+safe(post.slug)+'" aria-label="Redesign '+safe(post.title)+'"'+(canRedesignPosts?'':' hidden')+'>REDESIGN CHAMBER ↗</button></div>':'';
     const favorite=hasId?'<button type="button" class="ha-favorite-toggle post-record-favorite" data-ha-favorite-id="'+favoriteId+'" aria-pressed="'+String(Boolean(isFavorite))+'" aria-label="'+(isFavorite?'Remove author favourite':'Mark as favourite')+'" title="'+(favoriteSaveError?'SAVE FAILED — ACTIVATE TO RETRY':(isFavorite?'REMOVE AUTHOR FAVOURITE':'MARK AS FAVOURITE'))+'"'+(canRedesignPosts?'':' hidden')+'>'+(isFavorite?'★':'☆')+'</button>':'';
     const actions='<div class="ha-entry-quick-actions post-record-quick-actions" hidden>'+chamber+favorite+shareActions(post)+'</div>';
     const excerpt=post.excerpt?'<p class="post-excerpt">'+safe(post.excerpt)+'</p>':'';
     const expanded=isSuno?renderSunoGrid(post,media,'',''):media+body;
     const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
-    const content='<div class="ha-entry-content post-collapsible post-record-content'+(isSuno?' suno-three-column':'')+'" id="post-content-'+safe(post.slug)+'" hidden><div class="post-record-content-meta">'+categoryLink+sections+'</div>'+excerpt+expanded+empty+'</div>';
-    return '<article class="ha-record-card post-record-card" id="post-'+safe(post.slug)+'" data-record="'+safe(code)+'">'+entry+actions+content+'</article>';
+    const content='<div class="ha-entry-content" data-post-type="S-" id="post-content-'+safe(post.slug)+'" hidden><div class="S-entry-content post-collapsible post-record-content'+(isSuno?' suno-three-column':'')+'"><div class="post-record-content-meta">'+categoryLink+sections+'</div>'+excerpt+expanded+empty+'</div></div>';
+    return '<article class="ha-record-card post-record-card" data-post-type="S-" id="post-'+safe(post.slug)+'" data-record="'+safe(code)+'">'+entry+actions+content+'</article>';
   }
   function renderTransmissionRecordCard(post){
     const category=displayCategory(post.category);
     const movementSlugs={'THE AWAKENING':'the-awakening','THE DESCENT':'the-descent','THE RECONNECTION':'the-reconnection','THE TRANSFORMATION':'the-transformation','THE RETURN':'the-return'};
     const href='/landing-page/transmissions/'+(movementSlugs[category]||'')+'/';
     const categoryLink=movementSlugs[category]?'<a class="post-category" href="'+href+'" aria-label="Browse '+safe(category)+'">'+safe(category)+'</a>':'<span class="post-category">'+safe(category)+'</span>';
-    const date=postDate(post),year=postYear(post),archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
-    const recordId=hasId?String(archiveId):String(post.id||'UNKNOWN');
-    const code=hasId?'HA-'+year+'-'+String(archiveId).padStart(4,'0'):'HA-'+year+'-'+String(post.slug||'record').trim();
-    const favoriteId=hasId?String(archiveId):'',isFavorite=favoriteId&&favoriteRecordIds.has(favoriteId);
-    const mark=hasId?'<span class="ha-favorite-mark" data-ha-favorite-mark="'+favoriteId+'"'+(isFavorite?'':' hidden')+' aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z"></path></svg></span>':'';
-    const kind='TRANSMISSION'+(post.status==='draft'?' // DRAFT':'');
-    const entry='<button type="button" class="ha-entry" data-post-toggle="'+safe(post.slug)+'" aria-expanded="false" aria-controls="post-content-'+safe(post.slug)+'" aria-label="Read local archive record: '+safe(post.title)+', '+safe(date)+'"><span class="ha-entry-top"><small class="ha-entry-code">'+safe(code)+'</small><small class="ha-entry-id">ID // '+safe(recordId)+'</small></span><strong>'+safe(post.title)+'</strong><span class="ha-entry-bottom"><small>'+safe(date)+' // '+safe(kind)+'</small><span data-post-read-label>ACCESS NICHE ↓</span></span>'+mark+'</button>';
+    const date=postDate(post),archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
+    const recordId=String(post.id||'UNKNOWN');
+    const code=columbariumCode('T-',post);
+    const favoriteId=hasId?String(archiveId):'',isFavorite=Boolean(post.admin_hearted===true||(favoriteId&&favoriteRecordIds.has(favoriteId)));
+    const mark=isFavorite?'<span class="ha-favorite-mark"'+(favoriteId?' data-ha-favorite-mark="'+favoriteId+'"':'')+' aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z"></path></svg></span>':'';
+    const entry='<button type="button" class="ha-entry" data-post-toggle="'+safe(post.slug)+'" aria-expanded="false" aria-controls="post-content-'+safe(post.slug)+'" aria-label="Read local archive record: '+safe(post.title)+', '+safe(date)+'"><span class="ha-entry-top"><small class="ha-entry-code">'+safe(code)+'</small></span><strong>'+safe(post.title)+'</strong><span class="ha-entry-bottom"><small class="ha-entry-id">ID // '+safe(recordId)+'</small><span data-post-read-label>ACCESS NICHE ↓</span></span>'+mark+'</button>';
     const chamber='<button type="button" class="ha-entry-chamber" data-vha-open-transmission="'+safe(post.slug)+'" aria-label="Enter the chamber for '+safe(post.title)+'">ENTER THE CHAMBER ↗</button>';
     const redesign='<button type="button" class="ha-entry-edit" data-vha-edit-transmission="'+safe(post.slug)+'" aria-label="Redesign '+safe(post.title)+'"'+(canRedesignPosts?'':' hidden')+'>REDESIGN CHAMBER ↗</button>';
     const chamberActions='<div class="ha-entry-actions">'+chamber+redesign+'</div>';
@@ -178,11 +190,16 @@
     const media=renderPostMedia(post);
     const expanded=isSuno?renderSunoGrid(post,media,'',excerpt,bodyHtml):(excerpt+media+(bodyHtml?'<div class="post-body">'+bodyHtml+'</div>':''));
     const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
-    const content='<div class="ha-entry-content" id="post-content-'+safe(post.slug)+'" hidden><div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div></div>';
-    return '<article class="ha-record-card" id="post-'+safe(post.slug)+'" data-ha-record-id="'+(hasId?safe(archiveId):safe(recordId))+'" data-record="'+safe(code)+'">'+entry+quickActions+content+'</article>';
+    const content='<div class="ha-entry-content" data-post-type="T-" id="post-content-'+safe(post.slug)+'" hidden><div class="T-entry-content"><div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div></div></div>';
+    return '<article class="ha-record-card" data-post-type="T-" id="post-'+safe(post.slug)+'" data-ha-record-id="'+(hasId?safe(archiveId):safe(recordId))+'" data-record="'+safe(code)+'">'+entry+quickActions+content+'</article>';
   }
   function renderPostRecordCard(post){
-    return post.community?renderCommunityRecordCard(post):renderTransmissionRecordCard(post);
+    const typePrefix=post.community?'S-':'T-';
+    switch(typePrefix){
+      case 'S-': return renderCommunityRecordCard(post);
+      case 'T-': return renderTransmissionRecordCard(post);
+      default: return '';
+    }
   }
   function renderPostPermalink(post){
     const back='<p class="post-back"><a href="./">← BACK TO THE ARCHIVE</a></p>';
