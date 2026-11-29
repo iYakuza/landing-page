@@ -82,7 +82,7 @@
   const constellationField=map.querySelector(".vha-constellation-field");
   const constellationRoutes={
     main:publicRouteConfig.filter(item=>item.group==="main").map(item=>item.key),
-    movements:publicRouteConfig.filter(item=>item.group==="movement").map(item=>item.key)
+    movements:publicRouteConfig.filter(item=>item.group==="movement"||item.movementHub===true).map(item=>item.key)
   };
   const constellationPaths={
     main:map.querySelector(".vha-route-main"),
