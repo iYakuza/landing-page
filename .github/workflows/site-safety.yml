@@ -161,7 +161,7 @@ jobs:
           grep -Fq 'function applyPattern(patternName)' shared/crystal/tools/star-patterns.js
           grep -Fq 'select.addEventListener("change"' shared/crystal/tools/star-patterns.js
           grep -Fq 'applyPattern("ursa-major")' shared/crystal/tools/star-patterns.js
-          grep -Fq 'saved.creator = { x: 88, y: 18 }' shared/crystal/tools/star-patterns.js
+          grep -Fq '"ursa-major": [[' shared/crystal/tools/star-patterns.js
 
       - name: Check baseline browser security policy
         shell: bash
