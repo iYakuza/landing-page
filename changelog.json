@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T15:00:49.455183Z",
-  "last_processed_sha": "788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
+  "updated_at": "2026-11-29T15:37:22.470295Z",
+  "last_processed_sha": "fee4da077fec43e7293ed0c16cd2327287663b90",
   "entries": [
+    {
+      "id": "fee4da077fec43e7293ed0c16cd2327287663b90",
+      "timestamp": "2026-11-29T16:37:06+01:00",
+      "category": "FEATURE",
+      "component": "Creative Archive",
+      "title": "New capabilities for Creative Archive",
+      "description": "This update brings together Add live poetry scorecard page. It updates index.html.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Add live poetry scorecard page",
+          "url": "https://github.com/iYakuza/landing-page/commit/fee4da077fec43e7293ed0c16cd2327287663b90",
+          "files": [
+            "poetry-scorecard/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
       "timestamp": "2026-11-29T16:00:29+01:00",
@@ -1110,37 +1131,6 @@
             "editor-ui/block-editor.js",
             "human-archive/index.html",
             "tests/github-store-media.test.js",
-            "transmissions/index.html",
-            "transmissions/the-awakening/index.html",
-            "transmissions/the-descent/index.html",
-            "transmissions/the-reconnection/index.html",
-            "transmissions/the-return/index.html",
-            "transmissions/the-transformation/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "65f92e60f9a94c2f86043bb16c98cbdf03559285",
-      "timestamp": "2026-11-26T01:45:55+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Experience",
-      "title": "A refined Website Experience",
-      "description": "This update brings together Preserve Transmission asset version convention. It updates index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Preserve Transmission asset version convention",
-          "url": "https://github.com/iYakuza/landing-page/commit/65f92e60f9a94c2f86043bb16c98cbdf03559285",
-          "files": [
             "transmissions/index.html",
             "transmissions/the-awakening/index.html",
             "transmissions/the-descent/index.html",
