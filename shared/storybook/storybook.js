@@ -448,6 +448,10 @@
         document.body.classList.remove('VAH-storybook-sky');
       }
     });
+    // The Crystal runtime loads asynchronously. Recover when a visitor opens it
+    // before this listener is registered, otherwise the blur layer can remain
+    // active without the storybook receiving its opening event.
+    if (document.body.classList.contains('vha-crystal-open')) VAH_showStory();
     VAH_root.addEventListener('keydown', event => {
       if (event.key === 'Escape' && VAH_scene !== 'sky') {
         event.preventDefault();

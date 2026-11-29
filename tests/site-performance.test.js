@@ -10,6 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const radioSource = read('shared/crystal/tools/radio.js');
 const crystalSource = read('shared/crystal/crystal.js');
 const postsSource = read('transmissions/posts.js');
+const storybookSource = read('shared/storybook/storybook.js');
 const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
 const creatorSource = read('creator-posting.js');
@@ -29,6 +30,14 @@ const pages = [
   'transmissions/the-return/index.html'
 ];
 const movementPages = pages.filter(page => /^transmissions\//.test(page));
+
+test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
+  const listener = storybookSource.indexOf("document.addEventListener('vha-crystal-mode-change'");
+  const recovery = storybookSource.indexOf("if (document.body.classList.contains('vha-crystal-open')) VAH_showStory();", listener);
+  const focusTrap = storybookSource.indexOf("VAH_root.addEventListener('keydown', event => {", listener);
+  assert.ok(listener >= 0, 'Crystal mode listener must exist');
+  assert.ok(recovery > listener && recovery < focusTrap, 'an already-open Crystal must initialise the storybook after the listener is registered');
+});
 
 test('shared radio does not initialize YouTube or fetch playlist metadata on page load', () => {
   assert.match(radioSource, /Radio is idle\. Press PLAY or choose a track to connect\./);
