@@ -138,12 +138,14 @@
     main:map.querySelector(".vha-route-main"),
     movements:map.querySelector(".vha-route-movements")
   };
+  // Ursa Major is the default layout. Coordinates are SVG viewBox units
+  // (640 x 430), matching the order in shared/storybook/routes.js.
   const defaultStarPositions={
-    ego:{x:118,y:124},archive:{x:187,y:91},garden:{x:263,y:116},transmissions:{x:333,y:156},
-    awakening:{x:414,y:180},descent:{x:482,y:226},reconnection:{x:520,y:300},transformation:{x:390,y:321},return:{x:307,y:268},
-    circle:{x:225,y:213},secure:{x:156,y:184},cv:{x:102,y:258}
+    ego:{x:128,y:124.7},archive:{x:192,y:98.9},garden:{x:262.4,y:116.1},transmissions:{x:332.8,y:150.5},
+    awakening:{x:403.2,y:184.9},descent:{x:460.8,y:236.5},reconnection:{x:512,y:292.4},transformation:{x:390.4,y:275.2},return:{x:307.2,y:236.5},
+    circle:{x:230.4,y:210.7},secure:{x:160,y:189.2},cv:{x:121.6,y:249.4}
   };
-  const constellationPositionKey="stars-v4-svg-640x430";
+  const constellationPositionKey="stars-v5-svg-640x430-ursa-major";
   let savedStarPositions={};
   try{
     savedStarPositions=JSON.parse(localStorage.getItem(constellationPositionKey)||"{}")||{};
