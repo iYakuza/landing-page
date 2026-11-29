@@ -94,6 +94,8 @@
       tools.setAttribute("aria-expanded",String(open));
     }
     document.body.classList.toggle("vha-crystal-open",open);
+    crystalBlurLayer.hidden=!open;
+    window.VHACrystal?.setOpen(open,"constellation");
     document.dispatchEvent(new CustomEvent("vha-crystal-mode-change",{detail:{open}}));
   }
   const constellationStyle=document.createElement("style");
