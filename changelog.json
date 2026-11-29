@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T15:58:53.699795Z",
-  "last_processed_sha": "d9690e8883e3f89e25e2968a7cc3ec86397efc72",
+  "updated_at": "2026-11-29T15:59:52.746371Z",
+  "last_processed_sha": "f4a2bdbb22ef97b09d3c168415479e6d2358cbd0",
   "entries": [
+    {
+      "id": "f4a2bdbb22ef97b09d3c168415479e6d2358cbd0",
+      "timestamp": "2026-11-29T16:59:38+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Creative Archive",
+      "title": "A refined Creative Archive",
+      "description": "This update brings together Temporary upload segment 2a. It updates _upload_part2a.txt.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/_upload_part2a.txt"
+      ],
+      "commits": [
+        {
+          "message": "Temporary upload segment 2a",
+          "url": "https://github.com/iYakuza/landing-page/commit/f4a2bdbb22ef97b09d3c168415479e6d2358cbd0",
+          "files": [
+            "poetry-scorecard/_upload_part2a.txt"
+          ]
+        }
+      ]
+    },
     {
       "id": "d9690e8883e3f89e25e2968a7cc3ec86397efc72",
       "timestamp": "2026-11-29T16:58:39+01:00",
@@ -1076,49 +1097,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/e9e1f37a84a13cc746c2599f8e20887075e18bf0",
           "files": [
             "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "5f9324c37caa68dd9ffc3c4503d4089942857d39",
-      "timestamp": "2026-11-26T01:59:05+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Markdown text visibility and add colour picker. It updates creator-posting.js, block-editor.css, block-editor.js, archive.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "creator-posting.js",
-        "editor-ui/block-editor.css",
-        "editor-ui/block-editor.js",
-        "human-archive/archive.js",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Fix Markdown text visibility and add colour picker",
-          "url": "https://github.com/iYakuza/landing-page/commit/5f9324c37caa68dd9ffc3c4503d4089942857d39",
-          "files": [
-            "creator-posting.js",
-            "editor-ui/block-editor.css",
-            "editor-ui/block-editor.js",
-            "human-archive/archive.js",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js",
-            "transmissions/index.html",
-            "transmissions/the-awakening/index.html",
-            "transmissions/the-descent/index.html",
-            "transmissions/the-reconnection/index.html",
-            "transmissions/the-return/index.html",
-            "transmissions/the-transformation/index.html"
           ]
         }
       ]
