@@ -11,6 +11,9 @@ const radioSource = read('shared/crystal/tools/radio.js');
 const crystalSource = read('shared/crystal/crystal.js');
 const postsSource = read('transmissions/posts.js');
 const storybookSource = read('shared/storybook/storybook.js');
+const storybookCssSource = read('shared/storybook/storybook.css');
+const gameUiSource = read('game-ui.js');
+const homeSource = read('index.html');
 const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
 const creatorSource = read('creator-posting.js');
@@ -30,6 +33,19 @@ const pages = [
   'transmissions/the-return/index.html'
 ];
 const movementPages = pages.filter(page => /^transmissions\//.test(page));
+
+test('Crystal storybook remains crisp and above the blur layer during first entry', () => {
+  assert.ok(storybookCssSource.includes('body.vha-entry-intro > .VAH-storybook-overlay'), 'the storybook must escape the homepage entry blur');
+  assert.ok(storybookCssSource.includes('z-index:2147482997!important'), 'the storybook must render above the Crystal glass layer');
+  assert.ok(storybookCssSource.includes('body.vha-entry-intro.vha-crystal-open::after{content:none!important;display:none!important}'), 'the old entry veil must be disabled while Crystal is open');
+  assert.ok(storybookCssSource.includes('body.vha-entry-intro.vha-crystal-open #vha-entry-prompt{display:none!important}'), 'the cover prompt must not cover the storybook');
+});
+
+test('homepage requests the refreshed Crystal storybook assets', () => {
+  assert.match(homeSource, /game-ui\\.js\\?v=[^"]*&build=20261129-guide-v22-3/);
+  assert.match(gameUiSource, /storybook\\.js\\?v=20261129-guide-v22-3/);
+  assert.match(storybookSource, /storybook\\.css\\?v=20261129-guide-v22-3/);
+});
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
   const listener = storybookSource.indexOf("document.addEventListener('vha-crystal-mode-change'");
