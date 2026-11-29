@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T15:37:22.470295Z",
-  "last_processed_sha": "fee4da077fec43e7293ed0c16cd2327287663b90",
+  "updated_at": "2026-11-29T15:58:53.699795Z",
+  "last_processed_sha": "d9690e8883e3f89e25e2968a7cc3ec86397efc72",
   "entries": [
+    {
+      "id": "d9690e8883e3f89e25e2968a7cc3ec86397efc72",
+      "timestamp": "2026-11-29T16:58:39+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Creative Archive",
+      "title": "A refined Creative Archive",
+      "description": "This update brings together Temporary upload segment 1 for scorecard deployment. It updates _upload_part1.txt.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/_upload_part1.txt"
+      ],
+      "commits": [
+        {
+          "message": "Temporary upload segment 1 for scorecard deployment",
+          "url": "https://github.com/iYakuza/landing-page/commit/d9690e8883e3f89e25e2968a7cc3ec86397efc72",
+          "files": [
+            "poetry-scorecard/_upload_part1.txt"
+          ]
+        }
+      ]
+    },
     {
       "id": "fee4da077fec43e7293ed0c16cd2327287663b90",
       "timestamp": "2026-11-29T16:37:06+01:00",
@@ -1090,45 +1111,6 @@
             "editor-ui/block-editor.css",
             "editor-ui/block-editor.js",
             "human-archive/archive.js",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js",
-            "transmissions/index.html",
-            "transmissions/the-awakening/index.html",
-            "transmissions/the-descent/index.html",
-            "transmissions/the-reconnection/index.html",
-            "transmissions/the-return/index.html",
-            "transmissions/the-transformation/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "45a0bd446a8576334ecec131b8bbccc7037cae67",
-      "timestamp": "2026-11-26T01:51:00+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Markdown block editor mount scope. It updates creator-posting.js, block-editor.js, index.html, github-store-media.test.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "creator-posting.js",
-        "editor-ui/block-editor.js",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Fix Markdown block editor mount scope",
-          "url": "https://github.com/iYakuza/landing-page/commit/45a0bd446a8576334ecec131b8bbccc7037cae67",
-          "files": [
-            "creator-posting.js",
-            "editor-ui/block-editor.js",
             "human-archive/index.html",
             "tests/github-store-media.test.js",
             "transmissions/index.html",
