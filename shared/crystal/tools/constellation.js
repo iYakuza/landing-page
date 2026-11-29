@@ -208,7 +208,7 @@
   }
   routes.forEach(([name,descriptor,href,key,group])=>{
     const link=svgElement("a",{class:"vha-map-node","data-node":key,"data-route-group":group||"main",href,tabindex:"0",focusable:"true"},destinationList);
-    const target=new URL(href,location.href).pathname.replace(/\\/+$/,"")||"/";
+    const target=new URL(href,location.href).pathname.replace(/\/+$/,"")||"/";
     if(target===path){link.classList.add("is-current");link.setAttribute("aria-current","page")}
     link.setAttribute("aria-label",name+" — "+descriptor+" — drag to reposition");
     link.setAttribute("transform","translate(320 215)");
