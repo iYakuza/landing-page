@@ -164,7 +164,7 @@
     const excerpt=post.excerpt?'<p class="post-excerpt">'+safe(post.excerpt)+'</p>':'';
     const expanded=isSuno?renderSunoGrid(post,media,'',''):media+body;
     const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
-    const content='<div class="ha-entry-content S-entry-content post-collapsible post-record-content'+(isSuno?' suno-three-column':'')+'" id="post-content-'+safe(post.slug)+'" hidden><div class="post-record-content-meta">'+categoryLink+sections+'</div>'+excerpt+expanded+empty+'</div>';
+    const content='<div class="ha-entry-content" data-post-type="S-" id="post-content-'+safe(post.slug)+'" hidden><div class="S-entry-content post-collapsible post-record-content'+(isSuno?' suno-three-column':'')+'"><div class="post-record-content-meta">'+categoryLink+sections+'</div>'+excerpt+expanded+empty+'</div></div>';
     return '<article class="ha-record-card S-record-card post-record-card" id="post-'+safe(post.slug)+'" data-record="'+safe(code)+'">'+entry+actions+content+'</article>';
   }
   function renderTransmissionRecordCard(post){
@@ -190,7 +190,7 @@
     const media=renderPostMedia(post);
     const expanded=isSuno?renderSunoGrid(post,media,'',excerpt,bodyHtml):(excerpt+media+(bodyHtml?'<div class="post-body">'+bodyHtml+'</div>':''));
     const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
-    const content='<div class="ha-entry-content T-entry-content" id="post-content-'+safe(post.slug)+'" hidden><div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div></div>';
+    const content='<div class="ha-entry-content" data-post-type="T-" id="post-content-'+safe(post.slug)+'" hidden><div class="T-entry-content"><div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div></div></div>';
     return '<article class="ha-record-card T-record-card" id="post-'+safe(post.slug)+'" data-ha-record-id="'+(hasId?safe(archiveId):safe(recordId))+'" data-record="'+safe(code)+'">'+entry+quickActions+content+'</article>';
   }
   function renderPostRecordCard(post){
