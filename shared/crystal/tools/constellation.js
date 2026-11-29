@@ -76,58 +76,8 @@
   const journeyMarkup = nextJourney
     ? '<div class="vha-journey-note" hidden><span>NEXT PART OF THE JOURNEY</span><strong>' + nextJourney[1] + '</strong><p>' + nextJourney[2] + '</p><a href="' + nextJourney[3] + '">CONTINUE THE JOURNEY ↗</a></div>'
     : '<div class="vha-journey-note" hidden><span>THE JOURNEY CONTINUES</span><strong>Choose the next trace.</strong><p>Follow a point in the constellation to continue exploring.</p></div>';
-  map.innerHTML='<div class="vha-constellation-heading"><span>GREEN DREAM / LIVE NAVIGATION</span><strong>THE LIVING SKY</strong><small>12 STARS · 12 DESTINATIONS · DRAG TO REPOSITION</small></div><div class="vha-constellation-field" aria-label="Website constellation"><svg class="vha-constellation-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Twelve interconnected website destinations"><defs><filter id="vha-star-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="vha-star-fill"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".38" stop-color="#EFF000" stop-opacity=".94"/><stop offset="1" stop-color="#EFF000" stop-opacity=".26"/></radialGradient></defs><g class="vha-constellation-lines"><polyline class="vha-constellation-route vha-route-main" points=""/><polyline class="vha-constellation-route vha-route-movements" points=""/></g><g class="vha-map-destinations"></g></svg></div>' + journeyMarkup;
+  map.innerHTML='<div class="vha-constellation-field" aria-label="Website constellation"><svg class="vha-constellation-lines" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"><path class="vha-constellation-route vha-route-main" d=""/><path class="vha-constellation-route vha-route-movements" d=""/></svg><div class="vha-map-destinations"></div></div>' + journeyMarkup;
   document.body.appendChild(map);
-
-  // Keep the SVG map, Crystal dock, body state and storybook listener in sync.
-  // This is the single visibility switch used by every map interaction.
-  function setConstellationVisible(visible){
-    const open=Boolean(visible);
-    map.hidden=!open;
-    map.dataset.open=String(open);
-    mapButton.setAttribute("aria-expanded",String(open));
-    mapButton.setAttribute("aria-label",open?"Close website constellation":"Open website constellation");
-    mapButton.title=open?"Close website constellation":"Open website constellation";
-    const tools=document.getElementById("vha-viewer-tools");
-    if(tools){
-      tools.dataset.open=String(open);
-      tools.setAttribute("aria-expanded",String(open));
-    }
-    document.body.classList.toggle("vha-crystal-open",open);
-    crystalBlurLayer.hidden=!open;
-    window.VHACrystal?.setOpen(open,"constellation");
-    document.dispatchEvent(new CustomEvent("vha-crystal-mode-change",{detail:{open}}));
-  }
-  const constellationStyle=document.createElement("style");
-  constellationStyle.id="vha-svg-constellation-style";
-  constellationStyle.textContent=[
-    '#vha-world-map{position:fixed!important;inset:0!important;z-index:2147482995!important;display:block!important;overflow:hidden!important;padding:0!important;margin:0!important;background:radial-gradient(ellipse at 50% 46%,rgba(35,58,27,.42),transparent 56%),rgba(2,7,4,.83)!important;backdrop-filter:blur(12px)}',
-    '#vha-world-map[hidden]{display:none!important}',
-    '#vha-world-map .vha-constellation-heading{position:fixed;z-index:4;top:clamp(16px,3.8vh,38px);left:clamp(18px,4vw,54px);display:grid;gap:6px;pointer-events:none;text-shadow:0 2px 12px #000}',
-    '#vha-world-map .vha-constellation-heading span{color:rgba(239,240,0,.82);font:9px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.2em}',
-    '#vha-world-map .vha-constellation-heading strong{color:#f0f3e7;font:500 clamp(20px,3vw,34px)/1 Georgia,serif;letter-spacing:.02em}',
-    '#vha-world-map .vha-constellation-heading small{color:rgba(218,229,205,.68);font:8px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em}',
-    '#vha-world-map .vha-constellation-field{position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;pointer-events:none!important}',
-    '#vha-world-map .vha-constellation-svg{display:block!important;width:min(100vw,calc(100dvh * 1.488372))!important;height:min(100dvh,calc(100vw * .671875))!important;max-width:100%!important;max-height:100%!important;overflow:visible!important;pointer-events:auto!important;touch-action:none!important}',
-    '#vha-world-map .vha-constellation-lines{position:static!important;inset:auto!important;width:auto!important;height:auto!important;opacity:1!important;pointer-events:none!important}',
-    '#vha-world-map .vha-constellation-route{fill:none!important;stroke:#EFF000!important;stroke-width:1.35!important;stroke-opacity:.66!important;stroke-dasharray:3 7!important;vector-effect:non-scaling-stroke!important;filter:drop-shadow(0 0 4px rgba(239,240,0,.3))}',
-    '#vha-world-map .vha-route-movements{stroke:#d9e86a!important;stroke-opacity:.58!important;stroke-dasharray:2 6!important}',
-    '#vha-world-map .vha-map-destinations{position:static!important;inset:auto!important;display:inline!important;width:auto!important;height:auto!important;max-width:none!important;pointer-events:none!important}',
-    '#vha-world-map .vha-map-node{position:static!important;left:auto!important;top:auto!important;transform:none!important;display:inline!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;pointer-events:all!important;cursor:grab!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;color:#EFF000!important}',
-    '#vha-world-map .vha-map-node.is-dragging{cursor:grabbing!important}',
-    '#vha-world-map .vha-star-hit{fill:transparent!important;stroke:transparent!important;stroke-width:24!important}',
-    '#vha-world-map .vha-star-shape{fill:url(#vha-star-fill)!important;stroke:#EFF000!important;stroke-width:1.25!important;filter:url(#vha-star-glow)!important;transition:filter .15s,transform .15s}',
-    '#vha-world-map .vha-star-core{fill:#fff!important;stroke:#EFF000!important;stroke-width:.7!important;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}',
-    '#vha-world-map .vha-star-label{fill:rgba(231,239,216,.78)!important;stroke:#030705!important;stroke-width:2.4px!important;paint-order:stroke!important;font:8px/1 ui-monospace,Consolas,monospace!important;letter-spacing:1px!important;pointer-events:none!important;opacity:.72!important;transition:opacity .15s}',
-    '#vha-world-map .vha-map-node:hover .vha-star-shape,#vha-world-map .vha-map-node:focus-visible .vha-star-shape{filter:drop-shadow(0 0 7px rgba(239,240,0,.95)) drop-shadow(0 0 17px rgba(239,240,0,.48))!important;transform:scale(1.3)}',
-    '#vha-world-map .vha-map-node:hover .vha-star-label,#vha-world-map .vha-map-node:focus-visible .vha-star-label{opacity:1!important;fill:#fff!important}',
-    '#vha-world-map .vha-map-node.is-current .vha-star-shape{fill:#fff!important;stroke:#fff!important;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 22px rgba(239,240,0,.8))!important}',
-    '#vha-world-map .vha-map-node.is-current .vha-star-label{opacity:1!important;fill:#fff!important}',
-    '#vha-world-map .vha-journey-note{z-index:5}',
-    '@media(max-width:640px){#vha-world-map .vha-constellation-heading{top:12px;left:14px;gap:4px}#vha-world-map .vha-constellation-heading span{font-size:7px}#vha-world-map .vha-constellation-heading strong{font-size:22px}#vha-world-map .vha-constellation-heading small{font-size:6px;letter-spacing:.07em}#vha-world-map .vha-star-label{font-size:10px!important;letter-spacing:.5px!important}}',
-    '@media(prefers-reduced-motion:reduce){#vha-world-map .vha-star-shape,#vha-world-map .vha-star-label{transition:none!important}}'
-  ].join("\n");
-  document.head.appendChild(constellationStyle);
   const destinationList=map.querySelector(".vha-map-destinations");
   const constellationField=map.querySelector(".vha-constellation-field");
   const constellationRoutes={
@@ -139,76 +89,39 @@
     movements:map.querySelector(".vha-route-movements")
   };
   const defaultStarPositions={
-    ego:{x:118,y:124},archive:{x:187,y:91},garden:{x:263,y:116},transmissions:{x:333,y:156},
-    awakening:{x:414,y:180},descent:{x:482,y:226},reconnection:{x:520,y:300},transformation:{x:390,y:321},return:{x:307,y:268},
-    circle:{x:225,y:213},secure:{x:156,y:184},cv:{x:102,y:258}
+    ego:[34,6],archive:[34,18],garden:[34,30],transmissions:[34,42],
+    awakening:[67,47],descent:[74,55],reconnection:[78,63],transformation:[74,71],return:[67,79],
+    circle:[34,84],secure:[34,92],cv:[34,98],creator:[88,18],
   };
-  const constellationPositionKey="stars-v4-svg-640x430";
+  const constellationPositionKey="stars-v3-journey-tree";
   let savedStarPositions={};
-  try{
-    savedStarPositions=JSON.parse(localStorage.getItem(constellationPositionKey)||"{}")||{};
-    if(!Object.keys(savedStarPositions).length){
-      const legacy=JSON.parse(localStorage.getItem("stars-v3-journey-tree")||"{}")||{};
-      Object.entries(legacy).forEach(([key,value])=>{
-        if(value&&Number.isFinite(value.x)&&Number.isFinite(value.y)){
-          savedStarPositions[key]={x:value.x*6.4,y:value.y*4.3};
-        }
-      });
-      if(Object.keys(savedStarPositions).length)localStorage.setItem(constellationPositionKey,JSON.stringify(savedStarPositions));
-    }
-  }catch{}
-  const SVG_NS="http://www.w3.org/2000/svg";
-  const knownNodeKeys=new Set(routes.map(route=>route[3]));
-  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-  function getStarPosition(key){
-    const value=savedStarPositions[key]||defaultStarPositions[key]||{x:320,y:215};
-    return {x:clamp(Number(value.x)||320,22,618),y:clamp(Number(value.y)||215,22,408)};
-  }
-  function persistStarPositions(){
-    try{localStorage.setItem(constellationPositionKey,JSON.stringify(savedStarPositions))}catch{}
-  }
-  function svgElement(name,attributes,parent){
-    const element=document.createElementNS(SVG_NS,name);
-    Object.entries(attributes||{}).forEach(([key,value])=>element.setAttribute(key,String(value)));
-    if(parent)parent.appendChild(element);
-    return element;
-  }
-  function renderStarPosition(key,node){
-    const position=getStarPosition(key);
-    node.setAttribute("transform","translate("+position.x.toFixed(2)+" "+position.y.toFixed(2)+")");
-  }
+  try{savedStarPositions=JSON.parse(localStorage.getItem(constellationPositionKey)||"{}")||{}}catch{}
   function updateConstellationRoute(){
     Object.entries(constellationRoutes).forEach(([group,keys])=>{
-      const route=constellationPaths[group];
-      if(!route)return;
       const points=keys.map(key=>{
-        const position=getStarPosition(key);
-        return position.x.toFixed(2)+","+position.y.toFixed(2);
-      }).join(" ");
-      route.setAttribute("points",points);
+        const node=destinationList.querySelector('[data-node="'+key+'"]');
+        if(!node)return null;
+        const x=parseFloat(node.style.getPropertyValue("--star-x"))*10;
+        const y=parseFloat(node.style.getPropertyValue("--star-y"))*6.2;
+        return Number.isFinite(x)&&Number.isFinite(y)?[x,y]:null;
+      }).filter(Boolean);
+      const route=constellationPaths[group];
+      if(route&&points.length)route.setAttribute("d",points.map((point,index)=>(index?"L":"M")+point[0].toFixed(1)+" "+point[1].toFixed(1)).join(" "));
     });
-  }
-  const svg=map.querySelector(".vha-constellation-svg");
-  function pointerToSvgPoint(event){
-    const matrix=svg?.getScreenCTM();
-    if(!matrix)return null;
-    const point=svg.createSVGPoint();
-    point.x=event.clientX;point.y=event.clientY;
-    return point.matrixTransform(matrix.inverse());
   }
   let activeStar=null,suppressStarClickUntil=0;
   window.addEventListener("pointermove",event=>{
     const drag=activeStar;
     if(!drag||event.pointerId!==drag.pointerId)return;
-    const point=pointerToSvgPoint(event);
-    if(!point)return;
-    const dx=point.x-drag.pointerStartX,dy=point.y-drag.pointerStartY;
-    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;
+    const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
+    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;
     if(!drag.moved)return;
-    const x=clamp(drag.originX+dx,22,618);
-    const y=clamp(drag.originY+dy,22,408);
-    savedStarPositions[drag.key]={x,y};
-    renderStarPosition(drag.key,drag.node);
+    const x=Math.max(3,Math.min(97,drag.startXPercent+(dx/drag.fieldWidth)*100));
+    const y=Math.max(4,Math.min(96,drag.startYPercent+(dy/drag.fieldHeight)*100));
+    drag.node.style.setProperty("--star-x",x.toFixed(2)+"%");
+    drag.node.style.setProperty("--star-y",y.toFixed(2)+"%");
+    drag.node.style.setProperty("left",x.toFixed(2)+"%","important");
+    drag.node.style.setProperty("top",y.toFixed(2)+"%","important");
     updateConstellationRoute();
     if(event.cancelable)event.preventDefault();
   },{passive:false});
@@ -223,35 +136,40 @@
     if(drag.moved){
       suppressStarClickUntil=Date.now()+450;
       document.body.dataset.vhaStarDragClickUntil=String(suppressStarClickUntil);
-      persistStarPositions();
+      const x=parseFloat(drag.node.style.getPropertyValue("--star-x"));
+      const y=parseFloat(drag.node.style.getPropertyValue("--star-y"));
+      savedStarPositions[drag.key]={x,y};
+      try{localStorage.setItem(constellationPositionKey,JSON.stringify(savedStarPositions))}catch{}
     }
   }
-  routes.forEach(([name,descriptor,href,key,group])=>{
-    const link=svgElement("a",{class:"vha-map-node","data-node":key,"data-route-group":group||"main",href,tabindex:"0",focusable:"true"},destinationList);
+  routes.forEach(([name,descriptor,href,key,group],index)=>{
+    const link=document.createElement("a");link.className="vha-map-node";link.dataset.node=key;link.dataset.routeGroup=group||"admin";link.href=href;link.draggable=false;
+    link.addEventListener("dragstart",event=>event.preventDefault());
     const target=new URL(href,location.href).pathname.replace(/\/+$/,"")||"/";
     if(target===path){link.classList.add("is-current");link.setAttribute("aria-current","page")}
-    link.setAttribute("aria-label",name+" — "+descriptor+" — drag to reposition");
-    link.setAttribute("transform","translate(320 215)");
-    const mark=svgElement("g",{class:"vha-star-mark"},link);
-    svgElement("circle",{class:"vha-star-hit",r:"17"},mark);
-    svgElement("path",{class:"vha-star-shape",d:"M0 -11.5 2.9 -3.1 11.5 0 2.9 3.1 0 11.5 -2.9 3.1 -11.5 0 -2.9 -3.1Z"},mark);
-    svgElement("circle",{class:"vha-star-core",r:"2.15"},mark);
-    const label=svgElement("text",{class:"vha-star-label",x:"17",y:"-5"},mark);
-    label.textContent=name.toUpperCase();
-    const title=svgElement("title",{},link);
-    title.textContent=name+" — "+descriptor+". Drag this star to rearrange the connected constellation.";
-    renderStarPosition(key,link);
+    const position=savedStarPositions[key]&&Number.isFinite(savedStarPositions[key].x)&&Number.isFinite(savedStarPositions[key].y)
+      ?[Math.max(3,Math.min(97,savedStarPositions[key].x)),Math.max(4,Math.min(96,savedStarPositions[key].y))]
+      :defaultStarPositions[key]||[88,88];
+    link.style.setProperty("--star-x",position[0]+"%");link.style.setProperty("--star-y",position[1]+"%");
+    link.setAttribute("aria-label",name+" — "+descriptor);link.title=name;
+    link.innerHTML=key==="ego"?'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 18 20 5l16 13M9 16v18h22V16M16 34V23h8v11"/></svg><span class="vha-star-tooltip" role="tooltip">'+name+'</span>':'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z"/></svg><span class="vha-star-tooltip" role="tooltip">'+name+'</span>';
     destinationList.appendChild(link);
+
+    // Drag by pointer position relative to the full-screen constellation field.
+    // This avoids cumulative percentage drift and keeps movement aligned with the visible map.
+    link.style.touchAction="none";
     link.addEventListener("pointerdown",event=>{
       if(event.pointerType==="mouse"&&event.button!==0)return;
-      const point=pointerToSvgPoint(event);
-      if(!point)return;
-      const position=getStarPosition(key);
-      activeStar={node:link,key,pointerId:event.pointerId,moved:false,pointerStartX:point.x,pointerStartY:point.y,originX:position.x,originY:position.y};
-      link.classList.add("is-dragging");
-      try{link.setPointerCapture(event.pointerId)}catch{}
-      event.preventDefault();
       event.stopPropagation();
+      const fieldRect=constellationField.getBoundingClientRect();
+      activeStar={
+        node:link,key,pointerId:event.pointerId,moved:false,
+        startX:event.clientX,startY:event.clientY,
+        startXPercent:parseFloat(link.style.getPropertyValue("--star-x")),
+        startYPercent:parseFloat(link.style.getPropertyValue("--star-y")),
+        fieldWidth:fieldRect.width,fieldHeight:fieldRect.height
+      };
+      link.classList.add("is-dragging");
     });
     link.addEventListener("click",event=>{
       if(Date.now()<suppressStarClickUntil){
@@ -259,8 +177,29 @@
         event.stopImmediatePropagation();
       }
     },true);
+
+    // Each ghost label breathes in, lingers briefly, then fades away.
+    const tooltip=link.querySelector(".vha-star-tooltip");
+    if(tooltip){
+      tooltip.setAttribute("aria-label",name+" tooltip — drag to reposition");
+      const reveal=()=>{tooltip.classList.add("is-hovered")};
+      link.addEventListener("pointerenter",reveal);
+      link.addEventListener("focusin",reveal);
+    }
   });
   updateConstellationRoute();
+
+  function setConstellationVisible(visible){
+    document.body.classList.toggle("vha-crystal-open",visible);
+    window.VHACrystal?.setOpen(visible,"constellation");
+    crystalBlurLayer.hidden=!visible;
+    // VAH- set map visibility before emitting the scene event so the story scene owns the final state.
+    map.hidden=!visible;
+    mapButton.setAttribute("aria-expanded",String(visible));
+    mapButton.setAttribute("aria-label",visible?"Hide website constellation":"Show website constellation");
+    mapButton.title=visible?"Hide website constellation":"Show website constellation";
+    document.dispatchEvent(new CustomEvent("vha-crystal-mode-change",{detail:{open:visible}}));
+  }
   map.addEventListener("click",event=>{
     if(event.target.closest(".vha-map-node,.vha-journey-note,.vha-constellation-presets"))return;
     if(activeStar)return;
@@ -269,22 +208,7 @@
     const tools=document.getElementById("vha-viewer-tools");
     if(tools){tools.dataset.open="false";tools.setAttribute("aria-expanded","false");}
   });
-  map.vhaConstellation = {
-    updateRoute:updateConstellationRoute,
-    storageKey:constellationPositionKey,
-    getSavedPositions:()=>savedStarPositions,
-    setPositions:(positions,patternName)=>{
-      Object.entries(positions||{}).forEach(([key,value])=>{
-        if(!knownNodeKeys.has(key)||!value||!Number.isFinite(value.x)||!Number.isFinite(value.y))return;
-        savedStarPositions[key]={x:clamp(value.x,22,618),y:clamp(value.y,22,408)};
-        const node=destinationList.querySelector('[data-node="'+key+'"]');
-        if(node)renderStarPosition(key,node);
-      });
-      persistStarPositions();
-      updateConstellationRoute();
-      if(patternName)map.dataset.activeConstellation=patternName;
-    }
-  };
+  map.vhaConstellation = { updateRoute: updateConstellationRoute, storageKey: constellationPositionKey, getSavedPositions: () => savedStarPositions };
   document.dispatchEvent(new CustomEvent("vha-constellation-ready",{detail:{map}}));
   const isHome=path==="/landing-page"||path==="/";
   let entryIntro=false;

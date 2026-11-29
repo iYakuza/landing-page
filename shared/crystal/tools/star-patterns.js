@@ -1,4 +1,4 @@
-/* Star Patterns — SVG layouts on the fixed 640 x 430 constellation viewBox. */
+/* Star Patterns — native dropdown, constellation layouts and persistence. */
 (() => {
   const patterns = {
     "orion": [[25,24],[33,35],[42,47],[50,39],[58,47],[67,35],[75,24],[50,15],[39,15],[61,15],[30,62],[70,62]],
@@ -12,42 +12,60 @@
     "after-hours": [[50,10],[36,20],[27,36],[25,54],[34,71],[50,83],[43,65],[42,49],[46,33],[56,20],[68,16],[78,22]],
     "waveform": [[8,50],[16,50],[24,50],[32,50],[40,50],[48,50],[56,50],[64,50],[72,50],[80,50],[88,50],[96,50]]
   };
+
   function applyPattern(patternName) {
     const map = document.getElementById("vha-world-map");
     const pattern = patterns[patternName];
-    const nodes = [...(map?.querySelectorAll(".vha-map-node[data-node]") || [])];
-    if (!map || !pattern || !nodes.length || !map.vhaConstellation?.setPositions) return;
-    const positions = {};
-    nodes.forEach((node,index) => {
-      const [x,y] = pattern[index % pattern.length];
-      positions[node.dataset.node] = { x:x * 6.4, y:y * 4.3 };
+    const nodes = [...(map?.querySelectorAll(".vha-map-node") || [])].filter(node => node.dataset.node !== "creator");
+    if (!map || !pattern || !nodes.length) return;
+    const saved = map.vhaConstellation?.getSavedPositions?.() || {};
+    nodes.forEach((node, index) => {
+      const [x, y] = pattern[index % pattern.length];
+      node.style.setProperty("--star-x", x + "%");
+      node.style.setProperty("--star-y", y + "%");
+      node.style.setProperty("left", x + "%", "important");
+      node.style.setProperty("top", y + "%", "important");
+      saved[node.dataset.node] = { x, y };
     });
-    map.vhaConstellation.setPositions(positions,patternName);
+    const creator = map.querySelector('.vha-map-node[data-node="creator"]');
+    if (creator) {
+      creator.style.setProperty("--star-x", "88%");
+      creator.style.setProperty("--star-y", "18%");
+      creator.style.setProperty("left", "88%", "important");
+      creator.style.setProperty("top", "18%", "important");
+      saved.creator = { x: 88, y: 18 };
+    }
+    try { localStorage.setItem(map.vhaConstellation?.storageKey || "stars-v2", JSON.stringify(saved)); } catch {}
+    map.vhaConstellation?.updateRoute?.();
+    map.dataset.activeConstellation = patternName;
   }
+
   function bindDropdown() {
     const select = document.querySelector('#vha-viewer-tools [data-tool="patterns"]');
     if (!select || select.dataset.patternsBound === "true") return;
     select.dataset.patternsBound = "true";
+    // Ursa Major is the first-visit layout. Preserve a visitor's previously
+    // saved arrangement when one exists, rather than overwriting their choice.
     const map = document.getElementById("vha-world-map");
     const saved = map?.vhaConstellation?.getSavedPositions?.() || {};
     if (map && !Object.keys(saved).length) {
       applyPattern("ursa-major");
       select.value = "ursa-major";
-    } else if (map?.dataset.activeConstellation) {
-      select.value = map.dataset.activeConstellation;
     }
-    select.addEventListener("change",() => {
+    select.addEventListener("change", () => {
       if (select.value) applyPattern(select.value);
     });
   }
-  document.addEventListener("vha-constellation-ready",bindDropdown);
-  document.addEventListener("vha-crystal-ready",bindDropdown);
+
+  document.addEventListener("vha-constellation-ready", bindDropdown);
+  document.addEventListener("vha-crystal-ready", bindDropdown);
   bindDropdown();
+
   window.VHACrystal?.registerTool({
-    id:"star-patterns",
-    label:"STAR PATTERNS",
-    description:"Choose a constellation arrangement from the Crystal controls.",
-    presentation:"dock",
-    run:()=>document.querySelector('#vha-viewer-tools [data-tool="patterns"]')?.focus()
+    id: "star-patterns",
+    label: "STAR PATTERNS",
+    description: "Choose a constellation arrangement from the Crystal controls.",
+    presentation: "dock",
+    run: () => document.querySelector('#vha-viewer-tools [data-tool="patterns"]')?.focus()
   });
 })();
