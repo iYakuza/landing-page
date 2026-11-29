@@ -1,0 +1,87 @@
+:root{--VAH-accent:#EFF000;--VAH-ink:#040706;--VAH-text:#edf1e8;--VAH-muted:#aab4a5;--VAH-line:rgba(239,240,0,.32);--VAH-glow:rgba(239,240,0,.18)}
+.VAH-storybook-overlay{position:fixed;inset:0;z-index:1399;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;color:var(--VAH-text);font-family:"Avenir Next","Segoe UI",Arial,sans-serif;background:#030606;isolation:isolate}
+.VAH-storybook-overlay[hidden]{display:none!important}
+.VAH-storybook-backdrop{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 40%,rgba(101,121,50,.12),transparent 40%),radial-gradient(ellipse at 18% 82%,rgba(239,240,0,.07),transparent 30%),linear-gradient(125deg,#020504,#070c0a 58%,#010403)}
+.VAH-storybook-backdrop:before{content:"";position:absolute;inset:0;opacity:.34;background-image:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 73% 26%,#eff000 98%,transparent),radial-gradient(1px 1px at 49% 66%,#fff 98%,transparent),radial-gradient(1px 1px at 86% 81%,#fff 98%,transparent),radial-gradient(1px 1px at 27% 90%,#eff000 98%,transparent);background-size:190px 160px,230px 200px,290px 220px,250px 180px,310px 250px}
+.VAH-storybook-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px clamp(16px,3vw,42px);border-bottom:1px solid rgba(239,240,0,.2);background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(7,12,8,.35));backdrop-filter:blur(16px)}
+.VAH-storybook-brand{display:flex;align-items:center;gap:12px;color:var(--VAH-text);text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap}
+.VAH-storybook-brand img{width:37px;height:37px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(239,240,0,.18))}
+.VAH-storybook-brand small{display:block;margin-top:4px;color:var(--VAH-accent);font:8px/1.2 SFMono-Regular,Consolas,monospace;letter-spacing:.2em}
+.VAH-storybook-progress{display:flex;align-items:center;gap:13px;color:var(--VAH-accent);font:10px SFMono-Regular,Consolas,monospace;letter-spacing:.12em}
+.VAH-progress-track{display:block;width:clamp(72px,14vw,180px);height:2px;background:rgba(239,240,0,.18);overflow:hidden}.VAH-progress-track i{display:block;width:var(--VAH-progress,35%);height:100%;background:var(--VAH-accent);box-shadow:0 0 12px var(--VAH-accent)}
+.VAH-storybook-exit,.VAH-storybook-sky-guide button[data-action=exit-story]{border:1px solid rgba(239,240,0,.4);background:rgba(4,8,5,.65);color:var(--VAH-text);padding:9px 13px;font:10px SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
+.VAH-storybook-exit span{margin-left:8px;color:var(--VAH-accent);font-size:16px}
+.VAH-storybook-main{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);align-items:center;gap:clamp(16px,4vw,70px);width:min(1440px,100%);height:100%;min-height:0;margin:0 auto;padding:clamp(22px,4vw,64px) clamp(18px,5vw,84px)}
+.VAH-storybook-art{position:relative;display:grid;place-items:center;min-width:0;min-height:0;height:min(70vh,680px)}
+.VAH-crystal-art,.VAH-radio-art,.VAH-rocket-art{display:block;width:100%;max-width:760px;max-height:100%;overflow:visible;filter:drop-shadow(0 18px 34px rgba(0,0,0,.58))}
+.VAH-storybook-copy{max-width:540px;position:relative;z-index:2;padding:clamp(8px,2vw,24px) 0}
+.VAH-storybook-kicker{margin:0 0 16px;color:var(--VAH-accent);font:10px/1.5 SFMono-Regular,Consolas,monospace;letter-spacing:.22em;text-transform:uppercase}
+.VAH-storybook-copy h1,.VAH-storybook-sky-guide h1{margin:0;color:#f2f4e8;font-size:clamp(34px,5vw,66px);font-weight:500;letter-spacing:-.055em;line-height:.96}
+.VAH-storybook-description,.VAH-storybook-sky-guide [data-copy]{max-width:48ch;margin:24px 0 0;color:#c5cec0;font-size:clamp(13px,1.18vw,16px);line-height:1.9}
+.VAH-storybook-meta{margin:24px 0 0;padding-top:13px;border-top:1px solid rgba(239,240,0,.23);color:#909b8c;font:9px SFMono-Regular,Consolas,monospace;letter-spacing:.13em}
+.VAH-storybook-actions{display:grid;gap:10px;margin-top:24px}
+.VAH-primary,.VAH-quiet{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:45px;padding:0 18px;border:1px solid var(--VAH-accent);font:700 10px SFMono-Regular,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .22s,color .22s,box-shadow .22s,transform .22s}
+.VAH-primary{background:var(--VAH-accent);color:#090b04;box-shadow:0 0 24px rgba(239,240,0,.12)}
+.VAH-primary:hover,.VAH-primary:focus-visible{background:#fbff8a;box-shadow:0 0 26px rgba(239,240,0,.28);transform:translateY(-1px)}
+.VAH-quiet{justify-self:start;min-height:38px;border-color:rgba(239,240,0,.32);background:rgba(0,0,0,.16);color:#dbe1d2}
+.VAH-quiet:hover,.VAH-quiet:focus-visible{border-color:var(--VAH-accent);color:var(--VAH-accent)}
+.VAH-primary:focus-visible,.VAH-quiet:focus-visible,.VAH-storybook-exit:focus-visible,.VAH-storybook-sky-guide button:focus-visible,.VAH-storybook-actions select:focus-visible,.VAH-journey-dock button:focus-visible,.VAH-journey-dock select:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.VAH-protagonist{position:absolute;left:16%;bottom:8%;width:48px;height:122px;filter:drop-shadow(0 0 18px rgba(239,240,0,.26));opacity:.86}
+.VAH-protagonist span{position:absolute;left:18px;top:0;width:17px;height:20px;border-radius:48% 48% 42% 42%;background:linear-gradient(120deg,#d9dfc9,#3a4938)}
+.VAH-protagonist i{position:absolute;left:12px;top:19px;width:29px;height:65px;background:linear-gradient(90deg,#202c25,#a0a98f 50%,#18201c);clip-path:polygon(24% 0,76% 0,100% 30%,77% 100%,24% 100%,0 30%)}
+.VAH-protagonist b{position:absolute;left:13px;top:80px;width:28px;height:42px;background:linear-gradient(90deg,#121a16,#75806c,#131915);clip-path:polygon(0 0,42% 0,50% 100%,28% 100%,14% 38%,0 100%,0 100%,100% 100%,78% 39%,68% 100%,50% 100%,54% 0)}
+.VAH-radio-art{max-width:850px;filter:drop-shadow(0 28px 44px rgba(0,0,0,.72))}
+.VAH-radio-console{position:relative;isolation:isolate;padding:15px 16px;border:1px solid rgba(239,240,0,.3);background:radial-gradient(circle at var(--VAH-focus-x,50%) var(--VAH-focus-y,20%),rgba(239,240,0,.15),transparent 42%),rgba(5,10,7,.8)}
+.VAH-console-label,.VAH-radio-status{display:block;color:#aab49b;font:9px SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
+.VAH-radio-channels{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
+.VAH-radio-channels button{min-height:36px;padding:0 12px;border:1px solid rgba(239,240,0,.35);background:#09100a;color:#c9d0bc;font:9px SFMono-Regular,Consolas,monospace;letter-spacing:.1em;cursor:pointer}
+.VAH-radio-channels button[aria-pressed=true],.VAH-radio-channels button:hover,.VAH-radio-channels button:focus-visible{background:var(--VAH-accent);color:#060803;border-color:var(--VAH-accent)}
+.VAH-radio-status{margin:0;color:var(--VAH-accent)}
+.VAH-scene-actions{display:grid;gap:9px}
+.VAH-sky-caption{position:absolute;left:clamp(16px,4vw,60px);top:clamp(16px,4vw,60px);width:min(420px,calc(100vw - 32px));padding:18px 20px;border:1px solid rgba(239,240,0,.28);background:linear-gradient(135deg,rgba(3,8,5,.92),rgba(3,8,5,.64));backdrop-filter:blur(12px);pointer-events:auto}
+.VAH-sky-orbit{color:var(--VAH-accent);font:9px SFMono-Regular,Consolas,monospace;letter-spacing:.15em}
+.VAH-sky-caption p{color:#d1d8c8;font-size:12px;line-height:1.7}
+.VAH-sky-actions{display:flex;gap:8px;flex-wrap:wrap}
+.VAH-sky-actions button{min-height:36px;padding:0 12px;font-size:9px}
+.VAH-direct-label{display:block;margin:14px 0 7px;color:var(--VAH-accent);font:9px SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
+.VAH-storybook-actions select,.VAH-storybook-sky-guide select,.VAH-journey-dock select{width:100%;min-height:39px;padding:8px 10px;border:1px solid rgba(239,240,0,.38);background:#050a07;color:#e8eddf;font:10px SFMono-Regular,Consolas,monospace}
+.VAH-storybook-sky-guide{position:absolute;right:clamp(14px,3vw,42px);top:clamp(16px,4vw,54px);width:min(360px,calc(100vw - 28px));padding:17px 19px;border:1px solid rgba(239,240,0,.32);background:rgba(3,8,5,.82);backdrop-filter:blur(13px);pointer-events:auto}
+.VAH-storybook-sky-guide[hidden]{display:none!important}
+.VAH-sky-guide-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;color:var(--VAH-accent);font:9px SFMono-Regular,Consolas,monospace}
+.VAH-storybook-sky-guide p[data-copy]{margin:14px 0 17px;font-size:12px;line-height:1.75}
+.VAH-storybook-sky-guide h1{font-size:clamp(25px,3vw,36px)}
+.VAH-storybook-sky-guide .VAH-primary{width:100%;min-height:38px;font-size:9px}
+.VAH-storybook-footer{display:flex;justify-content:space-between;gap:12px;padding:10px clamp(16px,3vw,42px);border-top:1px solid rgba(239,240,0,.18);color:#929c8c;background:rgba(0,0,0,.35);font:8px SFMono-Regular,Consolas,monospace;letter-spacing:.12em}
+.VAH-journey-dock{position:fixed;left:18px;bottom:88px;z-index:1398;width:min(380px,calc(100vw - 36px));padding:14px 16px;border:1px solid rgba(239,240,0,.32);background:linear-gradient(145deg,rgba(8,14,9,.97),rgba(2,7,5,.96));box-shadow:0 18px 54px rgba(0,0,0,.46),0 0 26px rgba(239,240,0,.06);color:#e9efdf;backdrop-filter:blur(18px);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.VAH-journey-dock[hidden]{display:none!important}.VAH-journey-dock.is-collapsed{width:auto;max-width:240px;padding:8px 12px}.VAH-journey-dock.is-collapsed>*:not(.VAH-journey-dock-head){display:none!important}
+.VAH-journey-dock-head{display:flex;justify-content:space-between;align-items:center;color:var(--VAH-accent);font:9px SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
+.VAH-journey-dock-head button{width:25px;height:25px;border:1px solid rgba(239,240,0,.28);background:transparent;color:var(--VAH-accent);font-size:16px;cursor:pointer}
+.VAH-journey-title{display:block;margin-top:8px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.VAH-journey-context{margin:4px 0 10px;color:#aab6a5;font-size:11px;line-height:1.5}
+.VAH-journey-progress{height:2px;margin:9px 0;background:rgba(239,240,0,.16)}.VAH-journey-progress i{display:block;height:100%;background:var(--VAH-accent);box-shadow:0 0 10px var(--VAH-accent)}
+.VAH-journey-dock .VAH-direct-label{margin-top:11px}.VAH-journey-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.VAH-journey-controls button{min-height:31px;padding:0 9px;border:1px solid rgba(239,240,0,.28);background:rgba(239,240,0,.04);color:#e1e9d8;font:9px SFMono-Regular,Consolas,monospace;cursor:pointer}
+.VAH-journey-controls button:hover:not(:disabled),.VAH-journey-controls button:focus-visible{background:var(--VAH-accent);color:#050803;border-color:var(--VAH-accent)}.VAH-journey-controls button:disabled{opacity:.35;cursor:not-allowed}
+.VAH-journey-note{margin:10px 0 0;color:#8f9b8a;font-size:10px;line-height:1.5}
+.VAH-site-attribution{margin:12px auto 0;padding:10px 16px;border-top:1px solid rgba(239,240,0,.2);color:#a7b19c;text-align:center;font:9px/1.6 SFMono-Regular,Consolas,monospace;letter-spacing:.045em}
+.VAH-site-footer{padding:18px 12px;background:#030705}
+body.VAH-storybook-sky .vha-world-map{z-index:1388!important}
+body.VAH-storybook-sky .VAH-storybook-overlay{background:transparent!important;pointer-events:none!important}
+body.VAH-storybook-sky .VAH-storybook-backdrop{opacity:0!important}
+body.VAH-storybook-sky .VAH-storybook-main{display:block;padding:0;pointer-events:none!important}
+body.VAH-storybook-sky .VAH-storybook-art{display:block;height:100%;pointer-events:none!important}
+body.VAH-storybook-sky .VAH-storybook-header,body.VAH-storybook-sky .VAH-storybook-footer{pointer-events:auto!important;background:rgba(2,6,4,.72)}
+body.VAH-storybook-sky .VAH-storybook-sky-guide{z-index:2;pointer-events:auto!important}
+body.VAH-storybook-sky .VAH-storybook-progress{--VAH-progress:66%}
+body:not(.VAH-storybook-sky) .VAH-storybook-progress{--VAH-progress:var(--VAH-scene-progress,35%)}
+.VAH-storybook-overlay[data-scene=radio] .VAH-storybook-progress{--VAH-scene-progress:50%}
+.VAH-storybook-overlay[data-scene=sky] .VAH-storybook-progress{--VAH-scene-progress:66%}
+.VAH-storybook-overlay[data-scene=rocket] .VAH-storybook-progress{--VAH-scene-progress:83%}
+.VAH-storybook-overlay[data-scene=entering] .VAH-storybook-progress{--VAH-scene-progress:33%}
+.VAH-is-launching .VAH-rocket-art{animation:VAH-rocket-launch 1s cubic-bezier(.3,.02,.2,1) forwards}
+@keyframes VAH-rocket-launch{0%{transform:translateY(0) scale(1);opacity:1}55%{transform:translateY(-18vh) scale(.8);opacity:1}100%{transform:translateY(-110vh) scale(.35);opacity:0}}
+.VAH-site-attribution{overflow-wrap:anywhere}
+@media(max-width:760px){.VAH-storybook-header{padding:10px 13px}.VAH-storybook-brand{font-size:9px;letter-spacing:.1em}.VAH-storybook-brand img{width:29px;height:29px}.VAH-storybook-progress{gap:7px;font-size:8px}.VAH-progress-track{width:48px}.VAH-storybook-exit{padding:7px 9px;font-size:8px}.VAH-storybook-main{grid-template-columns:1fr;grid-template-rows:minmax(180px,42vh) auto;gap:0;align-content:center;overflow-y:auto;padding:14px 18px 22px}.VAH-storybook-art{height:38vh;min-height:190px}.VAH-storybook-copy{padding:0 0 12px}.VAH-storybook-copy h1{font-size:clamp(31px,9vw,48px)}.VAH-storybook-description{margin-top:13px;font-size:12px;line-height:1.7}.VAH-storybook-meta{margin-top:14px}.VAH-storybook-actions{margin-top:14px;gap:7px}.VAH-radio-console{padding:10px}.VAH-storybook-footer{font-size:7px;letter-spacing:.06em}.VAH-storybook-footer span:nth-child(2){display:none}.VAH-sky-caption{top:12px;left:12px;width:min(330px,calc(100vw - 24px));padding:12px}.VAH-sky-caption p{font-size:10px;margin:8px 0}.VAH-sky-actions{gap:5px}.VAH-storybook-sky-guide{top:auto;bottom:14px;right:10px;width:min(320px,calc(100vw - 20px));padding:12px}.VAH-storybook-sky-guide p[data-copy]{font-size:10px;line-height:1.5}.VAH-journey-dock{left:10px;right:10px;bottom:80px;width:auto;max-width:none;padding:11px 12px}.VAH-journey-title{font-size:16px}.VAH-journey-context{font-size:10px}.VAH-journey-controls button{min-height:30px;font-size:8px;padding:0 7px}}
+@media(prefers-reduced-motion:reduce){.VAH-storybook-overlay *,.VAH-journey-dock *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.VAH-storybook-sky-guide select{margin:0 0 7px}.VAH-storybook-sky-guide .VAH-direct-label{margin-top:11px}.VAH-storybook-sky-guide .VAH-sky-actions{margin-top:13px}.VAH-storybook-overlay[data-scene=entering] .VAH-protagonist{animation:VAH-protagonist-enter 1.3s ease-out both}@keyframes VAH-protagonist-enter{0%{transform:translateY(38px);opacity:0}100%{transform:translateY(0);opacity:.86}}
