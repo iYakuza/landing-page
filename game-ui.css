@@ -155,7 +155,7 @@ body.vha-game-interface :is(header,.masthead,.mast,.ha-nav,.gd-nav,.toplinks,.vh
 .vha-map-node{
   position:absolute;z-index:1;display:flex;flex-direction:column;gap:3px;align-items:center;
   min-width:88px;padding:8px 10px;border:1px solid var(--game-line);background:rgba(5,13,8,.94);
-  color:var(--game-ink);text-decoration:none;text-align:center;transform:translate(-50%,-50%);
+  color:var(--game-ink);text-decoration:none;text-align:center;
   transition:border-color .2s,background .2s,box-shadow .2s
 }
 .vha-map-node:hover,.vha-map-node:focus-visible{border-color:var(--game-line-hot);background:#17271a;box-shadow:0 0 22px rgba(185,215,122,.13)}
@@ -396,7 +396,7 @@ body.vha-game-interface{padding-bottom:76px!important}
   gap:9px;width:100%;max-width:850px;
 }
 .vha-map-node{
-  position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+  position:relative!important;left:auto!important;top:auto!important;
   display:flex!important;min-width:0!important;min-height:58px;justify-content:center;align-items:center;
   gap:5px;padding:10px 8px!important;border:1px solid rgba(160,194,126,.27)!important;
   background:rgba(5,13,8,.91)!important;color:var(--game-ink)!important;
