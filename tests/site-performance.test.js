@@ -58,7 +58,7 @@ test('homepage requests the refreshed Crystal storybook assets', () => {
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
   const listener = storybookSource.indexOf("document.addEventListener('vha-crystal-mode-change'");
   const recovery = storybookSource.indexOf("if (document.body.classList.contains('vha-crystal-open')) VAH_showStory();", listener);
-  const focusTrap = storybookSource.indexOf("VAH_root.addEventListener('keydown', event => {", listener);
+  const focusTrap = storybookSource.indexOf("VAH_root?.addEventListener('keydown', event => {", listener);
   assert.ok(listener >= 0, 'Crystal mode listener must exist');
   assert.ok(recovery > listener && recovery < focusTrap, 'an already-open Crystal must initialise the storybook after the listener is registered');
 });
