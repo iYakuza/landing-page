@@ -50,9 +50,9 @@ test('Crystal opens the live 640 by 430 SVG constellation as its primary interfa
 });
 
 test('homepage requests the refreshed Crystal constellation assets', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-svg-constellation-1'));
-  assert.ok(gameUiSource.includes('storybook.js?v=20261129-svg-constellation-1'));
-  assert.ok(gameUiSource.includes('crystal-loader.js?v=20261129-svg-constellation-1'));
+  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-svg-star-transform-2'));
+  assert.ok(gameUiSource.includes('storybook.js?v=20261129-svg-star-transform-2'));
+  assert.ok(gameUiSource.includes('crystal-loader.js?v=20261129-svg-star-transform-2'));
   assert.ok(storybookSource.includes('The full-screen story overlay is intentionally not mounted'), 'Crystal must remain constellation-first instead of loading the retired story overlay');
 });
 
