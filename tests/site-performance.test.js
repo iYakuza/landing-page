@@ -43,6 +43,7 @@ test('Crystal opens the live 640 by 430 SVG constellation as its primary interfa
   assert.ok(constellationSource.includes('setAttribute("transform","translate('), 'each webpage star must have an SVG coordinate transform');
   assert.ok(constellationSource.includes('setAttribute("points",points)'), 'connected route lines must redraw when stars move');
   assert.ok(constellationSource.includes('stars-v4-svg-640x430'), 'SVG coordinates must be persisted independently of legacy percentage positions');
+  assert.match(constellationSource, /function setConstellationVisible\(visible\)/, 'all Crystal open/close controls must use the shared visibility handler');
   assert.ok(starPatternsSource.includes('setPositions(positions,patternName)'), 'Star Patterns must update SVG node coordinates');
   assert.ok(storybookSource.includes("if (map) map.hidden = false;"), 'opening Crystal must reveal the constellation directly');
   assert.ok(storybookSource.includes("if (VAH_root) VAH_root.hidden = true;"), 'the full-screen story overlay must not cover the constellation');
