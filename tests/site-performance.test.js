@@ -46,7 +46,7 @@ test('Crystal opens the live 640 by 430 SVG constellation as its primary interfa
   assert.ok(constellationSource.includes('stars-v5-svg-640x430-ursa-major'), 'SVG coordinates must be persisted independently of legacy percentage positions');
   assert.ok(constellationSource.includes('ego:{x:128,y:124.7}'), 'Ursa Major must be the default constellation layout');
   assert.ok(!/\.vha-map-node(?:\[[^\]]+\])?\{[^}]*transform\s*:/.test(gameUiCssSource), 'SVG star anchors must not receive CSS transforms that override their SVG coordinates');
-  const crystalPageFilterRules = [...gameUiCssSource.matchAll(/body\\.vha-crystal-open>\\s*:not\\([^{}]+\\)\\s*\\{([^}]*)\\}/g)];
+  const crystalPageFilterRules = [...gameUiCssSource.matchAll(/body\.vha-crystal-open>\s*:not\([^{}]+\)\s*\{([^}]*)\}/g)];
   assert.ok(crystalPageFilterRules.at(-1)?.[1].includes('filter:none!important;'), 'the page shell must not be filtered; the dedicated glass layer handles Crystal blur');
   assert.ok(gameUiCssSource.includes('#vha-crystal-blur-layer{'), 'Crystal backdrop blur must use its dedicated viewport layer');
   assert.match(constellationSource, /function setConstellationVisible\(visible\)/, 'all Crystal open/close controls must use the shared visibility handler');
