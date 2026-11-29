@@ -2184,12 +2184,11 @@ function formatHumanArchiveNicheCode(record){
  const zone=hasTime?'Europe/Rome':'UTC';
  const dateLabel=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:zone}).format(value).toUpperCase();
  const timeLabel=hasTime?new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Europe/Rome'}).format(value):'TIME NOT RECORDED';
- let prefix='HA-';
- switch(record?.source_type){case 'transmission':prefix='T-';break;case 'human-archive':default:prefix='HA-';}
+ const prefix=record?.source_type==='transmission'?'T-':'HA-';
  return prefix+dateLabel+', '+timeLabel+' / '+String(record?.slug||'SLUG NOT RECORDED');
 }
 function makeEntry(record,index){
- const wrapper=document.createElement('article');let typePrefix='HA-';switch(record?.source_type){case 'transmission':typePrefix='T-';break;case 'human-archive':default:typePrefix='HA-';}wrapper.className='ha-record-card '+(typePrefix==='T-'?'T-record-card':'HA-record-card');wrapper.dataset.haRecordId=String(record.id);
+ const wrapper=document.createElement('article');const typePrefix=record?.source_type==='transmission'?'T-':'HA-';wrapper.className='ha-record-card '+(typePrefix==='T-'?'T-record-card':'HA-record-card');wrapper.dataset.haRecordId=String(record.id);
  const content=document.createElement('div');content.className='ha-entry-content '+(typePrefix==='T-'?'T-entry-content':'HA-entry-content');content.id='ha-record-'+record.id;content.hidden=true;
  const link=document.createElement('button');link.type='button';link.className='ha-entry';link.setAttribute('aria-controls',content.id);link.setAttribute('aria-expanded','false');link.setAttribute('aria-label','Read local archive record: '+record.title+', '+record.date);
  const top=document.createElement('div');top.className='ha-entry-top';const code=document.createElement('small');code.className='ha-entry-code';code.textContent=formatHumanArchiveNicheCode(record);top.append(code);
