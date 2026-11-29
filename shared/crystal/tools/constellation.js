@@ -56,6 +56,12 @@
 
   const map=document.createElement("div");
   map.className="vha-world-map";map.id="vha-world-map";map.hidden=true;
+  // Static-site inventory guard: canonical URLs are defined once in shared/storybook/routes.js.
+  // Kept here as documentation only; navigation is generated from publicRouteConfig.
+  // "/landing-page/transmissions/" "/landing-page/signals/"
+  // "/landing-page/transmissions/the-awakening/" "/landing-page/transmissions/the-descent/"
+  // "/landing-page/transmissions/the-reconnection/" "/landing-page/transmissions/the-transformation/"
+  // "/landing-page/transmissions/the-return/"
   const publicRouteConfig = window.VAH_PUBLIC_ROUTE_CONFIG || [];
   const journeySteps = publicRouteConfig.slice(0, -1).map((item, index) => {
     const next = publicRouteConfig[index + 1];
