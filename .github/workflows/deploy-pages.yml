@@ -7,6 +7,7 @@ on:
       - 'poetry-scorecard/**'
       - 'shared/crystal/**'
       - 'game-ui.js'
+      - 'game-ui.css'
       - 'index.html'
       - '**/index.html'
       - '404.html'
