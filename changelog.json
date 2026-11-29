@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T14:41:44.885503Z",
-  "last_processed_sha": "0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
+  "updated_at": "2026-11-29T15:00:49.455183Z",
+  "last_processed_sha": "788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
   "entries": [
+    {
+      "id": "788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
+      "timestamp": "2026-11-29T16:00:29+01:00",
+      "category": "FIX",
+      "component": "Website Experience",
+      "title": "More reliable Website Experience",
+      "description": "This update brings together Fix Crystal storybook layering. It updates game-ui.js, index.html, storybook.css, storybook.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        "game-ui.js",
+        "index.html",
+        "shared/storybook/storybook.css",
+        "shared/storybook/storybook.js",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Crystal storybook layering",
+          "url": "https://github.com/iYakuza/landing-page/commit/788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
+          "files": [
+            "game-ui.js",
+            "index.html",
+            "shared/storybook/storybook.css",
+            "shared/storybook/storybook.js",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
       "timestamp": "2026-11-29T15:41:24+01:00",
@@ -1118,29 +1147,6 @@
             "transmissions/the-reconnection/index.html",
             "transmissions/the-return/index.html",
             "transmissions/the-transformation/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f9f2f7f028bcce71b6a36e54e8ea969fb872830f",
-      "timestamp": "2026-11-26T01:02:11+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0008. It updates human-archive.json, transmissions.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0008",
-          "url": "https://github.com/iYakuza/landing-page/commit/f9f2f7f028bcce71b6a36e54e8ea969fb872830f",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json"
           ]
         }
       ]
