@@ -690,7 +690,7 @@ async function loadTransmissionRecords(){
   });
   const normalizedPostHtml=rewriteTransmissionMediaReferences(post.content_html,post.id,sourceItems);
    const postHtml=String(normalizedPostHtml||'').replace(/(["'])((?:media\/transmissions)\/[^"']+)\1/g,(match,quote,path)=>quote+archiveSiteBasePath+'/'+path.replace(/^\/+/, '')+quote);
-  return {id,title:post.title,slug:post.slug,archiveIdentifier:'HA-'+year+'-'+String(id).padStart(4,'0'),year,date,url:'',categories:[post.category||'TRANSMISSIONS'],content_html:postHtml,source_type:'transmission',post_id:post.id,status:'published',excerpt:post.excerpt||'',media_items:attached,created_at:post.created_at,published_at:post.published_at,updated_at:post.updated_at,media_width:post.media_width||100};
+  return {id,title:post.title,slug:post.slug,archiveIdentifier:'HA-'+year+'-'+String(id).padStart(4,'0'),year,date,url:'',categories:[post.category||'TRANSMISSIONS'],content_html:postHtml,source_type:'transmission',post_id:post.id,status:'published',excerpt:post.excerpt||'',media_items:attached,created_at:post.created_at,published_at:post.published_at,updated_at:post.updated_at,media_width:post.media_width||100,publish_to_legacy:Boolean(post.publish_to_legacy)};
  });
  additions.forEach(record=>{
   records.push(record);
@@ -727,7 +727,7 @@ async function loadTransmissionRecords(){
      media_items:(draftContent.media_items||[]).map(item=>({...item,url:item.url||item.path||'',src:item.src||item.url||item.path||'',storage:item.storage||'github-private'})),
      created_at:draft.created_at,updated_at:draft.updated_at,published_at:null,
      media_width:draft.metadata?.media_width||100,isDraft:true,isNew:draft.source==='new',
-     _editOfPublished:hadPublishedRecord,draft_source:draft.source,_repoCommitSha:draft._repoCommitSha,
+     _editOfPublished:hadPublishedRecord,draft_source:draft.source,_repoCommitSha:draft._repoCommitSha,publish_to_legacy:Boolean(draft.metadata?.publish_to_legacy),
      _draftData:draft,_privateMediaHydrated:false
     };
     records.push(record);
@@ -1257,13 +1257,24 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
  [['draft','DRAFT — PRIVATE'],['published','PUBLISHED — PUBLIC']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;statusSelect.append(option);});
  statusSelect.value=record.source_type==='transmission'?(record.status==='published'?'published':'draft'):'published';
  statusWrap.append(statusLabel,statusSelect);metadataFields.append(statusWrap);
+ const legacyPublishWrap=makeChamberNode('label','ha-chamber-legacy-publish-field');
+ const legacyPublishInput=document.createElement('input');
+ legacyPublishInput.type='checkbox';legacyPublishInput.name='publish_to_legacy';
+ legacyPublishInput.className='ha-chamber-legacy-publish-checkbox';
+ legacyPublishInput.checked=Boolean(record.publish_to_legacy);
+ const legacyPublishCopy=makeChamberNode('span','ha-chamber-legacy-publish-copy');
+ legacyPublishCopy.append(
+  makeChamberNode('span','ha-chamber-legacy-publish-label','ALSO PUBLISH ON EMANUELSTEFANCU.COM'),
+  makeChamberNode('small','ha-chamber-legacy-publish-note','Create or update a WordPress copy when this Transmission is published.')
+ );
+ legacyPublishWrap.append(legacyPublishInput,legacyPublishCopy);metadataFields.append(legacyPublishWrap);
  const statusNote=makeChamberNode('p','ha-chamber-metadata-note',record.source_type==='transmission'?'Drafts are private. Published Transmissions appear on the public site. Saving as draft removes a published Transmission from public listings.':'This legacy record remains anchored to its original archive source. Its content is edited as one ordered block stream.');
  if(record.source_type!=='transmission'){
-  [titleInput,slugInput,categoryInput,excerptInput,mediaWidthInput,statusSelect].forEach(control=>{control.disabled=true;});
+  [titleInput,slugInput,categoryInput,excerptInput,mediaWidthInput,statusSelect,legacyPublishInput].forEach(control=>{control.disabled=true;});
  }
  metadataDetails.body.append(metadataFields,statusNote);
  grid.append(metadataDetails.details);
- recordMetadataInputs={title:titleInput,slug:slugInput,category:categoryInput,excerpt:excerptInput,mediaWidth:mediaWidthInput,status:statusSelect};
+ recordMetadataInputs={title:titleInput,slug:slugInput,category:categoryInput,excerpt:excerptInput,mediaWidth:mediaWidthInput,status:statusSelect,publishToLegacy:legacyPublishInput};
  if(!readOnly&&record.source_type==='transmission'){
   const attachments=makeChamberDisclosure('01 // ATTACHED MEDIA','ha-chamber-panel ha-chamber-edit-panel ha-chamber-attachments-panel','ha-chamber-panel-heading');
   attachments.details.open=attachedPostMedia.length>0;
@@ -1516,7 +1527,8 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
    category:String(recordMetadataInputs.category.value).trim().toUpperCase(),
    excerpt:String(recordMetadataInputs.excerpt.value).trim(),
    status:String(recordMetadataInputs.status.value||'draft').trim().toLowerCase(),
-   media_width:Math.max(20,Math.min(100,Number(recordMetadataInputs.mediaWidth.value)||100))
+   media_width:Math.max(20,Math.min(100,Number(recordMetadataInputs.mediaWidth.value)||100)),
+   publish_to_legacy:Boolean(recordMetadataInputs.publishToLegacy.checked)
   };
   if(metadata.title.length>180)throw new Error('Title must contain 180 characters or fewer.');
   if(metadata.slug&&!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.slug))throw new Error('Use a valid lowercase URL slug with words separated by hyphens.');
@@ -1585,6 +1597,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
    const saved=await window.VHACMSStore.saveDraft(next,record._repoCommitSha||current._repoCommitSha);
    record._repoCommitSha=saved.commitSha;record.updated_at=saved.draft.updated_at;record.draft_revision=saved.draft.revision;record._draftData=saved.draft;
    record.media_width=state.metadata.media_width;
+   record.publish_to_legacy=state.metadata.publish_to_legacy;
    record.title=state.metadata.title;record.slug=state.metadata.slug;
    record.categories=state.metadata.category?[state.metadata.category]:[];
    record.excerpt=state.metadata.excerpt;record.content_html=state.editorBody;record.status=record._editOfPublished?'published':'draft';
@@ -1826,7 +1839,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
      record.content_html=rewriteHtml(post.content_html);
      syncPublishedTransmissionMedia(record,post,makePublicUrl);
      record.status='published';record.published_at=post.published_at;record.updated_at=post.updated_at;
-     record.media_width=post.media_width||100;record._publicCommitSha=published.commitSha;
+     record.media_width=post.media_width||100;record.publish_to_legacy=Boolean(post.publish_to_legacy);record._publicCommitSha=published.commitSha;
      record.isNew=false;record._editOfPublished=Boolean(published.privateCleanupPending);
      if(published.privateCleanupPending){record._draftData=await window.VHACMSStore.getDraft(record.draft_id);record._repoCommitSha=record._draftData?._repoCommitSha;status.textContent='PUBLISHED — PRIVATE DRAFT CLEANUP IS PENDING';}
      else{record.draft_id=null;record._draftData=null;record._repoCommitSha=null;}
@@ -1860,7 +1873,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
       record._draftData=await window.VHACMSStore.getDraft(record.draft_id);
      }
      record.title=metadata.title;record.slug=metadata.slug;record.categories=metadata.category?[metadata.category]:[];
-     record.excerpt=metadata.excerpt;record.media_width=metadata.media_width;record.status='draft';
+     record.excerpt=metadata.excerpt;record.media_width=metadata.media_width;record.publish_to_legacy=metadata.publish_to_legacy;record.status='draft';
      record.content_html=state.editorBody;record.updated_at=record._draftData?.updated_at||record.updated_at;
      const liveOutput=Object.fromEntries(['image','audio','video'].map(kind=>[kind,editorMedia[kind].map(item=>({
       ...item,url:item.uploadedDraft?.url||item.url,path:item.uploadedDraft?.path||item.path,
@@ -2107,7 +2120,7 @@ async function createHumanArchiveTransmission(trigger){
  if(createTransmissionStatus)createTransmissionStatus.textContent='CREATING PRIVATE TRANSMISSION DRAFT…';
  try{
   const draft=await window.VHACMSStore.createDraft({
-   title:'Untitled Transmission',slug:'untitled-transmission',category:'THE TRANSFORMATION',excerpt:'',media_width:100
+   title:'Untitled Transmission',slug:'untitled-transmission',category:'THE TRANSFORMATION',excerpt:'',media_width:100,publish_to_legacy:false
   });
   const now=draft.created_at||new Date().toISOString(),date=String(now).slice(0,10);
   const record={
@@ -2115,7 +2128,7 @@ async function createHumanArchiveTransmission(trigger){
    source_type:'transmission',title:draft.metadata.title,slug:draft.metadata.slug,
    categories:[draft.metadata.category],excerpt:draft.metadata.excerpt||'',
    content_html:draft.content.transmission_body||'',status:'draft',media_items:[],
-   media_width:draft.metadata.media_width||100,created_at:now,updated_at:draft.updated_at,
+   media_width:draft.metadata.media_width||100,publish_to_legacy:Boolean(draft.metadata.publish_to_legacy),created_at:now,updated_at:draft.updated_at,
    published_at:null,date,year:date.slice(0,4),url:'',
    archiveIdentifier:'HA-'+date.slice(0,4)+'-'+String(draft.record_id).padStart(4,'0'),
    isNew:true,_repoCommitSha:draft._repoCommitSha,_draftData:draft,_publicCommitSha:archivePublicHeadSha
@@ -2322,6 +2335,7 @@ window.addEventListener('VHA_OPEN_EXISTING_TRANSMISSION',async event=>{
    record._editOfPublished=true;record.isNew=false;record.draft_source='existing';record.status='published';
    record.title=draft.metadata.title;record.slug=draft.metadata.slug;record.categories=[draft.metadata.category];
    record.excerpt=draft.metadata.excerpt;record.media_width=draft.metadata.media_width;
+   record.publish_to_legacy=Boolean(draft.metadata.publish_to_legacy);
    record.content_html=draft.content.transmission_body||record.content_html;
    recordStructureOverrides.set(String(record.id),{
     record_id:Number(record.id),transmission_body:draft.content.transmission_body||record.content_html,
