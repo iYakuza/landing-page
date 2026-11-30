@@ -4,6 +4,8 @@
   window.__vhaUnifiedNewTransmissionLoaded = true;
 
   const EDITOR_VERSION = '20261126-markdown-syntax-editor-6';
+  const CHAMBER_VERSION = '20261130-legacy-wordpress-checkbox-1';
+  const ARCHIVE_VERSION = '20261130-legacy-wordpress-sync-1';
   let isCreator = false;
   let refreshing = false;
   let authBound = false;
@@ -33,7 +35,7 @@
     return new Promise((resolve, reject) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '/landing-page/human-archive/chamber.css?v=' + EDITOR_VERSION;
+      link.href = '/landing-page/human-archive/chamber.css?v=' + CHAMBER_VERSION;
       link.dataset.vhaChamberStyles = 'true';
       link.onload = () => resolve();
       link.onerror = () => {
@@ -91,7 +93,7 @@
       await loadBlockEditorStylesheet();
       await loadScript('/landing-page/editor-ui/block-editor.js?v=' + EDITOR_VERSION, () => Boolean(window.VHABlockEditor?.mountBlockEditor && window.VHABlockEditor?.version === EDITOR_VERSION));
       await loadScript('/landing-page/editor-ui/rich-text-editor.js?v=' + EDITOR_VERSION, () => Boolean(window.VHAEditorUI?.mountRichTextEditor));
-      await loadScript('/landing-page/human-archive/archive.js?v=' + EDITOR_VERSION, () => Boolean(window.__vhaArchiveChamberControllerLoaded));
+      await loadScript('/landing-page/human-archive/archive.js?v=' + ARCHIVE_VERSION, () => Boolean(window.__vhaArchiveChamberControllerLoaded));
       if (!window.__vhaArchiveChamberReady) throw new Error('The shared Transmission editor did not start.');
       await window.__vhaArchiveChamberReady;
     })().catch(error => {
