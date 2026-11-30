@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'content/transmissions.json'
+      - 'scripts/sync-legacy-wordpress.mjs'
+      - '.github/workflows/legacy-wordpress-sync.yml'
   workflow_dispatch:
 
 permissions:
