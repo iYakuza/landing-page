@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const EMBED_HOSTS = new Set(['www.youtube.com','www.youtube-nocookie.com','youtu.be','youtube.com','open.spotify.com','w.soundcloud.com','soundcloud.com','player.vimeo.com','vimeo.com','www.tiktok.com','www.instagram.com','www.facebook.com','www.dailymotion.com','www.loom.com','www.ted.com','codepen.io','www.redditmedia.com','www.slideshare.net','www.mixcloud.com','audiomack.com','www.pinterest.com']);
+  const EMBED_HOSTS = new Set(['www.youtube.com','www.youtube-nocookie.com','youtu.be','youtube.com','open.spotify.com','w.soundcloud.com','soundcloud.com','player.vimeo.com','vimeo.com','www.tiktok.com','www.instagram.com','www.facebook.com','www.dailymotion.com','www.loom.com','www.ted.com','codepen.io','www.redditmedia.com','www.slideshare.net','www.mixcloud.com','audiomack.com','www.pinterest.com','www.udio.com']);
   const IMAGE_HOSTS = new Set();
   const MEDIA_HOSTS = new Set();
   const TYPES = [
@@ -605,10 +605,11 @@
         });
         return;
       }
-      const raw=window.prompt('Paste a YouTube, Spotify, SoundCloud, Vimeo, TikTok, Instagram, Facebook, Dailymotion, Loom, TED, CodePen, Reddit or Mixcloud URL');
+      const raw=window.prompt('Paste a YouTube, Spotify, SoundCloud, Vimeo, TikTok, Instagram, Facebook, Dailymotion, Loom, TED, CodePen, Reddit, Mixcloud or Udio embed URL');
       if(!raw)return;
       let url;try{url=new URL(raw.trim());}catch{return window.alert('Enter a valid embed URL.');}
       const host=url.hostname.toLowerCase();
+      if(host==='www.udio.com'&&!/^\/embed\/[A-Za-z0-9_-]+\/?$/.test(url.pathname))return window.alert('Paste the official Udio embed URL, such as https://www.udio.com/embed/SONG_ID.');
       if(!EMBED_HOSTS.has(host))return window.alert('That provider is not in the secure embed allowlist.');
       if(['youtube','spotify','soundcloud'].includes(type)&&!((type==='youtube'&&['www.youtube.com','youtube.com','www.youtube-nocookie.com','youtu.be'].includes(host))||(type==='spotify'&&host==='open.spotify.com')||(type==='soundcloud'&&['w.soundcloud.com','soundcloud.com'].includes(host))))return window.alert('The URL does not match the selected embed block.');
       if(host==='youtu.be'){const id=url.pathname.slice(1).split('/')[0];if(!/^[\w-]{6,20}$/.test(id))return window.alert('That YouTube URL is not valid.');url=new URL('https://www.youtube-nocookie.com/embed/'+id);}
@@ -620,7 +621,7 @@
       else if(host==='www.dailymotion.com'&&url.pathname.startsWith('/video/')){const id=url.pathname.split('/')[2];url=new URL('https://www.dailymotion.com/embed/video/'+id);}
       else if(host==='www.loom.com'&&url.pathname.startsWith('/share/'))url=new URL('https://www.loom.com/embed/'+url.pathname.split('/')[2]);
       const src=safeURL(url.href,EMBED_HOSTS);if(!src)return window.alert('That embed URL is not supported.');
-      const iframeHosts=['www.youtube-nocookie.com','open.spotify.com','w.soundcloud.com','player.vimeo.com','www.dailymotion.com','www.loom.com'];
+      const iframeHosts=['www.youtube-nocookie.com','open.spotify.com','w.soundcloud.com','player.vimeo.com','www.dailymotion.com','www.loom.com','www.udio.com'];
       let html;
       if(!iframeHosts.includes(new URL(src).hostname)){const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.className='ha-embed-link';link.textContent='OPEN EMBED — '+url.hostname;html='<div class="ha-embed-card">'+link.outerHTML+'</div>';}
       else html='<figure class="ha-embed ha-embed-'+type+'"><iframe src="'+src+'" title="Embedded media" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption contenteditable="true">Embedded media</figcaption></figure>';
@@ -901,7 +902,7 @@
             });
             if(node.tagName==='IFRAME'){
               const url=new URL(node.getAttribute('src')||'https://invalid.local');
-              const valid=(url.hostname.includes('youtube')&&url.pathname.startsWith('/embed/'))||(url.hostname==='open.spotify.com'&&url.pathname.startsWith('/embed/'))||(url.hostname==='w.soundcloud.com'&&url.pathname.startsWith('/player/'));
+              const valid=(url.hostname.includes('youtube')&&url.pathname.startsWith('/embed/'))||(url.hostname==='open.spotify.com'&&url.pathname.startsWith('/embed/'))||(url.hostname==='w.soundcloud.com'&&url.pathname.startsWith('/player/'))||(url.hostname==='www.udio.com'&&/^\/embed\/[A-Za-z0-9_-]+\/?$/.test(url.pathname));
               if(!valid)node.remove();
             }
           });
