@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-11-29T19:52:58.919371Z",
-  "last_processed_sha": "71df830e5acdfe50688b767a71008bfd61337c4e",
+  "updated_at": "2026-11-30T10:30:24.316894Z",
+  "last_processed_sha": "f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
   "entries": [
+    {
+      "id": "f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
+      "timestamp": "2026-11-30T11:30:11+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Allow official Udio embeds in Human Archive; Allow Udio player in Human Archive frame policy. It updates archive.js, index.html.",
+      "commit_count": 2,
+      "files": [
+        "human-archive/archive.js",
+        "human-archive/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Allow official Udio embeds in Human Archive",
+          "url": "https://github.com/iYakuza/landing-page/commit/0e5e67cb060e57aa537b539eff57f33191ea00f7",
+          "files": [
+            "human-archive/archive.js"
+          ]
+        },
+        {
+          "message": "Allow Udio player in Human Archive frame policy",
+          "url": "https://github.com/iYakuza/landing-page/commit/f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
+          "files": [
+            "human-archive/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "71df830e5acdfe50688b767a71008bfd61337c4e",
       "timestamp": "2026-11-29T20:52:44+01:00",
@@ -1481,35 +1510,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/d394e8fa265b8389f73c64ad76a4123435356340",
           "files": [
             ".nojekyll"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "57819429e6c9b11a75da31f8e36eb9e7adf0a742",
-      "timestamp": "2026-11-26T16:43:50+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Soften bracketed section labels in archive code blocks; Style code block section labels with softer contrast. It updates archive.css, archive.js.",
-      "commit_count": 2,
-      "files": [
-        "human-archive/archive.css",
-        "human-archive/archive.js"
-      ],
-      "commits": [
-        {
-          "message": "Soften bracketed section labels in archive code blocks",
-          "url": "https://github.com/iYakuza/landing-page/commit/72cb9d57cd7fa8493ef77292ad74845c70e9d104",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Style code block section labels with softer contrast",
-          "url": "https://github.com/iYakuza/landing-page/commit/dcec9d743d5640b0435c7e1b5987547bf4d4b288",
-          "files": [
-            "human-archive/archive.css"
           ]
         }
       ]
