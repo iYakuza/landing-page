@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const TRANSMISSIONS_FILE = 'content/transmissions.json';
 const SYNC_STATE_FILE = '.github/legacy-wordpress-sync.json';
-const SITE_ID = process.env.WP_SITE_ID || 'emanuelstefancu.wordpress.com';
+const SITE_ID = process.env.WP_SITE_ID || '108912679';
 const ACCESS_TOKEN = String(process.env.WP_ACCESS_TOKEN || '').trim();
 const PUBLIC_SITE_BASE = 'https://iyakuza.github.io/landing-page/';
 const WORDPRESS_API = 'https://public-api.wordpress.com/wp/v2/sites/' + encodeURIComponent(SITE_ID);
