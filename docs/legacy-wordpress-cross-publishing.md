@@ -10,11 +10,21 @@ The WordPress access token must be stored as a GitHub Actions secret. It must ne
 
    `https://iyakuza.github.io/landing-page/`
 
-2. Copy the application Client ID and Client Secret. Create the authorization URL below, replacing `CLIENT_ID` with the Client ID. Open it in your browser and approve access to the legacy blog:
+2. Copy the application Client ID and Client Secret. In Windows PowerShell, build and open a one-time authorization URL. Replace the Client ID first:
 
-   `https://public-api.wordpress.com/oauth2/authorize?client_id=CLIENT_ID&redirect_uri=https%3A%2F%2Fiyakuza.github.io%2Flanding-page%2F&response_type=code&scope=posts&blog=emanuelstefancu.wordpress.com&state=green-dream-legacy-sync`
+   ```powershell
+   $clientId = "PASTE_CLIENT_ID"
+   $redirectUri = "https://iyakuza.github.io/landing-page/"
+   $state = [guid]::NewGuid().ToString("N")
+   $encodedRedirectUri = [uri]::EscapeDataString($redirectUri)
+   $authorizationUrl = "https://public-api.wordpress.com/oauth2/authorize?client_id=$clientId&redirect_uri=$encodedRedirectUri&response_type=code&scope=posts&blog=emanuelstefancu.wordpress.com&state=$state"
+   $authorizationUrl
+   Start-Process $authorizationUrl
+   ```
 
-3. After approval, the browser returns to the landing page with a `code` query parameter. Copy only the value of `code` (not the state parameter). In Windows PowerShell, exchange it for an access token:
+   Approve access to the legacy blog. When WordPress redirects back to the landing page, check that the returned `state` value matches the PowerShell value, then copy only the value of the `code` query parameter.
+
+3. Exchange that single-use authorization code for an access token in Windows PowerShell:
 
    ```powershell
    $clientId = "PASTE_CLIENT_ID"
