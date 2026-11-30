@@ -1265,7 +1265,7 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
  const legacyPublishCopy=makeChamberNode('span','ha-chamber-legacy-publish-copy');
  legacyPublishCopy.append(
   makeChamberNode('span','ha-chamber-legacy-publish-label','ALSO PUBLISH ON EMANUELSTEFANCU.COM'),
-  makeChamberNode('small','ha-chamber-legacy-publish-note','Create or update a WordPress copy when this Transmission is published.')
+  makeChamberNode('small','ha-chamber-legacy-publish-note','Creates or updates a WordPress copy on publish. One-time GitHub secret setup is required.')
  );
  legacyPublishWrap.append(legacyPublishInput,legacyPublishCopy);metadataFields.append(legacyPublishWrap);
  const statusNote=makeChamberNode('p','ha-chamber-metadata-note',record.source_type==='transmission'?'Drafts are private. Published Transmissions appear on the public site. Saving as draft removes a published Transmission from public listings.':'This legacy record remains anchored to its original archive source. Its content is edited as one ordered block stream.');
@@ -1857,13 +1857,14 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
       status.textContent='WAITING FOR NEW MEDIA TO DEPLOY…';
       promotedMediaReady=await waitForPublishedMedia(published.promotedMediaPaths,published.commitSha);
      }
-     status.textContent=published.privateCleanupPending
+     const publicationStatus=published.privateCleanupPending
       ?'PUBLISHED — PRIVATE DRAFT CLEANUP IS PENDING'
       :published.unchanged
        ?'TRANSMISSION ALREADY UP TO DATE // NO PUBLIC COMMIT'
        :promotedMediaReady
         ?'TRANSMISSION PUBLISHED // CHANGES COMMITTED'
         :'TRANSMISSION COMMITTED — NEW MEDIA IS STILL DEPLOYING. PLAYBACK WILL BE AVAILABLE AFTER THE PREVIEW UPDATE.';
+     status.textContent=publicationStatus+(post.publish_to_legacy?' // LEGACY WORDPRESS SYNC REQUESTED':'');
     }else{
      if(record._editOfPublished){
       status.textContent='REMOVING PUBLIC VERSION…';
