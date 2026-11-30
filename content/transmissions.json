@@ -283,6 +283,36 @@
       "media_url": "media/transmissions/T-0008/45e88926-e9b9-4159-9c57-c2e44ad0a88d-Dumnezeule-apele-sta-teau-pe-munt-i-hota-ra-ses-i-Tu..jpeg",
       "media_path": "media/transmissions/T-0008/45e88926-e9b9-4159-9c57-c2e44ad0a88d-Dumnezeule-apele-sta-teau-pe-munt-i-hota-ra-ses-i-Tu..jpeg",
       "media_type": "image"
+    },
+    {
+      "id": "T-0009",
+      "slug": "might-be-the-evil",
+      "title": "might be the Devil.",
+      "status": "published",
+      "excerpt": "",
+      "category": "THE TRANSFORMATION",
+      "created_at": "2026-11-30T10:23:52.081Z",
+      "updated_at": "2026-11-30T11:02:01.145Z",
+      "published_at": "2026-11-30T11:02:01.145Z",
+      "media_width": 100,
+      "content_html": "<div class=\"ha-columns\"><section><figure class=\"ha-embed\" data-ha-block-name=\"UDIO // OUTPUT // AUDIO\"><iframe src=\"https://www.udio.com/embed/gXo8pj1kBNSpAqKrrEct1f?embedVariant=default\" title=\"Embedded media\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"encrypted-media\" allowfullscreen=\"\"></iframe><figcaption>Embedded media</figcaption></figure><pre class=\"ha-code-block\" data-ha-block-name=\"UDIO // INPUT // STYLE // PROMPT\"><code>Neofolk, Folktronica, Oriental metal, Black metal incorporating extensive Middle Eastern influences mainly based on Assyrian (Mesopotamian) and occult themes (both musically and lyrically), Mesopotamian metal, Sumerian Black Thrashing Metal</code></pre></section><section><pre class=\"ha-code-block\" data-ha-block-name=\"UDIO // INPUT // LYRICS // 32s chunks\"><span>[Intro]\nEvery now and then\nI see a man-\nI see him well;\nmight be the Devil.\n\n[Verse 1]\nFar and wide,\nevery now and forever\nwe go down for that good time\nwe perceive as Heaven.\n\n[Verse 2]\nSuccubus in the mind\nkeeps me well and dry,\nsaves me for a while,\ntempts me with that good time.\n\n[Verse 3]\nSometimes in Heaven,\nsometimes in Hell;\npending in purgatory for the seven\nsins to ring their bell.\n\n[pre-chorus]\nPuke all fallacy,\ndelve into insanity.\nPuke all fallacy,\ndelve into insanity.\nPuke all fallacy,\ndelve into insanity.\n\n[Bridge]\nGo on, mortal-\nGive up on normal.\n\n[Chorus]\nPuke all fallacy,\ndelve into insanity.\nPuke all fallacy,\ndelve into insanity.\nPuke all fallacy,\ndelve into insanity.\nGo on, mortal-\n\n[break]\nLife's happening\nwhether you were wondering;\nensure communion,\nendless reunion.\n\n[solo]\n[outro]\nEmanuel, come down from your high horse.</span><code></code></pre><figure data-ha-block-name=\"UDIO // OUTPUT // COVER\"><img src=\"media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif\" alt=\"5235602f-d777-40c2-8712-3ff31f2c887c.avif\" loading=\"lazy\" style=\"max-width: 100%; height: auto;\"><figcaption>5235602f-d777-40c2-8712-3ff31f2c887c.avif</figcaption></figure></section></div>",
+      "media_items": [
+        {
+          "name": "fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif",
+          "type": "image",
+          "mime_type": "image/avif",
+          "path": "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif",
+          "src": "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif",
+          "url": "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif",
+          "storage": "github-public",
+          "status": "available"
+        }
+      ],
+      "archive_record_id": 3011,
+      "human_archive_id": "HA-3011",
+      "media_url": "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif",
+      "media_path": "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif",
+      "media_type": "image"
     }
   ]
 }
