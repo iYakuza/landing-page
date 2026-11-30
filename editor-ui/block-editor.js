@@ -624,7 +624,7 @@
       const iframeHosts=['www.youtube-nocookie.com','open.spotify.com','w.soundcloud.com','player.vimeo.com','www.dailymotion.com','www.loom.com','www.udio.com'];
       let html;
       if(!iframeHosts.includes(new URL(src).hostname)){const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.className='ha-embed-link';link.textContent='OPEN EMBED — '+url.hostname;html='<div class="ha-embed-card">'+link.outerHTML+'</div>';}
-      else html='<figure class="ha-embed ha-embed-'+type+'"><iframe src="'+src+'" title="Embedded media" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption contenteditable="true">Embedded media</figcaption></figure>';
+      else html='<figure class="ha-embed ha-embed-'+type+'"><iframe src="'+src+'" title="Embedded media" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media" allowfullscreen></iframe><figcaption contenteditable="true">Embedded media</figcaption></figure>';
       const next=makeBlock(type,html);if(block)block.after(next);else editor.append(next);wireBlock(next);setSelected(next);focusBlock(next);sync();
     }
 
