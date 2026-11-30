@@ -489,7 +489,7 @@ function appendSafeContent(container,source,record,used){
    const embedUrl=new URL(src);
    if(embedUrl.hostname==='www.udio.com'&&!/^\/embed\/[A-Za-z0-9_-]+\/?$/.test(embedUrl.pathname)){appendMissing(parent,'Only official Udio embed URLs are allowed in the archive.');return;}
    const frame=document.createElement('iframe');frame.src=src;frame.title=node.getAttribute('title')||('Embedded media in '+record.title);
-   frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+   frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow=embedUrl.hostname==='www.udio.com'?'encrypted-media':'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
    frame.allowFullscreen=true;frame.className='ha-archive-embed';parent.append(frame);return;
   }
   if(!allowed.has(tag)){node.childNodes.forEach(child=>copy(child,parent));return;}
@@ -1047,7 +1047,7 @@ function sanitizeTransmissionBody(source){
    if(!src)return;
    const url=new URL(src,document.baseURI),host=url.hostname.toLowerCase();
    if((host.includes('youtube')&&!url.pathname.startsWith('/embed/'))||(host==='open.spotify.com'&&!url.pathname.startsWith('/embed/'))||(host==='w.soundcloud.com'&&!url.pathname.startsWith('/player/'))||(host==='player.vimeo.com'&&!url.pathname.startsWith('/video/'))||(host==='www.dailymotion.com'&&!url.pathname.startsWith('/embed/video/'))||(host==='www.loom.com'&&!url.pathname.startsWith('/embed/'))||(host==='www.udio.com'&&!/^\/embed\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)))return;
-   element.src=src;element.title=String(node.getAttribute('title')||'Embedded media');element.loading='lazy';element.referrerPolicy='strict-origin-when-cross-origin';element.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';element.allowFullscreen=true;
+   element.src=src;element.title=String(node.getAttribute('title')||'Embedded media');element.loading='lazy';element.referrerPolicy='strict-origin-when-cross-origin';element.allow=host==='www.udio.com'?'encrypted-media':'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';element.allowFullscreen=true;
   }
   if(node.tagName==='A'){
    const raw=(node.getAttribute('href')||'').trim();
