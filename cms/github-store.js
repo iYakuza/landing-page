@@ -218,6 +218,7 @@
       updated_at: publishedAt,
       published_at: original.published_at || draft.published_at || publishedAt,
       media_width: draft.metadata.media_width || original.media_width || 100,
+      publish_to_legacy: Boolean(draft.metadata.publish_to_legacy ?? original.publish_to_legacy),
       content_html: draft.content.transmission_body || '',
       media_items: Array.isArray(draft.content.media_items) ? [...draft.content.media_items] : [],
       archive_record_id: Number(draft.record_id),
@@ -711,7 +712,7 @@
       original_post: snapshotPostMetadata(post),
       original_structure: snapshotStructureMetadata(structure),
       base_public_commit: publicHead,
-      metadata: { title: post.title || '', slug: post.slug || '', category: post.category || '', excerpt: post.excerpt || '', media_width: post.media_width || 100 },
+      metadata: { title: post.title || '', slug: post.slug || '', category: post.category || '', excerpt: post.excerpt || '', media_width: post.media_width || 100, publish_to_legacy: Boolean(post.publish_to_legacy) },
       content: {
         transmission_body: structure.transmission_body || post.content_html || '',
         prompt_style: structure.prompt_style || '', lyrics_style: structure.lyrics_style || '',
@@ -793,7 +794,7 @@
       original_post: snapshotPostMetadata(post),
       original_structure: snapshotStructureMetadata(structure),
       base_public_commit: publicHead,
-      metadata: { title: post.title || '', slug: post.slug || '', category: post.category || '', excerpt: post.excerpt || '', media_width: post.media_width || 100 },
+      metadata: { title: post.title || '', slug: post.slug || '', category: post.category || '', excerpt: post.excerpt || '', media_width: post.media_width || 100, publish_to_legacy: Boolean(post.publish_to_legacy) },
       content: {
         transmission_body: structure.transmission_body || post.content_html || '',
         prompt_style: structure.prompt_style || '', lyrics_style: structure.lyrics_style || '',
