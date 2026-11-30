@@ -1,11 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:58:34.826Z",
+  "updated_at": "2026-11-30T13:00:28.000Z",
   "records": {
     "T-0009": {
-      "status": "error",
-      "error": "WordPress API 403: That API call is not allowed for this account. Required scope: `global`. Granted scope(s): `posts`.",
-      "checked_at": "2026-11-30T12:58:34.817Z"
+      "wp_post_id": 3021,
+      "url": "https://emanuelstefancu.wordpress.com/2026/11/30/might-be-the-evil/",
+      "slug": "might-be-the-evil",
+      "status": "published",
+      "signature": "",
+      "synced_at": "2026-11-30T13:00:28.000Z",
+      "source_updated_at": "2026-11-30T12:54:24.495Z",
+      "note": "Published through connected WordPress app; signature pending API integration repair."
     }
   }
 }
