@@ -1,0 +1,44 @@
+name: Sync legacy WordPress posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/transmissions.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legacy-wordpress-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WP_ACCESS_TOKEN: ${{ secrets.WP_ACCESS_TOKEN }}
+      WP_SITE_ID: emanuelstefancu.wordpress.com
+    steps:
+      - name: Check out the published site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Publish opted-in Transmissions to WordPress.com
+        run: node scripts/sync-legacy-wordpress.mjs
+
+      - name: Save WordPress sync results
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/legacy-wordpress-sync.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update legacy WordPress sync ledger [skip ci]"
+            git push
+          fi
