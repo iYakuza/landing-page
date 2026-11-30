@@ -806,6 +806,12 @@ body.ha-writing-focus .ha-rich-content{min-height:calc(100dvh - 170px);max-heigh
 @media(max-width:700px){.ha-chamber-metadata-grid{grid-template-columns:1fr}.ha-chamber-metadata-field:last-child{grid-column:auto}}
 /* Publication control in the Transmission record details panel. */
 .ha-chamber-metadata-field select.ha-chamber-meta-input{appearance:auto;cursor:pointer}
+.ha-chamber-legacy-publish-field{grid-column:1/-1!important;display:flex!important;flex-direction:row!important;align-items:flex-start;gap:12px!important;padding:13px;border:1px solid rgba(212,255,0,.24);background:rgba(212,255,0,.035);cursor:pointer}
+.ha-chamber-legacy-publish-checkbox{flex:0 0 17px;width:17px;height:17px;min-height:17px;margin:1px 0 0;accent-color:#d4ff00;cursor:pointer}
+.ha-chamber-legacy-publish-copy{display:grid;gap:4px;min-width:0}
+.ha-chamber-legacy-publish-label{color:#d4ff00;font:9px/1.5 ui-monospace,monospace;letter-spacing:.09em}
+.ha-chamber-legacy-publish-note{color:#9aaa9a;font:8px/1.55 ui-monospace,monospace;letter-spacing:.04em}
+.ha-chamber-legacy-publish-checkbox:disabled{cursor:not-allowed;opacity:.5}
 
 /* Admin entry point for creating a new Human Archive-backed Transmission. */
 .ha-new-transmission{min-height:42px;padding:0 14px;font:9px ui-monospace,monospace;letter-spacing:1px;white-space:nowrap}
