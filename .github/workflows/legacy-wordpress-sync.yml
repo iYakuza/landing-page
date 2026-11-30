@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 10
     env:
       WP_ACCESS_TOKEN: ${{ secrets.WP_ACCESS_TOKEN }}
-      WP_SITE_ID: emanuelstefancu.wordpress.com
+      WP_SITE_ID: '108912679'
     steps:
       - name: Check out the published site
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,5 +40,6 @@ jobs:
           git add .github/legacy-wordpress-sync.json
           if ! git diff --cached --quiet; then
             git commit -m "Update legacy WordPress sync ledger [skip ci]"
+            git pull --rebase origin main
             git push
           fi
