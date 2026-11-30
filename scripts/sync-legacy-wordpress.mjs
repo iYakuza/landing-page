@@ -92,7 +92,7 @@ async function wordpressRequest(path, { method = 'GET', body } = {}) {
 async function findExistingPost(entry, slug) {
   if (entry?.wp_post_id) {
     try {
-      return await wordpressRequest('/posts/' + encodeURIComponent(String(entry.wp_post_id)));
+      return await wordpressRequest('/posts/' + encodeURIComponent(String(entry.wp_post_id)) + '?context=edit');
     } catch (error) {
       if (error.status !== 404) throw error;
     }
