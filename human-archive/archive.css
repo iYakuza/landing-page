@@ -1149,8 +1149,12 @@ main[data-vha-layout-root]{
 .ha-chamber-blocks-view iframe.ha-archive-embed{
  display:block;width:100%!important;max-width:100%!important;height:auto!important;min-width:0;box-sizing:border-box
 }
-.ha-chamber-blocks-view iframe.ha-archive-embed[src*="www.udio.com/embed/"],
-.ha-chamber-blocks-view .ha-embed iframe[src*="www.udio.com/embed/"]{aspect-ratio:700/228}
+/* Udio's player UI needs its full native 228px height; scaling the iframe height
+   with the width clips the title and playback controls on narrow screens. */
+.ha-chamber-blocks-view iframe[src*="www.udio.com/embed/"]{
+ height:228px!important;min-height:228px!important;aspect-ratio:auto!important;
+ width:100%!important;max-width:100%!important;overflow:hidden;border-radius:12px
+}
 @media(max-width:650px){
  .ha-chamber-blocks-view .ha-embed,
  .ha-chamber-blocks-view .ha-embed-card{margin:12px 0;padding:10px}
