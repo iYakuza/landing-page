@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T10:30:24.316894Z",
-  "last_processed_sha": "f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
+  "updated_at": "2026-11-30T10:33:01.399618Z",
+  "last_processed_sha": "ff164fa321e2b3ce944da6e5a9751b6caa701715",
   "entries": [
+    {
+      "id": "ff164fa321e2b3ce944da6e5a9751b6caa701715",
+      "timestamp": "2026-11-30T11:32:40+01:00",
+      "category": "FEATURE",
+      "component": "Website",
+      "title": "New capabilities for Website",
+      "description": "This update brings together Add native Udio embed support to the block editor. It updates block-editor.js.",
+      "commit_count": 1,
+      "files": [
+        "editor-ui/block-editor.js"
+      ],
+      "commits": [
+        {
+          "message": "Add native Udio embed support to the block editor",
+          "url": "https://github.com/iYakuza/landing-page/commit/d2794c6e514c55b8bb43d58286f22b0eb52ae50f",
+          "files": [
+            "editor-ui/block-editor.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
       "timestamp": "2026-11-30T11:30:11+01:00",
@@ -1489,27 +1510,6 @@
             "media/transmissions/T-0003/312861e0-c3aa-4aae-987e-4e7fae3b922f-Shiva-s-Green-Dream_-Nature-and-Code.png",
             "media/transmissions/T-0003/81a13c25-edf5-45ea-8c9f-5dc922c7f71a-Green-Dream_-The-God-Beneath-the-Noise-1-.png",
             "media/transmissions/T-0003/b5166ef8-5108-4fd1-8661-69d5f92561a3-Before-the-Name.mp3"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "df8d3b582cd0469bd9826da5b3a893bd3e177eeb",
-      "timestamp": "2026-11-26T17:00:29+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Bypass unnecessary Jekyll build for static Pages site. It updates .nojekyll.",
-      "commit_count": 1,
-      "files": [
-        ".nojekyll"
-      ],
-      "commits": [
-        {
-          "message": "Bypass unnecessary Jekyll build for static Pages site",
-          "url": "https://github.com/iYakuza/landing-page/commit/d394e8fa265b8389f73c64ad76a4123435356340",
-          "files": [
-            ".nojekyll"
           ]
         }
       ]
