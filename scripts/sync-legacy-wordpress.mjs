@@ -119,22 +119,31 @@ async function main() {
   catch { syncState = { schema_version: 1, updated_at: null, records: {} }; }
   if (!syncState.records || typeof syncState.records !== 'object') syncState.records = {};
 
-  const selected = collection.records.filter(post =>
-    post &&
-    post.status === 'published' &&
+  const publishedById = new Map(collection.records
+    .filter(post => post && post.status === 'published' && typeof post.id === 'string')
+    .map(post => [post.id, post]));
+  const selected = [...publishedById.values()].filter(post =>
     post.publish_to_legacy === true &&
-    typeof post.id === 'string' &&
     /^[A-Za-z0-9_-]+$/.test(post.id)
   );
+  const toUnpublish = Object.entries(syncState.records).filter(([sourceId, entry]) =>
+    entry &&
+    ['published', 'unpublish_error'].includes(entry.status) &&
+    entry.wp_post_id &&
+    !publishedById.has(sourceId)
+  );
 
-  console.log('Legacy WordPress sync: ' + selected.length + ' opted-in published Transmission(s).');
-  if (!selected.length) return;
+  console.log('Legacy WordPress sync: ' + selected.length + ' opted-in published Transmission(s), ' + toUnpublish.length + ' WordPress copy/copies to unpublish.');
+  if (!selected.length && !toUnpublish.length) return;
 
   if (!ACCESS_TOKEN) {
     const message = 'Missing GitHub Actions secret WP_ACCESS_TOKEN. Complete the one-time WordPress connection setup, then rerun this workflow.';
     for (const post of selected) {
       const current = syncState.records[post.id] || {};
       syncState.records[post.id] = { ...current, status: 'needs_setup', error: message, checked_at: new Date().toISOString() };
+    }
+    for (const [sourceId, entry] of toUnpublish) {
+      syncState.records[sourceId] = { ...entry, status: 'unpublish_error', error: message, checked_at: new Date().toISOString() };
     }
     syncState.updated_at = new Date().toISOString();
     await writeJson(SYNC_STATE_FILE, syncState);
@@ -190,6 +199,35 @@ async function main() {
         checked_at: new Date().toISOString()
       };
       console.error('Could not sync ' + post.id + ': ' + safeErrorMessage(error));
+    }
+  }
+
+  for (const [sourceId, previous] of toUnpublish) {
+    try {
+      try {
+        await wordpressRequest('/posts/' + encodeURIComponent(String(previous.wp_post_id)), {
+          method: 'POST',
+          body: { status: 'draft', meta: { _jetpack_dont_email_post_to_subs: true } }
+        });
+      } catch (error) {
+        if (error.status !== 404) throw error;
+      }
+      syncState.records[sourceId] = {
+        ...previous,
+        status: 'unpublished',
+        unpublished_at: new Date().toISOString(),
+        error: undefined
+      };
+      console.log('Unpublished legacy WordPress copy for ' + sourceId + '.');
+    } catch (error) {
+      failures++;
+      syncState.records[sourceId] = {
+        ...previous,
+        status: 'unpublish_error',
+        error: safeErrorMessage(error),
+        checked_at: new Date().toISOString()
+      };
+      console.error('Could not unpublish legacy copy for ' + sourceId + ': ' + safeErrorMessage(error));
     }
   }
 
