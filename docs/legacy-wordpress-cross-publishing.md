@@ -48,7 +48,7 @@ The WordPress access token must be stored as a GitHub Actions secret. It must ne
 - The worker stores WordPress post IDs and sync results in `.github/legacy-wordpress-sync.json`, not in public post metadata.
 - Media referenced by the Transmission is linked from the public Green Dream site. The workflow does not upload duplicate media files to WordPress.
 - The cross-post uses the legacy site's existing **Fără categorie** category and suppresses WordPress subscriber emails for that post.
-- If the checkbox is turned off later, the existing WordPress copy is left untouched; no post is deleted or unpublished automatically.
+- If the checkbox is turned off while the Transmission remains published, the existing WordPress copy is left untouched and stops receiving updates. If the Transmission is unpublished from Green Dream, its linked WordPress copy is changed to draft.
 - If WordPress rejects a post, the GitHub Actions run reports the error and can be rerun after the issue is fixed.
 
 ## Revoking access
