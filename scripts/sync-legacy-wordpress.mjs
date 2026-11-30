@@ -128,7 +128,7 @@ async function main() {
   );
   const toUnpublish = Object.entries(syncState.records).filter(([sourceId, entry]) =>
     entry &&
-    ['published', 'unpublish_error'].includes(entry.status) &&
+    entry.status !== 'unpublished' &&
     entry.wp_post_id &&
     !publishedById.has(sourceId)
   );
