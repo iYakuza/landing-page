@@ -1,8 +1,45 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T10:33:01.399618Z",
-  "last_processed_sha": "ff164fa321e2b3ce944da6e5a9751b6caa701715",
+  "updated_at": "2026-11-30T10:57:11.538692Z",
+  "last_processed_sha": "a4c53aa528d663661d4419f3967f354759d36482",
   "entries": [
+    {
+      "id": "a4c53aa528d663661d4419f3967f354759d36482",
+      "timestamp": "2026-11-30T11:56:51+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Prevent autoplay permission on Udio embeds; Disable autoplay delegation for Udio archive iframes; Refresh archive scripts after Udio autoplay fix. It updates block-editor.js, archive.js, index.html.",
+      "commit_count": 3,
+      "files": [
+        "editor-ui/block-editor.js",
+        "human-archive/archive.js",
+        "human-archive/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Prevent autoplay permission on Udio embeds",
+          "url": "https://github.com/iYakuza/landing-page/commit/a83c559647c0e2df8be9f14e3789214ff9288cf2",
+          "files": [
+            "editor-ui/block-editor.js"
+          ]
+        },
+        {
+          "message": "Disable autoplay delegation for Udio archive iframes",
+          "url": "https://github.com/iYakuza/landing-page/commit/5c5c841564b444eb99e0daf5232824ab7f6682a3",
+          "files": [
+            "human-archive/archive.js"
+          ]
+        },
+        {
+          "message": "Refresh archive scripts after Udio autoplay fix",
+          "url": "https://github.com/iYakuza/landing-page/commit/a4c53aa528d663661d4419f3967f354759d36482",
+          "files": [
+            "human-archive/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "ff164fa321e2b3ce944da6e5a9751b6caa701715",
       "timestamp": "2026-11-30T11:32:40+01:00",
@@ -1479,37 +1516,6 @@
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "0e73ff300ffd17e435fed6e1e57cb5871e94c381",
-      "timestamp": "2026-11-27T01:06:10+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Publish Transmission T-0003. It updates human-archive.json, transmissions.json, 1a840387-05d0-4860-af52-0f947295d74e-Green-Dream_-The-God-Beneath-the-Noise.png, 312861e0-c3aa-4aae-987e-4e7fae3b922f-Shiva-s-Green-Dream_-Nature-and-Code.png and related project files.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json",
-        "media/transmissions/T-0003/1a840387-05d0-4860-af52-0f947295d74e-Green-Dream_-The-God-Beneath-the-Noise.png",
-        "media/transmissions/T-0003/312861e0-c3aa-4aae-987e-4e7fae3b922f-Shiva-s-Green-Dream_-Nature-and-Code.png",
-        "media/transmissions/T-0003/81a13c25-edf5-45ea-8c9f-5dc922c7f71a-Green-Dream_-The-God-Beneath-the-Noise-1-.png",
-        "media/transmissions/T-0003/b5166ef8-5108-4fd1-8661-69d5f92561a3-Before-the-Name.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0003",
-          "url": "https://github.com/iYakuza/landing-page/commit/0e73ff300ffd17e435fed6e1e57cb5871e94c381",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json",
-            "media/transmissions/T-0003/1a840387-05d0-4860-af52-0f947295d74e-Green-Dream_-The-God-Beneath-the-Noise.png",
-            "media/transmissions/T-0003/312861e0-c3aa-4aae-987e-4e7fae3b922f-Shiva-s-Green-Dream_-Nature-and-Code.png",
-            "media/transmissions/T-0003/81a13c25-edf5-45ea-8c9f-5dc922c7f71a-Green-Dream_-The-God-Beneath-the-Noise-1-.png",
-            "media/transmissions/T-0003/b5166ef8-5108-4fd1-8661-69d5f92561a3-Before-the-Name.mp3"
           ]
         }
       ]
