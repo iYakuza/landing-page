@@ -319,7 +319,7 @@
     return templates[type] || '<p><br></p>';
   }
 
-  function mountBlockEditor({ editor, onChange = () => {}, onUpload = null, getMediaLibrary = () => [], readOnly = false, showTopbar = true, mediaBasePath = '' } = {}) {
+  function mountBlockEditor({ editor, onChange = () => {}, onUpload = null, getMediaLibrary = () => [], readOnly = false, showTopbar = true, mediaBasePath = '', uploadLabel = 'UPLOAD & INSERT' } = {}) {
     if (!(editor instanceof HTMLElement)) throw new TypeError('A block editor canvas is required.');
     if (editor.dataset.haBlockEditorMounted === 'true') return editor.__haBlockEditor || null;
     editor.dataset.haBlockEditorMounted = 'true';
@@ -551,7 +551,7 @@
         }
         const status=document.createElement('p');status.className='ha-media-picker-status';status.setAttribute('aria-live','polite');panel.append(status);
         const actions=document.createElement('div');actions.className='ha-media-picker-actions';
-        const upload=document.createElement('button');upload.type='button';upload.textContent='UPLOAD & INSERT';upload.disabled=true;
+        const upload=document.createElement('button');upload.type='button';upload.textContent=String(uploadLabel||'UPLOAD & INSERT');upload.disabled=true;
         const reuse=document.createElement('button');reuse.type='button';reuse.textContent='USE SELECTED';reuse.disabled=!librarySelect||!library.some(item=>item.available!==false);
          librarySelect?.addEventListener('change',()=>{
            reuse.disabled=![...librarySelect.selectedOptions].some(option=>!option.disabled);
