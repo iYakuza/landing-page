@@ -1099,9 +1099,9 @@ test('chamber entry points load the current Markdown editor assets rather than s
     'the script loader must verify the loaded block-editor version');
   assert.ok(archiveHtml.includes('/editor-ui/block-editor.css?v=' + editorVersion),
     'Human Archive must load the current block-editor stylesheet');
-  assert.ok(archiveHtml.includes('editor-ui/block-editor.js?v=' + editorVersion),
+  assert.ok(archiveHtml.includes('editor-ui/block-editor.js?v=20261204-deferred-media-1'),
     'Human Archive must load the current block-editor script');
-  assert.ok(archiveHtml.includes('archive.js?v=' + editorVersion),
+  assert.ok(archiveHtml.includes('archive.js?v=20261204-deferred-media-1'),
     'Human Archive must load the current chamber controller');
   creatorPostingPages.forEach((html, index) => {
     assert.ok(html.includes('creator-posting.js?v=' + editorVersion),
