@@ -1,8 +1,52 @@
 {
   "version": 1,
-  "updated_at": "2026-11-30T12:54:46.058498Z",
-  "last_processed_sha": "5e8fb8b76430cd95cb1b32c30a0251a937a182a0",
+  "updated_at": "2026-12-04T16:32:11.541598Z",
+  "last_processed_sha": "e1f629e2c5e1a6e5c39e7473eb7931c35255de64",
   "entries": [
+    {
+      "id": "e1f629e2c5e1a6e5c39e7473eb7931c35255de64",
+      "timestamp": "2026-12-04T17:31:51+01:00",
+      "category": "FIX",
+      "component": "Website",
+      "title": "More reliable Website",
+      "description": "This update brings together Use numeric WordPress.com site ID for legacy sync; Update legacy WordPress sync ledger [skip ci]; Record manually published legacy WordPress Transmission T-0009; and 1 more related changes. It updates legacy-wordpress-sync.json, archive.js, sync-legacy-wordpress.mjs.",
+      "commit_count": 4,
+      "files": [
+        ".github/legacy-wordpress-sync.json",
+        "human-archive/archive.js",
+        "scripts/sync-legacy-wordpress.mjs"
+      ],
+      "commits": [
+        {
+          "message": "Use numeric WordPress.com site ID for legacy sync",
+          "url": "https://github.com/iYakuza/landing-page/commit/7cc90890b971b53b1a50e7e47f274d637d4d3520",
+          "files": [
+            "scripts/sync-legacy-wordpress.mjs"
+          ]
+        },
+        {
+          "message": "Update legacy WordPress sync ledger [skip ci]",
+          "url": "https://github.com/iYakuza/landing-page/commit/098b4e1760ece9f3705828b8cb89a341e9496b87",
+          "files": [
+            ".github/legacy-wordpress-sync.json"
+          ]
+        },
+        {
+          "message": "Record manually published legacy WordPress Transmission T-0009",
+          "url": "https://github.com/iYakuza/landing-page/commit/e8b3e334212a6bfdfdc661144e8689a19d8c7e7f",
+          "files": [
+            ".github/legacy-wordpress-sync.json"
+          ]
+        },
+        {
+          "message": "Fix Human Archive chamber editor parser reference",
+          "url": "https://github.com/iYakuza/landing-page/commit/e1f629e2c5e1a6e5c39e7473eb7931c35255de64",
+          "files": [
+            "human-archive/archive.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "5e8fb8b76430cd95cb1b32c30a0251a937a182a0",
       "timestamp": "2026-11-30T13:54:30+01:00",
@@ -1565,35 +1609,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/e2b6e111fda8e549030affa8acfde649e228b0d4",
           "files": [
             "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f3c96559d7614eeb70bd987f169b4c8aaa2bfae6",
-      "timestamp": "2026-11-27T01:32:56+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Harden full-screen Human Archive chamber shell; Bust stale Human Archive chamber assets. It updates archive.js, index.html.",
-      "commit_count": 2,
-      "files": [
-        "human-archive/archive.js",
-        "human-archive/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Harden full-screen Human Archive chamber shell",
-          "url": "https://github.com/iYakuza/landing-page/commit/d899bc1b82436830e0c00afcebfd76f76649a4f0",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Bust stale Human Archive chamber assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/f3c96559d7614eeb70bd987f169b4c8aaa2bfae6",
-          "files": [
-            "human-archive/index.html"
           ]
         }
       ]
