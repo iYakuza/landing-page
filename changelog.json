@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T16:43:32.087925Z",
-  "last_processed_sha": "b5f99064bf6559826990a6e13ed866f39774b4be",
+  "updated_at": "2026-12-04T16:46:51.078703Z",
+  "last_processed_sha": "59886f339e7fdf9d8fd6d97e1b734d8c5f2cf79e",
   "entries": [
+    {
+      "id": "59886f339e7fdf9d8fd6d97e1b734d8c5f2cf79e",
+      "timestamp": "2026-12-04T17:46:30+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Upload Human Archive media HA-1579. It updates cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3.",
+      "commit_count": 1,
+      "files": [
+        "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
+      ],
+      "commits": [
+        {
+          "message": "Upload Human Archive media HA-1579",
+          "url": "https://github.com/iYakuza/landing-page/commit/59886f339e7fdf9d8fd6d97e1b734d8c5f2cf79e",
+          "files": [
+            "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
+          ]
+        }
+      ]
+    },
     {
       "id": "b5f99064bf6559826990a6e13ed866f39774b4be",
       "timestamp": "2026-12-04T17:43:12+01:00",
@@ -1577,35 +1598,6 @@
           "message": "Harden column removal confirmation and editor checks",
           "url": "https://github.com/iYakuza/landing-page/commit/ccb5317633f0c115f9c364d94c4103eb2c3f746d",
           "files": [
-            "editor-ui/block-editor.js",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "e40c72c8d8fc4d8e45adc73692e9f63f981bc1d5",
-      "timestamp": "2026-11-27T01:55:53+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add column removal controls and clean empty archive column. It updates human-archive.json, block-editor.css, block-editor.js, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "editor-ui/block-editor.css",
-        "editor-ui/block-editor.js",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add column removal controls and clean empty archive column",
-          "url": "https://github.com/iYakuza/landing-page/commit/e40c72c8d8fc4d8e45adc73692e9f63f981bc1d5",
-          "files": [
-            "content/human-archive.json",
-            "editor-ui/block-editor.css",
             "editor-ui/block-editor.js",
             "human-archive/index.html",
             "tests/github-store-media.test.js"
