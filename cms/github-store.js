@@ -367,7 +367,7 @@
   }
 
 
-  async function uploadPublicMedia(recordId, files, folder = 'blocks', expectedHeadSha) {
+  async function uploadPublicMedia(recordId, files, folder = 'blocks', _expectedHeadSha) {
     const record = Number(recordId);
     if (!Number.isSafeInteger(record) || record < 1) throw new Error('A valid Human Archive record ID is required.');
     const safeFolder = String(folder || 'blocks').replace(/[^a-z0-9_-]/gi, '').slice(0, 40) || 'blocks';
@@ -380,28 +380,47 @@
       changes.push({ path: 'media/human-archive/HA-' + String(record).padStart(4, '0') + '/' + safeFolder + '/' + suffix + '-' + name, content: file });
     }
     if (!changes.length) return [];
-    const head = await currentHead('public');
-    if (expectedHeadSha && expectedHeadSha !== head) throw new Error('The public repository changed. Reload before uploading media.');
-    const result = await write('public', changes, 'Upload Human Archive media HA-' + record, head);
+    // The visitor-changelog workflow also commits to the public branch after
+    // uploads. A repository-wide SHA is therefore not a stable editor version.
+    // Rebase these uniquely named media additions on the latest branch head.
+    let result = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      try {
+        result = await write('public', changes, 'Upload Human Archive media HA-' + record, head);
+        break;
+      } catch (error) {
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    if (!result) throw new Error('The media upload could not be committed. Please try again.');
     return changes.map((change, index) => ({
       path: change.path, url: '/landing-page/' + change.path, name: change.path.split('/').pop(),
       mime_type: files[index].type || 'application/octet-stream', commitSha: result.commitSha
     }));
   }
 
-  async function deletePublicMedia(recordId, paths, expectedHeadSha) {
+  async function deletePublicMedia(recordId, paths, _expectedHeadSha) {
     const record = Number(recordId);
     const prefix = 'media/human-archive/HA-' + String(record).padStart(4, '0') + '/';
     const safe = [...new Set((paths || []).filter(path => typeof path === 'string' && path.startsWith(prefix)))];
     if (!safe.length) return { deleted: 0 };
-    const head = await currentHead('public');
-    if (expectedHeadSha && expectedHeadSha !== head) throw new Error('The public repository changed. Reload before cleaning up media.');
-    const existing = await github().listFiles('public', prefix, { atCommit: head });
-    const allowed = new Set(existing.map(item => item.path));
-    const changes = safe.filter(path => allowed.has(path)).map(path => ({ path, delete: true }));
-    if (!changes.length) return { deleted: 0 };
-    const result = await write('public', changes, 'Remove unused Human Archive media HA-' + record, head);
-    return { deleted: changes.length, commitSha: result.commitSha };
+    // Recheck the target paths against the latest tree on every attempt. This
+    // keeps cleanup safe while allowing unrelated changelog commits to proceed.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      const existing = await github().listFiles('public', prefix, { atCommit: head });
+      const allowed = new Set(existing.map(item => item.path));
+      const changes = safe.filter(path => allowed.has(path)).map(path => ({ path, delete: true }));
+      if (!changes.length) return { deleted: 0 };
+      try {
+        const result = await write('public', changes, 'Remove unused Human Archive media HA-' + record, head);
+        return { deleted: changes.length, commitSha: result.commitSha };
+      } catch (error) {
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    return { deleted: 0 };
   }
 
   async function savePrivateOverride(recordId, override) {
@@ -529,17 +548,36 @@
     return (archive.value.editor_structures || []).find(item => String(item.record_id) === String(recordId)) || null;
   }
 
-  async function savePublicStructure(recordId, structure, expectedHeadSha) {
-    const head = await currentHead('public');
-    const archive = await readJson('public', CONFIG.archivePath, null, { atCommit: head });
-    if (!archive?.data?.editor_structures) throw new Error('The canonical Human Archive collection could not be read.');
-    if (expectedHeadSha && expectedHeadSha !== head) throw new Error('The public repository changed. Reload before saving.');
-    const structures = Array.isArray(archive.data.editor_structures) ? [...archive.data.editor_structures] : [];
-    const index = structures.findIndex(item => String(item.record_id) === String(recordId));
-    const value = { ...structure, record_id: Number(recordId), updated_at: new Date().toISOString() };
-    if (index >= 0) structures[index] = value; else structures.push(value);
-    archive.data.editor_structures = structures;
-    return write('public', [{ path: CONFIG.archivePath, content: json(archive.data) }], 'Save Human Archive editor structure ' + recordId, head);
+  async function savePublicStructure(recordId, structure, _expectedHeadSha, expectedStructureUpdatedAt) {
+    // Compare the version of this chamber, not the entire repository. The
+    // visitor-changelog workflow makes unrelated commits to main after media
+    // uploads; those must not block a save to an unchanged chamber.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      const archive = await readJson('public', CONFIG.archivePath, null, { atCommit: head });
+      if (!archive?.data?.editor_structures) throw new Error('The canonical Human Archive collection could not be read.');
+      const structures = Array.isArray(archive.data.editor_structures) ? [...archive.data.editor_structures] : [];
+      const index = structures.findIndex(item => String(item.record_id) === String(recordId));
+      const currentStructure = index >= 0 ? structures[index] : null;
+      if (expectedStructureUpdatedAt !== undefined &&
+          String(currentStructure?.updated_at || '') !== String(expectedStructureUpdatedAt || '')) {
+        const conflict = new Error('This chamber was changed in another session. Reload the chamber before saving.');
+        conflict.status = 409;
+        conflict.code = 'EDIT_CONFLICT';
+        throw conflict;
+      }
+      const value = { ...structure, record_id: Number(recordId), updated_at: new Date().toISOString() };
+      if (index >= 0) structures[index] = value; else structures.push(value);
+      archive.data.editor_structures = structures;
+      try {
+        return await write('public', [{ path: CONFIG.archivePath, content: json(archive.data) }], 'Save Human Archive editor structure ' + recordId, head);
+      } catch (error) {
+        // A bot or another editor may commit between reading and writing. Read
+        // the latest archive and retry, still checking this chamber's version.
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    throw new Error('The chamber could not be saved after repeated repository updates. Please try again.');
   }
 
   async function publishDraft(draftId, options = {}) {
