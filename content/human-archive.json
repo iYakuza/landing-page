@@ -12155,46 +12155,66 @@
       "public_record_id": "HA-1571"
     },
     {
+      "record_id": 1579,
+      "transmission_body": "<div class=\"ha-audio-block\" data-ha-block-name=\"SUNO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1579/blocks-audio/2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Whole... and free - suno.mp3</figcaption></figure></div><p data-ha-block-name=\"LYRICS\">Open my eyes and see<br>Open my eyes and see<br>Holes between temples…<br>a world of what could be.</p><p>Open my heart and feel<br>Open my heart and feel<br>Hole underneath ribs…<br>a wound yet to heal.</p><p>Open my skull and think<br>Open my skull and think<br>Hole above holes…<br>a void where thoughts sink.</p><p>Open my soul and be<br>Open my soul and be<br>Whole…<br>and free.</p><figure data-ha-block-name=\"PIXLR // OUTPUT // COVER\"><img src=\"/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png\" alt=\"Whole… and free &amp;#8211; wide\" loading=\"lazy\" style=\"max-width: 100%; height: auto;\"><figcaption>Whole… and free &amp;#8211; wide</figcaption></figure>",
+      "prompt_style": "",
+      "lyrics_style": "",
+      "output_text": "",
+      "output_media": {
+        "image": [
+          {
+            "id": "recovered-wp-1581",
+            "name": "Whole… and free",
+            "url": "/landing-page/media/human-archive/HA-1579/1581-wholee280a6-and-free.png",
+            "path": "posts/1579/1581-wholee280a6-and-free.png",
+            "mime_type": "image/png",
+            "storage": "github-public"
+          },
+          {
+            "id": "recovered-wp-1583",
+            "name": "Whole… and free &#8211; wide",
+            "url": "/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png",
+            "path": "posts/1579/1583-wholee280a6-and-free-wide.png",
+            "mime_type": "image/png",
+            "storage": "github-public"
+          }
+        ],
+        "audio": [],
+        "video": []
+      },
       "blocks": [
         {
-          "id": "ha-1579-001",
-          "html": "<p class=\"wp-block-paragraph\">Open my eyes and see<br>Open my eyes and see<br>Holes between temples&#8230;<br>a world of what could be.</p>",
-          "type": "paragraph"
+          "id": "block-001",
+          "type": "audio",
+          "html": "<div class=\"ha-audio-block\" data-ha-block-name=\"SUNO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1579/blocks-audio/2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Whole... and free - suno.mp3</figcaption></figure></div>"
         },
         {
-          "id": "ha-1579-002",
-          "html": "<p class=\"wp-block-paragraph\">Open my heart and feel<br>Open my heart and feel<br>Hole underneath ribs&#8230;<br>a wound yet to heal.</p>",
-          "type": "paragraph"
+          "id": "block-002",
+          "type": "paragraph",
+          "html": "<p data-ha-block-name=\"LYRICS\">Open my eyes and see<br>Open my eyes and see<br>Holes between temples…<br>a world of what could be.</p>"
         },
         {
-          "id": "ha-1579-003",
-          "html": "<p class=\"wp-block-paragraph\">Open my skull and think<br>Open my skull and think<br>Hole above holes&#8230;<br>a void where thoughts sink.</p>",
-          "type": "paragraph"
+          "id": "block-003",
+          "type": "paragraph",
+          "html": "<p>Open my heart and feel<br>Open my heart and feel<br>Hole underneath ribs…<br>a wound yet to heal.</p>"
         },
         {
-          "id": "ha-1579-004",
-          "html": "<p class=\"wp-block-paragraph\">Open my soul and be<br>Open my soul and be<br>Whole&#8230;<br>and free.</p>",
-          "type": "paragraph"
+          "id": "block-004",
+          "type": "paragraph",
+          "html": "<p>Open my skull and think<br>Open my skull and think<br>Hole above holes…<br>a void where thoughts sink.</p>"
         },
         {
-          "id": "ha-1579-media-1581",
-          "html": "<figure><img src=\"/landing-page/media/human-archive/HA-1579/1581-wholee280a6-and-free.png\" alt=\"Whole… and free\"><figcaption>Whole… and free</figcaption></figure>",
-          "type": "image"
+          "id": "block-005",
+          "type": "paragraph",
+          "html": "<p>Open my soul and be<br>Open my soul and be<br>Whole…<br>and free.</p>"
         },
         {
-          "id": "ha-1579-media-1583",
-          "html": "<figure><img src=\"/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png\" alt=\"Whole… and free &amp;#8211; wide\"><figcaption>Whole… and free &amp;#8211; wide</figcaption></figure>",
-          "type": "image"
+          "id": "block-006",
+          "type": "image",
+          "html": "<figure data-ha-block-name=\"PIXLR // OUTPUT // COVER\"><img src=\"/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png\" alt=\"Whole… and free &amp;#8211; wide\" loading=\"lazy\" style=\"max-width: 100%; height: auto;\"><figcaption>Whole… and free &amp;#8211; wide</figcaption></figure>"
         }
       ],
-      "record_id": 1579,
-      "updated_at": "2026-11-18T14:54:30.200927+00:00",
-      "output_text": "",
-      "lyrics_style": "",
-      "output_media": null,
-      "prompt_style": "",
-      "transmission_body": "",
-      "public_record_id": "HA-1579"
+      "updated_at": "2026-12-04T17:07:13.267Z"
     },
     {
       "blocks": [
