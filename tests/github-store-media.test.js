@@ -1128,17 +1128,16 @@ test('Human Archive stages newly selected block media locally until Save Chamber
   const end = archiveSource.indexOf('const getBlockMediaLibrary=', start);
   assert.ok(start >= 0 && end > start, 'the Human Archive block-media handler must be present');
   const handler = archiveSource.slice(start, end);
-  assert.match(handler, /pendingPublicBlockMedia\\.set/);
-  assert.match(handler, /URL\\.createObjectURL\\(file\\)/);
+  assert.ok(handler.includes('pendingPublicBlockMedia.set'));
+  assert.ok(handler.includes('URL.createObjectURL(file)'));
   assert.doesNotMatch(handler, /uploadPublicMedia/,
     'selecting media for a Human Archive block must not upload it immediately');
-  assert.match(archiveSource, /pendingBlockUploads\\.set\\(localUrl,media\\)/,
+  assert.ok(archiveSource.includes('pendingBlockUploads.set(localUrl,media)'),
     'pending files must upload during the explicit Save Chamber action');
-  assert.match(archiveSource, /releasePendingPublicBlockMedia\\(pendingBlockUploads\\)/,
+  assert.ok(archiveSource.includes('releasePendingPublicBlockMedia(pendingBlockUploads)'),
     'temporary local URLs must be released after a successful save');
-  assert.match(archiveSource, /uploadLabel:record\\.source_type==='transmission'\\?'UPLOAD & INSERT':'ADD TO CHAMBER'/);
- });
-
+  assert.ok(archiveSource.includes("uploadLabel:record.source_type==='transmission'?'UPLOAD & INSERT':'ADD TO CHAMBER'"));
+});
 test('columns support removing non-final columns without serializing editor controls', () => {
   assert.ok(blockEditorSource.includes('ha-editor-remove-column'));
   assert.ok(blockEditorSource.includes('Remove this column'));
