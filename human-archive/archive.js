@@ -923,7 +923,7 @@ function defaultChamberOutputMedia(record,type){
  const allowedHosts=new Set(['www.youtube.com','www.youtube-nocookie.com']);
  const parsed=parseSanitizedHTML(record.content_html||'');
  const seen=new Set();
- const embeds=[...parsed.querySelectorAll('iframe[src]')].map(frame=>safeExternalUrl(frame.getAttribute('src'),allowedHosts)).filter(Boolean).filter(src=>{
+ const embeds=[...parsed.body.querySelectorAll('iframe[src]')].map(frame=>safeExternalUrl(frame.getAttribute('src'),allowedHosts)).filter(Boolean).filter(src=>{
   const key=new URL(src).origin+new URL(src).pathname;
   if(seen.has(key))return false;
   seen.add(key);return true;
