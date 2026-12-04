@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T16:53:18.305813Z",
-  "last_processed_sha": "5d4b582c4d5bfca6a9ed714967a5c5242579934f",
+  "updated_at": "2026-12-04T16:53:45.122998Z",
+  "last_processed_sha": "d368883e33fcebd594e5d23f4d27eb4ccc13f8c6",
   "entries": [
+    {
+      "id": "d368883e33fcebd594e5d23f4d27eb4ccc13f8c6",
+      "timestamp": "2026-12-04T17:53:26+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Refresh and protect the Human Archive chamber revision before saving. It updates archive.js.",
+      "commit_count": 1,
+      "files": [
+        "human-archive/archive.js"
+      ],
+      "commits": [
+        {
+          "message": "Refresh and protect the Human Archive chamber revision before saving",
+          "url": "https://github.com/iYakuza/landing-page/commit/d368883e33fcebd594e5d23f4d27eb4ccc13f8c6",
+          "files": [
+            "human-archive/archive.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "5d4b582c4d5bfca6a9ed714967a5c5242579934f",
       "timestamp": "2026-12-04T17:52:59+01:00",
@@ -1568,33 +1589,6 @@
             "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
             "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
             "green-dream/guest-notes/ethical-framework/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "b5d19db4f8d959b4433fac006504a80241241faf",
-      "timestamp": "2026-11-27T02:05:40+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Style native Spotify embed blocks in editor and archive. It updates block-editor.css, archive.css, index.html, github-store-media.test.js.",
-      "commit_count": 1,
-      "files": [
-        "editor-ui/block-editor.css",
-        "human-archive/archive.css",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Style native Spotify embed blocks in editor and archive",
-          "url": "https://github.com/iYakuza/landing-page/commit/b5d19db4f8d959b4433fac006504a80241241faf",
-          "files": [
-            "editor-ui/block-editor.css",
-            "human-archive/archive.css",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js"
           ]
         }
       ]
