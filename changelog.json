@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T16:48:36.821501Z",
-  "last_processed_sha": "2f6fcbd819a1f40e39f05c53c49d87fd9f77365a",
+  "updated_at": "2026-12-04T16:53:18.305813Z",
+  "last_processed_sha": "5d4b582c4d5bfca6a9ed714967a5c5242579934f",
   "entries": [
+    {
+      "id": "5d4b582c4d5bfca6a9ed714967a5c5242579934f",
+      "timestamp": "2026-12-04T17:52:59+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Creator Workshop",
+      "title": "A refined Creator Workshop",
+      "description": "This update brings together Allow Human Archive chamber saves across changelog commits. It updates github-store.js.",
+      "commit_count": 1,
+      "files": [
+        "cms/github-store.js"
+      ],
+      "commits": [
+        {
+          "message": "Allow Human Archive chamber saves across changelog commits",
+          "url": "https://github.com/iYakuza/landing-page/commit/5d4b582c4d5bfca6a9ed714967a5c5242579934f",
+          "files": [
+            "cms/github-store.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "2f6fcbd819a1f40e39f05c53c49d87fd9f77365a",
       "timestamp": "2026-12-04T17:48:12+01:00",
@@ -1573,29 +1594,6 @@
             "editor-ui/block-editor.css",
             "human-archive/archive.css",
             "human-archive/index.html",
-            "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "30316f20bfb807f46a1ac36fe75485271d4995cf",
-      "timestamp": "2026-11-27T02:04:41+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Migrate imported WordPress embeds to native editor blocks. It updates human-archive.json, github-store-media.test.js.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Migrate imported WordPress embeds to native editor blocks",
-          "url": "https://github.com/iYakuza/landing-page/commit/30316f20bfb807f46a1ac36fe75485271d4995cf",
-          "files": [
-            "content/human-archive.json",
             "tests/github-store-media.test.js"
           ]
         }
