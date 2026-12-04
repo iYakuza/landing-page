@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T16:59:50.685491Z",
-  "last_processed_sha": "ff027b46482f0d4924611e315e3e055e5ba6cc17",
+  "updated_at": "2026-12-04T17:00:33.518713Z",
+  "last_processed_sha": "a57b91e3e8fdee8d8bd06f6db791d7a5ffc4d068",
   "entries": [
+    {
+      "id": "a57b91e3e8fdee8d8bd06f6db791d7a5ffc4d068",
+      "timestamp": "2026-12-04T18:00:14+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Remove duplicate unreferenced Human Archive audio uploads for HA-1579. It updates 5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3, cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3.",
+      "commit_count": 1,
+      "files": [
+        "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3",
+        "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
+      ],
+      "commits": [
+        {
+          "message": "Remove duplicate unreferenced Human Archive audio uploads for HA-1579",
+          "url": "https://github.com/iYakuza/landing-page/commit/a57b91e3e8fdee8d8bd06f6db791d7a5ffc4d068",
+          "files": [
+            "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3",
+            "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
+          ]
+        }
+      ]
+    },
     {
       "id": "ff027b46482f0d4924611e315e3e055e5ba6cc17",
       "timestamp": "2026-12-04T17:59:34+01:00",
@@ -1529,35 +1552,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/fee4da077fec43e7293ed0c16cd2327287663b90",
           "files": [
             "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
-      "timestamp": "2026-11-29T16:00:29+01:00",
-      "category": "FIX",
-      "component": "Website Experience",
-      "title": "More reliable Website Experience",
-      "description": "This update brings together Fix Crystal storybook layering. It updates game-ui.js, index.html, storybook.css, storybook.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "game-ui.js",
-        "index.html",
-        "shared/storybook/storybook.css",
-        "shared/storybook/storybook.js",
-        "tests/site-performance.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Crystal storybook layering",
-          "url": "https://github.com/iYakuza/landing-page/commit/788d4b7c1da939fa3c88b0238211f5c6e2087ac4",
-          "files": [
-            "game-ui.js",
-            "index.html",
-            "shared/storybook/storybook.css",
-            "shared/storybook/storybook.js",
-            "tests/site-performance.test.js"
           ]
         }
       ]
