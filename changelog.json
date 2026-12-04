@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T16:59:30.727043Z",
-  "last_processed_sha": "714038e7aed04006417589406c23daf1c5598067",
+  "updated_at": "2026-12-04T16:59:50.685491Z",
+  "last_processed_sha": "ff027b46482f0d4924611e315e3e055e5ba6cc17",
   "entries": [
+    {
+      "id": "ff027b46482f0d4924611e315e3e055e5ba6cc17",
+      "timestamp": "2026-12-04T17:59:34+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Support deferred Human Archive media URL replacement; Allow the Human Archive picker to label local media insertion accurately. It updates block-editor.js, archive.js.",
+      "commit_count": 2,
+      "files": [
+        "editor-ui/block-editor.js",
+        "human-archive/archive.js"
+      ],
+      "commits": [
+        {
+          "message": "Support deferred Human Archive media URL replacement",
+          "url": "https://github.com/iYakuza/landing-page/commit/9defbd0f30fbcaf4c5415d84034049fdd00a9647",
+          "files": [
+            "human-archive/archive.js"
+          ]
+        },
+        {
+          "message": "Allow the Human Archive picker to label local media insertion accurately",
+          "url": "https://github.com/iYakuza/landing-page/commit/66149506e6a7bdd805c78f00e7125c9fed48951c",
+          "files": [
+            "editor-ui/block-editor.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "714038e7aed04006417589406c23daf1c5598067",
       "timestamp": "2026-12-04T17:59:17+01:00",
@@ -1527,29 +1556,6 @@
             "game-ui.js",
             "index.html",
             "shared/storybook/storybook.css",
-            "shared/storybook/storybook.js",
-            "tests/site-performance.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
-      "timestamp": "2026-11-29T15:41:24+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together Fix Crystal storybook startup synchronization. It updates storybook.js, site-performance.test.js.",
-      "commit_count": 1,
-      "files": [
-        "shared/storybook/storybook.js",
-        "tests/site-performance.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Crystal storybook startup synchronization",
-          "url": "https://github.com/iYakuza/landing-page/commit/0508bc3dbc9ad3149ef4414e5ad47150393e26b3",
-          "files": [
             "shared/storybook/storybook.js",
             "tests/site-performance.test.js"
           ]
