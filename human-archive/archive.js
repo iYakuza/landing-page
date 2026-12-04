@@ -1500,7 +1500,10 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
   const source=Array.isArray(current)?current:(getEditorHTML().trim()?[{id:'block-001',type:'classic',html:getEditorHTML()}]:[]);
   const rewritePendingUrls=html=>{
    let value=String(html||'');
-   for(const [localUrl,publicUrl] of urlReplacements)value=value.split(localUrl).join(publicUrl);
+   for(const [localUrl,media] of urlReplacements){
+    const publicUrl=typeof media==='string'?media:media?.url;
+    if(publicUrl)value=value.split(localUrl).join(publicUrl);
+   }
    return value;
   };
   return source.map((block,index)=>({id:String(block.id||'block-'+String(index+1).padStart(3,'0')),type:String(block.type||'classic'),html:sanitizeTransmissionBody(rewritePendingUrls(block.html||''))})).filter(block=>block.html.trim());
