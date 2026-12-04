@@ -37,6 +37,7 @@ const transmissionCategories=['HUMAN ARCHIVE','THE AWAKENING','THE DESCENT','THE
 
 // Human Archive chamber state and GitHub-backed persistence.
 let chamberRecordId=null;
+let releaseActiveChamberLocalMedia=()=>{};
 let archiveAdmin=false,archiveUserId=null,archiveAuthBound=false,archiveWriteReady=true,archivePublicHeadSha=null;
 let standaloneTransmissionRecordsPromise=null;
 let favoriteRecordIds=new Set(),favoriteSaveError=false,recordStructureOverrides=new Map(),privateMediaUrlToPath=new Map();
@@ -1205,6 +1206,23 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
  }).filter(item=>item.url);
  const blockMediaUploadedPaths=[];
  const blockMediaUploadedAssets=[];
+ const pendingPublicBlockMedia=new Map();
+ const releasePendingPublicBlockMedia=(uploaded=new Map())=>{
+  for(const [localUrl,pending] of pendingPublicBlockMedia){
+   const saved=uploaded.get(localUrl);
+   if(saved){
+    Object.assign(pending.asset,{url:saved.url,path:saved.path,mime_type:saved.mime_type,storage:'github-public'});
+    delete pending.asset.file;
+    blockMediaUploadedPaths.push(saved.path);
+   }else{
+    const index=blockMediaUploadedAssets.indexOf(pending.asset);
+    if(index>=0)blockMediaUploadedAssets.splice(index,1);
+   }
+   try{URL.revokeObjectURL(localUrl);}catch{}
+  }
+  pendingPublicBlockMedia.clear();
+ };
+ releaseActiveChamberLocalMedia=()=>releasePendingPublicBlockMedia();
  let repaintAttachedPostMedia=()=>{};
 
  grid.replaceChildren();
@@ -1403,13 +1421,16 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
     privateMediaUrlToPath.set(url,path);record._repoCommitSha=uploaded[0].commitSha;
     asset={url,path,name:file.name,mime_type:mime,type:folder,storage:'github-private'};
    }else{
-    const uploaded=await window.VHACMSStore.uploadPublicMedia(record.id,[file],'blocks-'+folder,record._publicCommitSha||archivePublicHeadSha);
-    const item=uploaded[0];record._publicCommitSha=item.commitSha;
-    asset={url:item.url,path:item.path,name:file.name,mime_type:mime,type:folder,storage:'github-public'};
+    const url=URL.createObjectURL(file);
+    asset={url,path:'',name:file.name,mime_type:mime,type:folder,storage:'pending-upload',file};
+    pendingPublicBlockMedia.set(url,{file,folder:'blocks-'+folder,asset});
    }
-   blockMediaUploadedPaths.push(asset.path);assets.push(asset);blockMediaUploadedAssets.push(asset);
+   if(record.source_type==='transmission')blockMediaUploadedPaths.push(asset.path);
+   assets.push(asset);blockMediaUploadedAssets.push(asset);
   }
-  status.textContent=assets.length+' MEDIA FILE'+(assets.length===1?'':'S')+' UPLOADED — SAVE TO KEEP CHANGES.';
+  status.textContent=record.source_type==='transmission'
+   ?assets.length+' MEDIA FILE'+(assets.length===1?'':'S')+' UPLOADED TO PRIVATE DRAFT.'
+   :assets.length+' MEDIA FILE'+(assets.length===1?'':'S')+' ADDED LOCALLY — SAVE CHAMBER TO UPLOAD.';
   return assets;
  };
 
@@ -1471,13 +1492,18 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
   status.textContent='BLOCK EDITOR UNAVAILABLE — REFRESH THE PAGE AND REOPEN THIS RECORD.';
   throw new Error('The Human Archive block editor module did not load.');
  }
- const blockEditorControllers=readOnly?[]:[transmissionEditor].map(editor=>window.VHABlockEditor.mountBlockEditor({editor,showTopbar:true,mediaBasePath:archiveSiteBasePath,onUpload:uploadBlockMedia,getMediaLibrary:getBlockMediaLibrary,onChange:()=>{if(record.source_type==='transmission'&&record.status==='draft')scheduleDraftAutosave?.();}})).filter(Boolean);
+ const blockEditorControllers=readOnly?[]:[transmissionEditor].map(editor=>window.VHABlockEditor.mountBlockEditor({editor,showTopbar:true,mediaBasePath:archiveSiteBasePath,uploadLabel:record.source_type==='transmission'?'UPLOAD & INSERT':'ADD TO CHAMBER',onUpload:uploadBlockMedia,getMediaLibrary:getBlockMediaLibrary,onChange:()=>{if(record.source_type==='transmission'&&record.status==='draft')scheduleDraftAutosave?.();}})).filter(Boolean);
  if(!readOnly&&!blockEditorControllers.length)throw new Error('The Human Archive block editor could not be mounted.');
  const getEditorHTML=()=>transmissionEditor.__haBlockEditor?.getHTML()||transmissionEditor.innerHTML;
- const getEditorBlocks=()=>{
+ const getEditorBlocks=(urlReplacements=new Map())=>{
   const current=transmissionEditor.__haBlockEditor?.getBlocks?.();
   const source=Array.isArray(current)?current:(getEditorHTML().trim()?[{id:'block-001',type:'classic',html:getEditorHTML()}]:[]);
-  return source.map((block,index)=>({id:String(block.id||'block-'+String(index+1).padStart(3,'0')),type:String(block.type||'classic'),html:sanitizeTransmissionBody(block.html||'')})).filter(block=>block.html.trim());
+  const rewritePendingUrls=html=>{
+   let value=String(html||'');
+   for(const [localUrl,publicUrl] of urlReplacements)value=value.split(localUrl).join(publicUrl);
+   return value;
+  };
+  return source.map((block,index)=>({id:String(block.id||'block-'+String(index+1).padStart(3,'0')),type:String(block.type||'classic'),html:sanitizeTransmissionBody(rewritePendingUrls(block.html||''))})).filter(block=>block.html.trim());
  };
  const richEditorController=readOnly?null:window.VHAEditorUI?.mountRichTextEditor({editor:transmissionEditor,editors:[transmissionEditor],toolbar,focusButton,insertLinkButton,draggableToolbar:false,focusClass:'ha-writing-focus',onInvalidLink:message=>{status.textContent=message;}});
 
@@ -1730,6 +1756,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
    draftAutosaveStopped=true;
    if(draftAutosaveTimer){clearTimeout(draftAutosaveTimer);draftAutosaveTimer=null;}
    await waitForDraftSave();
+   releasePendingPublicBlockMedia();
    await cleanupBlockMediaUploads('');
    if(record.source_type==='transmission'&&record.draft_id){
     if(record.isNew||record._editOfPublished){
@@ -1923,12 +1950,27 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
      }
      if(mediaTouched[kind]||Array.isArray(oldOutput[kind])||mediaReady)outputMedia[kind]=savedItems;
     }
-    const body=sanitizeTransmissionBody(getEditorHTML());
-    const blocks=getEditorBlocks();
+    const rawEditorHtml=getEditorHTML();
+    const pendingBlockUploads=new Map();
+    for(const [localUrl,pending] of pendingPublicBlockMedia){
+     if(!rawEditorHtml.includes(localUrl))continue;
+     status.textContent='UPLOADING '+pending.file.name+' TO GITHUB…';
+     const uploaded=await window.VHACMSStore.uploadPublicMedia(record.id,[pending.file],pending.folder,record._publicCommitSha||archivePublicHeadSha);
+     const media=uploaded[0];record._publicCommitSha=media.commitSha;uploadedPublicPaths.push(media.path);
+     pendingBlockUploads.set(localUrl,media);
+    }
+    const rewritePendingUrls=html=>{
+     let value=String(html||'');
+     for(const [localUrl,media] of pendingBlockUploads)value=value.split(localUrl).join(media.url);
+     return value;
+    };
+    const body=sanitizeTransmissionBody(rewritePendingUrls(rawEditorHtml));
+    const blocks=getEditorBlocks(pendingBlockUploads);
     const row={record_id:Number(record.id),transmission_body:body,prompt_style:'',lyrics_style:'',output_text:'',output_media:outputMedia,blocks,updated_at:new Date().toISOString()};
     status.textContent='SAVING HUMAN ARCHIVE STRUCTURE TO GITHUB…';
     const saved=await window.VHACMSStore.savePublicStructure(record.id,row,record._publicCommitSha||archivePublicHeadSha,initialStructureSnapshot.updated_at);
     publicStructureSaved=true;record._publicCommitSha=saved.commitSha;
+    releasePendingPublicBlockMedia(pendingBlockUploads);
     recordStructureOverrides.set(String(record.id),row);
     await cleanupBlockMediaUploads(body+'\n'+blocks.map(block=>block.html||'').join('\n'));
     const keepPaths=new Set(['image','audio','video'].flatMap(kind=>Array.isArray(outputMedia[kind])?outputMedia[kind]:[])
@@ -2064,6 +2106,8 @@ function ensureRecordChamber(){
   if(backdropPointerStart?.id===event.pointerId)backdropPointerStart=null;
  });
  recordChamber.addEventListener('close',()=>{
+  releaseActiveChamberLocalMedia();
+  releaseActiveChamberLocalMedia=()=>{};
   document.body.classList.remove('ha-chamber-open');
   if(chamberCloseRequestedByUser&&window.parent!==window)window.parent.postMessage({type:'VHA_TRANSMISSION_EDITOR_CLOSED'},window.location.origin);
   chamberCloseRequestedByUser=false;
