@@ -891,7 +891,8 @@ function getRecordStructure(record){
   lyrics_style:String(saved?.lyrics_style||''),
   output_text:typeof saved?.output_text==='string'?saved.output_text:defaultRecordOutputText(record),
   output_media:saved?.output_media&&typeof saved.output_media==='object'&&!Array.isArray(saved.output_media)?saved.output_media:null,
-  blocks:Array.isArray(saved?.blocks)?saved.blocks.map(block=>({...block,html:normalizeHTML(block?.html)})):[]
+  blocks:Array.isArray(saved?.blocks)?saved.blocks.map(block=>({...block,html:normalizeHTML(block?.html)})):[],
+  updated_at:String(saved?.updated_at||'')
  };
 }
 function uniqueRecordMedia(record,mimePrefix){
@@ -1124,6 +1125,12 @@ function renderRecordStructureView(record,grid,status,editButton,expandButton,cl
       prompt_style:draft.content.prompt_style||'',lyrics_style:draft.content.lyrics_style||'',output_text:draft.content.output_text||'',
       output_media:draft.content.output_media||{},blocks:draft.content.blocks||[],updated_at:draft.updated_at
      });
+    }
+    if(record.source_type!=='transmission'){
+     status.textContent='REFRESHING CHAMBER DATA…';
+     const latestStructure=await window.VHACMSStore.getPublicStructure(record.id);
+     if(latestStructure)recordStructureOverrides.set(String(record.id),latestStructure);
+     else recordStructureOverrides.delete(String(record.id));
     }
     renderRecordStructureEditor(record,grid,status,editButton,expandButton,closeButton);
    }catch(error){
@@ -1920,7 +1927,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
     const blocks=getEditorBlocks();
     const row={record_id:Number(record.id),transmission_body:body,prompt_style:'',lyrics_style:'',output_text:'',output_media:outputMedia,blocks,updated_at:new Date().toISOString()};
     status.textContent='SAVING HUMAN ARCHIVE STRUCTURE TO GITHUB…';
-    const saved=await window.VHACMSStore.savePublicStructure(record.id,row,record._publicCommitSha||archivePublicHeadSha);
+    const saved=await window.VHACMSStore.savePublicStructure(record.id,row,record._publicCommitSha||archivePublicHeadSha,initialStructureSnapshot.updated_at);
     publicStructureSaved=true;record._publicCommitSha=saved.commitSha;
     recordStructureOverrides.set(String(record.id),row);
     await cleanupBlockMediaUploads(body+'\n'+blocks.map(block=>block.html||'').join('\n'));
