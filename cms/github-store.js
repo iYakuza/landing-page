@@ -921,8 +921,15 @@
         if (metadata.title !== undefined && metadata.title !== '') node.setAttribute('title', String(metadata.title));
         else if (metadata.title !== undefined) node.removeAttribute('title');
         const figure = node.closest('figure');
-        const caption = figure?.querySelector('figcaption');
-        if (caption && metadata.caption !== undefined) caption.textContent = String(metadata.caption || '');
+        let caption = figure?.querySelector('figcaption');
+        if (figure && metadata.caption !== undefined) {
+          if (metadata.caption && !caption) {
+            caption = document.createElement('figcaption');
+            figure.appendChild(caption);
+          }
+          if (caption && metadata.caption) caption.textContent = String(metadata.caption);
+          else if (caption && !metadata.caption) caption.remove();
+        }
       }
     }
     return template.innerHTML;
