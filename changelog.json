@@ -1,8 +1,59 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:39:09.156332Z",
-  "last_processed_sha": "bfb5129fc2957eb22591451bb572d5cc79ed082d",
+  "updated_at": "2026-12-05T12:41:18.489873Z",
+  "last_processed_sha": "a0d9d3e2f8a3603438ec5d6c2dcff92202448dd2",
   "entries": [
+    {
+      "id": "a0d9d3e2f8a3603438ec5d6c2dcff92202448dd2",
+      "timestamp": "2026-12-05T13:41:00+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Creator Workshop",
+      "title": "A refined Creator Workshop",
+      "description": "This update brings together Clarify Git LFS incompatibility with GitHub Pages; Keep image and audio captions synchronized with metadata; Align the repository storage reference with GitHub's 10 GB guidance; and 2 more related changes. It updates github-store.js, media-library.js, media.html.",
+      "commit_count": 5,
+      "files": [
+        "cms/github-store.js",
+        "cms/media-library.js",
+        "cms/media.html"
+      ],
+      "commits": [
+        {
+          "message": "Clarify Git LFS incompatibility with GitHub Pages",
+          "url": "https://github.com/iYakuza/landing-page/commit/6d25c78351dd0bee8cafb0d4b1969b1424c8eaf5",
+          "files": [
+            "cms/media.html"
+          ]
+        },
+        {
+          "message": "Keep image and audio captions synchronized with metadata",
+          "url": "https://github.com/iYakuza/landing-page/commit/a33089cce764a3c154d5ad320053d4d5b96aa3ef",
+          "files": [
+            "cms/github-store.js"
+          ]
+        },
+        {
+          "message": "Align the repository storage reference with GitHub's 10 GB guidance",
+          "url": "https://github.com/iYakuza/landing-page/commit/1088dc9b0f00553125a9052c56a64abb28dd922a",
+          "files": [
+            "cms/media-library.js"
+          ]
+        },
+        {
+          "message": "Use GitHub's published 10 GB repository-size unit",
+          "url": "https://github.com/iYakuza/landing-page/commit/458a34298ac8ed2aedd5e38e6b5f0cde531dad5d",
+          "files": [
+            "cms/media.html"
+          ]
+        },
+        {
+          "message": "Keep Media Library edit links valid for newly created archive records",
+          "url": "https://github.com/iYakuza/landing-page/commit/a0d9d3e2f8a3603438ec5d6c2dcff92202448dd2",
+          "files": [
+            "cms/github-store.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "bfb5129fc2957eb22591451bb572d5cc79ed082d",
       "timestamp": "2026-12-05T13:38:54+01:00",
@@ -1533,41 +1584,6 @@
         {
           "message": "Align syllable gutter rows with editor line height",
           "url": "https://github.com/iYakuza/landing-page/commit/08d1e2659a409baca446273e73935a81721d0db3",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ce6b9fd162515c577a82ea95cde05ccd460a9aa8",
-      "timestamp": "2026-11-29T17:44:21+01:00",
-      "category": "FIX",
-      "component": "Creative Archive",
-      "title": "More reliable Creative Archive",
-      "description": "This update brings together Add live stress-weighted poem editor styling; Correct live syllable overlay rendering and repeated-line mapping; Keep unparsed text readable in stress overlay. It updates index.html.",
-      "commit_count": 3,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Add live stress-weighted poem editor styling",
-          "url": "https://github.com/iYakuza/landing-page/commit/a873bf9d4d30d71618b5165224467837b0f63cc6",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        },
-        {
-          "message": "Correct live syllable overlay rendering and repeated-line mapping",
-          "url": "https://github.com/iYakuza/landing-page/commit/8e0dc32422051bfcbb11325d659a0bb4c3687887",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        },
-        {
-          "message": "Keep unparsed text readable in stress overlay",
-          "url": "https://github.com/iYakuza/landing-page/commit/ce6b9fd162515c577a82ea95cde05ccd460a9aa8",
           "files": [
             "poetry-scorecard/index.html"
           ]
