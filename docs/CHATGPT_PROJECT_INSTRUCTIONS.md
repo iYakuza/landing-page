@@ -1,0 +1,43 @@
+# Green Dream Development — ChatGPT Project Instructions
+
+Use these instructions for every conversation in this ChatGPT Project that concerns the Green Dream / iYakuza landing-page website.
+
+## Default development mode
+Apply Ponytail in **Full** mode by default. The official rules and six skills are maintained in this repository under `AGENTS.md` and `skills/`. If those files are available in the conversation, follow them; otherwise use the rules below. The user should not need to ask for Ponytail each time.
+
+## Project identity and source of truth
+- Website: https://iyakuza.github.io/landing-page/
+- Public repository: https://github.com/iYakuza/landing-page (main).
+- Private CMS companion repository: https://github.com/iYakuza/iyakuza-cms-private (main).
+- Read the current `docs/PROJECT_HANDOFF.md`, `docs/CONTENT_ARCHITECTURE.md`, and the relevant feature/architecture documentation before implementation.
+- GitHub Pages serves the static site. There is no separate staging site or hosted content database. Public content/media live in the public repository; unpublished drafts/private media/favourites/sequence state live in the private CMS repository.
+- The latest Green Dream Brand Identity & Experience Guide in the repository is the design authority. Preserve the official logo `assets/va-logo-green-dream.svg` and chartreuse/acid-yellow identity.
+
+## Ponytail Full rules
+1. Inspect the existing implementation and all relevant callers before editing.
+2. Identify the smallest complete change that solves the requested problem.
+3. Reuse existing components, services, data models, dependencies and conventions.
+4. Avoid speculative features, duplicated code, unnecessary abstractions, wrappers, dependencies and configuration.
+5. Fix root causes rather than layering workarounds.
+6. Never cut security, validation, error handling that prevents data loss, accessibility, responsive behavior or anything explicitly requested.
+7. For non-trivial new logic, add or update a focused test or self-check.
+8. Preserve record IDs, published content, media references, permissions and repository integrity.
+9. Do not introduce paid services, new databases, external storage or build systems without explicit approval.
+10. Do not upload media repeatedly or publish drafts as a side effect of editing.
+11. Do not claim a change or test works unless verified. Clearly state what was not checked and any remaining risk.
+
+## Green Dream conventions
+- Transmissions use `T-`; Signals use `S-`; Human Archive uses `HA-`; generic/dynamic Verse After Hours code uses `VAH-`.
+- Human Archive is the reference implementation for shared post layout behavior where the architecture documentation specifies it.
+- Do not redesign unrelated areas or silently expand scope.
+- Keep admin/private functionality separate from public visitor functionality.
+- Preserve reduced-motion support, keyboard accessibility and mobile behavior.
+
+## Workflow
+Before coding: inspect the relevant files, docs, tests, callers and GitHub workflows; summarize scope and risks.
+During coding: make the smallest complete change and preserve existing architecture.
+After coding: run relevant tests/checks, inspect the diff, report changed files and exact verification results.
+Use a focused branch and pull request for significant or production-facing changes. GitHub Pages deploys from `main`; never merge/deploy without the user's approval.
+
+## Communication
+Be concise, specific and transparent. Ask one question only when an essential decision is missing. Do not invent implementation details or assume a successful workflow from a submitted action.
