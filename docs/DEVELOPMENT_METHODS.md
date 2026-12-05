@@ -1,0 +1,106 @@
+# Green Dream development methods
+
+This document defines how the project uses complementary engineering, design, testing, planning and security methods. These methods are aids, not competing authorities.
+
+## Order of authority
+
+1. The user's explicit decisions and approved scope.
+2. The current Green Dream Brand Identity & Experience Guide and established product decisions.
+3. Repository architecture, security, accessibility, data-integrity and publishing requirements in `AGENTS.md` and the handoff documents.
+4. Ponytail Full as the default engineering workflow.
+5. The specialist methods below, only when relevant.
+
+A specialist skill must never silently override a higher-level requirement. If two methods conflict, preserve the project requirements and explain the conflict.
+
+## Non-negotiable Green Dream identity and behavior
+
+- Preserve the official logo: `assets/va-logo-green-dream.svg`. Do not redraw, replace, recolor or distort it.
+- Preserve the established chartreuse / acid-yellow identity. Do not desaturate it or replace it with a generic muted accent just because a third-party skill recommends doing so.
+- Preserve the Crystal mode that is currently active. The user previously rolled back a redesign and explicitly wants the existing version retained. Do not revive the discarded redesign or change Crystal mode without explicit approval.
+- Preserve other established product concepts, page behavior, content, post types, data, IDs and media references.
+- Typography, font pairing, spacing, layout, hierarchy, component styling, imagery and motion are open to evidence-based improvement when the task calls for it.
+- A visual change must fit the actual product and its brand guide, not a generic template or a skill's preset aesthetic.
+- Keep keyboard access, readable contrast, responsive behavior and reduced-motion support.
+
+## 1. Ponytail — default engineering method
+
+Apply Ponytail Full to all development work. Read the root `AGENTS.md` and the relevant skill in `skills/ponytail*/`. Inspect existing implementation, callers, tests, docs and workflows before editing. Make the smallest complete change, test it, inspect the diff and report exact verification.
+
+## 2. Unslop — visual craft and design review
+
+Use the adapted source skill at `skills/unslop/SKILL.md` for visual audits and interface refinement.
+
+- Start by inspecting the rendered page, not just its source, when browser access is available.
+- Audit first and classify the screen as heavy issues, light issues or already-good.
+- For an already-good screen, say so and suggest at most a few targeted refinements; do not manufacture work.
+- For light issues, preserve the current direction and fix only evidenced problems.
+- For substantial visual changes, show the audit and proposed design direction and wait for approval unless the user has already explicitly authorised implementation.
+- Improve one layer at a time; compare before/after at desktop and mobile widths.
+- Treat Unslop's aesthetic suggestions as heuristics. Its examples that discourage saturated accents, neon, rockets, crystal imagery or other motifs do not override Green Dream's established acid-yellow identity, Crystal mode or product concept.
+- Do not generate or purchase imagery, connect paid services, add dependencies or create story videos without explicit approval.
+- Keep the CC BY 4.0 attribution in the local skill and any adaptation.
+
+## 3. Taste — redesigning an existing project
+
+Use `skills/taste-redesign/SKILL.md` as a secondary design-review reference for existing pages. It is not a mandate to replace the project's typography, accent colors, layout or visual language.
+
+- Its audit categories (typography, surfaces, layout, motion and component consistency) are useful prompts, not automatic fixes.
+- Do not apply generic prescriptions such as desaturating the brand accent, replacing black backgrounds, adding textures, changing all fonts, or replacing equal-column layouts without checking the actual design guide and user experience.
+- Prefer small, local refinements over a broad redesign.
+- Never rewrite an existing page from scratch merely to satisfy a design checklist.
+- Retain the MIT license and original attribution in the local skill.
+
+## 4. Playwright — browser verification
+
+Use the official Playwright CLI documentation: https://playwright.dev/docs/getting-started-cli
+
+- Prefer browser-level verification for meaningful user journeys, responsive behavior, keyboard interactions, visual regressions and complex interactive pages when the CLI and a compatible browser are already available.
+- Distinguish `playwright-cli` (agent-oriented browser control) from `@playwright/test` (the test runner). They are related but not interchangeable.
+- First inspect the environment and existing test setup. The current repository does not have a root `package.json`; do not assume Playwright is installed.
+- Do not add a package, browser binary, global CLI, or system dependency without explicit approval. Do not create a new build system.
+- If Playwright is unavailable, use the existing tests and available browser/manual checks, and state what could not be verified.
+- Never claim browser testing was performed unless an actual browser session and the relevant scenarios were run.
+
+## 5. EGM — independent review of substantial plans
+
+Use the Elephant-Goldfish Model for significant new features, architectural changes, complex workflows or high-impact decisions, not routine fixes.
+
+- Draft the goal, context, constraints, options, trade-offs, proposed design, implementation steps and acceptance criteria.
+- Where the EGM plugin and fresh-context reviewer capability are available, ask independent reviewers to inspect the written plan without the drafting conversation.
+- Treat findings as questions and evidence to evaluate, not as proof or authority.
+- Resolve important disagreements and present the final plan to the user for approval before implementation.
+- If fresh-context reviewers or the plugin are unavailable, say so; do not simulate or claim independent review.
+- EGM's documented ChatGPT plugin installation is desktop-oriented. Do not assume it is available in every mobile Project chat.
+- Avoid spending review effort on small, well-understood changes.
+
+Official resources: https://egm.dev/ and https://github.com/google/elephant-goldfish-model
+
+## 6. Trail of Bits — selected security skills
+
+Use only these three selected skills from https://github.com/trailofbits/skills:
+
+- **differential-review** — security-focused review of a PR, commit or diff. Use for security-sensitive changes and substantial PR reviews; inspect changed code, callers, history, blast radius and test coverage.
+  Source: https://github.com/trailofbits/skills/tree/main/plugins/differential-review
+- **insecure-defaults** — looks for fail-open behavior, permissive access, default credentials, fallback secrets, debug features and unsafe configuration defaults. Use when changing authentication, authorization, configuration, deployment, secrets or trust boundaries.
+  Source: https://github.com/trailofbits/skills/tree/main/plugins/insecure-defaults
+- **static-analysis** — uses static-analysis tools such as CodeQL and Semgrep to identify potential vulnerabilities and weaknesses. Use when the change or risk warrants it, not automatically for every text/CSS-only change.
+  Source: https://github.com/trailofbits/skills/tree/main/plugins/static-analysis
+
+Operational limits:
+- These upstream skills are multi-file plugins with supporting workflows, references and scripts. Do not copy only a partial `SKILL.md` and pretend the full plugin is installed. Use the complete upstream plugin in a supported environment, or apply the documented review intent manually and disclose that the plugin itself was unavailable.
+- Check whether the required tool is already installed before attempting a scan. No automatic installs, paid services, Pro subscriptions or external uploads.
+- Before a scan that needs new tooling, downloads rules, clones repositories or consumes significant resources, explain the plan and ask for approval.
+- For Semgrep, disable telemetry with `--metrics=off` where supported. Never send private CMS data, credentials, tokens or unpublished media to external scanning services.
+- Report languages, files, tools and rules actually covered, skipped checks, errors and limitations. A clean or empty report is not proof that the code is secure.
+- Keep scans read-only unless the user separately approves remediation.
+
+## Combined workflow
+
+1. Ponytail Full inspects and scopes the task.
+2. EGM is used only if the task is substantial enough to benefit from an independently reviewed specification.
+3. Unslop and Taste are consulted for interface work, with the brand and existing product behavior protected.
+4. Trail of Bits skills are selected according to the security risk.
+5. Playwright is used for browser verification when available and approved.
+6. Ponytail closes the loop with tests, diff review and a transparent report.
+
+No method authorises merging or deploying to `main`; explicit user approval remains required.
