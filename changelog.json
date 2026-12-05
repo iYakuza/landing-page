@@ -1,8 +1,45 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:35:00.419699Z",
-  "last_processed_sha": "acbcf17a4854c7bbcde419f1afd903bd36ca2677",
+  "updated_at": "2026-12-05T12:35:58.286017Z",
+  "last_processed_sha": "f71db71ca323523c8815c98c1ee2a757cff56c27",
   "entries": [
+    {
+      "id": "f71db71ca323523c8815c98c1ee2a757cff56c27",
+      "timestamp": "2026-12-05T13:35:30+01:00",
+      "category": "FEATURE",
+      "component": "Creator Workshop",
+      "title": "New capabilities for Creator Workshop",
+      "description": "This update brings together Add WordPress-style attachment metadata details; Show complete attachment details and month filters; Link the Media Library from the Admin Console. It updates index.html, media-library.js, media.html.",
+      "commit_count": 3,
+      "files": [
+        "cms/index.html",
+        "cms/media-library.js",
+        "cms/media.html"
+      ],
+      "commits": [
+        {
+          "message": "Add WordPress-style attachment metadata details",
+          "url": "https://github.com/iYakuza/landing-page/commit/d05e71757da26710dc53d386a7565cb4b666ef1b",
+          "files": [
+            "cms/media.html"
+          ]
+        },
+        {
+          "message": "Show complete attachment details and month filters",
+          "url": "https://github.com/iYakuza/landing-page/commit/035340b35bd5b1daec59fa3cce3f14d54b14f4f1",
+          "files": [
+            "cms/media-library.js"
+          ]
+        },
+        {
+          "message": "Link the Media Library from the Admin Console",
+          "url": "https://github.com/iYakuza/landing-page/commit/f71db71ca323523c8815c98c1ee2a757cff56c27",
+          "files": [
+            "cms/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "acbcf17a4854c7bbcde419f1afd903bd36ca2677",
       "timestamp": "2026-12-05T13:34:57+01:00",
@@ -1537,27 +1574,6 @@
         {
           "message": "Fix newline and function-word tokenisation in live scansion",
           "url": "https://github.com/iYakuza/landing-page/commit/bd49369a468426fbb5d833c30c0e6332b4e7f598",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
-      "timestamp": "2026-11-29T17:24:45+01:00",
-      "category": "FEATURE",
-      "component": "Creative Archive",
-      "title": "New capabilities for Creative Archive",
-      "description": "This update brings together Add live syllable gutter and editable stress scansion. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Add live syllable gutter and editable stress scansion",
-          "url": "https://github.com/iYakuza/landing-page/commit/1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
           "files": [
             "poetry-scorecard/index.html"
           ]
