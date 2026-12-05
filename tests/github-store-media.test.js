@@ -1189,3 +1189,124 @@ test('Spotify embed blocks keep a compact track-player height in edit and view m
   assert.match(archiveCssSource, /\.ha-embed-spotify iframe/);
   assert.match(archiveCssSource, /min-height:152px;height:152px/);
 });
+
+
+test('GitHub Media Library inventories post-owned and unattached files from the first-run repository snapshot', async () => {
+  const legacyPath = 'media/human-archive/HA-0004/cover.png';
+  const unattachedPath = 'media/library/2026/12/unattached.pdf';
+  const sourceUrl = 'https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/03/cover.png';
+  const archive = {
+    records: [{
+      id: 'HA-0004', legacy_id: 4, title: 'Prigoare', date: '2020-03-01',
+      content_html: '<figure><img src="' + sourceUrl + '"></figure>',
+      media_items: [{ path: legacyPath, src: legacyPath, url: legacyPath }]
+    }],
+    editor_structures: [{ record_id: 4, blocks: [{ id: 'cover', type: 'image', html: '<figure><img src="' + legacyPath + '"></figure>' }] }],
+    media_manifest: {
+      items: [{
+        id: 'wp-7', post_ids: [4], title: 'Legacy cover', alt_text: 'A legacy archive cover',
+        source_url: sourceUrl, aliases: [sourceUrl, '/landing-page/' + legacyPath],
+        local_path: legacyPath, mime_type: 'image/png'
+      }]
+    }
+  };
+  const collections = {
+    'content/human-archive.json': archive,
+    'content/transmissions.json': { records: [] },
+    'content/signals.json': { records: [] }
+  };
+  const treeFiles = [
+    { path: legacyPath, size: 2048, sha: 'legacy-blob' },
+    { path: unattachedPath, size: 4096, sha: 'unattached-blob' },
+    { path: 'media/human-archive/README.md', size: 20, sha: 'readme-blob' }
+  ];
+  const github = {
+    getBranchHead: async () => 'media-library-test-head',
+    listFiles: async (_repo, prefix) => treeFiles.filter(file =>
+      file.path === prefix || file.path.startsWith(prefix + '/')
+    ),
+    readJson: async (_repo, pathName) => {
+      if (pathName === 'content/media-library.json') return null;
+      const data = collections[pathName];
+      return data ? { data: JSON.parse(JSON.stringify(data)), sha: 'json-' + pathName } : null;
+    }
+  };
+  const sandbox = vm.createContext({ window: { VHAGitHub: github }, URL });
+  vm.runInContext(source, sandbox, { filename: 'cms/github-store.js' });
+  const result = await sandbox.window.VHACMSStore.getMediaLibrary();
+  const cover = result.items.find(item => item.path === legacyPath);
+  const unattached = result.items.find(item => item.path === unattachedPath);
+
+  assert.equal(result.totalFiles, 2, 'README files must not be listed as media');
+  assert.equal(result.totalBytes, 6144);
+  assert.equal(cover.used, true);
+  assert.equal(cover.post_title, 'Prigoare');
+  assert.equal(cover.title, 'Legacy cover');
+  assert.equal(cover.alt_text, 'A legacy archive cover');
+  assert.equal(cover.mime_type, 'image/png');
+  assert.equal(unattached.used, false, 'the media-index fallback must not make an unattached upload look used');
+  assert.equal(unattached.mime_type, 'application/pdf');
+  assert.equal(unattached.post_title, '');
+});
+
+test('Media Library deletion commits file removal and canonical post-reference cleanup together', async () => {
+  const mediaPath = 'media/human-archive/HA-0004/cover.png';
+  const archive = {
+    records: [{
+      id: 'HA-0004', legacy_id: 4, title: 'Prigoare', date: '2020-03-01',
+      content_html: '<figure><img src="/landing-page/' + mediaPath + '"></figure>',
+      media_items: [{ path: mediaPath, src: mediaPath, url: mediaPath }]
+    }],
+    editor_structures: [{
+      record_id: 4, blocks: [{ id: 'cover', type: 'image', html: '<figure><img src="/landing-page/' + mediaPath + '"></figure>' }]
+    }],
+    media_manifest: {
+      item_count: 1,
+      items: [{ id: 'wp-7', post_ids: [4], local_path: mediaPath, aliases: [] }]
+    }
+  };
+  const collections = {
+    'content/human-archive.json': archive,
+    'content/transmissions.json': { records: [] },
+    'content/signals.json': { records: [] }
+  };
+  let committedChanges = null;
+  const github = {
+    getBranchHead: async () => 'delete-test-head',
+    listFiles: async (_repo, prefix) => [{ path: mediaPath, size: 2048, sha: 'blob' }]
+      .filter(file => file.path === prefix || file.path.startsWith(prefix + '/')),
+    readJson: async (_repo, pathName) => {
+      if (pathName === 'content/media-library.json') return null;
+      const data = collections[pathName];
+      return data ? { data: JSON.parse(JSON.stringify(data)), sha: 'json-' + pathName } : null;
+    },
+    commitFiles: async (_repo, changes, options) => {
+      committedChanges = { changes, options };
+      return { commitSha: 'media-delete-commit' };
+    }
+  };
+  const sandbox = vm.createContext({ window: { VHAGitHub: github }, URL });
+  vm.runInContext(source, sandbox, { filename: 'cms/github-store.js' });
+  const result = await sandbox.window.VHACMSStore.deleteMediaFiles([mediaPath]);
+
+  assert.equal(result.deleted, 1);
+  assert.equal(result.commitSha, 'media-delete-commit');
+  assert.ok(committedChanges, 'the delete transaction must be committed');
+  assert.ok(committedChanges.changes.some(change => change.path === mediaPath && change.delete === true));
+  const archiveChange = committedChanges.changes.find(change => change.path === 'content/human-archive.json');
+  assert.ok(archiveChange, 'the canonical Human Archive file must be part of the same commit');
+  const savedArchive = JSON.parse(archiveChange.content);
+  assert.equal(savedArchive.records[0].media_items.length, 0);
+  assert.equal(savedArchive.media_manifest.items.length, 0);
+  assert.equal(savedArchive.media_manifest.item_count, 0);
+  assert.ok(committedChanges.changes.some(change => change.path === 'content/transmissions.json'));
+  assert.ok(committedChanges.changes.some(change => change.path === 'content/signals.json'));
+});
+
+test('Media Library post-block cleanup resolves legacy WordPress URLs through the Human Archive manifest aliases', () => {
+  assert.match(source, /function mediaAliasesForPath\(path, workspace\)/);
+  assert.match(source, /function normalizeMediaAlias\(value\)/);
+  assert.match(source, /htmlMediaMatches\(node\.getAttribute\('src'\) \|\| node\.getAttribute\('href'\), targetPath, aliases\)/);
+  assert.match(source, /function removeMediaHtmlPaths\(html, paths, aliasMap = new Map\(\)\)/);
+  assert.match(source, /removeMediaFromWorkspace\(workspace, new Set\(deleting\)\)/);
+});
