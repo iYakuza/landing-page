@@ -142,6 +142,10 @@
         const value = $('media-metadata-dimensions');
         if (value) value.textContent = dimensions;
       }, { once: true });
+      image.addEventListener('error', () => {
+        const value = $('media-metadata-dimensions');
+        if (value) value.textContent = 'Unavailable';
+      }, { once: true });
     } else if (item.type === 'audio') {
       preview.innerHTML = '<audio controls preload="none" src="' + escapeHtml(item.url) + '"></audio>';
     } else if (item.type === 'video') {
@@ -204,7 +208,7 @@
   async function connect(token) {
     const result = await github.authenticate(token);
     $('media-github-token').value = '';
-    await showWorkspace(result.user);
+    if (workspace.hidden) await showWorkspace(result.user);
     message(loginMessage, '');
   }
   $('media-login-form').addEventListener('submit', async event => {
