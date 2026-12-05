@@ -12,7 +12,7 @@ function createElement() {
   const listeners = {};
   return {
     value: '', checked: false, indeterminate: false, disabled: false, hidden: false,
-    textContent: '', innerHTML: '', dataset: {}, listeners,
+    textContent: '', innerHTML: '', dataset: {}, listeners, style: {},
     classList: { toggle() {} },
     addEventListener(type, callback) { (listeners[type] ||= []).push(callback); },
     dispatch(type, event = {}) { for (const callback of listeners[type] || []) callback(event); },
