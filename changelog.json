@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:38:21.113224Z",
-  "last_processed_sha": "594e045e094cdf9ecc93b32cb86f09206dd449eb",
+  "updated_at": "2026-12-05T12:38:44.019149Z",
+  "last_processed_sha": "9ec05980455a703f96e7983bcfec765d1a79d205",
   "entries": [
+    {
+      "id": "9ec05980455a703f96e7983bcfec765d1a79d205",
+      "timestamp": "2026-12-05T13:38:31+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Creator Workshop",
+      "title": "A refined Creator Workshop",
+      "description": "This update brings together Avoid duplicate library loads and handle failed image previews. It updates media-library.js.",
+      "commit_count": 1,
+      "files": [
+        "cms/media-library.js"
+      ],
+      "commits": [
+        {
+          "message": "Avoid duplicate library loads and handle failed image previews",
+          "url": "https://github.com/iYakuza/landing-page/commit/9ec05980455a703f96e7983bcfec765d1a79d205",
+          "files": [
+            "cms/media-library.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "594e045e094cdf9ecc93b32cb86f09206dd449eb",
       "timestamp": "2026-12-05T13:38:04+01:00",
@@ -1539,27 +1560,6 @@
         {
           "message": "Fix Romanian hiatus syllabification for voit and dinainte",
           "url": "https://github.com/iYakuza/landing-page/commit/8efc7c47f8073ed09d52dd1b610c3f2661daada0",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "bbfbaeea715da6aea8931614aae3dc2ef88411a0",
-      "timestamp": "2026-11-29T17:27:38+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Creative Archive",
-      "title": "A refined Creative Archive",
-      "description": "This update brings together Label live metrical guide in page metadata. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Label live metrical guide in page metadata",
-          "url": "https://github.com/iYakuza/landing-page/commit/bbfbaeea715da6aea8931614aae3dc2ef88411a0",
           "files": [
             "poetry-scorecard/index.html"
           ]
