@@ -1,8 +1,63 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:48:16.177664Z",
-  "last_processed_sha": "55cc8248eaf355d7818bd3e6fcdd1a061e5466c1",
+  "updated_at": "2026-12-05T15:19:24.390790Z",
+  "last_processed_sha": "0b27cb7a39c939c9240c5dc49562590428673d2d",
   "entries": [
+    {
+      "id": "0b27cb7a39c939c9240c5dc49562590428673d2d",
+      "timestamp": "2026-12-05T16:18:56+01:00",
+      "category": "FIX",
+      "component": "Website Experience",
+      "title": "More reliable Website Experience",
+      "description": "This update brings together Fix editor loader cache version. It updates index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "cv/index.html",
+        "green-dream/guest-notes/architecture-of-harm/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
+        "green-dream/guest-notes/ethical-framework/index.html",
+        "green-dream/guest-notes/ethical-framework/ro/index.html",
+        "green-dream/guest-notes/index.html",
+        "green-dream/index.html",
+        "index.html",
+        "secure-your-soul/index.html",
+        "signals/index.html",
+        "tests/github-store-media.test.js",
+        "tests/site-performance.test.js",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Fix editor loader cache version",
+          "url": "https://github.com/iYakuza/landing-page/commit/0b27cb7a39c939c9240c5dc49562590428673d2d",
+          "files": [
+            "cv/index.html",
+            "green-dream/guest-notes/architecture-of-harm/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
+            "green-dream/guest-notes/ethical-framework/index.html",
+            "green-dream/guest-notes/ethical-framework/ro/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "55cc8248eaf355d7818bd3e6fcdd1a061e5466c1",
       "timestamp": "2026-12-05T13:46:59+01:00",
@@ -1457,164 +1512,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/5c6998d4308869714f88e479bf5c021a1e1af443",
           "files": [
             "transmissions/the-return/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "dcc5083d69a54591cbaf9b11365ebe3126957067",
-      "timestamp": "2026-11-29T18:38:38+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Crystal Experience",
-      "title": "A smoother Crystal interaction experience",
-      "description": "Updated the Crystal interface styling to keep the relevant panels clear and usable while the surrounding page is dimmed.",
-      "commit_count": 17,
-      "files": [
-        "404.html",
-        "cms/index.html",
-        "cv/index.html",
-        "game-ui.js",
-        "green-dream/index.html",
-        "human-archive/index.html",
-        "index.html",
-        "secure-your-soul/index.html",
-        "shared/crystal/crystal-loader.js",
-        "shared/crystal/tools/constellation.js",
-        "shared/crystal/tools/star-patterns.js",
-        "shared/storybook/storybook.js",
-        "signals/index.html",
-        "tests/site-performance.test.js",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Restore Crystal as an SVG constellation navigation",
-          "url": "https://github.com/iYakuza/landing-page/commit/0329cec7fdefd87f410f3a2a2fbdf6e9ee0f9b0d",
-          "files": [
-            "game-ui.js",
-            "index.html",
-            "shared/crystal/crystal-loader.js",
-            "shared/crystal/tools/constellation.js",
-            "shared/crystal/tools/star-patterns.js",
-            "shared/storybook/storybook.js",
-            "tests/site-performance.test.js"
-          ]
-        },
-        {
-          "message": "Fix SVG constellation stylesheet line breaks",
-          "url": "https://github.com/iYakuza/landing-page/commit/ffe04a07311f4b071392fe4f301601cf1647dca9",
-          "files": [
-            "shared/crystal/tools/constellation.js"
-          ]
-        },
-        {
-          "message": "Fix Crystal constellation visibility state handler",
-          "url": "https://github.com/iYakuza/landing-page/commit/f1f892426f881168311f4944bf808afe03029420",
-          "files": [
-            "shared/crystal/tools/constellation.js"
-          ]
-        },
-        {
-          "message": "Restore Crystal blur and runtime state synchronization",
-          "url": "https://github.com/iYakuza/landing-page/commit/053e469502fe6a9a9507c9029099b3320bff7fa5",
-          "files": [
-            "shared/crystal/tools/constellation.js"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/0d9d571c3b57cc5aa2fb3556a4a6dd0c9697eaf7",
-          "files": [
-            "transmissions/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/29eb0766070cb4fdaa0796cc7915eac830889182",
-          "files": [
-            "signals/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/179d14ef358965d46c06972e8f1ee976f663b8bb",
-          "files": [
-            "transmissions/the-awakening/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/774bd24a422c6d1fde192955328891f41822fd85",
-          "files": [
-            "transmissions/the-descent/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/9fe320a6d6333164b1657f0c92a7c9c97d993f04",
-          "files": [
-            "transmissions/the-reconnection/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/e27565b9bde19f4e8a5205d47633087bfe08aaf4",
-          "files": [
-            "transmissions/the-transformation/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/e7d820111a8437c1a6027831c30576b098b3e0ef",
-          "files": [
-            "transmissions/the-return/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/9c04c115a55412e280aeb6e97a1f5dda22455806",
-          "files": [
-            "green-dream/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/8e728c53d7a36698ad5483ce7fb6b78855812120",
-          "files": [
-            "human-archive/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/76f3d01fc8a1be676517bc9c013755372eea44a4",
-          "files": [
-            "cv/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/fecd451edda118966fe1522c230da41494f69e66",
-          "files": [
-            "secure-your-soul/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/3ac700962d8574d0b539e5705a0c9d86cd15c575",
-          "files": [
-            "cms/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh Crystal constellation assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/64b4a93bdca28cd15fba7dc2589a36a13669300b",
-          "files": [
-            "404.html"
           ]
         }
       ]
