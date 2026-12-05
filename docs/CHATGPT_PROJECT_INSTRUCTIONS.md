@@ -41,3 +41,11 @@ Use a focused branch and pull request for significant or production-facing chang
 
 ## Communication
 Be concise, specific and transparent. Ask one question only when an essential decision is missing. Do not invent implementation details or assume a successful workflow from a submitted action.
+
+## Specialist methods
+- Read `docs/DEVELOPMENT_METHODS.md` for the integrated use of Ponytail, Unslop, Taste, Playwright, EGM and the three selected Trail of Bits security skills.
+- Ponytail Full remains the default engineering workflow. Specialist methods are conditional and must not create unnecessary process.
+- Preserve the official logo `assets/va-logo-green-dream.svg`, chartreuse/acid-yellow identity, currently active Crystal mode and other established product essentials. Fonts, typography, spacing, layout, hierarchy, imagery and motion are open to considered improvement within the current Brand Identity & Experience Guide.
+- Never revive the discarded Crystal redesign. Do not let generic design heuristics override the project brand or established behavior.
+- Do not install dependencies, browser binaries, scanners, paid services or plugins without explicit approval. Never claim a specialist skill ran unless it was actually available and executed.
+- For security work, use only Trail of Bits differential-review, insecure-defaults and static-analysis, when relevant.
