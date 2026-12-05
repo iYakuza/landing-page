@@ -895,7 +895,11 @@
     for (const node of nodes) {
       if (remove) {
         const wrapper = node.closest('figure,.ha-audio-block,.ha-video-block,.ha-media-block,.wp-block-image,.wp-block-audio,.wp-block-video');
-        if (wrapper) wrapper.remove();
+        if (wrapper) {
+          const parentMediaBlock = wrapper.matches('figure') ? wrapper.parentElement?.closest('.ha-audio-block,.ha-video-block,.ha-media-block') : null;
+          if (parentMediaBlock && parentMediaBlock.contains(wrapper)) parentMediaBlock.remove();
+          else wrapper.remove();
+        }
         else node.remove();
       } else {
         if (node.tagName === 'IMG') node.setAttribute('alt', String(metadata.alt_text || ''));
@@ -1026,7 +1030,7 @@
       const used = searchable.includes(path);
       const name = path.split('/').pop();
       const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
-      const mimeType = mimeTypeForPath(path, mediaPathKind(path)) || mediaMimeTypes[extension] || 'application/octet-stream';
+      const mimeType = mediaMimeTypes[extension] || mimeTypeForPath(path, mediaPathKind(path)) || 'application/octet-stream';
       const indexItem = workspace.mediaIndex.items.find(item => publicMediaPath(item.path || item.local_path || item.url) === path) || {};
       const sourceDate = metadata.uploaded_at || owner?.date || '';
       return {
@@ -1222,7 +1226,8 @@
     const file = await github().readFile('public', safePath, { atCommit: head });
     if (!file) throw new Error('The media file no longer exists in GitHub.');
     const name = safePath.split('/').pop();
-    return { blob: new Blob([file.bytes], { type: mimeTypeForPath(safePath, mediaPathKind(safePath)) }), name, size: file.size };
+    const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+    return { blob: new Blob([file.bytes], { type: mediaMimeTypes[extension] || mimeTypeForPath(safePath, mediaPathKind(safePath)) }), name, size: file.size };
   }
 
   window.VHACMSStore = Object.freeze({
