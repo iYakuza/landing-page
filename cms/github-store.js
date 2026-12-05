@@ -855,8 +855,384 @@
     return { draftId, commitSha: result.commitSha };
   }
 
+
+
+  // GitHub-backed Media Library. The inventory is built from the current public
+  // Git tree and canonical post data, not from a browser-side cache.
+  const mediaLibraryPath = 'content/media-library.json';
+  const mediaMimeTypes = {
+    pdf: 'application/pdf', txt: 'text/plain', md: 'text/markdown',
+    doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    zip: 'application/zip', json: 'application/json'
+  };
+  function mediaPathKind(path) {
+    return mediaTypeForPath(path) || 'file';
+  }
+  function cleanMediaFilename(value) {
+    const name = String(value || 'media').normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zA-Z0-9._-]+/g, '-')
+      .replace(/-+/g, '-').replace(/^-|-$/g, '').slice(-110);
+    return name || 'media';
+  }
+  function htmlMediaMatches(value, targetPath) {
+    const raw = String(value || '');
+    if (!raw) return false;
+    try {
+      const url = new URL(raw, 'https://iyakuza.github.io/landing-page/');
+      let decoded = decodeURIComponent(url.pathname).replace(/^\/landing-page\//, '');
+      return decoded === targetPath;
+    } catch { return false; }
+  }
+  function editMediaHtml(html, targetPath, metadata, remove = false) {
+    const source = String(html || '');
+    if (!source || typeof document === 'undefined') return source;
+    const template = document.createElement('template');
+    template.innerHTML = source;
+    const selectors = 'img[src],audio[src],video[src],source[src],a[href]';
+    const nodes = [...template.content.querySelectorAll(selectors)]
+      .filter(node => htmlMediaMatches(node.getAttribute('src') || node.getAttribute('href'), targetPath));
+    for (const node of nodes) {
+      if (remove) {
+        const wrapper = node.closest('figure,.ha-audio-block,.ha-video-block,.ha-media-block,.wp-block-image,.wp-block-audio,.wp-block-video');
+        if (wrapper) wrapper.remove();
+        else node.remove();
+      } else {
+        if (node.tagName === 'IMG') node.setAttribute('alt', String(metadata.alt_text || ''));
+        if (metadata.title !== undefined && metadata.title !== '') node.setAttribute('title', String(metadata.title));
+        else if (metadata.title !== undefined) node.removeAttribute('title');
+        const figure = node.closest('figure');
+        const caption = figure?.querySelector('figcaption');
+        if (caption && metadata.caption !== undefined) caption.textContent = String(metadata.caption || '');
+      }
+    }
+    return template.innerHTML;
+  }
+  function pathInValue(value, targetPath) {
+    if (typeof value === 'string') return value.includes(targetPath);
+    if (Array.isArray(value)) return value.some(item => pathInValue(item, targetPath));
+    if (value && typeof value === 'object') return Object.values(value).some(item => pathInValue(item, targetPath));
+    return false;
+  }
+  function removePathFromCollection(items, paths) {
+    if (!Array.isArray(items)) return items;
+    return items.filter(item => {
+      const candidates = [item?.path, item?.src, item?.url, item?.local_path];
+      return !candidates.some(value => {
+        const path = publicMediaPath(value);
+        return path && paths.has(path);
+      });
+    });
+  }
+  function updateMediaItems(items, path, metadata) {
+    if (!Array.isArray(items)) return items;
+    return items.map(item => {
+      const itemPath = [item?.path, item?.src, item?.url, item?.local_path].map(publicMediaPath).find(Boolean);
+      return itemPath === path ? { ...item, title: metadata.title, alt_text: metadata.alt_text, caption: metadata.caption, description: metadata.description } : item;
+    });
+  }
+  async function readMediaWorkspace(head) {
+    const [archive, transmissions, signals, mediaIndex] = await Promise.all([
+      readJson('public', CONFIG.archivePath, null, { atCommit: head }),
+      readJson('public', CONFIG.transmissionsPath, null, { atCommit: head }),
+      readJson('public', 'content/signals.json', { records: [] }, { atCommit: head }),
+      readJson('public', mediaLibraryPath, { schema_version: 1, items: [] }, { atCommit: head })
+    ]);
+    if (!archive?.data?.records || !Array.isArray(archive.data.records)) throw new Error('The Human Archive collection could not be read.');
+    if (!transmissions?.data?.records || !Array.isArray(transmissions.data.records)) throw new Error('The Transmissions collection could not be read.');
+    if (!Array.isArray(signals?.data?.records)) throw new Error('The Signals collection could not be read.');
+    if (!Array.isArray(mediaIndex?.data?.items)) throw new Error('The Media Library metadata file is malformed.');
+    return { archive: archive.data, transmissions: transmissions.data, signals: signals.data, mediaIndex: mediaIndex.data, hasMediaIndex: Boolean(mediaIndex.sha) };
+  }
+  function mediaOwnerForPath(path, workspace) {
+    let match = path.match(/^media\/human-archive\/HA-(\d+)\//);
+    if (match) {
+      const archiveId = 'HA-' + String(Number(match[1])).padStart(4, '0');
+      const record = workspace.archive.records.find(item => String(item.id) === archiveId);
+      const recordId = Number(record?.legacy_id || match[1]);
+      return record ? {
+        kind: 'human-archive', code: archiveId, recordId,
+        title: record.title || archiveId, date: record.date || '',
+        url: '/landing-page/human-archive/?record=' + encodeURIComponent(recordId),
+        editUrl: '/landing-page/human-archive/?record=' + encodeURIComponent(recordId)
+      } : { kind: 'human-archive', code: archiveId, recordId, title: archiveId, date: '', url: '/landing-page/human-archive/?record=' + recordId, editUrl: '/landing-page/human-archive/?record=' + recordId };
+    }
+    match = path.match(/^media\/transmissions\/(T-\d+)\//);
+    if (match) {
+      const record = workspace.transmissions.records.find(item => String(item.id) === match[1]);
+      const recordId = Number(record?.archive_record_id || 0);
+      return record ? {
+        kind: 'transmission', code: match[1], recordId,
+        title: record.title || match[1], date: record.created_at || record.published_at || '',
+        url: '/landing-page/transmissions/?post=' + encodeURIComponent(record.slug || ''),
+        editUrl: recordId ? '/landing-page/human-archive/?record=' + encodeURIComponent(recordId) : '/landing-page/transmissions/?post=' + encodeURIComponent(record.slug || '')
+      } : { kind: 'transmission', code: match[1], recordId: 0, title: match[1], date: '', url: '/landing-page/transmissions/', editUrl: '/landing-page/transmissions/' };
+    }
+    match = path.match(/^media\/signals\/(S-\d+)\//);
+    if (match) {
+      const record = workspace.signals.records.find(item => String(item.id) === match[1]);
+      return record ? { kind: 'signal', code: match[1], recordId: 0, title: record.title || match[1], date: record.created_at || '', url: '/landing-page/signals/', editUrl: '/landing-page/signals/' } :
+        { kind: 'signal', code: match[1], recordId: 0, title: match[1], date: '', url: '/landing-page/signals/', editUrl: '/landing-page/signals/' };
+    }
+    return null;
+  }
+  function mediaManifestMetadata(path, workspace) {
+    const indexItem = workspace.mediaIndex.items.find(item => publicMediaPath(item.path || item.local_path || item.url) === path);
+    const manifestItem = (workspace.archive.media_manifest?.items || []).find(item =>
+      publicMediaPath(item.local_path || item.path) === path ||
+      (Array.isArray(item.aliases) && item.aliases.some(alias => publicMediaPath(alias) === path))
+    );
+    let collectionItem = null;
+    for (const record of [...workspace.archive.records, ...workspace.transmissions.records, ...workspace.signals.records]) {
+      collectionItem = (record.media_items || []).find(item =>
+        [item.path, item.src, item.url, item.local_path].some(value => publicMediaPath(value) === path)
+      );
+      if (collectionItem) break;
+    }
+    const source = indexItem || collectionItem || manifestItem || {};
+    const caption = source.caption ?? source.caption_text ?? (manifestItem?.caption_html || '');
+    const captionText = String(caption || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    return {
+      title: String(source.title || manifestItem?.title || ''),
+      alt_text: String(source.alt_text || manifestItem?.alt_text || ''),
+      caption: captionText,
+      description: String(source.description || ''),
+      uploaded_at: String(source.uploaded_at || '')
+    };
+  }
+  async function getMediaLibrary() {
+    const head = await currentHead('public');
+    if (!head) throw new Error('The public GitHub repository is unavailable.');
+    const [files, workspace] = await Promise.all([
+      github().listFiles('public', 'media', { atCommit: head }),
+      readMediaWorkspace(head)
+    ]);
+    const mediaFiles = files.filter(file => {
+      const name = file.path.split('/').pop();
+      return file.path.startsWith('media/') && !/^readme\.md$/i.test(name) && !/\.md$/i.test(name) && !file.path.endsWith('/');
+    });
+    const searchable = JSON.stringify({
+      archive: workspace.archive.records,
+      structures: workspace.archive.editor_structures,
+      transmissions: workspace.transmissions.records,
+      signals: workspace.signals.records,
+      manifest: workspace.archive.media_manifest,
+      mediaIndex: workspace.mediaIndex
+    });
+    const items = mediaFiles.map(file => {
+      const path = file.path;
+      const owner = mediaOwnerForPath(path, workspace);
+      const metadata = mediaManifestMetadata(path, workspace);
+      const used = searchable.includes(path);
+      const name = path.split('/').pop();
+      const extension = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+      const mimeType = mimeTypeForPath(path, mediaPathKind(path)) || mediaMimeTypes[extension] || 'application/octet-stream';
+      const indexItem = workspace.mediaIndex.items.find(item => publicMediaPath(item.path || item.local_path || item.url) === path) || {};
+      const sourceDate = metadata.uploaded_at || owner?.date || '';
+      return {
+        id: path, path, name, title: metadata.title || indexItem.title || name.replace(/\.[^.]+$/, ''),
+        type: mediaPathKind(path), mime_type: mimeType, size: Number(file.size || 0),
+        date: sourceDate, uploaded_at: metadata.uploaded_at || '',
+        uploaded_by: indexItem.uploaded_by || 'iYakuza',
+        alt_text: metadata.alt_text, caption: metadata.caption,
+        description: metadata.description || indexItem.description || '',
+        used, owner_type: owner?.kind || '', owner_code: owner?.code || '',
+        record_id: owner?.recordId || 0, post_title: owner?.title || '',
+        post_url: owner?.url || '', edit_url: owner?.editUrl || '',
+        url: 'https://iyakuza.github.io/landing-page/' + path.split('/').map(encodeURIComponent).join('/')
+      };
+    }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || a.name.localeCompare(b.name));
+    return { items, commitSha: head, totalBytes: items.reduce((sum, item) => sum + item.size, 0), totalFiles: items.length };
+  }
+  function updateWorkspaceHtml(workspace, path, metadata, remove = false) {
+    const edit = html => editMediaHtml(html, path, metadata, remove);
+    workspace.archive.records = workspace.archive.records.map(record => ({
+      ...record,
+      content_html: edit(record.content_html || ''),
+      excerpt_html: edit(record.excerpt_html || ''),
+      media_items: remove ? removePathFromCollection(record.media_items, new Set([path])) : updateMediaItems(record.media_items, path, metadata)
+    }));
+    workspace.archive.editor_structures = (workspace.archive.editor_structures || []).map(structure => ({
+      ...structure,
+      body: edit(structure.body || ''),
+      transmission_body: edit(structure.transmission_body || ''),
+      blocks: (structure.blocks || []).map(block => ({ ...block, html: edit(block.html || '') })).filter(block => String(block.html || '').trim()),
+      output_media: remove ? removePathFromCollection(structure.output_media, new Set([path])) : structure.output_media
+    }));
+    workspace.transmissions.records = workspace.transmissions.records.map(record => {
+      const media_items = remove ? removePathFromCollection(record.media_items, new Set([path])) : updateMediaItems(record.media_items, path, metadata);
+      let media_url = record.media_url || '', media_path = record.media_path || '';
+      if (remove && [media_url, media_path].some(value => publicMediaPath(value) === path)) {
+        const fallback = media_items.find(item => item.status !== 'pending_recovery') || {};
+        media_url = fallback.url || fallback.src || '';
+        media_path = fallback.path || fallback.src || '';
+      }
+      return {
+        ...record, content_html: edit(record.content_html || ''),
+        media_items, media_url, media_path
+      };
+    });
+    workspace.signals.records = workspace.signals.records.map(record => ({
+      ...record,
+      content_html: edit(record.content_html || ''),
+      media_items: remove ? removePathFromCollection(record.media_items, new Set([path])) : updateMediaItems(record.media_items, path, metadata)
+    }));
+    if (workspace.archive.media_manifest?.items) {
+      if (remove) {
+        workspace.archive.media_manifest.items = workspace.archive.media_manifest.items.filter(item =>
+          publicMediaPath(item.local_path || item.path) !== path &&
+          !(item.aliases || []).some(alias => publicMediaPath(alias) === path)
+        );
+        workspace.archive.media_manifest.item_count = workspace.archive.media_manifest.items.length;
+      } else {
+        workspace.archive.media_manifest.items = workspace.archive.media_manifest.items.map(item => {
+          const match = publicMediaPath(item.local_path || item.path) === path || (item.aliases || []).some(alias => publicMediaPath(alias) === path);
+          return match ? { ...item, title: metadata.title, alt_text: metadata.alt_text, caption_html: metadata.caption ? '<p>' + String(metadata.caption).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p>' : '' } : item;
+        });
+      }
+    }
+    if (remove) workspace.mediaIndex.items = workspace.mediaIndex.items.filter(item => publicMediaPath(item.path || item.local_path || item.url) !== path);
+    else {
+      const index = workspace.mediaIndex.items.findIndex(item => publicMediaPath(item.path || item.local_path || item.url) === path);
+      const value = { path, title: metadata.title, alt_text: metadata.alt_text, caption: metadata.caption, description: metadata.description };
+      if (index >= 0) workspace.mediaIndex.items[index] = { ...workspace.mediaIndex.items[index], ...value };
+      else workspace.mediaIndex.items.push(value);
+    }
+  }
+  async function updateMediaMetadata(path, metadata) {
+    const safePath = publicMediaPath(path);
+    if (!safePath) throw new Error('The selected media path is not a valid public asset.');
+    const clean = {
+      title: String(metadata?.title ?? '').slice(0, 300),
+      alt_text: String(metadata?.alt_text ?? '').slice(0, 1000),
+      caption: String(metadata?.caption ?? '').slice(0, 2000),
+      description: String(metadata?.description ?? '').slice(0, 5000)
+    };
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      const workspace = await readMediaWorkspace(head);
+      const existing = await github().listFiles('public', safePath, { atCommit: head });
+      if (!existing.some(file => file.path === safePath)) throw new Error('This media file no longer exists in GitHub. Refresh the library.');
+      updateWorkspaceHtml(workspace, safePath, clean, false);
+      try {
+        const changes = [
+          { path: CONFIG.archivePath, content: json(workspace.archive) },
+          { path: CONFIG.transmissionsPath, content: json(workspace.transmissions) },
+          { path: 'content/signals.json', content: json(workspace.signals) },
+          { path: mediaLibraryPath, content: json(workspace.mediaIndex) }
+        ];
+        return await write('public', changes, 'Update media details ' + safePath.split('/').pop(), head);
+      } catch (error) {
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    throw new Error('Media details could not be saved after repeated repository updates.');
+  }
+  async function deleteMediaFiles(paths) {
+    const safePaths = [...new Set((paths || []).map(publicMediaPath).filter(Boolean))];
+    if (!safePaths.length) return { deleted: 0 };
+    if (safePaths.some(path => !/^media\/(?:human-archive\/HA-\d+|transmissions\/T-\d+|signals\/S-\d+|library(?:\/|$))/.test(path) || /\/readme\.md$/i.test(path))) {
+      throw new Error('One or more selected paths are outside the managed media folders.');
+    }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      const [tree, workspace] = await Promise.all([
+        github().listFiles('public', 'media', { atCommit: head }),
+        readMediaWorkspace(head)
+      ]);
+      const allowed = new Set(tree.map(file => file.path));
+      const deleting = safePaths.filter(path => allowed.has(path));
+      if (!deleting.length) return { deleted: 0 };
+      for (const path of deleting) updateWorkspaceHtml(workspace, path, {}, true);
+      const changes = [
+        { path: CONFIG.archivePath, content: json(workspace.archive) },
+        { path: CONFIG.transmissionsPath, content: json(workspace.transmissions) },
+        { path: 'content/signals.json', content: json(workspace.signals) },
+        { path: mediaLibraryPath, content: json(workspace.mediaIndex) },
+        ...deleting.map(path => ({ path, delete: true }))
+      ];
+      try {
+        const result = await write('public', changes, 'Delete media and remove its post blocks (' + deleting.length + ' file' + (deleting.length === 1 ? '' : 's') + ')', head);
+        return { deleted: deleting.length, commitSha: result.commitSha, paths: deleting };
+      } catch (error) {
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    throw new Error('Media deletion could not be completed after repeated repository updates.');
+  }
+  async function replaceMediaFile(path, file) {
+    const safePath = publicMediaPath(path);
+    if (!safePath || !(file instanceof Blob)) throw new Error('Choose a valid replacement file.');
+    if (file.size > CONFIG.maxMediaBytes) throw new Error('The replacement exceeds the 30 MB CMS upload limit.');
+    const oldExtension = safePath.split('.').pop().toLowerCase();
+    const newExtension = String(file.name || '').split('.').pop().toLowerCase();
+    if (!newExtension || oldExtension !== newExtension) throw new Error('The replacement must keep the original file extension (' + oldExtension + ') so existing media URLs remain valid.');
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      const existing = await github().listFiles('public', safePath, { atCommit: head });
+      if (!existing.some(item => item.path === safePath)) throw new Error('This media file no longer exists. Refresh the library.');
+      try {
+        return await write('public', [{ path: safePath, content: file }], 'Replace media file ' + safePath.split('/').pop(), head);
+      } catch (error) {
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    throw new Error('The media file could not be replaced after repeated repository updates.');
+  }
+  async function addMediaFiles(files, uploadedBy = 'iYakuza') {
+    const selected = [...(files || [])];
+    if (!selected.length) return { uploaded: 0, items: [] };
+    const now = new Date();
+    const folder = 'media/library/' + now.getUTCFullYear() + '/' + String(now.getUTCMonth() + 1).padStart(2, '0');
+    const changes = [];
+    const indexItems = [];
+    for (const file of selected) {
+      if (!(file instanceof Blob)) throw new Error('Every upload must be a browser File or Blob.');
+      if (file.size > CONFIG.maxMediaBytes) throw new Error(file.name + ' exceeds the 30 MB CMS upload limit.');
+      const name = cleanMediaFilename(file.name);
+      const token = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+      const path = folder + '/' + token + '-' + name;
+      changes.push({ path, content: file });
+      indexItems.push({
+        path, title: name.replace(/\.[^.]+$/, ''), alt_text: '', caption: '', description: '',
+        uploaded_at: now.toISOString(), uploaded_by: String(uploadedBy || 'iYakuza'),
+        mime_type: file.type || mediaMimeTypes[name.split('.').pop().toLowerCase()] || 'application/octet-stream'
+      });
+    }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = await currentHead('public');
+      const workspace = await readMediaWorkspace(head);
+      workspace.mediaIndex.items.push(...indexItems);
+      try {
+        const result = await write('public', [
+          ...changes,
+          { path: mediaLibraryPath, content: json(workspace.mediaIndex) }
+        ], 'Add media to the library (' + selected.length + ' file' + (selected.length === 1 ? '' : 's') + ')', head);
+        return { uploaded: selected.length, items: indexItems, commitSha: result.commitSha };
+      } catch (error) {
+        if ((error?.code !== 'EDIT_CONFLICT' && error?.status !== 409) || attempt === 2) throw error;
+      }
+    }
+    throw new Error('The media upload could not be completed after repeated repository updates.');
+  }
+  async function downloadMediaFile(path) {
+    const safePath = publicMediaPath(path);
+    if (!safePath) throw new Error('The media path is invalid.');
+    const head = await currentHead('public');
+    const file = await github().readFile('public', safePath, { atCommit: head });
+    if (!file) throw new Error('The media file no longer exists in GitHub.');
+    const name = safePath.split('/').pop();
+    return { blob: new Blob([file.bytes], { type: mimeTypeForPath(safePath, mediaPathKind(safePath)) }), name, size: file.size };
+  }
+
   window.VHACMSStore = Object.freeze({
     config: CONFIG,
+        getMediaLibrary,
+        updateMediaMetadata,
+        deleteMediaFiles,
+        replaceMediaFile,
+        addMediaFiles,
+        downloadMediaFile,
     getPublicMediaReferencesFromHtml,
     buildPublishedMediaItems,
     isPublicationUnchanged,
