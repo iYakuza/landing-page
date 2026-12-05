@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:36:51.132004Z",
-  "last_processed_sha": "6705ef43c55515724583cfb29e1838bd947c2947",
+  "updated_at": "2026-12-05T12:38:21.113224Z",
+  "last_processed_sha": "594e045e094cdf9ecc93b32cb86f09206dd449eb",
   "entries": [
+    {
+      "id": "594e045e094cdf9ecc93b32cb86f09206dd449eb",
+      "timestamp": "2026-12-05T13:38:04+01:00",
+      "category": "FIX",
+      "component": "Creator Workshop",
+      "title": "More reliable Creator Workshop",
+      "description": "This update brings together Resolve legacy WordPress media aliases in post edits and deletions. It updates github-store.js.",
+      "commit_count": 1,
+      "files": [
+        "cms/github-store.js"
+      ],
+      "commits": [
+        {
+          "message": "Resolve legacy WordPress media aliases in post edits and deletions",
+          "url": "https://github.com/iYakuza/landing-page/commit/594e045e094cdf9ecc93b32cb86f09206dd449eb",
+          "files": [
+            "cms/github-store.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "6705ef43c55515724583cfb29e1838bd947c2947",
       "timestamp": "2026-12-05T13:36:33+01:00",
@@ -1539,27 +1560,6 @@
         {
           "message": "Label live metrical guide in page metadata",
           "url": "https://github.com/iYakuza/landing-page/commit/bbfbaeea715da6aea8931614aae3dc2ef88411a0",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "1b5a107f12e264076b7c23db2610ad98b6a05554",
-      "timestamp": "2026-11-29T17:26:57+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Creative Archive",
-      "title": "A refined Creative Archive",
-      "description": "This update brings together Keep stress overrides distinct for repeated lines. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Keep stress overrides distinct for repeated lines",
-          "url": "https://github.com/iYakuza/landing-page/commit/1b5a107f12e264076b7c23db2610ad98b6a05554",
           "files": [
             "poetry-scorecard/index.html"
           ]
