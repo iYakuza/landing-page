@@ -875,23 +875,38 @@
       .replace(/-+/g, '-').replace(/^-|-$/g, '').slice(-110);
     return name || 'media';
   }
-  function htmlMediaMatches(value, targetPath) {
-    const raw = String(value || '');
-    if (!raw) return false;
+  function mediaAliasesForPath(path, workspace) {
+    const item = (workspace.archive.media_manifest?.items || []).find(entry =>
+      publicMediaPath(entry.local_path || entry.path) === path ||
+      (Array.isArray(entry.aliases) && entry.aliases.some(alias => publicMediaPath(alias) === path))
+    );
+    return item ? [item.source_url, ...(item.aliases || [])].filter(Boolean) : [];
+  }
+  function normalizeMediaAlias(value) {
+    const raw = String(value || '').replace(/&amp;/g, '&').trim();
+    if (!raw) return '';
     try {
       const url = new URL(raw, 'https://iyakuza.github.io/landing-page/');
-      let decoded = decodeURIComponent(url.pathname).replace(/^\/landing-page\//, '');
-      return decoded === targetPath;
-    } catch { return false; }
+      url.hash = '';
+      url.search = '';
+      return url.origin + url.pathname;
+    } catch { return raw.split('?')[0].split('#')[0]; }
   }
-  function editMediaHtml(html, targetPath, metadata, remove = false) {
+  function htmlMediaMatches(value, targetPath, aliases = []) {
+    const raw = String(value || '');
+    if (!raw) return false;
+    if (publicMediaPath(raw) === targetPath) return true;
+    const normalized = normalizeMediaAlias(raw);
+    return aliases.some(alias => normalizeMediaAlias(alias) === normalized);
+  }
+  function editMediaHtml(html, targetPath, metadata, remove = false, aliases = []) {
     const source = String(html || '');
     if (!source || typeof document === 'undefined') return source;
     const template = document.createElement('template');
     template.innerHTML = source;
     const selectors = 'img[src],audio[src],video[src],source[src],a[href]';
     const nodes = [...template.content.querySelectorAll(selectors)]
-      .filter(node => htmlMediaMatches(node.getAttribute('src') || node.getAttribute('href'), targetPath));
+      .filter(node => htmlMediaMatches(node.getAttribute('src') || node.getAttribute('href'), targetPath, aliases));
     for (const node of nodes) {
       if (remove) {
         const wrapper = node.closest('figure,.ha-audio-block,.ha-video-block,.ha-media-block,.wp-block-image,.wp-block-audio,.wp-block-video');
@@ -1049,15 +1064,18 @@
     return { items, commitSha: head, totalBytes: items.reduce((sum, item) => sum + item.size, 0), totalFiles: items.length };
   }
 
-  function removeMediaHtmlPaths(html, paths) {
+  function removeMediaHtmlPaths(html, paths, aliasMap = new Map()) {
     const source = String(html || '');
     if (!source || typeof document === 'undefined') return source;
     const template = document.createElement('template');
     template.innerHTML = source;
     const nodes = [...template.content.querySelectorAll('img[src],audio[src],video[src],source[src],a[href]')]
       .filter(node => {
-        const path = publicMediaPath(node.getAttribute('src') || node.getAttribute('href'));
-        return path && paths.has(path);
+        const value = node.getAttribute('src') || node.getAttribute('href');
+        const path = publicMediaPath(value);
+        if (path && paths.has(path)) return true;
+        const normalized = normalizeMediaAlias(value);
+        return [...paths].some(target => (aliasMap.get(target) || []).some(alias => normalizeMediaAlias(alias) === normalized));
       });
     const removed = new Set();
     for (const node of nodes) {
@@ -1101,7 +1119,8 @@
     return false;
   }
   function removeMediaFromWorkspace(workspace, paths) {
-    const edit = html => removeMediaHtmlPaths(html, paths);
+    const aliasMap = new Map([...paths].map(path => [path, mediaAliasesForPath(path, workspace)]));
+    const edit = html => removeMediaHtmlPaths(html, paths, aliasMap);
     workspace.archive.records = workspace.archive.records.map(record => ({
       ...record,
       content_html: edit(record.content_html || ''),
@@ -1148,7 +1167,8 @@
   }
 
   function updateWorkspaceHtml(workspace, path, metadata, remove = false) {
-    const edit = html => editMediaHtml(html, path, metadata, remove);
+    const aliases = mediaAliasesForPath(path, workspace);
+    const edit = html => editMediaHtml(html, path, metadata, remove, aliases);
     workspace.archive.records = workspace.archive.records.map(record => ({
       ...record,
       content_html: edit(record.content_html || ''),
