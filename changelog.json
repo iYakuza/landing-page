@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:35:58.286017Z",
-  "last_processed_sha": "f71db71ca323523c8815c98c1ee2a757cff56c27",
+  "updated_at": "2026-12-05T12:36:19.874942Z",
+  "last_processed_sha": "951f7474b01b30093a47e87edc54e2e24007df83",
   "entries": [
+    {
+      "id": "951f7474b01b30093a47e87edc54e2e24007df83",
+      "timestamp": "2026-12-05T13:36:02+01:00",
+      "category": "FIX",
+      "component": "Creator Workshop",
+      "title": "More reliable Creator Workshop",
+      "description": "This update brings together Fix first-run library metadata and optimize bulk deletion. It updates github-store.js.",
+      "commit_count": 1,
+      "files": [
+        "cms/github-store.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix first-run library metadata and optimize bulk deletion",
+          "url": "https://github.com/iYakuza/landing-page/commit/951f7474b01b30093a47e87edc54e2e24007df83",
+          "files": [
+            "cms/github-store.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "f71db71ca323523c8815c98c1ee2a757cff56c27",
       "timestamp": "2026-12-05T13:35:30+01:00",
@@ -1546,34 +1567,6 @@
         {
           "message": "Show comparable stress patterns for each verse line",
           "url": "https://github.com/iYakuza/landing-page/commit/3c8ab58adb95d22353fd55585c139ee1e57aaf30",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "bd49369a468426fbb5d833c30c0e6332b4e7f598",
-      "timestamp": "2026-11-29T17:25:52+01:00",
-      "category": "FIX",
-      "component": "Creative Archive",
-      "title": "More reliable Creative Archive",
-      "description": "This update brings together Refine stress hints and align syllable gutter with blank verse lines; Fix newline and function-word tokenisation in live scansion. It updates index.html.",
-      "commit_count": 2,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Refine stress hints and align syllable gutter with blank verse lines",
-          "url": "https://github.com/iYakuza/landing-page/commit/b5fca2990d3fec1bc546428136f458a23f53a4fa",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        },
-        {
-          "message": "Fix newline and function-word tokenisation in live scansion",
-          "url": "https://github.com/iYakuza/landing-page/commit/bd49369a468426fbb5d833c30c0e6332b4e7f598",
           "files": [
             "poetry-scorecard/index.html"
           ]
