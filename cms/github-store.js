@@ -977,7 +977,8 @@
     if (match) {
       const archiveId = 'HA-' + String(Number(match[1])).padStart(4, '0');
       const record = workspace.archive.records.find(item => String(item.id) === archiveId);
-      const recordId = Number(record?.legacy_id || match[1]);
+      const legacyRecordId = Number(record?.legacy_id);
+      const recordId = Number.isSafeInteger(legacyRecordId) && legacyRecordId > 0 ? legacyRecordId : Number(match[1]);
       return record ? {
         kind: 'human-archive', code: archiveId, recordId,
         title: record.title || archiveId, date: record.date || '',
