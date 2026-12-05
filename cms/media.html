@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050906">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; upgrade-insecure-requests">
+  <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg?v=20261105-live-1">
+  <title>MEDIA LIBRARY — Verse After Hours</title>
+  <link rel="stylesheet" href="../green-dream/style.css?v=20261102-palette-3">
+  <link rel="stylesheet" href="cms.css?v=20261116-multiple-post-media-1">
+  <link rel="stylesheet" href="media-library.css?v=20261205-media-library-1">
+  <link rel="stylesheet" href="/landing-page/tools.css?v=20261105-mood-contrast-regression-2">
+  <link rel="stylesheet" href="/landing-page/game-ui.css?v=20261125-media-performance-1">
+  <link rel="stylesheet" href="/landing-page/typography.css?v=20261106-type-1">
+</head>
+<body class="vha-game-interface">
+<div class="gd">
+  <header class="gd-nav">
+    <a class="gd-brand" href="../" aria-label="Verse After Hours home"><b>V/A</b><span><strong>VERSE AFTER HOURS</strong><small>POETRY // SOUND // NOCTURNAL THOUGHTS</small></span></a>
+    <nav class="vha-main-nav" aria-label="Main navigation">
+      <a href="/landing-page/">HOME</a>
+      <a href="/landing-page/green-dream/">GREEN DREAM</a>
+      <a href="/landing-page/#gd-radio">V/A RADIO</a>
+      <a href="/landing-page/transmissions/">TRANSMISSIONS</a>
+    </nav>
+    <span class="gd-status">● PRIVATE CHANNEL // AUTH REQUIRED</span>
+  </header>
+
+  <main class="cms-shell media-library-shell">
+    <section class="cms-hero">
+      <p class="gd-kicker">VERSE AFTER HOURS // OWNER STUDIO</p>
+      <h1>MEDIA<br><em>LIBRARY.</em></h1>
+      <p>One place for every published image, audio track, video and document in the Green Dream GitHub repository.</p>
+    </section>
+
+    <section id="media-login" class="cms-login cms-panel">
+      <p class="gd-kicker">AUTHENTICATION REQUIRED</p>
+      <h2>OPEN <em>CHANNEL</em></h2>
+      <form id="media-login-form">
+        <label for="media-github-token">GITHUB FINE-GRAINED TOKEN</label>
+        <input id="media-github-token" type="password" autocomplete="off" spellcheck="false" required>
+        <button class="cms-button primary vha-editor-action" data-action-variant="primary" type="submit">CONNECT GITHUB ↗</button>
+      </form>
+      <p class="cms-help">Use the same fine-grained GitHub token as the Admin Console. It needs Contents: Read and write access to iYakuza/landing-page and Metadata read access.</p>
+      <p class="cms-help">The token remains in this browser tab’s session only. Sign out when finished.</p>
+      <p id="media-login-message" class="cms-message" role="status"></p>
+    </section>
+
+    <section id="media-workspace" hidden>
+      <div class="cms-toolbar media-toolbar">
+        <div>
+          <p class="gd-kicker">ADMINISTRATIVE WORKSPACE</p>
+          <h2>MEDIA <em>MANAGEMENT</em></h2>
+          <p id="media-user-line" class="cms-help"></p>
+        </div>
+        <div class="cms-toolbar-actions">
+          <a class="cms-button subtle" href="./">ADMIN CONSOLE ↗</a>
+          <button id="media-sign-out" class="cms-button subtle vha-editor-action" data-action-variant="subtle" type="button">SIGN OUT</button>
+        </div>
+      </div>
+
+      <section class="cms-panel media-storage-panel" aria-labelledby="media-storage-title">
+        <div class="media-storage-top">
+          <div>
+            <p class="gd-kicker">GITHUB // STORAGE OVERVIEW</p>
+            <h2 id="media-storage-title">YOUR MEDIA <em>FOOTPRINT</em></h2>
+            <p id="media-storage-summary" class="media-storage-summary">Calculating media usage…</p>
+          </div>
+          <div class="media-storage-total">
+            <strong id="media-storage-size">—</strong>
+            <span id="media-storage-count">— FILES</span>
+          </div>
+        </div>
+        <div class="media-storage-track" role="img" aria-label="Media size compared with GitHub's recommended repository size">
+          <span id="media-storage-fill"></span>
+        </div>
+        <div class="media-storage-scale">
+          <span>0</span>
+          <span id="media-storage-reference">10 GiB reference</span>
+        </div>
+        <p class="media-storage-note">This bar compares the raw size of the current media files with GitHub’s 10 GiB recommended on-disk repository size. It is a planning reference, not a storage quota: Git compresses repository data and history may add more.</p>
+        <details class="media-upgrade-note">
+          <summary>GITHUB UPGRADES // SOMETHING TO MEDITATE ON</summary>
+          <div class="media-upgrade-grid">
+            <article>
+              <strong>GITHUB FREE</strong>
+              <b>$0</b>
+              <p>Includes 10 GiB Git LFS storage and 10 GiB monthly bandwidth. Your current static media stays in ordinary Git and does not consume LFS allowance.</p>
+            </article>
+            <article>
+              <strong>GITHUB TEAM</strong>
+              <b>$4 <small>/ user / month</small></b>
+              <p>Includes 250 GiB Git LFS storage and 250 GiB monthly bandwidth, plus team collaboration features. It does not raise Git’s normal 100 MB per-file limit.</p>
+            </article>
+            <article>
+              <strong>GITHUB COPILOT PRO</strong>
+              <b>$10 <small>/ month</small></b>
+              <p>Cloud coding agent, code review and more development tools. Useful for building the site, but it does not add media storage.</p>
+            </article>
+          </div>
+          <p class="media-upgrade-foot">Git LFS uses a separate storage and bandwidth allowance. Moving Green Dream’s media to LFS would require a deliberate delivery redesign; GitHub Pages does not automatically turn ordinary repository media URLs into LFS asset URLs. No upgrade or paid service has been activated.</p>
+          <p class="media-upgrade-links"><a href="https://github.com/pricing" target="_blank" rel="noopener">GitHub pricing ↗</a><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits" target="_blank" rel="noopener">Repository limits ↗</a><a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">Git LFS billing ↗</a><a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener">Copilot plans ↗</a></p>
+        </details>
+      </section>
+
+      <section class="cms-panel media-library-panel" aria-labelledby="media-list-title">
+        <div class="media-library-heading">
+          <div>
+            <p class="gd-kicker">PUBLIC REPOSITORY // MEDIA</p>
+            <h2 id="media-list-title">ALL <em>FILES</em></h2>
+            <p id="media-list-count" class="cms-help">Loading library…</p>
+          </div>
+          <div class="media-heading-actions">
+            <input id="media-upload-input" type="file" multiple hidden>
+            <button id="media-add-button" class="cms-button primary vha-editor-action" data-action-variant="primary" type="button">＋ ADD MEDIA FILE</button>
+            <button id="media-refresh-button" class="cms-button subtle" type="button">REFRESH ↻</button>
+          </div>
+        </div>
+
+        <div class="media-controls">
+          <label class="media-search">
+            <span>SEARCH MEDIA</span>
+            <input id="media-search" type="search" placeholder="Filename, title, post…" autocomplete="off">
+          </label>
+          <label>
+            <span>FILE TYPE</span>
+            <select id="media-type-filter">
+              <option value="">All media types</option>
+              <option value="image">Images</option>
+              <option value="audio">Audio</option>
+              <option value="video">Video</option>
+              <option value="file">Documents &amp; other files</option>
+            </select>
+          </label>
+          <label>
+            <span>DATE</span>
+            <select id="media-date-filter"><option value="">All dates</option></select>
+          </label>
+          <label>
+            <span>USAGE</span>
+            <select id="media-usage-filter">
+              <option value="">All media</option>
+              <option value="used">Used on website</option>
+              <option value="unused">Not used</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="media-bulk-bar">
+          <label class="media-select-all"><input id="media-select-all" type="checkbox"> SELECT VISIBLE</label>
+          <span id="media-selection-count">0 selected</span>
+          <button id="media-bulk-delete" class="cms-button danger" type="button" disabled>DELETE SELECTED</button>
+        </div>
+
+        <div class="media-table-wrap">
+          <table class="media-table">
+            <thead>
+              <tr>
+                <th aria-label="Select"></th>
+                <th>FILE</th>
+                <th>UPLOADED TO</th>
+                <th>DATE</th>
+                <th>FILE TYPE</th>
+                <th class="media-size-column">SIZE</th>
+              </tr>
+            </thead>
+            <tbody id="media-table-body">
+              <tr><td colspan="6" class="media-table-empty">Loading GitHub media…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="media-list-message" class="cms-message" role="status"></p>
+        <p class="media-date-disclaimer">For legacy assets, the Date column uses the associated post date when the original upload timestamp was not retained. New library uploads show their actual upload date.</p>
+      </section>
+
+      <section id="media-details" class="cms-panel media-details-panel" hidden aria-labelledby="media-details-title">
+        <div class="media-details-heading">
+          <div>
+            <p class="gd-kicker">ATTACHMENT DETAILS</p>
+            <h2 id="media-details-title">MEDIA <em>INFORMATION</em></h2>
+          </div>
+          <button id="media-close-details" class="cms-text-button" type="button">CLOSE ✕</button>
+        </div>
+        <div class="media-details-layout">
+          <div class="media-preview-column">
+            <div id="media-preview" class="media-preview"></div>
+            <p id="media-file-facts" class="cms-help"></p>
+            <div class="media-detail-actions">
+              <a id="media-view-file" class="cms-button subtle" href="#" target="_blank" rel="noopener">VIEW ATTACHMENT PAGE ↗</a>
+              <a id="media-edit-post" class="cms-button subtle" href="#" target="_blank" rel="noopener" hidden>EDIT MORE DETAILS ↗</a>
+              <button id="media-download" class="cms-button subtle" type="button">DOWNLOAD FILE ↓</button>
+              <button id="media-delete" class="cms-button danger" type="button">DELETE PERMANENTLY</button>
+            </div>
+            <label class="media-replace-control">
+              <span>REPLACE FILE</span>
+              <input id="media-replace-input" type="file">
+              <small>Keep the original file extension so every existing post URL remains intact. Maximum 30 MB.</small>
+            </label>
+          </div>
+          <form id="media-metadata-form" class="media-metadata-form">
+            <label for="media-alt-text">ALTERNATIVE TEXT</label>
+            <textarea id="media-alt-text" rows="2" placeholder="Describe the image for accessibility"></textarea>
+            <label for="media-title">TITLE</label>
+            <input id="media-title" type="text" maxlength="300">
+            <label for="media-caption">IMAGE CAPTION</label>
+            <textarea id="media-caption" rows="3" placeholder="Caption shown with the media block"></textarea>
+            <label for="media-description">DESCRIPTION</label>
+            <textarea id="media-description" rows="5" placeholder="Internal media description"></textarea>
+            <div class="media-metadata-footer">
+              <p id="media-metadata-message" class="cms-message" role="status"></p>
+              <button id="media-save-metadata" class="cms-button primary vha-editor-action" data-action-variant="primary" type="submit">SAVE DETAILS</button>
+            </div>
+            <p class="media-metadata-help">Title, alternative text and caption are also synchronized with the media block in its owning post. Description is kept in the Media Library metadata.</p>
+          </form>
+        </div>
+      </section>
+      <p class="media-library-footer">GREEN DREAM // KNOW YOUR ASSETS. KEEP THEIR STORIES CONNECTED.</p>
+    </section>
+  </main>
+
+  <footer class="gd-footer"><span>THE CITY IS LOUD. LEAVE A TRACE.</span></footer>
+</div>
+<script src="github-client.js?v=20261120-github-cms-4"></script>
+<script src="github-store.js?v=20261205-media-library-1"></script>
+<script src="media-library.js?v=20261205-media-library-1"></script>
+<script src="/landing-page/tools.js?v=20261105-crystal-shared-9"></script>
+<script src="/landing-page/game-ui.js?v=20261125-media-performance-1" defer></script>
+<script src="/landing-page/back-top.js?v=20261106-global-1"></script>
+</body>
+</html>
