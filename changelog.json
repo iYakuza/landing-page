@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T11:49:29.346749Z",
-  "last_processed_sha": "16f5cd9bb660ae9e38419d03e392388cea1f17fb",
+  "updated_at": "2026-12-05T12:32:55.932750Z",
+  "last_processed_sha": "f164e1fb0b5b0b622cb52ae0067f9dd89a5f3791",
   "entries": [
+    {
+      "id": "f164e1fb0b5b0b622cb52ae0067f9dd89a5f3791",
+      "timestamp": "2026-12-05T13:32:39+01:00",
+      "category": "FEATURE",
+      "component": "Creator Workshop",
+      "title": "New capabilities for Creator Workshop",
+      "description": "This update brings together Add GitHub-backed Media Library storage operations. It updates github-store.js.",
+      "commit_count": 1,
+      "files": [
+        "cms/github-store.js"
+      ],
+      "commits": [
+        {
+          "message": "Add GitHub-backed Media Library storage operations",
+          "url": "https://github.com/iYakuza/landing-page/commit/f164e1fb0b5b0b622cb52ae0067f9dd89a5f3791",
+          "files": [
+            "cms/github-store.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "16f5cd9bb660ae9e38419d03e392388cea1f17fb",
       "timestamp": "2026-12-05T12:49:09+01:00",
@@ -1545,27 +1566,6 @@
         {
           "message": "Remove temporary upload segment",
           "url": "https://github.com/iYakuza/landing-page/commit/7015a66e783befaaddc43802b630085b162e9a34",
-          "files": [
-            "poetry-scorecard/_upload_part2a.txt"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f4a2bdbb22ef97b09d3c168415479e6d2358cbd0",
-      "timestamp": "2026-11-29T16:59:38+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Creative Archive",
-      "title": "A refined Creative Archive",
-      "description": "This update brings together Temporary upload segment 2a. It updates _upload_part2a.txt.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/_upload_part2a.txt"
-      ],
-      "commits": [
-        {
-          "message": "Temporary upload segment 2a",
-          "url": "https://github.com/iYakuza/landing-page/commit/f4a2bdbb22ef97b09d3c168415479e6d2358cbd0",
           "files": [
             "poetry-scorecard/_upload_part2a.txt"
           ]
