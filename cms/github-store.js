@@ -995,15 +995,14 @@
       );
       if (collectionItem) break;
     }
-    const source = indexItem || collectionItem || manifestItem || {};
-    const caption = source.caption ?? source.caption_text ?? (manifestItem?.caption_html || '');
-    const captionText = String(caption || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const captionSource = indexItem?.caption ?? collectionItem?.caption ?? manifestItem?.caption_html ?? '';
+    const captionText = String(captionSource || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     return {
-      title: String(source.title || manifestItem?.title || ''),
-      alt_text: String(source.alt_text || manifestItem?.alt_text || ''),
+      title: String(indexItem?.title || collectionItem?.title || manifestItem?.title || ''),
+      alt_text: String(indexItem?.alt_text || collectionItem?.alt_text || manifestItem?.alt_text || ''),
       caption: captionText,
-      description: String(source.description || ''),
-      uploaded_at: String(source.uploaded_at || '')
+      description: String(indexItem?.description || collectionItem?.description || manifestItem?.description || ''),
+      uploaded_at: String(indexItem?.uploaded_at || '')
     };
   }
   async function getMediaLibrary() {
@@ -1022,8 +1021,7 @@
       structures: workspace.archive.editor_structures,
       transmissions: workspace.transmissions.records,
       signals: workspace.signals.records,
-      manifest: workspace.archive.media_manifest,
-      mediaIndex: workspace.mediaIndex
+      attachedManifest: (workspace.archive.media_manifest?.items || []).filter(item => Array.isArray(item.post_ids) && item.post_ids.length > 0)
     });
     const items = mediaFiles.map(file => {
       const path = file.path;
