@@ -10,6 +10,7 @@ on:
       - 'game-ui.css'
       - 'index.html'
       - '**/index.html'
+      - 'cms/**'
       - '404.html'
   # Wait until the visitor changelog has finished updating, so a public
   # content push results in one deployment containing both site files and feed.
