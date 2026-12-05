@@ -76,13 +76,13 @@
   function renderStorage(data) {
     const total = Number(data.totalBytes || 0);
     const count = Number(data.totalFiles || 0);
-    const reference = 10 * 1024 * 1024 * 1024;
+    const reference = 10 * 1000 * 1000 * 1000;
     const percent = Math.min(100, total / reference * 100);
     $('media-storage-size').textContent = formatBytes(total);
     $('media-storage-count').textContent = count + ' MEDIA FILE' + (count === 1 ? '' : 'S');
     $('media-storage-summary').textContent = 'You are currently using ' + formatBytes(total) + ' across ' + count + ' media files in the public repository. This is the raw media-file total, not the compressed Git history size.';
     $('media-storage-fill').style.width = percent.toFixed(2) + '%';
-    $('media-storage-reference').textContent = percent.toFixed(1) + '% of 10 GiB reference';
+    $('media-storage-reference').textContent = percent.toFixed(1) + '% of 10 GB reference';
   }
   function renderSelection() {
     const count = selected.size;
