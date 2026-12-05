@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:33:52.750826Z",
-  "last_processed_sha": "d62bf65c89a2968b3cb17cc596a9965a918dd806",
+  "updated_at": "2026-12-05T12:35:00.419699Z",
+  "last_processed_sha": "acbcf17a4854c7bbcde419f1afd903bd36ca2677",
   "entries": [
+    {
+      "id": "acbcf17a4854c7bbcde419f1afd903bd36ca2677",
+      "timestamp": "2026-12-05T13:34:57+01:00",
+      "category": "FIX",
+      "component": "Creator Workshop",
+      "title": "More reliable Creator Workshop",
+      "description": "This update brings together Implement interactive GitHub Media Library; Correct media MIME handling and block-level removal. It updates github-store.js, media-library.js.",
+      "commit_count": 2,
+      "files": [
+        "cms/github-store.js",
+        "cms/media-library.js"
+      ],
+      "commits": [
+        {
+          "message": "Implement interactive GitHub Media Library",
+          "url": "https://github.com/iYakuza/landing-page/commit/07a3a29e4fb9620fc8dab18fd2e038bb4a0c76cf",
+          "files": [
+            "cms/media-library.js"
+          ]
+        },
+        {
+          "message": "Correct media MIME handling and block-level removal",
+          "url": "https://github.com/iYakuza/landing-page/commit/acbcf17a4854c7bbcde419f1afd903bd36ca2677",
+          "files": [
+            "cms/github-store.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "d62bf65c89a2968b3cb17cc596a9965a918dd806",
       "timestamp": "2026-12-05T13:33:34+01:00",
@@ -1529,27 +1558,6 @@
         {
           "message": "Add live syllable gutter and editable stress scansion",
           "url": "https://github.com/iYakuza/landing-page/commit/1bce57bbf5c1ae0d0ec6ea12bf1096c59b068ef0",
-          "files": [
-            "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "d2858fccd8bdd17ee34b9ce6842a65e05d0cee7a",
-      "timestamp": "2026-11-29T17:01:44+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Creative Archive",
-      "title": "A refined Creative Archive",
-      "description": "This update brings together Support legacy Romanian cedilla diacritics in sound analysis. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Support legacy Romanian cedilla diacritics in sound analysis",
-          "url": "https://github.com/iYakuza/landing-page/commit/d2858fccd8bdd17ee34b9ce6842a65e05d0cee7a",
           "files": [
             "poetry-scorecard/index.html"
           ]
