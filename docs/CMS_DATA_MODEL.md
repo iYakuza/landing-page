@@ -44,3 +44,16 @@ Writes use the expected GitHub branch head. If the public snapshot changes durin
 - Unpublished drafts and draft media stay in the private repository.
 - The owner provides a fine-grained GitHub token for the editing session.
 - The token is never stored in public files, URLs or commits.
+
+
+## Public Media Library
+
+- The owner-facing library is available from the Admin Console at `cms/media.html`.
+- Its inventory is derived from the current public Git tree under `media/`; the library does not maintain a second copy of media binaries.
+- Admin uploads that are not yet associated with a post are stored under `media/library/YYYY/MM/`.
+- Editable attachment metadata for these standalone files, and metadata overrides for existing files, is stored in `content/media-library.json`.
+- Existing Human Archive and Transmission files remain in their permanent post folders. The library resolves ownership and use from the canonical collections, editor structures and Human Archive media manifest.
+- Replacing a file writes the new bytes at the same path so existing URLs and block references remain unchanged. The CMS enforces a 30 MB upload/replacement limit and requires the original extension to be retained.
+- Deleting a file creates one Git commit containing the file deletion and the related collection/structure updates. It removes the matching media block and media manifest entry, including legacy WordPress URLs recorded as aliases. Bulk deletion uses the same transaction.
+- Legacy media dates use the associated post date when the original file-upload timestamp is not available. New standalone uploads store their upload timestamp and GitHub login in the media metadata index.
+- The storage banner reports the sum of current media blob sizes. It is not presented as the compressed on-disk size of the full Git repository or as a GitHub account quota.
