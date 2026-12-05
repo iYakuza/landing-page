@@ -12156,7 +12156,7 @@
     },
     {
       "record_id": 1579,
-      "transmission_body": "<div class=\"ha-audio-block\" data-ha-block-name=\"SUNO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1579/blocks-audio/2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Whole... and free - suno.mp3</figcaption></figure></div><p data-ha-block-name=\"LYRICS\">Open my eyes and see<br>Open my eyes and see<br>Holes between temples…<br>a world of what could be.</p><p>Open my heart and feel<br>Open my heart and feel<br>Hole underneath ribs…<br>a wound yet to heal.</p><p>Open my skull and think<br>Open my skull and think<br>Hole above holes…<br>a void where thoughts sink.</p><p>Open my soul and be<br>Open my soul and be<br>Whole…<br>and free.</p><figure data-ha-block-name=\"PIXLR // OUTPUT // COVER\"><img src=\"/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png\" alt=\"Whole… and free &amp;#8211; wide\" loading=\"lazy\" style=\"max-width: 100%; height: auto;\"><figcaption>Whole… and free &amp;#8211; wide</figcaption></figure>",
+      "transmission_body": "<div class=\"ha-audio-block\" data-ha-block-name=\"UDIO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1579/blocks-audio/ce8d9b00-4e0c-443c-9f70-2be25838370b-Whole...-and-free-udio2audacity.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Whole... and free - udio2audacity.mp3</figcaption></figure></div><p data-ha-block-name=\"LYRICS\">Open my eyes and see<br>Open my eyes and see<br>Holes between temples…<br>a world of what could be.</p><p>Open my heart and feel<br>Open my heart and feel<br>Hole underneath ribs…<br>a wound yet to heal.</p><p>Open my skull and think<br>Open my skull and think<br>Hole above holes…<br>a void where thoughts sink.</p><p>Open my soul and be<br>Open my soul and be<br>Whole…<br>and free.</p><figure data-ha-block-name=\"PIXLR // OUTPUT // COVER\"><img src=\"/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png\" alt=\"Whole… and free &amp;#8211; wide\" loading=\"lazy\" style=\"max-width: 100%; height: auto;\"><figcaption>Whole… and free &amp;#8211; wide</figcaption></figure>",
       "prompt_style": "",
       "lyrics_style": "",
       "output_text": "",
@@ -12186,7 +12186,7 @@
         {
           "id": "block-001",
           "type": "audio",
-          "html": "<div class=\"ha-audio-block\" data-ha-block-name=\"SUNO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1579/blocks-audio/2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Whole... and free - suno.mp3</figcaption></figure></div>"
+          "html": "<div class=\"ha-audio-block\" data-ha-block-name=\"UDIO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1579/blocks-audio/ce8d9b00-4e0c-443c-9f70-2be25838370b-Whole...-and-free-udio2audacity.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Whole... and free - udio2audacity.mp3</figcaption></figure></div>"
         },
         {
           "id": "block-002",
@@ -12214,7 +12214,7 @@
           "html": "<figure data-ha-block-name=\"PIXLR // OUTPUT // COVER\"><img src=\"/landing-page/media/human-archive/HA-1579/1583-wholee280a6-and-free-wide.png\" alt=\"Whole… and free &amp;#8211; wide\" loading=\"lazy\" style=\"max-width: 100%; height: auto;\"><figcaption>Whole… and free &amp;#8211; wide</figcaption></figure>"
         }
       ],
-      "updated_at": "2026-12-04T17:07:13.267Z"
+      "updated_at": "2026-12-05T11:49:04.940Z"
     },
     {
       "blocks": [
