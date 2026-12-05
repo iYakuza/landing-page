@@ -944,9 +944,11 @@
     ]);
     if (!archive?.data?.records || !Array.isArray(archive.data.records)) throw new Error('The Human Archive collection could not be read.');
     if (!transmissions?.data?.records || !Array.isArray(transmissions.data.records)) throw new Error('The Transmissions collection could not be read.');
-    if (!Array.isArray(signals?.data?.records)) throw new Error('The Signals collection could not be read.');
-    if (!Array.isArray(mediaIndex?.data?.items)) throw new Error('The Media Library metadata file is malformed.');
-    return { archive: archive.data, transmissions: transmissions.data, signals: signals.data, mediaIndex: mediaIndex.data, hasMediaIndex: Boolean(mediaIndex.sha) };
+    const signalsData = signals?.data || signals?.value;
+    const mediaIndexData = mediaIndex?.data || mediaIndex?.value;
+    if (!Array.isArray(signalsData?.records)) throw new Error('The Signals collection could not be read.');
+    if (!Array.isArray(mediaIndexData?.items)) throw new Error('The Media Library metadata file is malformed.');
+    return { archive: archive.data, transmissions: transmissions.data, signals: signalsData, mediaIndex: mediaIndexData, hasMediaIndex: Boolean(mediaIndex.sha) };
   }
   function mediaOwnerForPath(path, workspace) {
     let match = path.match(/^media\/human-archive\/HA-(\d+)\//);
@@ -1048,6 +1050,105 @@
     }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || a.name.localeCompare(b.name));
     return { items, commitSha: head, totalBytes: items.reduce((sum, item) => sum + item.size, 0), totalFiles: items.length };
   }
+
+  function removeMediaHtmlPaths(html, paths) {
+    const source = String(html || '');
+    if (!source || typeof document === 'undefined') return source;
+    const template = document.createElement('template');
+    template.innerHTML = source;
+    const nodes = [...template.content.querySelectorAll('img[src],audio[src],video[src],source[src],a[href]')]
+      .filter(node => {
+        const path = publicMediaPath(node.getAttribute('src') || node.getAttribute('href'));
+        return path && paths.has(path);
+      });
+    const removed = new Set();
+    for (const node of nodes) {
+      const wrapper = node.closest('figure,.ha-audio-block,.ha-video-block,.ha-media-block,.wp-block-image,.wp-block-audio,.wp-block-video');
+      if (wrapper) {
+        const parentMediaBlock = wrapper.matches('figure') ? wrapper.parentElement?.closest('.ha-audio-block,.ha-video-block,.ha-media-block') : null;
+        const target = parentMediaBlock && parentMediaBlock.contains(wrapper) ? parentMediaBlock : wrapper;
+        if (!removed.has(target)) { target.remove(); removed.add(target); }
+      } else node.remove();
+    }
+    return template.innerHTML;
+  }
+  function removeMediaReferencesDeep(value, paths) {
+    if (Array.isArray(value)) {
+      return value
+        .filter(item => !pathInAnyValue(item, paths))
+        .map(item => removeMediaReferencesDeep(item, paths));
+    }
+    if (value && typeof value === 'object') {
+      const copy = {};
+      for (const [key, child] of Object.entries(value)) {
+        const normalized = publicMediaPath(child);
+        if (['path','src','url','local_path'].includes(key) && normalized && paths.has(normalized)) continue;
+        copy[key] = removeMediaReferencesDeep(child, paths);
+      }
+      return copy;
+    }
+    if (typeof value === 'string') {
+      const normalized = publicMediaPath(value);
+      return normalized && paths.has(normalized) ? '' : value;
+    }
+    return value;
+  }
+  function pathInAnyValue(value, paths) {
+    if (typeof value === 'string') {
+      const normalized = publicMediaPath(value);
+      return Boolean(normalized && paths.has(normalized));
+    }
+    if (Array.isArray(value)) return value.some(item => pathInAnyValue(item, paths));
+    if (value && typeof value === 'object') return Object.values(value).some(item => pathInAnyValue(item, paths));
+    return false;
+  }
+  function removeMediaFromWorkspace(workspace, paths) {
+    const edit = html => removeMediaHtmlPaths(html, paths);
+    workspace.archive.records = workspace.archive.records.map(record => ({
+      ...record,
+      content_html: edit(record.content_html || ''),
+      excerpt_html: edit(record.excerpt_html || ''),
+      media_items: removePathFromCollection(record.media_items, paths)
+    }));
+    workspace.archive.editor_structures = (workspace.archive.editor_structures || []).map(structure => ({
+      ...structure,
+      body: edit(structure.body || ''),
+      transmission_body: edit(structure.transmission_body || ''),
+      blocks: (structure.blocks || []).map(block => ({ ...block, html: edit(block.html || '') })).filter(block => String(block.html || '').trim()),
+      output_media: removeMediaReferencesDeep(structure.output_media, paths)
+    }));
+    workspace.transmissions.records = workspace.transmissions.records.map(record => {
+      const media_items = removePathFromCollection(record.media_items, paths);
+      const primaryRemoved = [record.media_url, record.media_path].some(value => {
+        const path = publicMediaPath(value);
+        return path && paths.has(path);
+      });
+      const fallback = media_items.find(item => item.status !== 'pending_recovery') || {};
+      return {
+        ...record,
+        content_html: edit(record.content_html || ''),
+        media_items,
+        media_url: primaryRemoved ? (fallback.url || fallback.src || '') : record.media_url,
+        media_path: primaryRemoved ? (fallback.path || fallback.src || '') : record.media_path
+      };
+    });
+    workspace.signals.records = workspace.signals.records.map(record => ({
+      ...record,
+      content_html: edit(record.content_html || ''),
+      media_items: removePathFromCollection(record.media_items, paths)
+    }));
+    if (workspace.archive.media_manifest?.items) {
+      workspace.archive.media_manifest.items = workspace.archive.media_manifest.items.filter(item =>
+        !paths.has(publicMediaPath(item.local_path || item.path)) &&
+        !(item.aliases || []).some(alias => paths.has(publicMediaPath(alias)))
+      );
+      workspace.archive.media_manifest.item_count = workspace.archive.media_manifest.items.length;
+    }
+    workspace.mediaIndex.items = workspace.mediaIndex.items.filter(item =>
+      !paths.has(publicMediaPath(item.path || item.local_path || item.url))
+    );
+  }
+
   function updateWorkspaceHtml(workspace, path, metadata, remove = false) {
     const edit = html => editMediaHtml(html, path, metadata, remove);
     workspace.archive.records = workspace.archive.records.map(record => ({
@@ -1147,7 +1248,7 @@
       const allowed = new Set(tree.map(file => file.path));
       const deleting = safePaths.filter(path => allowed.has(path));
       if (!deleting.length) return { deleted: 0 };
-      for (const path of deleting) updateWorkspaceHtml(workspace, path, {}, true);
+      removeMediaFromWorkspace(workspace, new Set(deleting));
       const changes = [
         { path: CONFIG.archivePath, content: json(workspace.archive) },
         { path: CONFIG.transmissionsPath, content: json(workspace.transmissions) },
