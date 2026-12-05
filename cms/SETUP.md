@@ -25,3 +25,8 @@ The CMS is available at https://iyakuza.github.io/landing-page/cms/.
 - Public website, published content and media: `iYakuza/landing-page`.
 - Private drafts, draft media and favourites: `iYakuza/iyakuza-cms-private`.
 - Google Drive is reserved for a future secondary backup/recovery copy. No automated backup currently runs.
+
+
+## Media Library
+
+After connecting the same GitHub token in the Admin Console, open **Media Library** from the workspace toolbar. The library reads the public repository's `media/` tree and the canonical content collections. It supports search, type/date/usage filters, bulk selection, standalone uploads, attachment metadata edits, in-place file replacement and permanent deletion with matching post-block cleanup. The browser does not upload a file merely because it was selected in a post editor; the Media Library's explicit **Add Media File** action is the upload confirmation.
