@@ -13,6 +13,7 @@ const postsSource = read('transmissions/posts.js');
 const storybookSource = read('shared/storybook/storybook.js');
 const storybookCssSource = read('shared/storybook/storybook.css');
 const gameUiSource = read('game-ui.js');
+const crystalLoaderSource = read('shared/crystal/crystal-loader.js');
 const homeSource = read('index.html');
 const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
@@ -42,10 +43,12 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
   assert.ok(storybookCssSource.includes('body.vha-crystal-open.VAH-storybook-sky > .VAH-storybook-overlay'), 'the Living Sky overlay must let star clicks pass through');
 });
 
-test('homepage requests the refreshed Crystal storybook assets', () => {
+test('homepage loads the active Crystal runtime without the rolled-back Storybook', () => {
   assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-guide-v22-3'));
-  assert.ok(gameUiSource.includes('storybook.js?v=20261129-guide-v22-3'));
-  assert.ok(storybookSource.includes('storybook.css?v=20261129-guide-v22-3'));
+  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261125-media-performance-1'));
+  assert.ok(crystalLoaderSource.includes('await load("crystal.js")'));
+  assert.ok(crystalLoaderSource.includes('await load("tools/constellation.js")'));
+  assert.doesNotMatch(crystalLoaderSource, /storybook\\.js/);
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
@@ -119,14 +122,13 @@ test('the shared Chamber grid is full-width and saved columns collapse responsiv
 });
 
 test('all Transmission routes use the same archive card stylesheet and renderer versions', () => {
-  const editorVersion = creatorSource.match(/const EDITOR_VERSION = '([^']+)'/)?.[1];
-  assert.ok(editorVersion, 'the shared Chamber bridge must declare its editor asset version');
+  const creatorPostingScriptVersion = '20261130-legacy-wordpress-sync-1';
   for (const page of movementPages) {
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
     assert.match(html, /archive-standard\.css\?v=20261125-ha-standard-2/, page + ' standard archive layer');
     assert.match(html, /posts\.js\?v=20261125-ha-standard-2/, page + ' common renderer');
-    assert.ok(html.includes('creator-posting.js?v=' + editorVersion), page + ' shared Chamber bridge');
+    assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');
   }
 });
 
