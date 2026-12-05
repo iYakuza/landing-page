@@ -290,7 +290,7 @@
   async function deletePaths(paths) {
     if (!paths.length) return;
     const label = paths.length === 1 ? 'this media file' : paths.length + ' media files';
-    const confirmed = window.confirm('Permanently delete ' + label + ' from GitHub? Any corresponding media blocks will also be removed from their posts. This cannot be undone.');
+    const confirmed = window.confirm('Delete ' + label + ' from the current GitHub main branch? Matching media blocks and references will also be removed from their posts. Earlier versions remain in Git history; this does not rewrite commit history. This cannot be undone through the library.');
     if (!confirmed) return;
     $('media-delete').disabled = true;
     $('media-bulk-delete').disabled = true;
@@ -300,7 +300,7 @@
       paths.forEach(path => selected.delete(path));
       if (paths.includes(activePath)) activePath = '';
       await loadLibrary({ keepDetails: Boolean(activePath) });
-      message(listMessage, 'PERMANENTLY DELETED ' + result.deleted + ' FILE' + (result.deleted === 1 ? '' : 'S') + '. POST REFERENCES UPDATED // COMMIT ' + String(result.commitSha || '').slice(0, 7));
+      message(listMessage, 'REMOVED ' + result.deleted + ' FILE' + (result.deleted === 1 ? '' : 'S') + ' FROM THE CURRENT MAIN TREE. POST REFERENCES UPDATED // COMMIT ' + String(result.commitSha || '').slice(0, 7));
     } catch (error) {
       message(listMessage, error.message || 'The media deletion failed.', true);
     } finally {
