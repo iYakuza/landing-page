@@ -1,8 +1,58 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T12:41:18.489873Z",
-  "last_processed_sha": "a0d9d3e2f8a3603438ec5d6c2dcff92202448dd2",
+  "updated_at": "2026-12-05T12:48:16.177664Z",
+  "last_processed_sha": "55cc8248eaf355d7818bd3e6fcdd1a061e5466c1",
   "entries": [
+    {
+      "id": "55cc8248eaf355d7818bd3e6fcdd1a061e5466c1",
+      "timestamp": "2026-12-05T13:46:59+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Creator Workshop",
+      "title": "A refined Creator Workshop",
+      "description": "This update brings together Clarify Git history behavior for media deletion and replacement; Publish the completed owner Media Library; Trigger Pages publication with isolated concurrency groups; and 1 more related changes. It updates media-library.js, media.html.",
+      "commit_count": 5,
+      "files": [
+        "cms/media-library.js",
+        "cms/media.html"
+      ],
+      "commits": [
+        {
+          "message": "Clarify Git history behavior for media deletion and replacement",
+          "url": "https://github.com/iYakuza/landing-page/commit/e24bfa6e1766652225a2bc13a29385f61b8950c7",
+          "files": [
+            "cms/media.html"
+          ]
+        },
+        {
+          "message": "Clarify Git history behavior for media deletion and replacement",
+          "url": "https://github.com/iYakuza/landing-page/commit/e612fd8acbcf95dd9e21716ca08fbd9281507430",
+          "files": [
+            "cms/media-library.js"
+          ]
+        },
+        {
+          "message": "Publish the completed owner Media Library",
+          "url": "https://github.com/iYakuza/landing-page/commit/13a108f713c8b0b2d6335b13705ba8a7c6d448d2",
+          "files": [
+            "cms/media.html"
+          ]
+        },
+        {
+          "message": "Trigger Pages publication with isolated concurrency groups",
+          "url": "https://github.com/iYakuza/landing-page/commit/9d21c0db8f42ac126a054dc9db71eb9484659997",
+          "files": [
+            "cms/media.html"
+          ]
+        },
+        {
+          "message": "Align Git LFS plan allowance units with current billing docs",
+          "url": "https://github.com/iYakuza/landing-page/commit/55cc8248eaf355d7818bd3e6fcdd1a061e5466c1",
+          "files": [
+            "cms/media.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "a0d9d3e2f8a3603438ec5d6c2dcff92202448dd2",
       "timestamp": "2026-12-05T13:41:00+01:00",
@@ -1565,27 +1615,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/64b4a93bdca28cd15fba7dc2589a36a13669300b",
           "files": [
             "404.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "08d1e2659a409baca446273e73935a81721d0db3",
-      "timestamp": "2026-11-29T17:59:29+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Creative Archive",
-      "title": "A refined Creative Archive",
-      "description": "This update brings together Align syllable gutter rows with editor line height. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Align syllable gutter rows with editor line height",
-          "url": "https://github.com/iYakuza/landing-page/commit/08d1e2659a409baca446273e73935a81721d0db3",
-          "files": [
-            "poetry-scorecard/index.html"
           ]
         }
       ]
