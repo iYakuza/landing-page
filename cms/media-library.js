@@ -52,7 +52,7 @@
     const usage = $('media-usage-filter').value;
     return items.filter(item => {
       if (type && item.type !== type) return false;
-      if (year && String(item.date || '').slice(0, 4) !== year) return false;
+      if (year && String(item.date || '').slice(0, 7) !== year) return false;
       if (usage === 'used' && !item.used) return false;
       if (usage === 'unused' && item.used) return false;
       if (query) {
@@ -65,9 +65,13 @@
   function renderDateFilter() {
     const select = $('media-date-filter');
     const old = select.value;
-    const years = [...new Set(items.map(item => String(item.date || '').slice(0, 4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
-    select.innerHTML = '<option value="">All dates</option>' + years.map(year => '<option value="' + year + '">' + year + '</option>').join('');
-    if (years.includes(old)) select.value = old;
+    const months = [...new Set(items.map(item => String(item.date || '').slice(0, 7)).filter(month => /^\d{4}-\d{2}$/.test(month)))].sort().reverse();
+    select.innerHTML = '<option value="">All dates</option>' + months.map(month => {
+      const date = new Date(month + '-01T12:00:00');
+      const label = new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' }).format(date);
+      return '<option value="' + month + '">' + escapeHtml(label) + '</option>';
+    }).join('');
+    if (months.includes(old)) select.value = old;
   }
   function renderStorage(data) {
     const total = Number(data.totalBytes || 0);
@@ -117,11 +121,26 @@
   }
   function renderPreview(item) {
     const preview = $('media-preview');
+    const dateLabel = item.uploaded_at ? formatDate(item.uploaded_at) : item.date ? formatDate(item.date) + ' (post date)' : 'Not recorded';
+    const owner = item.post_title ? '<a href="' + escapeHtml(item.post_url || '#') + '" target="_blank" rel="noopener">' + escapeHtml(item.post_title) + '</a>' : 'Unattached';
+    $('media-attachment-metadata').innerHTML = [
+      ['Uploaded on', dateLabel],
+      ['Uploaded by', item.uploaded_by || 'iYakuza'],
+      ['Uploaded to', owner],
+      ['File name', item.name],
+      ['File type', item.mime_type || '—'],
+      ['File size', formatBytes(item.size)],
+      ['Dimensions', '<span id="media-metadata-dimensions">' + (item.type === 'image' ? 'Loading…' : '—') + '</span>'],
+      ['File URL', '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.url) + '</a>']
+    ].map(([label, value]) => '<div><dt>' + escapeHtml(label) + '</dt><dd>' + value + '</dd></div>').join('');
     if (item.type === 'image') {
       preview.innerHTML = '<img src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.alt_text || item.name) + '">';
       const image = preview.querySelector('img');
       image.addEventListener('load', () => {
-        $('media-file-facts').textContent = item.mime_type + ' · ' + formatBytes(item.size) + ' · ' + image.naturalWidth + ' × ' + image.naturalHeight + ' px';
+        const dimensions = image.naturalWidth + ' × ' + image.naturalHeight + ' px';
+        $('media-file-facts').textContent = item.mime_type + ' · ' + formatBytes(item.size) + ' · ' + dimensions;
+        const value = $('media-metadata-dimensions');
+        if (value) value.textContent = dimensions;
       }, { once: true });
     } else if (item.type === 'audio') {
       preview.innerHTML = '<audio controls preload="none" src="' + escapeHtml(item.url) + '"></audio>';
@@ -144,7 +163,7 @@
     $('media-view-file').href = item.url;
     $('media-edit-post').hidden = !item.edit_url;
     $('media-edit-post').href = item.edit_url || '#';
-    $('media-view-file').textContent = item.type === 'image' ? 'VIEW IMAGE ↗' : 'VIEW FILE ↗';
+    $('media-view-file').textContent = 'VIEW ATTACHMENT ↗';
     $('media-metadata-form').dataset.path = path;
     $('media-replace-input').value = '';
     message($('media-metadata-message'), '');
