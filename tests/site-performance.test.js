@@ -14,6 +14,9 @@ const storybookSource = read('shared/storybook/storybook.js');
 const storybookCssSource = read('shared/storybook/storybook.css');
 const gameUiSource = read('game-ui.js');
 const crystalLoaderSource = read('shared/crystal/crystal-loader.js');
+const standalonePresentationSource = read('shared/presentation/presentation.js');
+const standalonePresentationPage = read('presentation/index.html');
+const crystalPresentationSource = read('shared/crystal/tools/presentation.js');
 const homeSource = read('index.html');
 const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
@@ -21,6 +24,7 @@ const creatorSource = read('creator-posting.js');
 const standardCss = read('transmissions/archive-standard.css');
 const pages = [
   'index.html',
+  'presentation/index.html',
   'human-archive/index.html',
   'green-dream/index.html',
   'signals/index.html',
@@ -34,6 +38,25 @@ const pages = [
   'transmissions/the-return/index.html'
 ];
 const movementPages = pages.filter(page => /^transmissions\//.test(page));
+
+test('standalone editorial presentation is self-contained and preserves its reader controls', () => {
+  assert.match(standalonePresentationPage, /shared\/presentation\/presentation\.js\?v=20261206-relocation-1/);
+  assert.doesNotMatch(standalonePresentationPage, /game-ui\.js|crystal-loader\.js/);
+  assert.match(standalonePresentationPage, /<noscript>/);
+  assert.match(standalonePresentationSource, /const manuscriptSlides = \[/);
+  assert.match(standalonePresentationSource, /createElement\("main"\)/);
+  assert.match(standalonePresentationSource, /data-vm="prev"/);
+  assert.match(standalonePresentationSource, /data-vm="next"/);
+  assert.match(standalonePresentationSource, /ArrowRight/);
+  assert.match(standalonePresentationSource, /aria-live="polite"/);
+  assert.match(standalonePresentationSource, /showManuscriptSlide\(target\)/);
+  assert.match(standalonePresentationSource, /location\.href="\/landing-page\//);
+  assert.doesNotMatch(standalonePresentationSource, /sessionStorage|VHACrystal|vha-viewer-tools/);
+  assert.doesNotMatch(crystalSource, /data-tool="presentation"|presentation:'/);
+  assert.doesNotMatch(crystalPresentationSource, /data-tool="presentation"|registerTool\(\{id:"presentation"/);
+  assert.match(crystalPresentationSource, /hasPostPermalink/);
+  assert.match(crystalPresentationSource, /vha-post-reader-close/);
+});
 
 test('Crystal storybook remains crisp and above the blur layer during first entry', () => {
   assert.ok(storybookCssSource.includes('body.vha-entry-intro > .VAH-storybook-overlay'), 'the storybook must escape the homepage entry blur');

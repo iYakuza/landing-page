@@ -13,7 +13,8 @@ The Crystal is a reusable site-wide component. Existing pages use the backwards-
 - `tools/star-patterns.js` — pattern picker control and preset application.
 - `tools/mood.js` — eight curated emotion presets, contrast safeguards, local persistence, and reset.
 - `tools/radio.js` — complete V/A Radio player, YouTube playlist engine, drag/resize persistence, and Crystal visibility control.
-- `tools/presentation.js` — in-page editorial presentation and post reader. It does not use browser fullscreen.
+- `tools/presentation.js` — legacy post reader support and site navigation ornament. It does not use browser fullscreen.
+- `shared/presentation/presentation.js` — standalone editorial manuscript at `/presentation/`; it does not load or depend on Crystal.
 
 ## Add Crystal to a new page
 
