@@ -1,8 +1,82 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T15:19:24.390790Z",
-  "last_processed_sha": "0b27cb7a39c939c9240c5dc49562590428673d2d",
+  "updated_at": "2026-12-06T11:16:39.383352Z",
+  "last_processed_sha": "df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
   "entries": [
+    {
+      "id": "df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
+      "timestamp": "2026-12-06T12:16:25+01:00",
+      "category": "FEATURE",
+      "component": "Website Experience",
+      "title": "New capabilities for Website Experience",
+      "description": "This update brings together Add Green Dream development, design and security workflow (#156); Relocate Green Dream presentation into standalone page. It updates copilot-instructions.md, site-safety.yml, AGENTS.md, CHATGPT_PROJECT_INSTRUCTIONS.md and related project files.",
+      "commit_count": 2,
+      "files": [
+        ".github/copilot-instructions.md",
+        ".github/workflows/site-safety.yml",
+        "AGENTS.md",
+        "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "docs/DEVELOPMENT_METHODS.md",
+        "presentation/index.html",
+        "shared/crystal/README.md",
+        "shared/crystal/crystal.js",
+        "shared/crystal/tools/presentation.js",
+        "shared/presentation/presentation.js",
+        "sitemap.xml",
+        "skills/ponytail-audit/SKILL.md",
+        "skills/ponytail-debt/SKILL.md",
+        "skills/ponytail-gain/SKILL.md",
+        "skills/ponytail-help/SKILL.md",
+        "skills/ponytail-review/SKILL.md",
+        "skills/ponytail/SKILL.md",
+        "skills/taste-redesign/LICENSE",
+        "skills/taste-redesign/SKILL.md",
+        "skills/unslop/LICENSE",
+        "skills/unslop/SKILL.md",
+        "skills/unslop/references/cjk.md",
+        "skills/unslop/references/effects.md",
+        "skills/unslop/references/refs.md",
+        "skills/unslop/references/rtl.md",
+        "skills/unslop/references/signs.md",
+        "skills/unslop/references/tokens.md",
+        "skills/unslop/references/visuals.md",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Add Green Dream development, design and security workflow (#156)",
+          "url": "https://github.com/iYakuza/landing-page/commit/30e563c7af5d1b8e4c3b8520e535029b478c506c",
+          "files": [
+            ".github/copilot-instructions.md",
+            "AGENTS.md",
+            "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+            "docs/DEVELOPMENT_METHODS.md",
+            "skills/ponytail-audit/SKILL.md",
+            "skills/ponytail-debt/SKILL.md",
+            "skills/ponytail-gain/SKILL.md",
+            "skills/ponytail-help/SKILL.md",
+            "skills/ponytail-review/SKILL.md",
+            "skills/ponytail/SKILL.md",
+            "skills/taste-redesign/LICENSE",
+            "skills/taste-redesign/SKILL.md"
+          ]
+        },
+        {
+          "message": "Relocate Green Dream presentation into standalone page",
+          "url": "https://github.com/iYakuza/landing-page/commit/df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
+          "files": [
+            ".github/workflows/site-safety.yml",
+            "presentation/index.html",
+            "shared/crystal/README.md",
+            "shared/crystal/crystal.js",
+            "shared/crystal/tools/presentation.js",
+            "shared/presentation/presentation.js",
+            "sitemap.xml",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "0b27cb7a39c939c9240c5dc49562590428673d2d",
       "timestamp": "2026-12-05T16:18:56+01:00",
@@ -1419,99 +1493,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/cbda11b167f5b8b353183fd140cbef07abcfc5af",
           "files": [
             "404.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "5c6998d4308869714f88e479bf5c021a1e1af443",
-      "timestamp": "2026-11-29T18:46:39+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together fix: preserve SVG transforms for constellation stars; fix: bust Crystal loader cache for SVG star positions; fix: refresh shared Crystal entry point. It updates game-ui.js, index.html, constellation.js and related project files.",
-      "commit_count": 10,
-      "files": [
-        "game-ui.js",
-        "index.html",
-        "shared/crystal/tools/constellation.js",
-        "signals/index.html",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "fix: preserve SVG transforms for constellation stars",
-          "url": "https://github.com/iYakuza/landing-page/commit/3700781cf317076ed43c596dc32be01b37265875",
-          "files": [
-            "shared/crystal/tools/constellation.js"
-          ]
-        },
-        {
-          "message": "fix: bust Crystal loader cache for SVG star positions",
-          "url": "https://github.com/iYakuza/landing-page/commit/002c64067d01c3807f4324e37b682b8c7919a91a",
-          "files": [
-            "game-ui.js"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/93d51fce3c06fbebb376d4ab88872766e5bef03f",
-          "files": [
-            "index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/e0da4bcd3482463e945cec8874475f40ed019566",
-          "files": [
-            "transmissions/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/18600f7ea942a841f0487e35423190965e7935f2",
-          "files": [
-            "signals/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/4b2f1a9aeddbb75aa2590a59db39cefffa019447",
-          "files": [
-            "transmissions/the-awakening/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/cef0fd7c31ef428f5b3d2e37100f65f8e87c0f04",
-          "files": [
-            "transmissions/the-descent/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/d4509f0783120d580d083e88b54205bf779e2f08",
-          "files": [
-            "transmissions/the-reconnection/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/4dea08b97972ce98391195dba735375c984c2ceb",
-          "files": [
-            "transmissions/the-transformation/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/5c6998d4308869714f88e479bf5c021a1e1af443",
-          "files": [
-            "transmissions/the-return/index.html"
           ]
         }
       ]
