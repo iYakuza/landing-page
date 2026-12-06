@@ -141,6 +141,10 @@ jobs:
             echo "The standalone presentation must not depend on Crystal."
             exit 1
           fi
+          if grep -Fq 'data-tool="presentation"' shared/crystal/crystal.js; then
+            echo "The retired Crystal Presentation control must not return."
+            exit 1
+          fi
           grep -Fq 'crystal-loader.js?v=20261125-media-performance-1' game-ui.js
           grep -Fq 'const sharedVersion = "20261125-media-performance-1";' shared/crystal/crystal-loader.js
           for page in index.html transmissions/index.html signals/index.html transmissions/the-awakening/index.html transmissions/the-descent/index.html transmissions/the-reconnection/index.html transmissions/the-transformation/index.html transmissions/the-return/index.html green-dream/index.html human-archive/index.html cv/index.html secure-your-soul/index.html cms/index.html 404.html; do
