@@ -16,6 +16,7 @@ const gameUiSource = read('game-ui.js');
 const crystalLoaderSource = read('shared/crystal/crystal-loader.js');
 const standalonePresentationSource = read('shared/presentation/presentation.js');
 const standalonePresentationPage = read('presentation/index.html');
+const crystalPresentationSource = read('shared/crystal/tools/presentation.js');
 const homeSource = read('index.html');
 const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
@@ -51,6 +52,10 @@ test('standalone editorial presentation is self-contained and preserves its read
   assert.match(standalonePresentationSource, /showManuscriptSlide\(target\)/);
   assert.match(standalonePresentationSource, /location\.href="\/landing-page\//);
   assert.doesNotMatch(standalonePresentationSource, /sessionStorage|VHACrystal|vha-viewer-tools/);
+  assert.doesNotMatch(crystalSource, /data-tool="presentation"|presentation:'/);
+  assert.doesNotMatch(crystalPresentationSource, /data-tool="presentation"|registerTool\(\{id:"presentation"/);
+  assert.match(crystalPresentationSource, /hasPostPermalink/);
+  assert.match(crystalPresentationSource, /vha-post-reader-close/);
 });
 
 test('Crystal storybook remains crisp and above the blur layer during first entry', () => {
