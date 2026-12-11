@@ -119,6 +119,10 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   assert.ok(start >= 0 && end > start, 'Transmission card adapter must exist');
   const adapter = postsSource.slice(start, end);
   assert.match(adapter, /archive_record_id/);
+  assert.match(adapter, /post_id:hasId\?archiveId:post\.id/);
+  assert.match(sharedArchiveCardSource, /record\.post_id\|\|record\.id/);
+  assert.match(postsSource, /content\/transmissions\.json/);
+  assert.doesNotMatch(postsSource, /content\/human-archive\.json/);
   assert.match(adapter, /source_type:'transmission'/);
   assert.match(adapter, /onExpand:content=>/);
   assert.doesNotMatch(adapter, /contentHTML/);
