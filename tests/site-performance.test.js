@@ -121,7 +121,8 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   assert.ok(start >= 0 && end > start, 'Transmission card adapter must exist');
   const adapter = postsSource.slice(start, end);
   assert.match(adapter, /archive_record_id/);
-  assert.match(adapter, /post_id:hasId\?archiveId:post\.id/);
+  assert.match(adapter, /post_id:post\.id/);
+  assert.match(archiveSource, /source_type:'transmission',post_id:post\.id/);
   assert.match(sharedArchiveCardSource, /record\.post_id\|\|record\.id/);
   assert.match(postsSource, /content\/transmissions\.json/);
   assert.doesNotMatch(postsSource, /content\/human-archive\.json/);
@@ -135,6 +136,9 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   assert.equal(target?.id, 'T-0001');
   assert.equal(target?.archive_record_id, 3008);
   assert.equal(target?.human_archive_id, 'HA-3008');
+  const target3005 = transmissionsCollection.records.find(record => Number(record.archive_record_id) === 3005);
+  assert.equal(target3005?.id, 'T-0003');
+  assert.equal(target3005?.human_archive_id, 'HA-3005');
   assert.match(read('human-archive/index.html'), /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/);
 });
 
