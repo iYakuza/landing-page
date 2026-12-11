@@ -175,18 +175,9 @@
     const archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
     const record={...post,id:hasId?archiveId:post.id,post_id:hasId?archiveId:post.id,source_type:'transmission',date:postDate(post)};
     const isFavorite=Boolean(post.admin_hearted===true||(hasId&&favoriteRecordIds.has(String(archiveId))));
-    const bodyHtml=post.content_html?cleanHtml(post.content_html,attachedMediaUrls(post)):'';
-    const isSuno=/class=["']suno-post-layout["']/.test(post.content_html||'');
-    const sectionsButton=(isSuno||/<details\b/i.test(post.content_html||''))?'<button type="button" class="post-sections-toggle" data-post-sections-toggle aria-expanded="false">EXPAND ALL SECTIONS</button>':'';
-    const media=renderPostMedia(post);
-    const excerpt=post.excerpt?'<p class="post-excerpt">'+safe(post.excerpt)+'</p>':'';
-    const expanded=isSuno?renderSunoGrid(post,media,'',excerpt,bodyHtml):(excerpt+media+(bodyHtml?'<div class="post-body">'+bodyHtml+'</div>':''));
-    const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
-    const contentHTML='<div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div>';
     return window.VHAArchiveCard.render(record,{
       contentId:'post-content-'+post.slug,
       contentClass:'T-entry-content',
-      contentHTML,
       wrapperClass:'ha-record-card T-record-card',
       wrapperId:'post-'+post.slug,
       postType:'T-',
@@ -197,7 +188,17 @@
       isFavorite,
       favoriteSaveError,
       onChamber:button=>window.dispatchEvent(new CustomEvent('VHA_REQUEST_OPEN_TRANSMISSION',{detail:{slug:post.slug,trigger:button}})),
-      onFavorite:button=>togglePostFavorite(archiveId,button)
+      onFavorite:button=>togglePostFavorite(archiveId,button),
+      onExpand:content=>{
+        const bodyHtml=post.content_html?cleanHtml(post.content_html,attachedMediaUrls(post)):'';
+        const isSuno=/class=["']suno-post-layout["']/.test(post.content_html||'');
+        const sectionsButton=(isSuno||/<details\b/i.test(post.content_html||''))?'<button type="button" class="post-sections-toggle" data-post-sections-toggle aria-expanded="false">EXPAND ALL SECTIONS</button>':'';
+        const media=renderPostMedia(post);
+        const excerpt=post.excerpt?'<p class="post-excerpt">'+safe(post.excerpt)+'</p>':'';
+        const expanded=isSuno?renderSunoGrid(post,media,'',excerpt,bodyHtml):(excerpt+media+(bodyHtml?'<div class="post-body">'+bodyHtml+'</div>':''));
+        const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
+        content.innerHTML='<div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div>';
+      }
     });
   }
   function renderPostRecordCard(post){
