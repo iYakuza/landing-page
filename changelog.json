@@ -1,8 +1,43 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T12:55:59.846102Z",
-  "last_processed_sha": "f9b7ac8e30f96caa5d21ab306ef885922c56b6df",
+  "updated_at": "2026-12-11T13:03:37.587363Z",
+  "last_processed_sha": "6468af9b7b90061d3c26c268135ecbe54c12981b",
   "entries": [
+    {
+      "id": "6468af9b7b90061d3c26c268135ecbe54c12981b",
+      "timestamp": "2026-12-11T14:03:21+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Restore two-column Transmissions layout parity (#164). It updates site-performance.test.js, archive-standard.css, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "tests/site-performance.test.js",
+        "transmissions/archive-standard.css",
+        "transmissions/index.html",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Restore two-column Transmissions layout parity (#164)",
+          "url": "https://github.com/iYakuza/landing-page/commit/6468af9b7b90061d3c26c268135ecbe54c12981b",
+          "files": [
+            "tests/site-performance.test.js",
+            "transmissions/archive-standard.css",
+            "transmissions/index.html",
+            "transmissions/the-awakening/index.html",
+            "transmissions/the-descent/index.html",
+            "transmissions/the-reconnection/index.html",
+            "transmissions/the-return/index.html",
+            "transmissions/the-transformation/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "f9b7ac8e30f96caa5d21ab306ef885922c56b6df",
       "timestamp": "2026-12-11T13:55:43+01:00",
@@ -1490,27 +1525,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/819c74532f92a50f3758747142283f2ea321a475",
           "files": [
             "404.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "1954f5749aafd061b502ec40138af9a86f3558d0",
-      "timestamp": "2026-11-29T18:53:21+01:00",
-      "category": "FIX",
-      "component": "Creative Archive",
-      "title": "More reliable Creative Archive",
-      "description": "This update brings together fix: wire dynamically rendered metric cards. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/index.html"
-      ],
-      "commits": [
-        {
-          "message": "fix: wire dynamically rendered metric cards",
-          "url": "https://github.com/iYakuza/landing-page/commit/1954f5749aafd061b502ec40138af9a86f3558d0",
-          "files": [
-            "poetry-scorecard/index.html"
           ]
         }
       ]
