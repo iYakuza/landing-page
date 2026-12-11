@@ -187,7 +187,7 @@
       canFavorite:canRedesignPosts&&hasId,
       isFavorite,
       favoriteSaveError,
-      onChamber:button=>window.dispatchEvent(new CustomEvent('VHA_REQUEST_OPEN_TRANSMISSION',{detail:{slug:post.slug,trigger:button}})),
+      onChamber:()=>{const url=new URL('/landing-page/human-archive/',window.location.origin);url.searchParams.set('record',String(record.id));window.location.assign(url.href);},
       onFavorite:button=>togglePostFavorite(archiveId,button),
       onExpand:content=>{
         const bodyHtml=post.content_html?cleanHtml(post.content_html,attachedMediaUrls(post)):'';
@@ -227,8 +227,9 @@
     return '<article class="post-card shape-square" id="post-'+safe(post.slug)+'"><div class="post-card-top"><span>'+prettyDate(post.published_at||post.created_at)+'</span><span class="post-category">'+safe(displayCategory(post.category))+'</span>'+sections+chamber+'</div><h3>'+safe(post.title)+'</h3><div class="post-detail-grid">'+detail+detailMedia+'</div>'+shareActions(post)+back+'</article>';
   }
   function shareActions(post){
-    const postUrl=new URL(window.location.pathname,window.location.origin);
-    if(!post.community&&Number.isSafeInteger(Number(post.archive_record_id))&&Number(post.archive_record_id)>0)postUrl.searchParams.set('record',String(post.archive_record_id));
+    const hasArchiveId=!post.community&&Number.isSafeInteger(Number(post.archive_record_id))&&Number(post.archive_record_id)>0;
+    const postUrl=hasArchiveId?new URL('/landing-page/human-archive/',window.location.origin):new URL(window.location.pathname,window.location.origin);
+    if(hasArchiveId)postUrl.searchParams.set('record',String(post.archive_record_id));
     else postUrl.searchParams.set('post',post.slug);
     const url=postUrl.href, encodedUrl=encodeURIComponent(url), encodedTitle=encodeURIComponent(post.title||'Verse After Hours');
     return '<div class="post-share" aria-label="Share this post">'+
@@ -469,15 +470,16 @@
           .filter(post=>!post.community&&Number.isSafeInteger(Number(post.archive_record_id))&&Number(post.archive_record_id)>0&&post.slug)
           .map(post=>({id:String(post.archive_record_id),slug:String(post.slug)}));
         const params=new URLSearchParams(window.location.search);
-        const legacySlug=params.get('post');
-        if(legacySlug&&!params.has('record')){
-          const legacy=window.__vhaTransmissionIndex.find(item=>item.slug===legacySlug);
-          if(legacy){
-            const url=new URL(window.location.href);
-            url.searchParams.delete('post');
-            url.searchParams.set('record',legacy.id);
-            history.replaceState(history.state,'',url.pathname+url.search+url.hash);
-          }
+        const requestedId=params.get('record');
+        const requestedSlug=params.get('post');
+        const addressed=requestedId
+          ?window.__vhaTransmissionIndex.find(item=>item.id===requestedId)
+          :window.__vhaTransmissionIndex.find(item=>item.slug===requestedSlug);
+        if(addressed){
+          const url=new URL('/landing-page/human-archive/',window.location.origin);
+          url.searchParams.set('record',addressed.id);
+          window.location.replace(url.href);
+          return;
         }
       }
       window.dispatchEvent(new Event('VHA_TRANSMISSIONS_READY'));
