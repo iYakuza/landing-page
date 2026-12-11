@@ -173,7 +173,7 @@
     const href='/landing-page/transmissions/'+(movementSlugs[category]||'')+'/';
     const categoryLink=movementSlugs[category]?'<a class="post-category" href="'+href+'" aria-label="Browse '+safe(category)+'">'+safe(category)+'</a>':'<span class="post-category">'+safe(category)+'</span>';
     const archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
-    const record={...post,id:hasId?archiveId:post.id,post_id:hasId?archiveId:post.id,source_type:'transmission',date:postDate(post)};
+    const record={...post,id:hasId?archiveId:post.id,post_id:post.id,source_type:'transmission',date:postDate(post)};
     const isFavorite=Boolean(post.admin_hearted===true||(hasId&&favoriteRecordIds.has(String(archiveId))));
     return window.VHAArchiveCard.render(record,{
       contentId:'post-content-'+post.slug,
@@ -464,7 +464,6 @@
           community:false
         }));
       posts.sort((a,b)=>new Date(b.published_at||b.created_at)-new Date(a.published_at||a.created_at));
-      renderCategories();renderYears();render();
       if(!isCommunityArchive){
         window.__vhaTransmissionIndex=posts
           .filter(post=>!post.community&&Number.isSafeInteger(Number(post.archive_record_id))&&Number(post.archive_record_id)>0&&post.slug)
@@ -482,6 +481,7 @@
           return;
         }
       }
+      renderCategories();renderYears();render();
       window.dispatchEvent(new Event('VHA_TRANSMISSIONS_READY'));
     }catch(error){
       console.error('Canonical collection loading failed:',error);

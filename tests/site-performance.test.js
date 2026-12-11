@@ -22,6 +22,8 @@ const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
 const creatorSource = read('creator-posting.js');
 const standardCss = read('transmissions/archive-standard.css');
+const transmissionsCssSource = read('transmissions/posts.css');
+const archiveCssSource = read('human-archive/archive.css');
 const sharedArchiveCardSource = read('shared/components/archive-record-card.js');
 const transmissionsCollection = JSON.parse(read('content/transmissions.json'));
 const pages = [
@@ -119,7 +121,8 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   assert.ok(start >= 0 && end > start, 'Transmission card adapter must exist');
   const adapter = postsSource.slice(start, end);
   assert.match(adapter, /archive_record_id/);
-  assert.match(adapter, /post_id:hasId\?archiveId:post\.id/);
+  assert.match(adapter, /post_id:post\.id/);
+  assert.match(adapter, /post_id:post\.id,source_type:'transmission'/);
   assert.match(sharedArchiveCardSource, /record\.post_id\|\|record\.id/);
   assert.match(postsSource, /content\/transmissions\.json/);
   assert.doesNotMatch(postsSource, /content\/human-archive\.json/);
@@ -133,11 +136,15 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   assert.equal(target?.id, 'T-0001');
   assert.equal(target?.archive_record_id, 3008);
   assert.equal(target?.human_archive_id, 'HA-3008');
+  const target3005 = transmissionsCollection.records.find(record => Number(record.archive_record_id) === 3005);
+  assert.equal(target3005?.id, 'T-0003');
+  assert.equal(target3005?.human_archive_id, 'HA-3005');
   assert.match(read('human-archive/index.html'), /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/);
 });
 
 test('Transmission chamber actions and record permalinks use the canonical Human Archive route', () => {
   assert.match(postsSource, /window\.location\.replace\(url\.href\)/);
+  assert.ok(postsSource.indexOf("const requestedId=params.get('record')") < postsSource.indexOf('renderCategories();renderYears();render();'), 'addressed Transmission records must redirect before the Transmissions index is rendered');
   assert.match(postsSource, /new URL\('\/landing-page\/human-archive\/',window\.location\.origin\)/);
   assert.match(postsSource, /postUrl=hasArchiveId\?new URL\('\/landing-page\/human-archive\/'/);
   assert.match(postsSource, /searchParams\.set\('record',String\(post\.archive_record_id\)\)/);
@@ -171,10 +178,10 @@ test('all Transmission routes use the same archive card stylesheet and renderer 
   for (const page of movementPages) {
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
-    assert.match(html, /archive-standard\.css\?v=20261211-two-column-parity-1/, page + ' two-column archive layer');
-    assert.match(html, /posts\.js\?v=20261211-canonical-record-route-1/, page + ' canonical record routing');
+    assert.match(html, /archive-standard\.css\?v=20261211-ha-parity-2/, page + ' two-column archive layer');
+    assert.match(html, /posts\.js\?v=20261211-canonical-record-route-2/, page + ' canonical record routing');
     assert.match(html, /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/, page + ' shared record-card renderer');
-    assert.match(html, /posts\.css\?v=20261211-two-column-parity-1/, page + ' two-column archive styles');
+    assert.match(html, /posts\.css\?v=20261211-ha-parity-2/, page + ' two-column archive styles');
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');
   }
 });
@@ -190,8 +197,13 @@ test('fallback page also declares the Green Dream V/A favicon', () => {
   assert.match(read('404.html'), /va-logo-green-dream\.svg\?v=20261105-live-1/);
 });
 
-test('Transmissions uses the same two-column category shelf as Human Archive', () => {
-  assert.match(read('transmissions/posts.css'), /\.posts-list\.ha-list \.ha-category-entries\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(standardCss, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
-  assert.match(standardCss, /@media\(max-width:650px\)[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+test('Transmissions uses Human Archive card-grid breakpoints', () => {
+  assert.match(archiveCssSource, /\.ha-category-entries\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(archiveCssSource, /@media\(max-width:900px\)\{\.ha-category-entries\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/);
+  assert.match(archiveCssSource, /@media\(max-width:600px\)\{\.ha-category-entries\{grid-template-columns:1fr/);
+  assert.match(transmissionsCssSource, /\.posts-list\.ha-list \.ha-category-entries\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(transmissionsCssSource, /@media\(max-width:600px\)[\s\S]*\.posts-list\.ha-list \.ha-category-entries\{grid-template-columns:1fr/);
+  assert.match(standardCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(standardCss, /@media\(max-width:900px\)[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  assert.match(standardCss, /@media\(max-width:600px\)[\s\S]*grid-template-columns:1fr!important/);
 });
