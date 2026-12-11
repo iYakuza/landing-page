@@ -172,26 +172,33 @@
     const movementSlugs={'THE AWAKENING':'the-awakening','THE DESCENT':'the-descent','THE RECONNECTION':'the-reconnection','THE TRANSFORMATION':'the-transformation','THE RETURN':'the-return'};
     const href='/landing-page/transmissions/'+(movementSlugs[category]||'')+'/';
     const categoryLink=movementSlugs[category]?'<a class="post-category" href="'+href+'" aria-label="Browse '+safe(category)+'">'+safe(category)+'</a>':'<span class="post-category">'+safe(category)+'</span>';
-    const date=postDate(post),archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
-    const recordId=String(post.id||'UNKNOWN');
-    const code=columbariumCode('T-',post);
-    const favoriteId=hasId?String(archiveId):'',isFavorite=Boolean(post.admin_hearted===true||(favoriteId&&favoriteRecordIds.has(favoriteId)));
-    const mark=isFavorite?'<span class="ha-favorite-mark"'+(favoriteId?' data-ha-favorite-mark="'+favoriteId+'"':'')+' aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z"></path></svg></span>':'';
-    const entry='<button type="button" class="ha-entry" data-post-toggle="'+safe(post.slug)+'" aria-expanded="false" aria-controls="post-content-'+safe(post.slug)+'" aria-label="Read local archive record: '+safe(post.title)+', '+safe(date)+'"><span class="ha-entry-top"><small class="ha-entry-code">'+safe(code)+'</small></span><strong>'+safe(post.title)+'</strong><span class="ha-entry-bottom"><small class="ha-entry-id">ID // '+safe(recordId)+'</small><span data-post-read-label>ACCESS NICHE ↓</span></span>'+mark+'</button>';
-    const chamber='<button type="button" class="ha-entry-chamber" data-vha-open-transmission="'+safe(post.slug)+'" aria-label="Enter the chamber for '+safe(post.title)+'">ENTER THE CHAMBER ↗</button>';
-    const redesign='<button type="button" class="ha-entry-edit" data-vha-edit-transmission="'+safe(post.slug)+'" aria-label="Redesign '+safe(post.title)+'"'+(canRedesignPosts?'':' hidden')+'>REDESIGN CHAMBER ↗</button>';
-    const chamberActions='<div class="ha-entry-actions">'+chamber+redesign+'</div>';
-    const favorite=hasId?'<button type="button" class="ha-favorite-toggle" data-ha-favorite-id="'+favoriteId+'" aria-pressed="'+String(Boolean(isFavorite))+'" aria-label="'+(isFavorite?'Remove author favourite':'Mark as favourite')+'" title="'+(favoriteSaveError?'SAVE FAILED — ACTIVATE TO RETRY':(isFavorite?'REMOVE AUTHOR FAVOURITE':'MARK AS FAVOURITE'))+'"'+(canRedesignPosts?'':' hidden')+'>'+(isFavorite?'★':'☆')+'</button>':'';
-    const quickActions='<div class="ha-entry-quick-actions" hidden>'+chamberActions+favorite+shareActions(post)+'</div>';
-    const excerpt=post.excerpt?'<p class="post-excerpt">'+safe(post.excerpt)+'</p>':'';
+    const archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
+    const record={...post,id:hasId?archiveId:post.id,post_id:hasId?archiveId:post.id,source_type:'transmission',date:postDate(post)};
+    const isFavorite=Boolean(post.admin_hearted===true||(hasId&&favoriteRecordIds.has(String(archiveId))));
     const bodyHtml=post.content_html?cleanHtml(post.content_html,attachedMediaUrls(post)):'';
     const isSuno=/class=["']suno-post-layout["']/.test(post.content_html||'');
     const sectionsButton=(isSuno||/<details\b/i.test(post.content_html||''))?'<button type="button" class="post-sections-toggle" data-post-sections-toggle aria-expanded="false">EXPAND ALL SECTIONS</button>':'';
     const media=renderPostMedia(post);
+    const excerpt=post.excerpt?'<p class="post-excerpt">'+safe(post.excerpt)+'</p>':'';
     const expanded=isSuno?renderSunoGrid(post,media,'',excerpt,bodyHtml):(excerpt+media+(bodyHtml?'<div class="post-body">'+bodyHtml+'</div>':''));
     const empty=!post.content_html&&!media?'<p class="ha-empty-record">No local text was captured for this entry.</p>':'';
-    const content='<div class="ha-entry-content" data-post-type="T-" id="post-content-'+safe(post.slug)+'" hidden><div class="T-entry-content"><div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div></div></div>';
-    return '<article class="ha-record-card" data-post-type="T-" id="post-'+safe(post.slug)+'" data-ha-record-id="'+(hasId?safe(archiveId):safe(recordId))+'" data-record="'+safe(code)+'">'+entry+quickActions+content+'</article>';
+    const contentHTML='<div class="ha-entry-body">'+categoryLink+sectionsButton+expanded+empty+'</div>';
+    return window.VHAArchiveCard.render(record,{
+      contentId:'post-content-'+post.slug,
+      contentClass:'T-entry-content',
+      contentHTML,
+      wrapperClass:'ha-record-card T-record-card',
+      wrapperId:'post-'+post.slug,
+      postType:'T-',
+      postSlug:post.slug,
+      recordId:hasId?archiveId:post.id,
+      favoriteId:hasId?archiveId:null,
+      canFavorite:canRedesignPosts&&hasId,
+      isFavorite,
+      favoriteSaveError,
+      onChamber:button=>window.dispatchEvent(new CustomEvent('VHA_REQUEST_OPEN_TRANSMISSION',{detail:{slug:post.slug,trigger:button}})),
+      onFavorite:button=>togglePostFavorite(archiveId,button)
+    });
   }
   function renderPostRecordCard(post){
     const typePrefix=post.community?'S-':'T-';
@@ -497,6 +504,7 @@
     }
     const chamberButton=event.target.closest('[data-vha-open-transmission]');
     if(chamberButton){
+      if(chamberButton.hasAttribute('data-ha-card-chamber'))return;
       event.preventDefault();
       window.dispatchEvent(new CustomEvent('VHA_REQUEST_OPEN_TRANSMISSION',{detail:{slug:chamberButton.dataset.vhaOpenTransmission,trigger:chamberButton}}));
       return;
@@ -509,7 +517,7 @@
       return;
     }
     const favoriteButton=event.target.closest('[data-ha-favorite-id]');
-    if(favoriteButton){event.preventDefault();event.stopPropagation();await togglePostFavorite(favoriteButton.dataset.haFavoriteId,favoriteButton);return;}
+    if(favoriteButton){if(favoriteButton.hasAttribute('data-ha-card-favorite'))return;event.preventDefault();event.stopPropagation();await togglePostFavorite(favoriteButton.dataset.haFavoriteId,favoriteButton);return;}
     const sectionsButton=event.target.closest('[data-post-sections-toggle]');
     if(sectionsButton){
       const article=sectionsButton.closest('.ha-record-card');
@@ -520,27 +528,25 @@
         sectionsButton.setAttribute('aria-expanded',String(opening));
         sectionsButton.textContent=opening?'RETRACT ALL SECTIONS':'EXPAND ALL SECTIONS';
         const content=article.querySelector('.ha-entry-content');
-        if(content?.hidden){content.hidden=false;const titleRow=article.querySelector('.post-card-title-row');if(titleRow)titleRow.hidden=false;const dateToggle=article.querySelector('[data-post-toggle]');dateToggle?.setAttribute('aria-expanded','true');const mark=dateToggle?.querySelector('.post-disclosure-mark');if(mark)mark.textContent='−';}
+        if(content?.hidden&&article.classList.contains('T-record-card'))void window.VHAArchiveCard.setExpanded(article,true);
+        else if(content?.hidden){content.hidden=false;const dateToggle=article.querySelector('[data-post-toggle]');dateToggle?.setAttribute('aria-expanded','true');}
       }
       return;
     }
     const toggleButton=event.target.closest('[data-post-toggle]');
     if(toggleButton){
+      if(toggleButton.hasAttribute('data-ha-card-toggle'))return;
       const slug=toggleButton.dataset.postToggle;
       const content=document.getElementById('post-content-'+slug);
       if(content){
         const opening=content.hidden;
         const article=toggleButton.closest('.ha-record-card');
         content.hidden=!opening;
-        const titleRow=article?.querySelector('.post-card-title-row');
-        if(titleRow)titleRow.hidden=!opening;
         const quickActions=article?.querySelector('.ha-entry-quick-actions');
         if(quickActions)quickActions.hidden=!opening;
         toggleButton.setAttribute('aria-expanded',String(opening));
         const label=toggleButton.querySelector('[data-post-read-label]');
         if(label)label.textContent=opening?'CLOSE LOCAL TEXT ↑':'READ LOCAL TEXT ↓';
-        const mark=toggleButton.querySelector('.post-disclosure-mark');
-        if(mark)mark.textContent=opening?'−':'+';
       }
       return;
     }
