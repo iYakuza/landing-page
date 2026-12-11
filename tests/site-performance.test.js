@@ -22,6 +22,8 @@ const archiveSource = read('human-archive/archive.js');
 const chamberSource = read('human-archive/chamber.css');
 const creatorSource = read('creator-posting.js');
 const standardCss = read('transmissions/archive-standard.css');
+const sharedArchiveCardSource = read('shared/components/archive-record-card.js');
+const transmissionsCollection = JSON.parse(read('content/transmissions.json'));
 const pages = [
   'index.html',
   'presentation/index.html',
@@ -104,16 +106,32 @@ test('Transmission audio and video never preload metadata or duplicate attached 
   assert.match(postsSource, /excludedMedia\.has\(originalSrc\)/);
 });
 
-test('Transmission cards use the Human Archive entry, quick-actions and content components', () => {
+test('Human Archive and Transmissions use the same record-card renderer and interaction path', () => {
+  assert.match(archiveSource, /window\.VHAArchiveCard\.create/);
+  assert.match(postsSource, /window\.VHAArchiveCard\.render/);
+  assert.match(sharedArchiveCardSource, /ACCESS NICHE ↓/);
+  assert.match(sharedArchiveCardSource, /EXIT NICHE ↑/);
+  assert.match(sharedArchiveCardSource, /ID \/\/ /);
+  assert.match(sharedArchiveCardSource, /data-ha-card-chamber/);
+  assert.match(sharedArchiveCardSource, /data-ha-card-favorite/);
   const start = postsSource.indexOf('function renderTransmissionRecordCard(post){');
   const end = postsSource.indexOf('function renderPostRecordCard(post){', start);
-  assert.ok(start >= 0 && end > start, 'Transmission card renderer must exist');
-  const renderer = postsSource.slice(start, end);
-  assert.match(renderer, /class="ha-entry"/);
-  assert.match(renderer, /class="ha-entry-quick-actions"/);
-  assert.match(renderer, /class="ha-entry-content"/);
-  assert.match(renderer, /class="ha-record-card"/);
-  assert.doesNotMatch(renderer, /post-record-entry|post-record-quick-actions|post-record-content|post-collapsible/);
+  assert.ok(start >= 0 && end > start, 'Transmission card adapter must exist');
+  const adapter = postsSource.slice(start, end);
+  assert.match(adapter, /archive_record_id/);
+  assert.match(adapter, /post_id:hasId\?archiveId:post\.id/);
+  assert.match(sharedArchiveCardSource, /record\.post_id\|\|record\.id/);
+  assert.match(postsSource, /content\/transmissions\.json/);
+  assert.doesNotMatch(postsSource, /content\/human-archive\.json/);
+  assert.match(adapter, /source_type:'transmission'/);
+  assert.match(adapter, /onExpand:content=>/);
+  assert.doesNotMatch(adapter, /contentHTML/);
+  assert.doesNotMatch(adapter, /class="ha-entry"|class="ha-entry-quick-actions"|class="ha-entry-content"/);
+  const target = transmissionsCollection.records.find(record => record.slug === 'purtata-corporatristilor');
+  assert.equal(target?.id, 'T-0001');
+  assert.equal(target?.archive_record_id, 3008);
+  assert.equal(target?.human_archive_id, 'HA-3008');
+  assert.match(read('human-archive/index.html'), /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/);
 });
 
 test('Transmission chamber actions use the shared Human Archive dialog and numeric record routes', () => {
@@ -150,7 +168,8 @@ test('all Transmission routes use the same archive card stylesheet and renderer 
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
     assert.match(html, /archive-standard\.css\?v=20261125-ha-standard-2/, page + ' standard archive layer');
-    assert.match(html, /posts\.js\?v=20261125-ha-standard-2/, page + ' common renderer');
+    assert.match(html, /posts\.js\?v=20261211-shared-ha-card-1/, page + ' common renderer');
+    assert.match(html, /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/, page + ' shared record-card renderer');
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');
   }
 });
