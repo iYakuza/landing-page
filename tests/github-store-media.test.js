@@ -8,6 +8,7 @@ const test = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'cms', 'github-store.js'), 'utf8');
 const archiveSource = fs.readFileSync(path.join(__dirname, '..', 'human-archive', 'archive.js'), 'utf8');
+const sharedArchiveCardSource = fs.readFileSync(path.join(__dirname, '..', 'shared', 'components', 'archive-record-card.js'), 'utf8');
 const blockEditorSource = fs.readFileSync(path.join(__dirname, '..', 'editor-ui', 'block-editor.js'), 'utf8');
 const blockEditorCssSource = fs.readFileSync(path.join(__dirname, '..', 'editor-ui', 'block-editor.css'), 'utf8');
 const archiveHtml = fs.readFileSync(path.join(__dirname, '..', 'human-archive', 'index.html'), 'utf8');
@@ -673,7 +674,8 @@ test('Human Archive record cards defer body and attachment creation until expand
   const entry = archiveSource.slice(entryStart, renderStart);
   assert.doesNotMatch(entry, /appendSafeContent\(/, 'initial card creation must not parse or attach media sources');
   assert.doesNotMatch(entry, /makeAttachmentGallery\(/, 'initial card creation must not build attachment media nodes');
-  assert.match(entry, /await hydrateArchiveCardContent\(record,content\)/, 'opening a card must trigger its one-time content hydration');
+  assert.match(entry, /onExpand:content=>hydrateArchiveCardContent\(record,content\)/, 'the shared card must receive the lazy content hydrator');
+  assert.match(sharedArchiveCardSource, /await options\.onExpand\(content,options\.record\)/, 'opening a card must trigger its one-time content hydration');
   const relatedStart = archiveSource.indexOf('function openRelatedRecord(record){');
   const relatedEnd = archiveSource.indexOf('function makeRelatedRecordButton', relatedStart);
   const related = archiveSource.slice(relatedStart, relatedEnd);
