@@ -122,7 +122,7 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   const adapter = postsSource.slice(start, end);
   assert.match(adapter, /archive_record_id/);
   assert.match(adapter, /post_id:post\.id/);
-  assert.match(archiveSource, /source_type:'transmission',post_id:post\.id/);
+  assert.match(adapter, /post_id:post\.id,source_type:'transmission'/);
   assert.match(sharedArchiveCardSource, /record\.post_id\|\|record\.id/);
   assert.match(postsSource, /content\/transmissions\.json/);
   assert.doesNotMatch(postsSource, /content\/human-archive\.json/);
