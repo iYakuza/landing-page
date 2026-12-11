@@ -86,11 +86,13 @@
   }
   function renderSelection() {
     const count = selected.size;
-    $('media-selection-count').textContent = count + ' selected';
-    $('media-bulk-delete').disabled = count === 0;
     const visible = visibleItems();
-    $('media-select-all').checked = visible.length > 0 && visible.every(item => selected.has(item.path));
-    $('media-select-all').indeterminate = visible.some(item => selected.has(item.path)) && !visible.every(item => selected.has(item.path));
+    const visibleSelected = visible.filter(item => selected.has(item.path)).length;
+    const hiddenSelected = count - visibleSelected;
+    $('media-selection-count').textContent = count + ' selected' + (hiddenSelected ? ' · ' + hiddenSelected + ' hidden by filters' : '');
+    $('media-bulk-delete').disabled = count === 0;
+    $('media-select-all').checked = visible.length > 0 && visibleSelected === visible.length;
+    $('media-select-all').indeterminate = visibleSelected > 0 && visibleSelected < visible.length;
   }
   function renderTable() {
     const visible = visibleItems();
@@ -110,7 +112,7 @@
       const usage = item.used ? '' : '<span class="media-file-kind media-unused">NOT USED</span>';
       return '<tr data-media-row="' + escapeHtml(item.path) + '" class="' + (checked ? 'selected' : '') + '">' +
         '<td><input type="checkbox" aria-label="Select ' + escapeHtml(item.name) + '" data-media-select="' + escapeHtml(item.path) + '"' + (checked ? ' checked' : '') + '></td>' +
-        '<td><div class="media-file-cell"><span class="media-file-thumb">' + thumb + '</span><span><strong class="media-file-name">' + escapeHtml(item.name) + '</strong><small class="media-file-kind">' + formatType(item) + ' · ' + escapeHtml(item.owner_code || 'MEDIA LIBRARY') + '</small>' + usage + '</span></div></td>' +
+        '<td><div class="media-file-cell"><span class="media-file-thumb">' + thumb + '</span><span><button class="media-row-open" type="button" data-media-open="' + escapeHtml(item.path) + '" aria-label="Open details for ' + escapeHtml(item.name) + '"><strong class="media-file-name">' + escapeHtml(item.name) + '</strong><small class="media-file-kind">' + formatType(item) + ' · ' + escapeHtml(item.owner_code || 'MEDIA LIBRARY') + '</small></button>' + usage + '</span></div></td>' +
         '<td>' + uploadedTo + '</td>' +
         '<td title="' + (item.uploaded_at ? 'Upload date' : 'Post date; original upload timestamp not retained') + '">' + escapeHtml(formatDate(item.date)) + '</td>' +
         '<td>' + escapeHtml(item.mime_type || '—') + '</td>' +
@@ -181,6 +183,8 @@
     try {
       const data = await store.getMediaLibrary();
       items = data.items || [];
+      const availablePaths = new Set(items.map(item => item.path));
+      selected.forEach(path => { if (!availablePaths.has(path)) selected.delete(path); });
       renderStorage(data);
       renderDateFilter();
       renderTable();
@@ -244,6 +248,11 @@
     renderTable();
   });
   tableBody.addEventListener('click', event => {
+    const openButton = event.target.closest('[data-media-open]');
+    if (openButton) {
+      showDetails(openButton.dataset.mediaOpen);
+      return;
+    }
     if (event.target.closest('a,input,button,label')) return;
     const row = event.target.closest('[data-media-row]');
     if (row) showDetails(row.dataset.mediaRow);
@@ -290,7 +299,10 @@
   async function deletePaths(paths) {
     if (!paths.length) return;
     const label = paths.length === 1 ? 'this media file' : paths.length + ' media files';
-    const confirmed = window.confirm('Delete ' + label + ' from the current GitHub main branch? Matching media blocks and references will also be removed from their posts. Earlier versions remain in Git history; this does not rewrite commit history. This cannot be undone through the library.');
+    const visiblePaths = new Set(visibleItems().map(item => item.path));
+    const hiddenCount = paths.filter(path => !visiblePaths.has(path)).length;
+    const hiddenNote = hiddenCount ? ' ' + hiddenCount + ' selected file' + (hiddenCount === 1 ? ' is' : 's are') + ' hidden by the current filters.' : '';
+    const confirmed = window.confirm('Delete ' + label + ' from the current GitHub main branch?' + hiddenNote + ' Matching media blocks and references will also be removed from their posts. Earlier versions remain in Git history; this does not rewrite commit history. This cannot be undone through the library.');
     if (!confirmed) return;
     $('media-delete').disabled = true;
     $('media-bulk-delete').disabled = true;
