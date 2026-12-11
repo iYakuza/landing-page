@@ -173,7 +173,7 @@
     const href='/landing-page/transmissions/'+(movementSlugs[category]||'')+'/';
     const categoryLink=movementSlugs[category]?'<a class="post-category" href="'+href+'" aria-label="Browse '+safe(category)+'">'+safe(category)+'</a>':'<span class="post-category">'+safe(category)+'</span>';
     const archiveId=Number(post.archive_record_id),hasId=Number.isSafeInteger(archiveId)&&archiveId>0;
-    const record={...post,id:hasId?archiveId:post.id,post_id:hasId?archiveId:post.id,source_type:'transmission',date:postDate(post)};
+    const record={...post,id:hasId?archiveId:post.id,post_id:post.id,source_type:'transmission',date:postDate(post)};
     const isFavorite=Boolean(post.admin_hearted===true||(hasId&&favoriteRecordIds.has(String(archiveId))));
     return window.VHAArchiveCard.render(record,{
       contentId:'post-content-'+post.slug,
