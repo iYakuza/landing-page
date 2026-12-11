@@ -120,6 +120,8 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   const adapter = postsSource.slice(start, end);
   assert.match(adapter, /archive_record_id/);
   assert.match(adapter, /source_type:'transmission'/);
+  assert.match(adapter, /onExpand:content=>/);
+  assert.doesNotMatch(adapter, /contentHTML/);
   assert.doesNotMatch(adapter, /class="ha-entry"|class="ha-entry-quick-actions"|class="ha-entry-content"/);
   const target = transmissionsCollection.records.find(record => record.slug === 'purtata-corporatristilor');
   assert.equal(target?.id, 'T-0001');
