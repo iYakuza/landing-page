@@ -1,8 +1,47 @@
 {
   "version": 1,
-  "updated_at": "2026-12-11T11:30:22.517478Z",
-  "last_processed_sha": "28fe4b0ae537610befbf4f1983c3314cadc22d2a",
+  "updated_at": "2026-12-11T12:07:05.009038Z",
+  "last_processed_sha": "ee52b13c84f43a2b3f86992f5c2fd28426b8cb47",
   "entries": [
+    {
+      "id": "ee52b13c84f43a2b3f86992f5c2fd28426b8cb47",
+      "timestamp": "2026-12-11T13:06:47+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Align Transmissions with canonical Human Archive records. It updates site-performance.test.js, archive-standard.css, index.html, posts.css and related project files.",
+      "commit_count": 1,
+      "files": [
+        "tests/site-performance.test.js",
+        "transmissions/archive-standard.css",
+        "transmissions/index.html",
+        "transmissions/posts.css",
+        "transmissions/posts.js",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Align Transmissions with canonical Human Archive records",
+          "url": "https://github.com/iYakuza/landing-page/commit/ee52b13c84f43a2b3f86992f5c2fd28426b8cb47",
+          "files": [
+            "tests/site-performance.test.js",
+            "transmissions/archive-standard.css",
+            "transmissions/index.html",
+            "transmissions/posts.css",
+            "transmissions/posts.js",
+            "transmissions/the-awakening/index.html",
+            "transmissions/the-descent/index.html",
+            "transmissions/the-reconnection/index.html",
+            "transmissions/the-return/index.html",
+            "transmissions/the-transformation/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "28fe4b0ae537610befbf4f1983c3314cadc22d2a",
       "timestamp": "2026-12-11T12:30:07+01:00",
@@ -1454,27 +1493,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/a0b2ba5b20704f7613f3f8477725b87377de5a37",
           "files": [
             "poetry-scorecard/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "e00784ed1a65bc3f5082b8f7515a8c08d1356b40",
-      "timestamp": "2026-11-29T18:48:42+01:00",
-      "category": "FIX",
-      "component": "Crystal Experience",
-      "title": "More reliable Crystal Experience",
-      "description": "This update brings together fix: align storybook cache with Crystal entry. It updates game-ui.js.",
-      "commit_count": 1,
-      "files": [
-        "game-ui.js"
-      ],
-      "commits": [
-        {
-          "message": "fix: align storybook cache with Crystal entry",
-          "url": "https://github.com/iYakuza/landing-page/commit/62e5135955363df76ba28b16585beca94b427df4",
-          "files": [
-            "game-ui.js"
           ]
         }
       ]
