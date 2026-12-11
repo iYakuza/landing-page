@@ -2239,12 +2239,6 @@ async function initArchiveFeatures(){
   openRequestedRecordFromUrl();
  }
 }
-function makeFavoriteMark(record){
- const mark=makeChamberNode('span','ha-favorite-mark');mark.dataset.haFavoriteMark=String(record.id);mark.hidden=!favoriteRecordIds.has(String(record.id));mark.setAttribute('aria-hidden','true');
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 40 40');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
- const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M20 1 24.8 14.2 39 15.2 28 24.1 31.5 38 20 30.4 8.5 38 12 24.1 1 15.2 15.2 14.2Z');svg.append(path);mark.append(svg);
- return mark;
-}
 function formatHumanArchiveNicheCode(record){
  return window.VHAArchiveCard.formatNicheCode(record);
 }
