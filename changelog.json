@@ -1,8 +1,51 @@
 {
   "version": 1,
-  "updated_at": "2026-12-06T11:16:39.383352Z",
-  "last_processed_sha": "df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
+  "updated_at": "2026-12-11T11:30:22.517478Z",
+  "last_processed_sha": "28fe4b0ae537610befbf4f1983c3314cadc22d2a",
   "entries": [
+    {
+      "id": "28fe4b0ae537610befbf4f1983c3314cadc22d2a",
+      "timestamp": "2026-12-11T12:30:07+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Use shared Human Archive record-card renderer in Transmissions. It updates archive.js, index.html, archive-record-card.js, github-store-media.test.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        "human-archive/archive.js",
+        "human-archive/index.html",
+        "shared/components/archive-record-card.js",
+        "tests/github-store-media.test.js",
+        "tests/site-performance.test.js",
+        "transmissions/index.html",
+        "transmissions/posts.js",
+        "transmissions/the-awakening/index.html",
+        "transmissions/the-descent/index.html",
+        "transmissions/the-reconnection/index.html",
+        "transmissions/the-return/index.html",
+        "transmissions/the-transformation/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Use shared Human Archive record-card renderer in Transmissions",
+          "url": "https://github.com/iYakuza/landing-page/commit/28fe4b0ae537610befbf4f1983c3314cadc22d2a",
+          "files": [
+            "human-archive/archive.js",
+            "human-archive/index.html",
+            "shared/components/archive-record-card.js",
+            "tests/github-store-media.test.js",
+            "tests/site-performance.test.js",
+            "transmissions/index.html",
+            "transmissions/posts.js",
+            "transmissions/the-awakening/index.html",
+            "transmissions/the-descent/index.html",
+            "transmissions/the-reconnection/index.html",
+            "transmissions/the-return/index.html",
+            "transmissions/the-transformation/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
       "timestamp": "2026-12-06T12:16:25+01:00",
@@ -1432,67 +1475,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/62e5135955363df76ba28b16585beca94b427df4",
           "files": [
             "game-ui.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6fbb6d2c6515ff7fefa8fc0ef4ec3cb183e11b10",
-      "timestamp": "2026-11-29T18:47:13+01:00",
-      "category": "FIX",
-      "component": "Website Experience",
-      "title": "More reliable Website Experience",
-      "description": "This update brings together fix: refresh shared Crystal entry point. It updates 404.html, index.html and related project files.",
-      "commit_count": 6,
-      "files": [
-        "404.html",
-        "cms/index.html",
-        "cv/index.html",
-        "green-dream/index.html",
-        "human-archive/index.html",
-        "secure-your-soul/index.html"
-      ],
-      "commits": [
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/df200f961f780fae823e935e6bcaa2c14ffdbaf1",
-          "files": [
-            "green-dream/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/a3efdf976bb7e32b9a12964fe26e79a90eb93af3",
-          "files": [
-            "human-archive/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/15853921cdb211ca946fd4d57fe93e79922fa60e",
-          "files": [
-            "cv/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/6f1b598c352d22669e5a9ec129a001bf0791ca48",
-          "files": [
-            "secure-your-soul/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/99f0d8b777182c3c0b10d1ff327b18c8a074ee27",
-          "files": [
-            "cms/index.html"
-          ]
-        },
-        {
-          "message": "fix: refresh shared Crystal entry point",
-          "url": "https://github.com/iYakuza/landing-page/commit/cbda11b167f5b8b353183fd140cbef07abcfc5af",
-          "files": [
-            "404.html"
           ]
         }
       ]
