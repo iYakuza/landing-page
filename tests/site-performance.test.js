@@ -74,7 +74,7 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
 });
 
 test('homepage loads the active Crystal runtime without the rolled-back Storybook', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-guide-v22-3'));
+  assert.ok(homeSource.includes('game-ui.js?v=20261212-old-school-mood-1&build=20261129-guide-v22-3'));
   assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261212-old-school-mood-1'));
   assert.ok(crystalLoaderSource.includes('await load("crystal.js")'));
   assert.ok(crystalLoaderSource.includes('await load("tools/constellation.js")'));

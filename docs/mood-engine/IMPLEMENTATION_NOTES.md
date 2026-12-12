@@ -17,7 +17,7 @@ No free-text description is collected. The mood feature does not call an AI endp
 
 ## Preset catalogue
 
-The eight preset objects are defined in `shared/crystal/tools/mood.js`:
+The nine preset profiles are defined in `shared/crystal/tools/mood.js`:
 
 - `joy`
 - `trust`
