@@ -26,6 +26,8 @@ const transmissionsCssSource = read('transmissions/posts.css');
 const archiveCssSource = read('human-archive/archive.css');
 const sharedArchiveCardSource = read('shared/components/archive-record-card.js');
 const transmissionsCollection = JSON.parse(read('content/transmissions.json'));
+const humanArchiveCollection = JSON.parse(read('content/human-archive.json'));
+
 const pages = [
   'index.html',
   'presentation/index.html',
@@ -153,6 +155,16 @@ test('Transmission chamber actions and record permalinks use the canonical Human
   assert.match(archiveSource, /url\.searchParams\.set\('record',String\(record\.id\)\)/);
   assert.match(archiveSource, /record\.source_type==='transmission'/);
   assert.doesNotMatch(postsSource, /function openTransmissionPermalink/);
+});
+
+
+test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
+  const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
+  assert.ok(structure, 'HA-1049 saved structure must exist');
+  const html = [structure.transmission_body, ...(structure.blocks || []).map(block => block.html)].join('\\n');
+  assert.match(html, /src="media\\/human-archive\\/HA-1049\\/blocks-image\\/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape\\.png"/);
+  assert.match(html, /<pre class="ha-code-block" data-ha-block-name="SUNO \/\/ OUTPUT \/\/ STYLE \/\/ PROMPT">/);
+  assert.equal([...html.matchAll(/<pre\\b[^>]*class="ha-code-block"/g)].length, 2, 'both Suno prompts must use the shared code-block renderer');
 });
 
 test('Suno sections are rendered as a vertical reading flow', () => {
