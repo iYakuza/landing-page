@@ -2132,9 +2132,13 @@ function ensureRecordChamber(){
   if(hasArchiveIndex)history.replaceState(history.state,'',archiveHomeUrl.pathname+archiveHomeUrl.hash);
   else{
    const url=new URL(window.location.href);
-   url.searchParams.delete('record');url.searchParams.delete('post');
+   url.searchParams.delete('record');url.searchParams.delete('post');url.searchParams.delete('slug');
    history.replaceState(history.state,'',url.pathname+url.search+url.hash);
   }
+  // A direct-link route hides the archive shell before first paint. Restore it
+  // after closing the Chamber, unless another record deep link is still active.
+  const remainingParams=new URLSearchParams(window.location.search);
+  if(!remainingParams.has('record')&&!remainingParams.has('slug'))document.documentElement.classList.remove('ha-direct-record-route');
   if(recordChamberReturnFocus?.isConnected)recordChamberReturnFocus.focus();
   recordChamberReturnFocus=null;
  });
