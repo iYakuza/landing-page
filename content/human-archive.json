@@ -3291,7 +3291,7 @@
     "archive_record_count": 140,
     "attached_media_count": 102,
     "referenced_inline_file_count": 26,
-    "item_count": 112,
+    "item_count": 113,
     "items": [
       {
         "id": "wp-7",
@@ -5706,6 +5706,25 @@
         "mime_type": "image/png",
         "source_type": "uploaded-image",
         "local_path": "media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png",
+        "recovery_status": "verified",
+        "storage": "github-public"
+      },
+      {
+        "id": "transmission-T-0001-image-lyrics",
+        "post_ids": [
+          3008
+        ],
+        "title": "Purtata corporatriștilor - lyrics",
+        "alt_text": "Purtata corporatriștilor - lyrics",
+        "caption_html": "",
+        "source_url": "https://iyakuza.github.io/landing-page/media/transmissions/T-0001/ae2ae42b-1f30-4ae3-bdbb-3884857ee3a9-Purtata-corporatris-tilor-lyrics.png",
+        "aliases": [
+          "/landing-page/media/transmissions/T-0001/ae2ae42b-1f30-4ae3-bdbb-3884857ee3a9-Purtata-corporatris-tilor-lyrics.png"
+        ],
+        "storage_path": "media/transmissions/T-0001/ae2ae42b-1f30-4ae3-bdbb-3884857ee3a9-Purtata-corporatris-tilor-lyrics.png",
+        "local_path": "media/transmissions/T-0001/ae2ae42b-1f30-4ae3-bdbb-3884857ee3a9-Purtata-corporatris-tilor-lyrics.png",
+        "mime_type": "image/png",
+        "source_type": "transmission-attached-media",
         "recovery_status": "verified",
         "storage": "github-public"
       }
