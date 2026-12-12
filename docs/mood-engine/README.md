@@ -9,7 +9,7 @@
 
 ## Purpose
 
-Match My Mood lets a visitor choose the emotion or visual direction that feels closest to their present experience. Each choice applies a predefined visual atmosphere designed for that emotion.
+Match My Mood lets a visitor choose the emotion or visual direction that feels closest to their present experience. Each choice applies a predefined visual atmosphere designed for that direction.
 
 This is a creative personalisation feature, not a mood diagnosis, mental-health assessment, or therapeutic intervention. The names are expressive art-direction labels, not claims that everyone experiences an emotion in the same way.
 
@@ -23,7 +23,7 @@ The catalogue contains eight primary emotions from Plutchik's model plus one add
 - Disgust
 - Anger
 - Anticipation
-- Old School — a warm, text-first editorial atmosphere inspired by the personal philosophy journal
+- Old School — a warm, text-first editorial atmosphere with a contrast-safe chartreuse-ink accent
 
 There is no free-text prompt composer, AI-generated prompt, AI-generated theme, or remote mood interpretation.
 

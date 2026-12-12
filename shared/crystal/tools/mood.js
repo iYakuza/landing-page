@@ -59,7 +59,7 @@
     },
     "old-school": {
       id:"old-school", mood:"Old School", interpretation:"A quiet, text-first journal with classic editorial typography and the warmth of printed pages.",
-      page:"#F5F1E8", surface:"#FCFAF5", accent:"#763B34", muted:"#5A5148", border:"#918577", glow:"#763B34",
+      page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000", muted:"#5A5148", border:"#918577", glow:"#5C6000",
       radius:0, lineHeight:1.82, letterSpacing:0, gap:26, padding:28,
       bodyFont:"serif", displayFont:"serif", shadow:0, typeScale:1.02
     }
