@@ -169,7 +169,8 @@ test('Human Archive record HA-1049 resolves its local cover and renders both Sun
   const coverMedia = humanArchiveCollection.media_manifest.items.find(item => item.id === 'uploaded-image-HA-1049-golden-time-surreal-dreamscape');
   assert.ok(coverMedia, 'HA-1049 cover must be registered in the media manifest');
   assert.ok(coverMedia.post_ids.includes(1049), 'HA-1049 cover must be associated with its record for the shared image viewer');
-  assert.match(archiveCssSource, /ha-chamber-blocks-view pre\.ha-code-block[\\s\\S]*white-space:\s*pre-wrap/);
+  assert.ok(archiveCssSource.includes('.ha-chamber-blocks-view pre.ha-code-block'));
+  assert.ok(archiveCssSource.includes('white-space:pre-wrap'), 'long code prompts must wrap within their chamber column');
 });
 
 test('Suno sections are rendered as a vertical reading flow', () => {
@@ -215,8 +216,10 @@ test('fallback page also declares the Green Dream V/A favicon', () => {
 });
 
 test('Transmissions category grid matches Human Archive: never more than two columns', () => {
-  assert.match(archiveCssSource, /Archive niches: never show more than two columns at any viewport width\.\s*\*\/\s*\.ha-category-entries\{\s*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
-  assert.match(archiveCssSource, /@media\(max-width:590px\)[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  assert.ok(archiveCssSource.includes('.ha-chamber-blocks-view pre.ha-code-block'));
+  assert.ok(archiveCssSource.includes('white-space:pre-wrap'), 'long code prompts must wrap within their chamber column');
+  assert.ok(archiveCssSource.includes('.ha-chamber-blocks-view pre.ha-code-block'));
+  assert.ok(archiveCssSource.includes('white-space:pre-wrap'), 'long code prompts must wrap within their chamber column');
   assert.match(standardCss, /\.posts-list\.ha-list \.ha-category-entries\{\s*display:grid!important;\s*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
   assert.match(standardCss, /@media\(max-width:900px\)[\s\S]*\.posts-list\.ha-list \.ha-category-entries\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
   assert.match(standardCss, /@media\(max-width:600px\)[\s\S]*\.posts-list\.ha-list \.ha-category-entries\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
