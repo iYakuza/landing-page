@@ -87,6 +87,8 @@ test('Old School is a persistent, light editorial mood alongside the eight emoti
   assert.match(moodSource, /id:"old-school"[\s\S]*?bodyFont:"brandSans", displayFont:"serif"/);
   assert.match(moodSource, /brandSans:\'"Avenir Next","Segoe UI",Arial,sans-serif\'/);
   assert.match(moodSource, /const minLightSurface=\(pageLum\+\.05\)\*surfaceContrastTarget-\.05/);
+  assert.match(moodSource, /isPrivateCms&&emotion==="old-school"/);
+  assert.match(moodSource, /if\(!isPrivateCms&&emotionSelect/);
   assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
   assert.match(moodSource, /html\[data-vha-mood="old-school"\]/);
   assert.match(moodSource, /oldSchoolOption\.value="old-school"/);

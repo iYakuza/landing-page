@@ -9,6 +9,7 @@
     humanist:'"Trebuchet MS",Arial,sans-serif',
     brandSans:'"Avenir Next","Segoe UI",Arial,sans-serif'
   };
+  const isPrivateCms=window.location.pathname.startsWith("/landing-page/cms/");
   const moodPresets = {
     joy: {
       id:"joy", mood:"Joy", interpretation:"Warmth, openness and a little room to breathe.",
@@ -531,7 +532,7 @@
       localStorage.removeItem("vha-mood-ai-theme-v1");
       localStorage.removeItem("vha-mood-palette");
       const emotion=localStorage.getItem("vha-mood-preset-v2");
-      if(emotion&&moodPresets[emotion])setMoodTheme(moodPresets[emotion]);
+      if(emotion&&moodPresets[emotion]&&!(isPrivateCms&&emotion==="old-school"))setMoodTheme(moodPresets[emotion]);
     }catch{}
   }
   function applyMoodPreset(emotion){
@@ -543,7 +544,7 @@
   }
   restoreMoodTheme();
   const emotionSelect=root.querySelector("#vha-mood-emotion");
-  if(emotionSelect&&!emotionSelect.querySelector('option[value="old-school"]')){
+  if(!isPrivateCms&&emotionSelect&&!emotionSelect.querySelector('option[value="old-school"]')){
     const visualGroup=document.createElement("optgroup");
     visualGroup.label="Visual direction";
     const oldSchoolOption=document.createElement("option");
