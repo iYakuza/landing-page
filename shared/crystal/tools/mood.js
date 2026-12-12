@@ -56,6 +56,12 @@
       page:"#171125", surface:"#241B37", accent:"#D7A9FF", muted:"#D7CBE9", border:"#8B69B1", glow:"#B68AF0",
       radius:16, lineHeight:1.9, letterSpacing:0.02, gap:32, padding:28,
       bodyFont:"serif", displayFont:"humanist", shadow:0.28, typeScale:1.02
+    },
+    "old-school": {
+      id:"old-school", mood:"Old School", interpretation:"A classic personal-blog atmosphere: paper, ink, serif type and quiet links.",
+      page:"#F6F2E9", surface:"#B9B1A3", accent:"#31566E", muted:"#625A50", border:"#80776A", glow:"#31566E",
+      radius:0, lineHeight:1.78, letterSpacing:0, gap:28, padding:26,
+      bodyFont:"serif", displayFont:"serif", shadow:0, typeScale:1
     }
   };
   function setMoodTheme(theme){
@@ -306,7 +312,32 @@
       html[data-vha-mood] :is(.gd-movements,.gd-lower,.gd-listening,.cv-columns,.cv-skills,.gd-cvgrid,.posts-grid,#posts-list,.gd-section-head){gap:var(--vha-mood-gap)!important}
       html[data-vha-mood] :is(.gd-panel,.cv-hero,.cv-contact-panel){padding:var(--vha-mood-panel-padding)!important}
       html[data-vha-mood] .gd-panel,html[data-vha-mood] .gd-card,html[data-vha-mood] .gd-radio,html[data-vha-mood] .gd-move,html[data-vha-mood] .post-card,html[data-vha-mood] .posts-note,html[data-vha-mood] .posts-filters,html[data-vha-mood] .viewer-console,html[data-vha-mood] .song-panel,html[data-vha-mood] .song-player-card,html[data-vha-mood] .cv-card,html[data-vha-mood] .cv-section,html[data-vha-mood] .transmission-card,html[data-vha-mood] .cv-wrap{border-radius:var(--vha-mood-radius)!important;box-shadow:var(--vha-mood-shadow)!important;transition:border-radius .35s ease,box-shadow .35s ease,background-color .35s ease}
-      html[data-vha-mood] p,html[data-vha-mood] li,html[data-vha-mood] .post-excerpt,html[data-vha-mood] .gd-copy{line-height:var(--vha-mood-line)!important;letter-spacing:var(--vha-mood-spacing)}`;
+      html[data-vha-mood] p,html[data-vha-mood] li,html[data-vha-mood] .post-excerpt,html[data-vha-mood] .gd-copy{line-height:var(--vha-mood-line)!important;letter-spacing:var(--vha-mood-spacing)}
+      ${theme.id==="old-school" ? `
+        html[data-vha-mood="old-school"] body,
+        html[data-vha-mood="old-school"] body :is(main,.gd,.gd-main,.gd-shell,.gd-page,.posts-main,.posts-content,.posts-page,.song-page,.cv-page,.cv-shell,.page-shell,.site-shell){
+          background:var(--theme-page)!important;background-image:none!important;
+        }
+        html[data-vha-mood="old-school"] body :is(header,footer,nav,section,article,aside,main,form,fieldset,details,.gd-panel,.gd-card,.gd-radio,.gd-move,.post-card,.posts-note,.posts-filters,.viewer-console,.song-panel,.song-player-card,.cv-card,.cv-section,.transmission-card,.cv-wrap){
+          background:transparent!important;background-image:none!important;box-shadow:none!important;
+        }
+        html[data-vha-mood="old-school"] body :is(.gd-panel,.gd-card,.gd-radio,.gd-move,.post-card,.posts-note,.posts-filters,.viewer-console,.song-panel,.song-player-card,.cv-card,.cv-section,.transmission-card,.cv-wrap){
+          border:0!important;border-bottom:1px solid var(--theme-border)!important;border-radius:0!important;
+        }
+        html[data-vha-mood="old-school"] body :is(header,.vha-main-nav,.ha-nav,.mast-nav,.toplinks,.gd-nav,footer,.gd-footer){
+          border:0!important;border-bottom:1px solid var(--theme-border)!important;border-radius:0!important;box-shadow:none!important;
+        }
+        html[data-vha-mood="old-school"] body :is(h1,h2,h3,h4,h5,h6,.gd-hero h1,.gd-section h2,.gd-listening h2,.cv-name,.cv-section h2,.post-title,.posts-title){
+          font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;letter-spacing:-.02em!important;
+        }
+        html[data-vha-mood="old-school"] body :is(a,a:visited){
+          color:var(--theme-accent)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;
+        }
+        html[data-vha-mood="old-school"] body :is(button,.button,.btn,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){
+          border-radius:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;
+        }
+        html[data-vha-mood="old-school"] body :is(img,video,iframe){box-shadow:none!important}
+      ` : ""}`;
     try{localStorage.setItem("vha-mood-preset-v2",theme.id);}catch{}
   }
   function resetMoodTheme(){

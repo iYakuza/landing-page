@@ -9,7 +9,7 @@
 
 ## Current behaviour
 
-The visitor selects one of eight fixed emotions and activates **Apply this atmosphere**. The renderer applies the corresponding palette, font stacks, type scale, line height, letter spacing, spacing, panel padding, corner radius and shadow.
+The visitor selects one of eight fixed emotions or the Old School editorial style and activates **Apply this atmosphere**. The renderer applies the corresponding palette, font stacks, type scale, line height, letter spacing, spacing, panel padding, corner radius and shadow.
 
 The selected preset ID is stored in local storage under `vha-mood-preset-v2`. On page load, the renderer validates the saved ID against the known preset catalogue and reapplies that preset. Reset clears the saved ID and removes injected theme styles.
 
@@ -27,6 +27,7 @@ The eight preset objects are defined in `shared/crystal/tools/mood.js`:
 - `disgust`
 - `anger`
 - `anticipation`
+- `old-school` (non-emotional editorial style)
 
 Each object contains the same complete token set. Add or revise a preset as data; do not add emotion-specific branches to unrelated page stylesheets.
 

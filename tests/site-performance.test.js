@@ -64,6 +64,18 @@ test('standalone editorial presentation is self-contained and preserves its read
   assert.match(crystalPresentationSource, /vha-post-reader-close/);
 });
 
+test('Old School is available as a persistent classic editorial mood', () => {
+  const moodSource = read('shared/crystal/tools/mood.js');
+  assert.match(crystalSource, /<option value="old-school">Old School<\/option>/);
+  assert.match(moodSource, /id:"old-school", mood:"Old School"/);
+  assert.match(moodSource, /page:"#F6F2E9".*accent:"#31566E"/);
+  assert.match(moodSource, /bodyFont:"serif", displayFont:"serif"/);
+  assert.match(moodSource, /html\[data-vha-mood="old-school"\]/);
+  assert.match(moodSource, /vha-mood-preset-v2/);
+  assert.match(moodSource, /text-decoration:underline/);
+  assert.match(moodSource, /border-radius:0/);
+});
+
 test('Crystal storybook remains crisp and above the blur layer during first entry', () => {
   assert.ok(storybookCssSource.includes('body.vha-entry-intro > .VAH-storybook-overlay'), 'the storybook must escape the homepage entry blur');
   assert.ok(storybookCssSource.includes('z-index:2147482997!important'), 'the storybook must render above the Crystal glass layer');
