@@ -1,4 +1,4 @@
-/* Match My Mood — curated emotion presets, accessibility guardrails, persistence and reset. */
+/* Match My Mood — curated visual presets, accessibility guardrails, persistence and reset. */
 (() => {
   const root=document.getElementById("vha-viewer-tools");
   if(!root)return;
@@ -6,7 +6,8 @@
     serif:'Georgia,"Times New Roman",serif',
     sans:'Arial,Helvetica,sans-serif',
     mono:'ui-monospace,SFMono-Regular,Consolas,monospace',
-    humanist:'"Trebuchet MS",Arial,sans-serif'
+    humanist:'"Trebuchet MS",Arial,sans-serif',
+    brandSans:'"Avenir Next","Segoe UI",Arial,sans-serif'
   };
   const moodPresets = {
     joy: {
@@ -59,9 +60,9 @@
     },
     "old-school": {
       id:"old-school", mood:"Old School", interpretation:"A quiet, text-first journal with classic editorial typography and the warmth of printed pages.",
-      page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000", muted:"#5A5148", border:"#918577", glow:"#5C6000",
+      page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000", muted:"#7B7266", border:"#918577", glow:"#5C6000",
       radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28,
-      bodyFont:"sans", displayFont:"serif", shadow:0, typeScale:1.02
+      bodyFont:"brandSans", displayFont:"serif", shadow:0, typeScale:1.02
     }
   };
   function setMoodTheme(theme){
@@ -92,10 +93,15 @@
     let surface=validHex(theme.surface)?theme.surface:page;
     const pageLum=luminance(page);
     if(light){
-      const maxSurface=(pageLum+.05)/surfaceContrastTarget-.05;
-      const minSurface=Math.min(.30,maxSurface);
-      if(luminance(surface)>maxSurface)surface=reachLuminance(surface,"black",maxSurface);
-      else if(luminance(surface)<minSurface)surface=reachLuminance(surface,"white",minSurface);
+      if(theme.id==="old-school"){
+        const minLightSurface=(pageLum+.05)*surfaceContrastTarget-.05;
+        if(luminance(surface)<minLightSurface)surface=reachLuminance(surface,"white",minLightSurface);
+      }else{
+        const maxSurface=(pageLum+.05)/surfaceContrastTarget-.05;
+        const minSurface=Math.min(.30,maxSurface);
+        if(luminance(surface)>maxSurface)surface=reachLuminance(surface,"black",maxSurface);
+        else if(luminance(surface)<minSurface)surface=reachLuminance(surface,"white",minSurface);
+      }
     }else{
       // Reserve enough luminance headroom for a raised surface and readable white text.
       const maxSurface=Math.min(.1325,(pageLum+.05)*surfaceContrastTarget-.05);
@@ -391,7 +397,7 @@
         html[data-vha-mood="old-school"] body.va-home .va-main-nav a,
         html[data-vha-mood="old-school"] body.va-home .va-mobile-nav a,
         html[data-vha-mood="old-school"] body.va-home .va-footer-nav a{
-          color:var(--theme-accent)!important;font:14px/1.5 Georgia,"Times New Roman",serif!important;
+          color:var(--theme-accent)!important;font:14px/1.5 var(--vha-mood-font)!important;
           letter-spacing:0!important;text-transform:none!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-header-status{display:none!important}
@@ -421,7 +427,7 @@
           letter-spacing:0!important;text-transform:none!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-cv-pathway small{
-          color:var(--theme-muted)!important;font:12px/1.5 Georgia,"Times New Roman",serif!important;
+          color:var(--theme-muted)!important;font:12px/1.5 var(--vha-mood-font)!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-movements-layout{
           display:block!important;max-width:900px!important;margin:0 auto!important;padding:32px 0!important;
@@ -439,7 +445,7 @@
         html[data-vha-mood="old-school"] body.va-home .va-movement-card::before,
         html[data-vha-mood="old-school"] body.va-home .va-movement-art{display:none!important}
         html[data-vha-mood="old-school"] body.va-home .va-movement-number{
-          margin:0!important;color:var(--theme-muted)!important;font:12px/1.4 Georgia,"Times New Roman",serif!important;
+          margin:0!important;color:var(--theme-muted)!important;font:12px/1.4 var(--vha-mood-font)!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-movement-name{
           color:var(--theme-text)!important;font:400 20px/1.35 Georgia,"Times New Roman",serif!important;
@@ -474,7 +480,7 @@
         }
         html[data-vha-mood="old-school"] body.va-home .va-poem-copy time,
         html[data-vha-mood="old-school"] body.va-home .va-poem-copy small{
-          color:var(--theme-muted)!important;font:11px/1.5 Georgia,"Times New Roman",serif!important;
+          color:var(--theme-muted)!important;font:11px/1.5 var(--vha-mood-font)!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-footer{
           display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:16px!important;

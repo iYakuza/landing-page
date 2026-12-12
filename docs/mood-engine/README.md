@@ -29,8 +29,8 @@ There is no free-text prompt composer, AI-generated prompt, AI-generated theme, 
 
 ## Current architecture
 
-1. **Input layer** — a single accessible emotion selector in the Crystal panel.
-2. **Preset catalogue** — nine declarative, human-authored visual profiles in `mood.js`.
+1. **Input layer** — a single accessible mood selector in the Crystal panel.
+2. **Preset catalogue** — eight emotion profiles and one editorial visual profile in `mood.js`.
 3. **Theme renderer** — applies the chosen profile through CSS custom properties and scoped site-wide selectors.
 4. **Contrast safeguards** — adjusts foreground, accent, muted, border and glow colours to preserve readable contrast.
 5. **Persistence** — stores only the selected preset ID in browser local storage so it follows the visitor between pages.
