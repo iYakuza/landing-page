@@ -180,6 +180,10 @@ test('HA-3008 transmission image is registered in the Human Archive media manife
   assert.equal(image.local_path, imagePath, 'the existing Transmissions asset must remain the canonical file');
   assert.ok(image.aliases.includes('/landing-page/' + imagePath), 'the inline image URL must resolve to the registered media item');
   assert.equal(image.mime_type, 'image/png');
+  const transmission = transmissionsCollection.records.find(item => item.slug === 'purtata-corporatristilor');
+  assert.ok(transmission.media_items.some(item => item.type === 'image' && item.path === imagePath), 'the published Transmission must retain its attached image');
+  assert.match(archiveSource, /const usedMedia=new Set\(\);[\s\S]*?makeAttachmentGallery\(record,usedMedia\)/, 'the Chamber must render unresolved attached media as a fallback gallery');
+  assert.match(archiveSource, /used\.add\('path:'\+path\)/, 'inline and fallback renderers must deduplicate the same media file');
 });
 
 test('Suno sections are rendered as a vertical reading flow', () => {
