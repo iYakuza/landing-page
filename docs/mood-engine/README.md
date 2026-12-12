@@ -13,7 +13,7 @@ Match My Mood lets a visitor choose the emotion that feels closest to their pres
 
 This is a creative personalisation feature, not a mood diagnosis, mental-health assessment, or therapeutic intervention. The names are expressive art-direction labels, not claims that everyone experiences an emotion in the same way.
 
-The catalogue uses eight primary emotions from Plutchik's model:
+The catalogue includes eight primary emotions from Plutchik's model plus one non-emotional editorial style, Old School:
 
 - Joy
 - Trust
@@ -23,6 +23,8 @@ The catalogue uses eight primary emotions from Plutchik's model:
 - Disgust
 - Anger
 - Anticipation
+
+**Old School** is a separate, optional editorial style inspired by a traditional personal blog. It uses warm paper tones, serif typography, underlined links and restrained separators; it is not presented as an emotion.
 
 There is no free-text prompt composer, AI-generated prompt, AI-generated theme, or remote mood interpretation.
 
