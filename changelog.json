@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T17:43:03.432390Z",
-  "last_processed_sha": "2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
+  "updated_at": "2026-12-12T18:09:07.985462Z",
+  "last_processed_sha": "2ce34f62898fa888c9af7c75f273e3536e937e72",
   "entries": [
+    {
+      "id": "2ce34f62898fa888c9af7c75f273e3536e937e72",
+      "timestamp": "2026-12-12T19:08:48+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Publish Transmission T-0001. It updates human-archive.json, transmissions.json.",
+      "commit_count": 1,
+      "files": [
+        "content/human-archive.json",
+        "content/transmissions.json"
+      ],
+      "commits": [
+        {
+          "message": "Publish Transmission T-0001",
+          "url": "https://github.com/iYakuza/landing-page/commit/2ce34f62898fa888c9af7c75f273e3536e937e72",
+          "files": [
+            "content/human-archive.json",
+            "content/transmissions.json"
+          ]
+        }
+      ]
+    },
     {
       "id": "2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
       "timestamp": "2026-12-12T18:42:46+01:00",
@@ -1239,31 +1262,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/eb5e209951355b88df20f9b222f5437fdfb53f0f",
           "files": [
             "scripts/sync-legacy-wordpress.mjs"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "058c65d9fc8709140843553e9f88ada70e0f44ef",
-      "timestamp": "2026-11-30T12:02:10+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0009. It updates human-archive.json, transmissions.json, fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json",
-        "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0009",
-          "url": "https://github.com/iYakuza/landing-page/commit/058c65d9fc8709140843553e9f88ada70e0f44ef",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json",
-            "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif"
           ]
         }
       ]
