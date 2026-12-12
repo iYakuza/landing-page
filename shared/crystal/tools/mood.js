@@ -37,7 +37,7 @@
       id:"sadness", mood:"Sadness", interpretation:"A slower, gentler space that does not ask you to hurry.",
       page:"#0D1420", surface:"#172535", accent:"#9DBCE0", muted:"#C3D2E0", border:"#5B7A9C", glow:"#7AA9D8",
       radius:14, lineHeight:2, letterSpacing:0.012, gap:36, padding:30,
-      bodyFont:"serif", displayFont:"serif", shadow:0.28, typeScale:1.02
+      bodyFont:"sans", displayFont:"serif", shadow:0.28, typeScale:1.02
     },
     disgust: {
       id:"disgust", mood:"Disgust", interpretation:"Earthy, direct and uncluttered; a boundary made visible.",
@@ -321,7 +321,7 @@
         }
         html[data-vha-mood="old-school"] body{
           background:var(--theme-page)!important;background-image:none!important;
-          font-family:Georgia,"Times New Roman",serif!important;
+          font-family:var(--vha-mood-font)!important;
         }
         html[data-vha-mood="old-school"] body::before,html[data-vha-mood="old-school"] body::after{
           content:none!important;display:none!important;background:none!important;
@@ -343,12 +343,14 @@
         }
         html[data-vha-mood="old-school"] body :is(a,a:visited){
           color:var(--theme-accent)!important;text-decoration:underline!important;
+          transition:color .16s ease,background-color .16s ease,border-color .16s ease!important;
           text-decoration-thickness:1px!important;text-underline-offset:3px!important;
         }
         html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){
           background:transparent!important;color:var(--theme-accent)!important;
           border:1px solid var(--theme-border)!important;border-radius:4px!important;box-shadow:none!important;
         }
+        html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):active{transform:translateY(1px)!important}
         html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):hover,
         html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):focus-visible{
           background:var(--theme-accent)!important;color:#fff!important;border-color:var(--theme-accent)!important;
@@ -380,7 +382,7 @@
           letter-spacing:0!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-brand-copy small{
-          color:var(--theme-muted)!important;font:11px/1.5 Georgia,"Times New Roman",serif!important;
+          color:var(--theme-muted)!important;font:11px/1.5 var(--vha-mood-font)!important;
           letter-spacing:0!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-main-nav{
@@ -402,7 +404,7 @@
           letter-spacing:-.03em!important;color:var(--theme-text)!important;
         }
         html[data-vha-mood="old-school"] body.va-home :is(.va-cv-summary-kicker,.va-cv-subheading,.va-cv-project-note strong){
-          color:var(--theme-muted)!important;font-family:Georgia,"Times New Roman",serif!important;
+          color:var(--theme-muted)!important;font-family:var(--vha-mood-font)!important;
           font-size:13px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-cv-pathways{
@@ -482,7 +484,7 @@
         html[data-vha-mood="old-school"] body.va-home .va-footer-tag,
         html[data-vha-mood="old-school"] body.va-home .va-footer-credit,
         html[data-vha-mood="old-school"] body.va-home .va-footer-motto{
-          color:var(--theme-muted)!important;font:12px/1.6 Georgia,"Times New Roman",serif!important;
+          color:var(--theme-muted)!important;font:12px/1.6 var(--vha-mood-font)!important;
           letter-spacing:0!important;text-align:left!important;
         }
         html[data-vha-mood="old-school"] body.va-home .va-footer-nav{

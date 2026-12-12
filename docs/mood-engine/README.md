@@ -23,7 +23,7 @@ The catalogue contains eight primary emotions from Plutchik's model plus one add
 - Disgust
 - Anger
 - Anticipation
-- Old School — a warm, text-first editorial atmosphere with a contrast-safe chartreuse-ink accent
+- Old School — a warm, text-first editorial atmosphere with serif headlines, a clean sans-serif reading face and a contrast-safe chartreuse-ink accent
 
 There is no free-text prompt composer, AI-generated prompt, AI-generated theme, or remote mood interpretation.
 

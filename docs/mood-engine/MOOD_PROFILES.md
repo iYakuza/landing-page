@@ -10,7 +10,7 @@ Eight profiles are predefined visual art directions based on Plutchik's primary 
 | Trust | `#071614` / `#102722` | `#84D9BE` | Humanist / Sans | 1.00 | 1.84 | 28px | 20px |
 | Fear | `#0A1020` / `#141E34` | `#A9BDF7` | Sans / Monospace | 0.99 | 1.96 | 34px | 10px |
 | Surprise | `#0A1320` / `#132A3A` | `#6BE7F2` | Sans / Monospace | 1.04 | 1.72 | 26px | 5px |
-| Sadness | `#0D1420` / `#172535` | `#9DBCE0` | Serif / Serif | 1.02 | 2.00 | 36px | 14px |
+| Sadness | `#0D1420` / `#172535` | `#9DBCE0` | Sans / Serif | 1.02 | 2.00 | 36px | 14px |
 | Disgust | `#10150D` / `#1C2616` | `#C1D98A` | Monospace / Humanist | 0.98 | 1.78 | 26px | 6px |
 | Anger | `#1A0C0B` / `#2A1513` | `#FF9A78` | Sans / Sans | 1.01 | 1.72 | 22px | 4px |
 | Anticipation | `#171125` / `#241B37` | `#D7A9FF` | Serif / Humanist | 1.02 | 1.90 | 32px | 16px |
