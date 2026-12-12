@@ -162,7 +162,7 @@ test('Human Archive record HA-1049 resolves its local cover and renders both Sun
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
   assert.ok(structure, 'HA-1049 saved structure must exist');
   const html = [structure.transmission_body, ...(structure.blocks || []).map(block => block.html)].join(' ');
-  assert.ok(html.includes('src="media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png"'));
+  assert.ok(html.includes('src="/landing-page/media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png"'));
   assert.ok(html.includes('<pre class="ha-code-block" data-ha-block-name="SUNO // OUTPUT // STYLE // PROMPT">'));
   const bodyCodeBlocks = (structure.transmission_body.match(/<pre class="ha-code-block"/g) || []).length;
   assert.equal(bodyCodeBlocks, 2, 'both Suno prompts in the canonical body must use the shared code-block renderer');
