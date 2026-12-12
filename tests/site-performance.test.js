@@ -165,6 +165,10 @@ test('Human Archive record deep links open the Chamber before rendering the arch
   assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, 'deep-link handler must exist');
   assert.match(handler, /document\.documentElement\.classList\.add\('ha-direct-record-route'\)/);
   assert.match(archiveSource, /const initialArchiveParams=new URLSearchParams/);
+  const archiveHtml=read('human-archive/index.html');
+  const archiveHead=archiveHtml.slice(0,archiveHtml.indexOf('</head>'));
+  assert.match(archiveHead, /<script src="direct-route\\.js\\?v=20261212-head-bootstrap-1"><\\/script>/, 'deep-link detection must run synchronously in the head before the archive body can paint');
+  assert.match(read('human-archive/direct-route.js'), /document\.documentElement\.classList\.add\('ha-direct-record-route'\)/);
   assert.match(handler, /openArchiveRecordChamber\(record,null\)/);
   assert.doesNotMatch(handler, /render\(\)|scrollIntoView/);
   const initStart = archiveSource.indexOf('async function init(){');
