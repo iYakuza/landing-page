@@ -1,8 +1,47 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T16:43:32.287060Z",
-  "last_processed_sha": "4ed7f97d364324ae93ae0c11ae6a8bb27a2f645d",
+  "updated_at": "2026-12-12T17:27:44.613083Z",
+  "last_processed_sha": "7010821a73f1dc72251d4ade1ef3ff5ec764b53d",
   "entries": [
+    {
+      "id": "7010821a73f1dc72251d4ade1ef3ff5ec764b53d",
+      "timestamp": "2026-12-12T18:27:28+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together docs: define universal post rendering standard; fix: render Human Archive HA-1049 media and prompts. It updates AGENTS.md, human-archive.json, CHATGPT_PROJECT_INSTRUCTIONS.md, CONTENT_ARCHITECTURE.md and related project files.",
+      "commit_count": 2,
+      "files": [
+        "AGENTS.md",
+        "content/human-archive.json",
+        "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "docs/CONTENT_ARCHITECTURE.md",
+        "docs/POST_RENDERING_STANDARD.md",
+        "human-archive/archive.css",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "docs: define universal post rendering standard",
+          "url": "https://github.com/iYakuza/landing-page/commit/ff5eea53a24e2f0b576bd64d02db1eb47f2ef789",
+          "files": [
+            "AGENTS.md",
+            "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+            "docs/CONTENT_ARCHITECTURE.md",
+            "docs/POST_RENDERING_STANDARD.md"
+          ]
+        },
+        {
+          "message": "fix: render Human Archive HA-1049 media and prompts",
+          "url": "https://github.com/iYakuza/landing-page/commit/7010821a73f1dc72251d4ade1ef3ff5ec764b53d",
+          "files": [
+            "content/human-archive.json",
+            "human-archive/archive.css",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "4ed7f97d364324ae93ae0c11ae6a8bb27a2f645d",
       "timestamp": "2026-12-12T17:43:12+01:00",
@@ -1239,27 +1278,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/a4c53aa528d663661d4419f3967f354759d36482",
           "files": [
             "human-archive/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ff164fa321e2b3ce944da6e5a9751b6caa701715",
-      "timestamp": "2026-11-30T11:32:40+01:00",
-      "category": "FEATURE",
-      "component": "Website",
-      "title": "New capabilities for Website",
-      "description": "This update brings together Add native Udio embed support to the block editor. It updates block-editor.js.",
-      "commit_count": 1,
-      "files": [
-        "editor-ui/block-editor.js"
-      ],
-      "commits": [
-        {
-          "message": "Add native Udio embed support to the block editor",
-          "url": "https://github.com/iYakuza/landing-page/commit/d2794c6e514c55b8bb43d58286f22b0eb52ae50f",
-          "files": [
-            "editor-ui/block-editor.js"
           ]
         }
       ]
