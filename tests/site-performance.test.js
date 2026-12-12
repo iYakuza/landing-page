@@ -166,6 +166,10 @@ test('Human Archive record HA-1049 resolves its local cover and renders both Sun
   assert.ok(html.includes('<pre class="ha-code-block" data-ha-block-name="SUNO // OUTPUT // STYLE // PROMPT">'));
   const bodyCodeBlocks = (structure.transmission_body.match(/<pre class="ha-code-block"/g) || []).length;
   assert.equal(bodyCodeBlocks, 2, 'both Suno prompts in the canonical body must use the shared code-block renderer');
+  const coverMedia = humanArchiveCollection.media_manifest.items.find(item => item.id === 'uploaded-image-HA-1049-golden-time-surreal-dreamscape');
+  assert.ok(coverMedia, 'HA-1049 cover must be registered in the media manifest');
+  assert.ok(coverMedia.post_ids.includes(1049), 'HA-1049 cover must be associated with its record for the shared image viewer');
+  assert.match(archiveCssSource, /ha-chamber-blocks-view pre\\.ha-code-block[\\s\\S]*white-space:\\s*pre-wrap/);
 });
 
 test('Suno sections are rendered as a vertical reading flow', () => {
