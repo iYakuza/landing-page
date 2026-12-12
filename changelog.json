@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T14:57:46.832909Z",
-  "last_processed_sha": "5921e7430b75994a0fdfaff093c9d0dc4eb91e0c",
+  "updated_at": "2026-12-12T14:58:44.419971Z",
+  "last_processed_sha": "66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
   "entries": [
+    {
+      "id": "66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
+      "timestamp": "2026-12-12T15:58:31+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Save Human Archive editor structure 1049. It updates human-archive.json.",
+      "commit_count": 1,
+      "files": [
+        "content/human-archive.json"
+      ],
+      "commits": [
+        {
+          "message": "Save Human Archive editor structure 1049",
+          "url": "https://github.com/iYakuza/landing-page/commit/66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
+          "files": [
+            "content/human-archive.json"
+          ]
+        }
+      ]
+    },
     {
       "id": "5921e7430b75994a0fdfaff093c9d0dc4eb91e0c",
       "timestamp": "2026-12-12T15:57:32+01:00",
@@ -1233,58 +1254,6 @@
           "files": [
             "game-ui.js",
             "shared/crystal/tools/constellation.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
-      "timestamp": "2026-11-29T20:48:34+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Experience",
-      "title": "A refined Website Experience",
-      "description": "This update brings together revert: restore Crystal mode before constellation-first redesign. It updates site-safety.yml, 404.html, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/site-safety.yml",
-        "404.html",
-        "cms/index.html",
-        "cv/index.html",
-        "game-ui.js",
-        "green-dream/index.html",
-        "human-archive/index.html",
-        "index.html",
-        "secure-your-soul/index.html",
-        "shared/crystal/crystal-loader.js",
-        "shared/crystal/tools/constellation.js",
-        "shared/crystal/tools/star-patterns.js",
-        "shared/storybook/storybook.js",
-        "signals/index.html",
-        "tests/site-performance.test.js",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "revert: restore Crystal mode before constellation-first redesign",
-          "url": "https://github.com/iYakuza/landing-page/commit/aa1546a501505d623d5ffdfcefaa4ab488dcb77a",
-          "files": [
-            ".github/workflows/site-safety.yml",
-            "404.html",
-            "cms/index.html",
-            "cv/index.html",
-            "game-ui.js",
-            "green-dream/index.html",
-            "human-archive/index.html",
-            "index.html",
-            "secure-your-soul/index.html",
-            "shared/crystal/crystal-loader.js",
-            "shared/crystal/tools/constellation.js",
-            "shared/crystal/tools/star-patterns.js"
           ]
         }
       ]
