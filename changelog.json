@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T16:42:36.569371Z",
-  "last_processed_sha": "63ce4304b1b56f0222650c8b8c041ea027925b8a",
+  "updated_at": "2026-12-12T16:43:32.287060Z",
+  "last_processed_sha": "4ed7f97d364324ae93ae0c11ae6a8bb27a2f645d",
   "entries": [
+    {
+      "id": "4ed7f97d364324ae93ae0c11ae6a8bb27a2f645d",
+      "timestamp": "2026-12-12T17:43:12+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Upload Human Archive media HA-1049; Save Human Archive editor structure 1049. It updates human-archive.json, 16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png.",
+      "commit_count": 2,
+      "files": [
+        "content/human-archive.json",
+        "media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png"
+      ],
+      "commits": [
+        {
+          "message": "Upload Human Archive media HA-1049",
+          "url": "https://github.com/iYakuza/landing-page/commit/98ef0c2f8f4fc6689ccdaa56d897f604f2d17a70",
+          "files": [
+            "media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png"
+          ]
+        },
+        {
+          "message": "Save Human Archive editor structure 1049",
+          "url": "https://github.com/iYakuza/landing-page/commit/4ed7f97d364324ae93ae0c11ae6a8bb27a2f645d",
+          "files": [
+            "content/human-archive.json"
+          ]
+        }
+      ]
+    },
     {
       "id": "63ce4304b1b56f0222650c8b8c041ea027925b8a",
       "timestamp": "2026-12-12T17:42:18+01:00",
@@ -1231,35 +1260,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/d2794c6e514c55b8bb43d58286f22b0eb52ae50f",
           "files": [
             "editor-ui/block-editor.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
-      "timestamp": "2026-11-30T11:30:11+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Allow official Udio embeds in Human Archive; Allow Udio player in Human Archive frame policy. It updates archive.js, index.html.",
-      "commit_count": 2,
-      "files": [
-        "human-archive/archive.js",
-        "human-archive/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Allow official Udio embeds in Human Archive",
-          "url": "https://github.com/iYakuza/landing-page/commit/0e5e67cb060e57aa537b539eff57f33191ea00f7",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Allow Udio player in Human Archive frame policy",
-          "url": "https://github.com/iYakuza/landing-page/commit/f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
-          "files": [
-            "human-archive/index.html"
           ]
         }
       ]
