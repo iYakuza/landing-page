@@ -3289,9 +3289,9 @@
     "created_at": "2026-11-14",
     "source": "GitHub-hosted local media with original source links retained as provenance.",
     "archive_record_count": 140,
-    "attached_media_count": 101,
+    "attached_media_count": 102,
     "referenced_inline_file_count": 26,
-    "item_count": 111,
+    "item_count": 112,
     "items": [
       {
         "id": "wp-7",
@@ -5686,6 +5686,26 @@
         "expected_size": 3145503,
         "source_type": "wordpress-attached-media",
         "local_path": "media/human-archive/HA-3000/2999-betivan-showdown.png",
+        "recovery_status": "verified",
+        "storage": "github-public"
+      },
+      {
+        "id": "uploaded-image-HA-1049-golden-time-surreal-dreamscape",
+        "post_ids": [
+          1049
+        ],
+        "title": "Golden Time_ A Surreal Dreamscape.png",
+        "alt_text": "Golden Time_ A Surreal Dreamscape.png",
+        "caption_html": "",
+        "source_url": "https://iyakuza.github.io/landing-page/media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png",
+        "aliases": [
+          "media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png",
+          "/landing-page/media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png"
+        ],
+        "storage_path": "media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png",
+        "mime_type": "image/png",
+        "source_type": "uploaded-image",
+        "local_path": "media/human-archive/HA-1049/blocks-image/16db8b0d-02bb-45c3-a73a-afb61d6e19c8-Golden-Time_-A-Surreal-Dreamscape.png",
         "recovery_status": "verified",
         "storage": "github-public"
       }
