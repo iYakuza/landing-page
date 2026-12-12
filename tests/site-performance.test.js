@@ -158,6 +158,28 @@ test('Transmission chamber actions and record permalinks use the canonical Human
 });
 
 
+test('Human Archive record deep links open the Chamber before rendering the archive index', () => {
+  const handlerStart = archiveSource.indexOf('function openRequestedRecordFromUrl(){');
+  const handlerEnd = archiveSource.indexOf('async function createHumanArchiveTransmission', handlerStart);
+  const handler = archiveSource.slice(handlerStart, handlerEnd);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, 'deep-link handler must exist');
+  assert.match(handler, /document\.documentElement\.classList\.add\('ha-direct-record-route'\)/);
+  assert.match(archiveSource, /const initialArchiveParams=new URLSearchParams/);
+  const archiveHtml=read('human-archive/index.html');
+  const archiveHead=archiveHtml.slice(0,archiveHtml.indexOf('</head>'));
+  assert.ok(archiveHead.includes('<script src="direct-route.js?v=20261212-head-bootstrap-1"></script>'), 'deep-link detection must run synchronously in the head before the archive body can paint');
+  assert.match(read('human-archive/direct-route.js'), /document\.documentElement\.classList\.add\('ha-direct-record-route'\)/);
+  assert.match(handler, /openArchiveRecordChamber\(record,null\)/);
+  assert.doesNotMatch(handler, /render\(\)|scrollIntoView/);
+  const initStart = archiveSource.indexOf('async function init(){');
+  const initEnd = archiveSource.indexOf('window.__vhaArchiveChamberControllerLoaded', initStart);
+  const init = archiveSource.slice(initStart, initEnd);
+  assert.ok(init.indexOf('const directRecordOpened=openRequestedRecordFromUrl()') < init.indexOf('await initArchiveFeatures()'), 'the requested record must open before slower CMS initialization');
+  assert.match(init, /if\(!directRecordOpened\)render\(\)/);
+  assert.match(archiveCssSource, /\.ha-direct-record-route body>\.ha-shell\{visibility:hidden!important\}/);
+  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-direct-record-route-1/);
+});
+
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
   assert.ok(structure, 'HA-1049 saved structure must exist');
@@ -180,6 +202,10 @@ test('HA-3008 transmission image is registered in the Human Archive media manife
   assert.equal(image.local_path, imagePath, 'the existing Transmissions asset must remain the canonical file');
   assert.ok(image.aliases.includes('/landing-page/' + imagePath), 'the inline image URL must resolve to the registered media item');
   assert.equal(image.mime_type, 'image/png');
+  const transmission = transmissionsCollection.records.find(item => item.slug === 'purtata-corporatristilor');
+  assert.ok(transmission.media_items.some(item => item.type === 'image' && item.path === imagePath), 'the published Transmission must retain its attached image');
+  assert.match(archiveSource, /const usedMedia=new Set\(\);[\s\S]*?makeAttachmentGallery\(record,usedMedia\)/, 'the Chamber must render unresolved attached media as a fallback gallery');
+  assert.match(archiveSource, /used\.add\('path:'\+path\)/, 'inline and fallback renderers must deduplicate the same media file');
 });
 
 test('Suno sections are rendered as a vertical reading flow', () => {

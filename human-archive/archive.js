@@ -21,6 +21,8 @@ function ensureArchiveLayout(){
   template.replaceWith(section);
  });
 }
+const initialArchiveParams=new URLSearchParams(window.location.search);
+if(initialArchiveParams.get('record')||initialArchiveParams.get('slug'))document.documentElement.classList.add('ha-direct-record-route');
 ensureArchiveLayout();
 const search=document.getElementById('ha-search'),year=document.getElementById('ha-year'),category=document.getElementById('ha-category'),list=document.getElementById('ha-list'),count=document.getElementById('ha-count'),mediaStatus=document.getElementById('ha-media-status');
 const newTransmissionButton=document.getElementById('ha-new-transmission'),createTransmissionStatus=document.getElementById('ha-create-status');
@@ -117,7 +119,12 @@ function serializePrivateDraftMediaReferences(value){
  for(const [url,path] of privateMediaUrlToPath)output=output.split(url).join(path);
  return output;
 }
-function markUsed(item,used){if(item&&used)used.add(String(item.id));}
+function markUsed(item,used){
+ if(!item||!used)return;
+ used.add(String(item.id));
+ const path=String(item.local_path||item.storage_path||item.path||'');
+ if(path)used.add('path:'+path);
+}
 function archiveMediaMimeType(item,typeHint=''){
  const declared=String(item?.mime_type||'').trim().toLowerCase();
  if(declared&&!declared.endsWith('/unknown')&&declared!=='application/octet-stream')return declared;
@@ -525,7 +532,11 @@ function appendSafeContent(container,source,record,used){
  doc.body.childNodes.forEach(node=>copy(node,container));
 }
 function makeAttachmentGallery(record,used){
- const remaining=mediaItems.filter(item=>(item.post_ids||[]).includes(record.id)&&!used.has(String(item.id)));
+ const remaining=mediaItems.filter(item=>{
+  if(!(item.post_ids||[]).some(id=>String(id)===String(record.id)))return false;
+  const path=String(item.local_path||item.storage_path||item.path||'');
+  return !used.has(String(item.id))&&(!path||!used.has('path:'+path));
+ });
  if(!remaining.length)return null;
  const section=document.createElement('section');section.className='ha-attachment-gallery';
  const heading=document.createElement('h4');heading.textContent='ATTACHED MEDIA // '+String(remaining.length).padStart(2,'0')+' FILES';section.append(heading);
@@ -1097,8 +1108,12 @@ function renderRecordStructureView(record,grid,status,editButton,expandButton,cl
   return parsed.body.innerHTML;
  }).join(''):
   [structure.transmission_body,structure.prompt_style,structure.lyrics_style,structure.output_text,record.content_html].filter(value=>String(value||'').trim()).join('');
- if(html)appendSafeContent(body,html,record,new Set());
+ const usedMedia=new Set();
+ if(html)appendSafeContent(body,html,record,usedMedia);
  else body.append(makeChamberNode('p','ha-chamber-note','NO CONTENT BLOCKS HAVE BEEN ADDED TO THIS RECORD.'));
+ // Keep attached media visible even when a legacy inline reference cannot be resolved.
+ const attachmentGallery=makeAttachmentGallery(record,usedMedia);
+ if(attachmentGallery)body.append(attachmentGallery);
  const savedColumns=body.querySelectorAll('.ha-columns');
  if(savedColumns.length)body.classList.add('ha-chamber-blocks-view-wide');
  savedColumns.forEach(columns=>{
@@ -2162,10 +2177,14 @@ function openRequestedRecordFromUrl(){
  const params=new URLSearchParams(window.location.search);
  const requestedSlug=params.get('slug');
  const requestedId=params.get('record');
+ if(!requestedSlug&&!requestedId){document.documentElement.classList.remove('ha-direct-record-route');return false;}
  const record=requestedSlug?records.find(item=>item.slug===requestedSlug):(requestedId&&/^[0-9]+$/.test(requestedId)?records.find(item=>String(item.id)===requestedId):null);
- if(!record)return;
- search.value=record.title;year.value='';category.value='';render();
- const card=list.querySelector('.ha-record-card[data-ha-record-id="'+record.id+'"]');card?.scrollIntoView({behavior:'smooth',block:'center'});openArchiveRecordChamber(record,null);
+ if(!record){document.documentElement.classList.remove('ha-direct-record-route');return false;}
+ // Deep links open the Chamber immediately; do not render/filter/scroll the archive index first.
+ document.documentElement.classList.add('ha-direct-record-route');
+ if(recordChamber?.open&&chamberRecordId===String(record.id))return true;
+ openArchiveRecordChamber(record,null);
+ return true;
 }
 async function createHumanArchiveTransmission(trigger){
  if(recordChamber?.open){recordChamber.focus();return;}
@@ -2335,7 +2354,8 @@ async function init(){
   }else if(manifest)setMediaStatus('MEDIA INVENTORY UNAVAILABLE // LOCAL TEXT REMAINS AVAILABLE',false);
   else setMediaStatus('MEDIA INVENTORY TEMPORARILY UNAVAILABLE // LOCAL TEXT REMAINS AVAILABLE',false);
   categoryOrder.filter(name=>records.some(r=>r.categories.includes(name))).forEach(name=>{expandedCategories.add(name);const option=document.createElement('option');option.value=name;option.textContent=name;category.append(option)});
-  render();
+  const directRecordOpened=openRequestedRecordFromUrl();
+  if(!directRecordOpened)render();
   try{await initArchiveFeatures();}
   catch(error){console.error('Human Archive interactive features failed:',error);openRequestedRecordFromUrl();}
  }catch(error){console.error('Human Archive local index failed:',error);list.textContent='THE LOCAL ARCHIVE COULD NOT BE LOADED. PLEASE REFRESH IN A MOMENT.';count.textContent='LOCAL ARCHIVE UNAVAILABLE';}
