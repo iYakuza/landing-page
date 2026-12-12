@@ -117,7 +117,12 @@ function serializePrivateDraftMediaReferences(value){
  for(const [url,path] of privateMediaUrlToPath)output=output.split(url).join(path);
  return output;
 }
-function markUsed(item,used){if(item&&used)used.add(String(item.id));}
+function markUsed(item,used){
+ if(!item||!used)return;
+ used.add(String(item.id));
+ const path=String(item.local_path||item.storage_path||item.path||'');
+ if(path)used.add('path:'+path);
+}
 function archiveMediaMimeType(item,typeHint=''){
  const declared=String(item?.mime_type||'').trim().toLowerCase();
  if(declared&&!declared.endsWith('/unknown')&&declared!=='application/octet-stream')return declared;
@@ -525,7 +530,11 @@ function appendSafeContent(container,source,record,used){
  doc.body.childNodes.forEach(node=>copy(node,container));
 }
 function makeAttachmentGallery(record,used){
- const remaining=mediaItems.filter(item=>(item.post_ids||[]).includes(record.id)&&!used.has(String(item.id)));
+ const remaining=mediaItems.filter(item=>{
+  if(!(item.post_ids||[]).some(id=>String(id)===String(record.id)))return false;
+  const path=String(item.local_path||item.storage_path||item.path||'');
+  return !used.has(String(item.id))&&(!path||!used.has('path:'+path));
+ });
  if(!remaining.length)return null;
  const section=document.createElement('section');section.className='ha-attachment-gallery';
  const heading=document.createElement('h4');heading.textContent='ATTACHED MEDIA // '+String(remaining.length).padStart(2,'0')+' FILES';section.append(heading);
@@ -1097,8 +1106,12 @@ function renderRecordStructureView(record,grid,status,editButton,expandButton,cl
   return parsed.body.innerHTML;
  }).join(''):
   [structure.transmission_body,structure.prompt_style,structure.lyrics_style,structure.output_text,record.content_html].filter(value=>String(value||'').trim()).join('');
- if(html)appendSafeContent(body,html,record,new Set());
+ const usedMedia=new Set();
+ if(html)appendSafeContent(body,html,record,usedMedia);
  else body.append(makeChamberNode('p','ha-chamber-note','NO CONTENT BLOCKS HAVE BEEN ADDED TO THIS RECORD.'));
+ // Keep attached media visible even when a legacy inline reference cannot be resolved.
+ const attachmentGallery=makeAttachmentGallery(record,usedMedia);
+ if(attachmentGallery)body.append(attachmentGallery);
  const savedColumns=body.querySelectorAll('.ha-columns');
  if(savedColumns.length)body.classList.add('ha-chamber-blocks-view-wide');
  savedColumns.forEach(columns=>{
