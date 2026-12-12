@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T18:20:38.663424Z",
-  "last_processed_sha": "622fc716bfca8e55749e29726c4bd1ec96d6a5bb",
+  "updated_at": "2026-12-12T19:22:09.368339Z",
+  "last_processed_sha": "a403146d46b68ceacfbd323078e90885c1ace586",
   "entries": [
+    {
+      "id": "a403146d46b68ceacfbd323078e90885c1ace586",
+      "timestamp": "2026-12-12T20:21:51+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Restore Human Archive after closing a direct-linked Chamber (#169). It updates archive.js, index.html, github-store-media.test.js, site-performance.test.js.",
+      "commit_count": 1,
+      "files": [
+        "human-archive/archive.js",
+        "human-archive/index.html",
+        "tests/github-store-media.test.js",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Restore Human Archive after closing a direct-linked Chamber (#169)",
+          "url": "https://github.com/iYakuza/landing-page/commit/a403146d46b68ceacfbd323078e90885c1ace586",
+          "files": [
+            "human-archive/archive.js",
+            "human-archive/index.html",
+            "tests/github-store-media.test.js",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "622fc716bfca8e55749e29726c4bd1ec96d6a5bb",
       "timestamp": "2026-12-12T19:20:20+01:00",
@@ -1181,27 +1208,6 @@
         {
           "message": "Refresh archive stylesheet for Udio frame fix",
           "url": "https://github.com/iYakuza/landing-page/commit/bbe813e6dd2f863814281bae716bbae1bc41bee9",
-          "files": [
-            "human-archive/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "7d53e7908102c25a3dfe4b03f1ba2211f62b32d6",
-      "timestamp": "2026-11-30T12:19:36+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Experience",
-      "title": "A refined Website Experience",
-      "description": "This update brings together Refresh responsive Human Archive stylesheet. It updates index.html.",
-      "commit_count": 1,
-      "files": [
-        "human-archive/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Refresh responsive Human Archive stylesheet",
-          "url": "https://github.com/iYakuza/landing-page/commit/7d53e7908102c25a3dfe4b03f1ba2211f62b32d6",
           "files": [
             "human-archive/index.html"
           ]
