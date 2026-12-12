@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T17:27:44.613083Z",
-  "last_processed_sha": "7010821a73f1dc72251d4ade1ef3ff5ec764b53d",
+  "updated_at": "2026-12-12T17:43:03.432390Z",
+  "last_processed_sha": "2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
   "entries": [
+    {
+      "id": "2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
+      "timestamp": "2026-12-12T18:42:46+01:00",
+      "category": "FIX",
+      "component": "Website",
+      "title": "More reliable Website",
+      "description": "This update brings together fix: restore HA-3008 image in Human Archive. It updates human-archive.json, site-performance.test.js.",
+      "commit_count": 1,
+      "files": [
+        "content/human-archive.json",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "fix: restore HA-3008 image in Human Archive",
+          "url": "https://github.com/iYakuza/landing-page/commit/2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
+          "files": [
+            "content/human-archive.json",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "7010821a73f1dc72251d4ade1ef3ff5ec764b53d",
       "timestamp": "2026-12-12T18:27:28+01:00",
@@ -1241,43 +1264,6 @@
             "content/human-archive.json",
             "content/transmissions.json",
             "media/transmissions/T-0009/fe69123f-1ac2-492c-bd5f-d6644d381fc5-5235602f-d777-40c2-8712-3ff31f2c887c.avif"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "a4c53aa528d663661d4419f3967f354759d36482",
-      "timestamp": "2026-11-30T11:56:51+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Prevent autoplay permission on Udio embeds; Disable autoplay delegation for Udio archive iframes; Refresh archive scripts after Udio autoplay fix. It updates block-editor.js, archive.js, index.html.",
-      "commit_count": 3,
-      "files": [
-        "editor-ui/block-editor.js",
-        "human-archive/archive.js",
-        "human-archive/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Prevent autoplay permission on Udio embeds",
-          "url": "https://github.com/iYakuza/landing-page/commit/a83c559647c0e2df8be9f14e3789214ff9288cf2",
-          "files": [
-            "editor-ui/block-editor.js"
-          ]
-        },
-        {
-          "message": "Disable autoplay delegation for Udio archive iframes",
-          "url": "https://github.com/iYakuza/landing-page/commit/5c5c841564b444eb99e0daf5232824ab7f6682a3",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Refresh archive scripts after Udio autoplay fix",
-          "url": "https://github.com/iYakuza/landing-page/commit/a4c53aa528d663661d4419f3967f354759d36482",
-          "files": [
-            "human-archive/index.html"
           ]
         }
       ]
