@@ -177,7 +177,7 @@ test('Human Archive record deep links open the Chamber before rendering the arch
   assert.ok(init.indexOf('const directRecordOpened=openRequestedRecordFromUrl()') < init.indexOf('await initArchiveFeatures()'), 'the requested record must open before slower CMS initialization');
   assert.match(init, /if\(!directRecordOpened\)render\(\)/);
   assert.match(archiveCssSource, /\.ha-direct-record-route body>\.ha-shell\{visibility:hidden!important\}/);
-  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-direct-record-route-1/);
+  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-close-restore-1/);
 });
 
 test('Human Archive direct-route visibility is restored after the Chamber closes', () => {
