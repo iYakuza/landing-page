@@ -180,6 +180,16 @@ test('Human Archive record deep links open the Chamber before rendering the arch
   assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-direct-record-route-1/);
 });
 
+test('Human Archive direct-route visibility is restored after the Chamber closes', () => {
+  const closeStart = archiveSource.indexOf("recordChamber.addEventListener('close',()=>{");
+  const closeEnd = archiveSource.indexOf("window.addEventListener('message'", closeStart);
+  const closeHandler = archiveSource.slice(closeStart, closeEnd);
+  assert.ok(closeStart >= 0 && closeEnd > closeStart, 'Chamber close handler must exist');
+  assert.match(closeHandler, /classList\.remove\('ha-direct-record-route'\)/, 'closing a deep-linked Chamber must reveal the archive shell again');
+  assert.match(closeHandler, /remainingParams\.has\('record'\).*remainingParams\.has\('slug'\)/s, 'keep the archive hidden only while another direct record route remains active');
+  assert.match(closeHandler, /searchParams\.delete\('slug'\)/, 'standalone slug deep links must also be cleared when closing');
+});
+
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
   assert.ok(structure, 'HA-1049 saved structure must exist');
