@@ -158,6 +158,23 @@ test('Transmission chamber actions and record permalinks use the canonical Human
 });
 
 
+test('Human Archive record deep links open the Chamber before rendering the archive index', () => {
+  const handlerStart = archiveSource.indexOf('function openRequestedRecordFromUrl(){');
+  const handlerEnd = archiveSource.indexOf('async function createHumanArchiveTransmission', handlerStart);
+  const handler = archiveSource.slice(handlerStart, handlerEnd);
+  assert.ok(handlerStart >= 0 && handlerEnd > handlerStart, 'deep-link handler must exist');
+  assert.match(handler, /document\.documentElement\.classList\.add\('ha-direct-record-route'\)/);
+  assert.match(handler, /openArchiveRecordChamber\(record,null\)/);
+  assert.doesNotMatch(handler, /render\(\)|scrollIntoView/);
+  const initStart = archiveSource.indexOf('async function init(){');
+  const initEnd = archiveSource.indexOf('window.__vhaArchiveChamberControllerLoaded', initStart);
+  const init = archiveSource.slice(initStart, initEnd);
+  assert.ok(init.indexOf('const directRecordOpened=openRequestedRecordFromUrl()') < init.indexOf('await initArchiveFeatures()'), 'the requested record must open before slower CMS initialization');
+  assert.match(init, /if\(!directRecordOpened\)render\(\)/);
+  assert.match(archiveCssSource, /\.ha-direct-record-route body>\.ha-shell\{visibility:hidden!important\}/);
+  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-direct-record-route-1/);
+});
+
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
   assert.ok(structure, 'HA-1049 saved structure must exist');
