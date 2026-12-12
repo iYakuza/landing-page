@@ -21,6 +21,8 @@ function ensureArchiveLayout(){
   template.replaceWith(section);
  });
 }
+const initialArchiveParams=new URLSearchParams(window.location.search);
+if(initialArchiveParams.get('record')||initialArchiveParams.get('slug'))document.documentElement.classList.add('ha-direct-record-route');
 ensureArchiveLayout();
 const search=document.getElementById('ha-search'),year=document.getElementById('ha-year'),category=document.getElementById('ha-category'),list=document.getElementById('ha-list'),count=document.getElementById('ha-count'),mediaStatus=document.getElementById('ha-media-status');
 const newTransmissionButton=document.getElementById('ha-new-transmission'),createTransmissionStatus=document.getElementById('ha-create-status');
@@ -2175,7 +2177,7 @@ function openRequestedRecordFromUrl(){
  const params=new URLSearchParams(window.location.search);
  const requestedSlug=params.get('slug');
  const requestedId=params.get('record');
- if(!requestedSlug&&!requestedId)return false;
+ if(!requestedSlug&&!requestedId){document.documentElement.classList.remove('ha-direct-record-route');return false;}
  const record=requestedSlug?records.find(item=>item.slug===requestedSlug):(requestedId&&/^[0-9]+$/.test(requestedId)?records.find(item=>String(item.id)===requestedId):null);
  if(!record){document.documentElement.classList.remove('ha-direct-record-route');return false;}
  // Deep links open the Chamber immediately; do not render/filter/scroll the archive index first.
