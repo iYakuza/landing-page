@@ -177,7 +177,17 @@ test('Human Archive record deep links open the Chamber before rendering the arch
   assert.ok(init.indexOf('const directRecordOpened=openRequestedRecordFromUrl()') < init.indexOf('await initArchiveFeatures()'), 'the requested record must open before slower CMS initialization');
   assert.match(init, /if\(!directRecordOpened\)render\(\)/);
   assert.match(archiveCssSource, /\.ha-direct-record-route body>\.ha-shell\{visibility:hidden!important\}/);
-  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-direct-record-route-1/);
+  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-close-restore-1/);
+});
+
+test('Human Archive direct-route visibility is restored after the Chamber closes', () => {
+  const closeStart = archiveSource.indexOf("recordChamber.addEventListener('close',()=>{");
+  const closeEnd = archiveSource.indexOf("window.addEventListener('message'", closeStart);
+  const closeHandler = archiveSource.slice(closeStart, closeEnd);
+  assert.ok(closeStart >= 0 && closeEnd > closeStart, 'Chamber close handler must exist');
+  assert.match(closeHandler, /classList\.remove\('ha-direct-record-route'\)/, 'closing a deep-linked Chamber must reveal the archive shell again');
+  assert.match(closeHandler, /remainingParams\.has\('record'\).*remainingParams\.has\('slug'\)/s, 'keep the archive hidden only while another direct record route remains active');
+  assert.match(closeHandler, /searchParams\.delete\('slug'\)/, 'standalone slug deep links must also be cleared when closing');
 });
 
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
