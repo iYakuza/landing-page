@@ -29,6 +29,7 @@ Apply Ponytail in **Full** mode by default. The official rules and six skills ar
 ## Green Dream conventions
 - Transmissions use `T-`; Signals use `S-`; Human Archive uses `HA-`; generic/dynamic Verse After Hours code uses `VAH-`.
 - Human Archive is the reference implementation for shared post layout behavior where the architecture documentation specifies it.
+- **The Universal Post Rendering Standard in `docs/POST_RENDERING_STANDARD.md` applies to every new and existing post**: Transmissions, Signals, Human Archive and post-like Verse After Hours content. It governs rendering and interactions at creation, editing, preview and publication, not just the post where an issue was first reported.
 - Do not redesign unrelated areas or silently expand scope.
 - Keep admin/private functionality separate from public visitor functionality.
 - Preserve reduced-motion support, keyboard accessibility and mobile behavior.

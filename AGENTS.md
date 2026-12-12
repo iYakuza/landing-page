@@ -39,8 +39,9 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 - Public website and published content: https://iyakuza.github.io/landing-page/
 - Public repository: https://github.com/iYakuza/landing-page (branch: main).
 - Private CMS companion repository: https://github.com/iYakuza/iyakuza-cms-private (branch: main). Treat its drafts, private media, favourites and sequence state as private.
-- GitHub Pages serves this static site. There is no separate staging site or hosted content database. Do not invent one.
+- GitHub Pages serves this static site. There is no separate hosted database or staging site. Do not invent one.
 - Read `docs/PROJECT_HANDOFF.md`, `docs/CONTENT_ARCHITECTURE.md`, and the relevant architecture/feature guide before making changes that touch those areas.
+- **Every post must follow [the Universal Post Rendering Standard](docs/POST_RENDERING_STANDARD.md)** at creation, editing, preview and publication. This applies to Transmissions (`T-`), Signals (`S-`), Human Archive (`HA-`) and post-like Verse After Hours (`VAH-`) content. A requirement discovered while fixing one post is presumed shared unless explicitly scoped otherwise by the user.
 
 ### Preserve the existing system
 - Understand the current implementation and its callers before changing it. Human Archive is the reference for shared post/card behavior where the project documentation says so.
