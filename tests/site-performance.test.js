@@ -87,7 +87,7 @@ test('Old School is a persistent, light editorial mood alongside the eight emoti
   assert.match(moodSource, /id:"old-school"[\s\S]*?bodyFont:"sans", displayFont:"serif"/);
   assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
   assert.match(moodSource, /html\[data-vha-mood="old-school"\]/);
-  assert.match(moodSource, /option\.value="old-school"/);
+  assert.match(moodSource, /oldSchoolOption\\.value="old-school"/);
   assert.match(moodSource, /localStorage\.setItem\("vha-mood-preset-v2",theme\.id\)/);
   assert.match(crystalLoaderSource, /20261212-old-school-mood-1/);
   assert.match(gameUiSource, /crystal-loader\.js\?v=20261212-old-school-mood-1/);
