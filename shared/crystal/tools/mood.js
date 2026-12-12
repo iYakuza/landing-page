@@ -513,6 +513,51 @@
         }
       `;
     }
+
+    // The shared Human Archive reader is a full-screen dialog, not a normal page section.
+    // Give its frame and reading surfaces the active mood palette instead of its fixed dark defaults.
+    globalStyle.textContent += `
+      html[data-vha-mood] .ha-record-chamber{
+        background:var(--theme-page)!important;color:var(--theme-text)!important;
+        color-scheme:inherit!important;border:0!important;
+      }
+      html[data-vha-mood] .ha-record-chamber::backdrop{
+        background:color-mix(in srgb,var(--theme-page) 88%,transparent)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-shell,
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-main{
+        background:var(--theme-page)!important;background-image:none!important;color:var(--theme-text)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-header,
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-panel,
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-output,
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-share-action,
+      html[data-vha-mood] .ha-record-chamber .ha-local-media,
+      html[data-vha-mood] .ha-record-chamber .ha-chamber-editor-field{
+        background:var(--theme-surface)!important;background-image:none!important;
+        color:var(--theme-text)!important;border-color:var(--theme-border)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber :is(.ha-chamber-heading h2,.ha-chamber-text,.ha-chamber-structure-text,.ha-chamber-note,.ha-chamber-mark,.ha-chamber-meta,.ha-chamber-footer-note,.ha-chamber-editor-field){
+        color:var(--theme-text)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber :is(.ha-chamber-panel-heading,.ha-chamber-output-label,.ha-chamber-share-status){
+        color:var(--theme-accent)!important;border-color:var(--theme-border)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber :is(.ha-chamber-source,.ha-chamber-share-action){
+        color:var(--theme-accent)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber :is(.ha-chamber-close,.ha-chamber-edit,.ha-chamber-save,.ha-chamber-cancel,.ha-chamber-delete-draft){
+        background:var(--theme-surface)!important;color:var(--theme-text)!important;
+        border-color:var(--theme-border)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber :is(.ha-chamber-close,.ha-chamber-edit,.ha-chamber-save,.ha-chamber-cancel,.ha-chamber-delete-draft):is(:hover,:focus-visible){
+        background:var(--theme-accent)!important;color:var(--theme-on-accent)!important;
+        border-color:var(--theme-accent)!important;
+      }
+      html[data-vha-mood] .ha-record-chamber :is(a,button,input,textarea,select):focus-visible{
+        outline:2px solid var(--theme-accent)!important;outline-offset:3px!important;
+      }
+    `;
     try{localStorage.setItem("vha-mood-preset-v2",theme.id);}catch{}
   }
   function resetMoodTheme(){
