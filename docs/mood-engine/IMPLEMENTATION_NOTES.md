@@ -3,7 +3,7 @@
 ## Current code ownership
 
 - `shared/crystal/crystal.js`: Viewer Tools shell and Match My Mood selector markup.
-- `shared/crystal/tools/mood.js`: eight preset definitions, contrast guardrails, theme application, persistence and reset.
+- `shared/crystal/tools/mood.js`: nine preset definitions, contrast guardrails, theme application, persistence and reset.
 - `shared/crystal/crystal.css`: shared Crystal dock, mood panel and helper-text styling.
 - Page stylesheets: page-specific component definitions. They are not the source of individual mood presets.
 
@@ -27,6 +27,7 @@ The eight preset objects are defined in `shared/crystal/tools/mood.js`:
 - `disgust`
 - `anger`
 - `anticipation`
+- `old-school` (editorial visual direction)
 
 Each object contains the same complete token set. Add or revise a preset as data; do not add emotion-specific branches to unrelated page stylesheets.
 

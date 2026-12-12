@@ -1,6 +1,6 @@
 # Match My Mood — Emotion Preset Catalogue
 
-These eight profiles are predefined visual art directions based on Plutchik's primary emotions. They are not psychological rules or claims that every person with a particular feeling wants the same visual treatment. A visitor chooses the closest fit and can reset the theme at any time.
+Eight profiles are predefined visual art directions based on Plutchik's primary emotions. Old School is an additional editorial visual direction, not an emotion. These are not psychological rules or claims that every person with a particular feeling wants the same visual treatment. A visitor chooses a direction and can reset the theme at any time.
 
 ## Preset tokens
 
@@ -14,6 +14,7 @@ These eight profiles are predefined visual art directions based on Plutchik's pr
 | Disgust | `#10150D` / `#1C2616` | `#C1D98A` | Monospace / Humanist | 0.98 | 1.78 | 26px | 6px |
 | Anger | `#1A0C0B` / `#2A1513` | `#FF9A78` | Sans / Sans | 1.01 | 1.72 | 22px | 4px |
 | Anticipation | `#171125` / `#241B37` | `#D7A9FF` | Serif / Humanist | 1.02 | 1.90 | 32px | 16px |
+| Old School | `#F5F1E8` / `#FCFAF5` | `#763B34` | Serif / Serif | 1.02 | 1.82 | 26px | 0px |
 
 ## Visual intention
 
@@ -25,6 +26,7 @@ These eight profiles are predefined visual art directions based on Plutchik's pr
 - **Disgust:** earthy, direct and uncluttered; a boundary made visible.
 - **Anger:** strong contrast, firm structure and space for intensity.
 - **Anticipation:** a thoughtful, luminous atmosphere oriented toward what may come.
+- **Old School:** a warm paper-like canvas, classic serif type, restrained ink-red links and simple editorial dividers.
 
 ## Typography system
 
