@@ -14,6 +14,7 @@ const storybookSource = read('shared/storybook/storybook.js');
 const storybookCssSource = read('shared/storybook/storybook.css');
 const gameUiSource = read('game-ui.js');
 const crystalLoaderSource = read('shared/crystal/crystal-loader.js');
+const moodSource = read('shared/crystal/tools/mood.js');
 const standalonePresentationSource = read('shared/presentation/presentation.js');
 const standalonePresentationPage = read('presentation/index.html');
 const crystalPresentationSource = read('shared/crystal/tools/presentation.js');
@@ -73,11 +74,27 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
 });
 
 test('homepage loads the active Crystal runtime without the rolled-back Storybook', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261125-media-performance-1&build=20261129-guide-v22-3'));
-  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261125-media-performance-1'));
+  assert.ok(homeSource.includes('game-ui.js?v=20261212-old-school-mood-1&build=20261129-guide-v22-3'));
+  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261212-old-school-mood-1'));
   assert.ok(crystalLoaderSource.includes('await load("crystal.js")'));
   assert.ok(crystalLoaderSource.includes('await load("tools/constellation.js")'));
   assert.doesNotMatch(crystalLoaderSource, /storybook\\.js/);
+});
+
+test('Old School is a persistent, light editorial mood alongside the eight emotion presets', () => {
+  assert.match(moodSource, /"old-school":\s*\{/);
+  assert.match(moodSource, /page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000"/);
+  assert.match(moodSource, /id:"old-school"[\s\S]*?bodyFont:"brandSans", displayFont:"serif"/);
+  assert.match(moodSource, /brandSans:\'"Avenir Next","Segoe UI",Arial,sans-serif\'/);
+  assert.match(moodSource, /const minLightSurface=\(pageLum\+\.05\)\*surfaceContrastTarget-\.05/);
+  assert.match(moodSource, /isPrivateCms&&emotion==="old-school"/);
+  assert.match(moodSource, /if\(!isPrivateCms&&emotionSelect/);
+  assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
+  assert.match(moodSource, /html\[data-vha-mood="old-school"\]/);
+  assert.match(moodSource, /oldSchoolOption\.value="old-school"/);
+  assert.match(moodSource, /localStorage\.setItem\("vha-mood-preset-v2",theme\.id\)/);
+  assert.match(crystalLoaderSource, /20261212-old-school-mood-1/);
+  assert.match(gameUiSource, /crystal-loader\.js\?v=20261212-old-school-mood-1/);
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {

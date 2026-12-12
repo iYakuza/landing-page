@@ -1,6 +1,6 @@
-# Match My Mood — Emotion Preset Catalogue
+# Match My Mood — Mood Preset Catalogue
 
-These eight profiles are predefined visual art directions based on Plutchik's primary emotions. They are not psychological rules or claims that every person with a particular feeling wants the same visual treatment. A visitor chooses the closest fit and can reset the theme at any time.
+Eight profiles are predefined visual art directions based on Plutchik's primary emotions. Old School is an additional editorial visual direction, not an emotion. These are not psychological rules or claims that every person with a particular feeling wants the same visual treatment. A visitor chooses a direction and can reset the theme at any time.
 
 ## Preset tokens
 
@@ -10,10 +10,11 @@ These eight profiles are predefined visual art directions based on Plutchik's pr
 | Trust | `#071614` / `#102722` | `#84D9BE` | Humanist / Sans | 1.00 | 1.84 | 28px | 20px |
 | Fear | `#0A1020` / `#141E34` | `#A9BDF7` | Sans / Monospace | 0.99 | 1.96 | 34px | 10px |
 | Surprise | `#0A1320` / `#132A3A` | `#6BE7F2` | Sans / Monospace | 1.04 | 1.72 | 26px | 5px |
-| Sadness | `#0D1420` / `#172535` | `#9DBCE0` | Serif / Serif | 1.02 | 2.00 | 36px | 14px |
+| Sadness | `#0D1420` / `#172535` | `#9DBCE0` | Sans / Serif | 1.02 | 2.00 | 36px | 14px |
 | Disgust | `#10150D` / `#1C2616` | `#C1D98A` | Monospace / Humanist | 0.98 | 1.78 | 26px | 6px |
 | Anger | `#1A0C0B` / `#2A1513` | `#FF9A78` | Sans / Sans | 1.01 | 1.72 | 22px | 4px |
 | Anticipation | `#171125` / `#241B37` | `#D7A9FF` | Serif / Humanist | 1.02 | 1.90 | 32px | 16px |
+| Old School | `#F5F1E8` / `#FCFAF5` | `#5C6000` | Avenir Next / Segoe UI / Arial + Serif | 1.02 | 1.82 | 24px | 4px |
 
 ## Visual intention
 
@@ -25,6 +26,7 @@ These eight profiles are predefined visual art directions based on Plutchik's pr
 - **Disgust:** earthy, direct and uncluttered; a boundary made visible.
 - **Anger:** strong contrast, firm structure and space for intensity.
 - **Anticipation:** a thoughtful, luminous atmosphere oriented toward what may come.
+- **Old School:** a warm paper-like canvas, classic serif type, deep chartreuse-ink links and simple editorial dividers.
 
 ## Typography system
 

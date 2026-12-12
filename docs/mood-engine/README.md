@@ -9,11 +9,11 @@
 
 ## Purpose
 
-Match My Mood lets a visitor choose the emotion that feels closest to their present experience. Each choice applies a predefined visual atmosphere designed for that emotion.
+Match My Mood lets a visitor choose the emotion or visual direction that feels closest to their present experience. Each choice applies a predefined visual atmosphere designed for that direction.
 
 This is a creative personalisation feature, not a mood diagnosis, mental-health assessment, or therapeutic intervention. The names are expressive art-direction labels, not claims that everyone experiences an emotion in the same way.
 
-The catalogue uses eight primary emotions from Plutchik's model:
+The catalogue contains eight primary emotions from Plutchik's model plus one additional editorial visual direction:
 
 - Joy
 - Trust
@@ -23,13 +23,14 @@ The catalogue uses eight primary emotions from Plutchik's model:
 - Disgust
 - Anger
 - Anticipation
+- Old School — a warm, text-first editorial atmosphere with serif headlines, a clean sans-serif reading face and a contrast-safe chartreuse-ink accent
 
 There is no free-text prompt composer, AI-generated prompt, AI-generated theme, or remote mood interpretation.
 
 ## Current architecture
 
-1. **Input layer** — a single accessible emotion selector in the Crystal panel.
-2. **Preset catalogue** — eight declarative, human-authored visual profiles in `mood.js`.
+1. **Input layer** — a single accessible mood selector in the Crystal panel.
+2. **Preset catalogue** — eight emotion profiles and one editorial visual profile in `mood.js`.
 3. **Theme renderer** — applies the chosen profile through CSS custom properties and scoped site-wide selectors.
 4. **Contrast safeguards** — adjusts foreground, accent, muted, border and glow colours to preserve readable contrast.
 5. **Persistence** — stores only the selected preset ID in browser local storage so it follows the visitor between pages.
