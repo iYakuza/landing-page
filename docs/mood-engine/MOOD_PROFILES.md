@@ -14,6 +14,7 @@ These eight profiles are predefined visual art directions based on Plutchik's pr
 | Disgust | `#10150D` / `#1C2616` | `#C1D98A` | Monospace / Humanist | 0.98 | 1.78 | 26px | 6px |
 | Anger | `#1A0C0B` / `#2A1513` | `#FF9A78` | Sans / Sans | 1.01 | 1.72 | 22px | 4px |
 | Anticipation | `#171125` / `#241B37` | `#D7A9FF` | Serif / Humanist | 1.02 | 1.90 | 32px | 16px |
+| Old School | `#F6F2E9` / `#B9B1A3` | `#31566E` | Serif / Serif | 1.00 | 1.78 | 28px | 0px |
 
 ## Visual intention
 
@@ -25,6 +26,7 @@ These eight profiles are predefined visual art directions based on Plutchik's pr
 - **Disgust:** earthy, direct and uncluttered; a boundary made visible.
 - **Anger:** strong contrast, firm structure and space for intensity.
 - **Anticipation:** a thoughtful, luminous atmosphere oriented toward what may come.
+- **Old School:** a classic personal-blog treatment with warm paper tones, ink-like text, traditional serif typography, underlined links and flat, rule-separated content.
 
 ## Typography system
 
