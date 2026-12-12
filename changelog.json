@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T14:58:44.419971Z",
-  "last_processed_sha": "66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
+  "updated_at": "2026-12-12T16:42:36.569371Z",
+  "last_processed_sha": "63ce4304b1b56f0222650c8b8c041ea027925b8a",
   "entries": [
+    {
+      "id": "63ce4304b1b56f0222650c8b8c041ea027925b8a",
+      "timestamp": "2026-12-12T17:42:18+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Upload Human Archive media HA-1049; Save Human Archive editor structure 1049. It updates human-archive.json, 5c6deb90-6d8a-4b79-b4c2-475f6ad3fa9d-Golden-Time_-A-Surreal-Dreamscape.png.",
+      "commit_count": 2,
+      "files": [
+        "content/human-archive.json",
+        "media/human-archive/HA-1049/blocks-image/5c6deb90-6d8a-4b79-b4c2-475f6ad3fa9d-Golden-Time_-A-Surreal-Dreamscape.png"
+      ],
+      "commits": [
+        {
+          "message": "Upload Human Archive media HA-1049",
+          "url": "https://github.com/iYakuza/landing-page/commit/530343f33703f99f0b68376b062f021ae4e60eeb",
+          "files": [
+            "media/human-archive/HA-1049/blocks-image/5c6deb90-6d8a-4b79-b4c2-475f6ad3fa9d-Golden-Time_-A-Surreal-Dreamscape.png"
+          ]
+        },
+        {
+          "message": "Save Human Archive editor structure 1049",
+          "url": "https://github.com/iYakuza/landing-page/commit/63ce4304b1b56f0222650c8b8c041ea027925b8a",
+          "files": [
+            "content/human-archive.json"
+          ]
+        }
+      ]
+    },
     {
       "id": "66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
       "timestamp": "2026-12-12T15:58:31+01:00",
@@ -1231,29 +1260,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/f923e2bf7a3980d731278c1f6fb1de9fa9bb51bf",
           "files": [
             "human-archive/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "71df830e5acdfe50688b767a71008bfd61337c4e",
-      "timestamp": "2026-11-29T20:52:44+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Crystal Experience",
-      "title": "A refined Crystal Experience",
-      "description": "This update brings together revert: restore original Crystal mode before Storybook. It updates game-ui.js, constellation.js.",
-      "commit_count": 1,
-      "files": [
-        "game-ui.js",
-        "shared/crystal/tools/constellation.js"
-      ],
-      "commits": [
-        {
-          "message": "revert: restore original Crystal mode before Storybook",
-          "url": "https://github.com/iYakuza/landing-page/commit/71df830e5acdfe50688b767a71008bfd61337c4e",
-          "files": [
-            "game-ui.js",
-            "shared/crystal/tools/constellation.js"
           ]
         }
       ]
