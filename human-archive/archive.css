@@ -1485,3 +1485,12 @@ main[data-vha-layout-root]{
 .ha-record-card>.ha-entry .ha-entry-code{width:100%!important;text-align:left!important;overflow-wrap:anywhere;white-space:normal!important}
 .ha-record-card>.ha-entry .ha-entry-bottom{justify-content:space-between!important;align-items:center!important}
 .ha-record-card>.ha-entry .ha-entry-bottom .ha-entry-id{text-align:left!important;overflow-wrap:anywhere}
+
+/* Keep long single-line code prompts inside their chamber column and viewport. */
+.ha-chamber-blocks-view pre.ha-code-block{
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
