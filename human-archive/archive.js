@@ -2175,10 +2175,14 @@ function openRequestedRecordFromUrl(){
  const params=new URLSearchParams(window.location.search);
  const requestedSlug=params.get('slug');
  const requestedId=params.get('record');
+ if(!requestedSlug&&!requestedId)return false;
  const record=requestedSlug?records.find(item=>item.slug===requestedSlug):(requestedId&&/^[0-9]+$/.test(requestedId)?records.find(item=>String(item.id)===requestedId):null);
- if(!record)return;
- search.value=record.title;year.value='';category.value='';render();
- const card=list.querySelector('.ha-record-card[data-ha-record-id="'+record.id+'"]');card?.scrollIntoView({behavior:'smooth',block:'center'});openArchiveRecordChamber(record,null);
+ if(!record){document.documentElement.classList.remove('ha-direct-record-route');return false;}
+ // Deep links open the Chamber immediately; do not render/filter/scroll the archive index first.
+ document.documentElement.classList.add('ha-direct-record-route');
+ if(recordChamber?.open&&chamberRecordId===String(record.id))return true;
+ openArchiveRecordChamber(record,null);
+ return true;
 }
 async function createHumanArchiveTransmission(trigger){
  if(recordChamber?.open){recordChamber.focus();return;}
@@ -2348,7 +2352,8 @@ async function init(){
   }else if(manifest)setMediaStatus('MEDIA INVENTORY UNAVAILABLE // LOCAL TEXT REMAINS AVAILABLE',false);
   else setMediaStatus('MEDIA INVENTORY TEMPORARILY UNAVAILABLE // LOCAL TEXT REMAINS AVAILABLE',false);
   categoryOrder.filter(name=>records.some(r=>r.categories.includes(name))).forEach(name=>{expandedCategories.add(name);const option=document.createElement('option');option.value=name;option.textContent=name;category.append(option)});
-  render();
+  const directRecordOpened=openRequestedRecordFromUrl();
+  if(!directRecordOpened)render();
   try{await initArchiveFeatures();}
   catch(error){console.error('Human Archive interactive features failed:',error);openRequestedRecordFromUrl();}
  }catch(error){console.error('Human Archive local index failed:',error);list.textContent='THE LOCAL ARCHIVE COULD NOT BE LOADED. PLEASE REFRESH IN A MOMENT.';count.textContent='LOCAL ARCHIVE UNAVAILABLE';}
