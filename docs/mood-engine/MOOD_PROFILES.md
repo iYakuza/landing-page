@@ -14,7 +14,7 @@ Eight profiles are predefined visual art directions based on Plutchik's primary 
 | Disgust | `#10150D` / `#1C2616` | `#C1D98A` | Monospace / Humanist | 0.98 | 1.78 | 26px | 6px |
 | Anger | `#1A0C0B` / `#2A1513` | `#FF9A78` | Sans / Sans | 1.01 | 1.72 | 22px | 4px |
 | Anticipation | `#171125` / `#241B37` | `#D7A9FF` | Serif / Humanist | 1.02 | 1.90 | 32px | 16px |
-| Old School | `#F5F1E8` / `#FCFAF5` | `#5C6000` | Serif / Serif | 1.02 | 1.82 | 26px | 0px |
+| Old School | `#F5F1E8` / `#FCFAF5` | `#5C6000` | Serif / Serif | 1.02 | 1.82 | 24px | 4px |
 
 ## Visual intention
 

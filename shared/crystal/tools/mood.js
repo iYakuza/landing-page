@@ -60,7 +60,7 @@
     "old-school": {
       id:"old-school", mood:"Old School", interpretation:"A quiet, text-first journal with classic editorial typography and the warmth of printed pages.",
       page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000", muted:"#5A5148", border:"#918577", glow:"#5C6000",
-      radius:0, lineHeight:1.82, letterSpacing:0, gap:26, padding:28,
+      radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28,
       bodyFont:"serif", displayFont:"serif", shadow:0, typeScale:1.02
     }
   };
@@ -347,7 +347,7 @@
         }
         html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]){
           background:transparent!important;color:var(--theme-accent)!important;
-          border:1px solid var(--theme-border)!important;border-radius:0!important;box-shadow:none!important;
+          border:1px solid var(--theme-border)!important;border-radius:4px!important;box-shadow:none!important;
         }
         html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):hover,
         html[data-vha-mood="old-school"] body :is(button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]):focus-visible{
@@ -399,7 +399,7 @@
         }
         html[data-vha-mood="old-school"] body.va-home .va-cv-heading h1{
           margin:0 0 14px!important;font:400 clamp(44px,6vw,72px)/1.05 Georgia,"Times New Roman",serif!important;
-          letter-spacing:-.04em!important;color:var(--theme-text)!important;
+          letter-spacing:-.03em!important;color:var(--theme-text)!important;
         }
         html[data-vha-mood="old-school"] body.va-home :is(.va-cv-summary-kicker,.va-cv-subheading,.va-cv-project-note strong){
           color:var(--theme-muted)!important;font-family:Georgia,"Times New Roman",serif!important;
@@ -495,7 +495,8 @@
           border:1px solid var(--theme-border)!important;background:var(--theme-surface)!important;
           color:var(--theme-accent)!important;clip-path:none!important;
         }
-        @media(max-width:760px){
+        @media(max-width:900px){
+          html[data-vha-mood="old-school"] body.va-home .va-main-nav{display:none!important}
           html[data-vha-mood="old-school"] body.va-home .va-shell{width:calc(100% - 32px)!important}
           html[data-vha-mood="old-school"] body.va-home .va-cv-summary{padding:42px 0 28px!important}
           html[data-vha-mood="old-school"] body.va-home .va-topbar{align-items:flex-start!important}
