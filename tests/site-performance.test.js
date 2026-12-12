@@ -172,6 +172,15 @@ test('Human Archive record HA-1049 resolves its local cover and renders both Sun
   assert.ok(archiveCssSource.includes('.ha-chamber-blocks-view pre.ha-code-block'));
   assert.ok(archiveCssSource.includes('white-space:pre-wrap'), 'long code prompts must wrap within their chamber column');
 });
+test('HA-3008 transmission image is registered in the Human Archive media manifest', () => {
+  const imagePath = 'media/transmissions/T-0001/ae2ae42b-1f30-4ae3-bdbb-3884857ee3a9-Purtata-corporatris-tilor-lyrics.png';
+  const image = humanArchiveCollection.media_manifest.items.find(item => item.id === 'transmission-T-0001-image-lyrics');
+  assert.ok(image, 'HA-3008 image must be registered for the shared archive media resolver');
+  assert.ok(image.post_ids.includes(3008), 'HA-3008 image must be associated with archive record 3008');
+  assert.equal(image.local_path, imagePath, 'the existing Transmissions asset must remain the canonical file');
+  assert.ok(image.aliases.includes('/landing-page/' + imagePath), 'the inline image URL must resolve to the registered media item');
+  assert.equal(image.mime_type, 'image/png');
+});
 
 test('Suno sections are rendered as a vertical reading flow', () => {
   assert.match(postsSource, /suno-reading-stack/);
