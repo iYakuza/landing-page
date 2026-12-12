@@ -84,7 +84,7 @@ test('homepage loads the active Crystal runtime without the rolled-back Storyboo
 test('Old School is a persistent, light editorial mood alongside the eight emotion presets', () => {
   assert.match(moodSource, /"old-school":\s*\{/);
   assert.match(moodSource, /page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000"/);
-  assert.match(moodSource, /bodyFont:"sans", displayFont:"serif"/);
+  assert.match(moodSource, /id:"old-school"[\s\S]*?bodyFont:"sans", displayFont:"serif"/);
   assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
   assert.match(moodSource, /html\[data-vha-mood="old-school"\]/);
   assert.match(moodSource, /option\.value="old-school"/);

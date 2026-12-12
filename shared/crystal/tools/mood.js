@@ -37,7 +37,7 @@
       id:"sadness", mood:"Sadness", interpretation:"A slower, gentler space that does not ask you to hurry.",
       page:"#0D1420", surface:"#172535", accent:"#9DBCE0", muted:"#C3D2E0", border:"#5B7A9C", glow:"#7AA9D8",
       radius:14, lineHeight:2, letterSpacing:0.012, gap:36, padding:30,
-      bodyFont:"sans", displayFont:"serif", shadow:0.28, typeScale:1.02
+      bodyFont:"serif", displayFont:"serif", shadow:0.28, typeScale:1.02
     },
     disgust: {
       id:"disgust", mood:"Disgust", interpretation:"Earthy, direct and uncluttered; a boundary made visible.",
@@ -61,7 +61,7 @@
       id:"old-school", mood:"Old School", interpretation:"A quiet, text-first journal with classic editorial typography and the warmth of printed pages.",
       page:"#F5F1E8", surface:"#FCFAF5", accent:"#5C6000", muted:"#5A5148", border:"#918577", glow:"#5C6000",
       radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28,
-      bodyFont:"serif", displayFont:"serif", shadow:0, typeScale:1.02
+      bodyFont:"sans", displayFont:"serif", shadow:0, typeScale:1.02
     }
   };
   function setMoodTheme(theme){
