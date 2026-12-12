@@ -10390,36 +10390,24 @@
       "public_record_id": "HA-1002"
     },
     {
+      "record_id": 1049,
+      "transmission_body": "<div class=\"ha-columns\"><section><div class=\"ha-audio-block\" data-ha-block-name=\"SUNO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1049/blocks-audio/794d9fc5-6e23-4519-9ba2-d42700c47225-Fricosul.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Fricosul.mp3</figcaption></figure></div><p data-ha-block-name=\"Lyrics\">O poezie matematică<br>geme de plictis<br>vrea o lume magică,<br>ca de vis.</p><p>În rol principal:<br>Fricosul.<br>Balant,<br>fără provocare,<br>ia tratament<br>cu răbdare.<br>În așteptare<br>la un dans,<br>rușinea e ținută în suspans.<br>El –<br>bolnav de timp, <br>ea –<br>dependentă de ritm;<br>amândoi leagă un gând<br>de un cuvânt.</p><p>Într-o ordine divină,<br>ea interpretează prima;<br>rolul de regină,<br>eroina.</p><p>“Bună ziua,<br>stimate domn.”<br>“Piua!<br>Tu vrei să mă omori în somn-<br>să-mi faci viața grea,<br>să mă controlezi<br>cu rușinea-<br>Vezi?”<br>“Ajută-mă, te rog.<br>Dă-mi un șervețel.”<br>“Iartă-mă, te rog.<br>M-am speriat nițel.”<br>“Nu se duce.”<br>“Ați gândit cu voce tare?”<br>“Ești un dulce,<br>dar mai trebuie sare.”<br>“Doare…”<br>“Aveți rană deschisă?<br>Sunteți suferind de inimă tristă?<br>Vă rog iertați-mi această interogare.”<br>“Este în regulă, iubito.”<br>“Câtă nerușinare!<br>Vă rog, mai allegretto<br>și mai puțină nepăsare.<br>“Iertați-mă!<br>Să vă fac o închinare.”<br>“Ridicați-vă,<br>nu e nici o supărare.<br>Mai mult mă doare<br>că am fost neatentă<br>și-am vărsat cafea peste picioare.”<br>“Vă rog, nu fiți indecentă.”<br>“Ți-e rușine?”<br>“Nu, dar…”<br>“Așa ceva mai rar.”<br>“Ce? În fine.”<br>“Mulțumesc că m-ai ajutat.”<br>“S-a pătat. Nu e păcat?”<br>“E rochia bunicii…<br>“Mă scuzați, aveți vicii?<br>“Să înțeleg că nu sunteți fumătoare.”<br>“Încerc să mă las.”<br>“Pas.”<br>“Vreți să vorbim despre picioare?”<br>“Ești drăguță;”<br>“Mulțumesc.”<br>“pentru o maimuță.<br>Glumesc.”<br>“Și tu ești o gorilă”<br>“Iubibilă.”<br>“Vai, m-am rușinat.”<br>“Fricosul, încântat.”</p></section><section><pre class=\"ha-code-block\" data-ha-block-name=\"SUNO // INPUT // STYLE // PROMPT\">Replica of original uploaded audio file with raw, unaccompanied acapella vocal-only, and reference tempo carried by synchronized human footsteps; preserve the reference audio’s tempo, rhythm, structure, repeated phrasing and female vocal arrangement<code></code></pre><pre data-ha-block-name=\"SUNO // OUTPUT // STYLE // PROMPT\"><code>Acapella vocal music, raw, unaccompanied acapella vocal-only texture following the uploaded audio’s structure, rhythm and repeated phrasing; reference tempo carried by synchronized human footsteps, warm mid-range female half-spoken talk-sing in Romanian with the reference vocal arrangement intact</code></pre></section></div>",
+      "prompt_style": "",
+      "lyrics_style": "",
+      "output_text": "",
+      "output_media": {
+        "image": [],
+        "audio": [],
+        "video": []
+      },
       "blocks": [
         {
-          "id": "ha-1049-001",
-          "html": "<p class=\"wp-block-paragraph\">O poezie matematică<br>geme de plictis<br>vrea o lume magică,<br>ca de vis.</p>",
-          "type": "paragraph"
-        },
-        {
-          "id": "ha-1049-002",
-          "html": "<p class=\"wp-block-paragraph\">În rol principal:<br>Fricosul.<br>Balant,<br>fără provocare,<br>ia tratament<br>cu răbdare.<br>În așteptare<br>la un dans,<br>rușinea e ținută în suspans.<br>El &#8211;<br>bolnav de timp, <br>ea &#8211;<br>dependentă de ritm;<br>amândoi leagă un gând<br>de un cuvânt.</p>",
-          "type": "paragraph"
-        },
-        {
-          "id": "ha-1049-003",
-          "html": "<p class=\"wp-block-paragraph\">Într-o ordine divină,<br>ea interpretează prima;<br>rolul de regină,<br>eroina.</p>",
-          "type": "paragraph"
-        },
-        {
-          "id": "ha-1049-004",
-          "html": "<p class=\"wp-block-paragraph\">&#8220;Bună ziua,<br>stimate domn.&#8221;<br>&#8220;Piua!<br>Tu vrei să mă omori în somn-<br>să-mi faci viața grea,<br>să mă controlezi<br>cu rușinea-<br>Vezi?&#8221;<br>&#8220;Ajută-mă, te rog.<br>Dă-mi un șervețel.&#8221;<br>&#8220;Iartă-mă, te rog.<br>M-am speriat nițel.&#8221;<br>&#8220;Nu se duce.&#8221;<br>&#8220;Ați gândit cu voce tare?&#8221;<br>&#8220;Ești un dulce,<br>dar mai trebuie sare.&#8221;<br>&#8220;Doare…&#8221;<br>&#8220;Aveți rană deschisă?<br>Sunteți suferind de inimă tristă?<br>Vă rog iertați-mi această interogare.&#8221;<br>&#8220;Este în regulă, iubito.&#8221;<br>&#8220;Câtă nerușinare!<br>Vă rog, mai allegretto<br>și mai puțină nepăsare.<br>&#8220;Iertați-mă!<br>Să vă fac o închinare.&#8221;<br>&#8220;Ridicați-vă,<br>nu e nici o supărare.<br>Mai mult mă doare<br>că am fost neatentă<br>și-am vărsat cafea peste picioare.&#8221;<br>&#8220;Vă rog, nu fiți indecentă.&#8221;<br>&#8220;Ți-e rușine?&#8221;<br>&#8220;Nu, dar…&#8221;<br>&#8220;Așa ceva mai rar.&#8221;<br>&#8220;Ce? În fine.&#8221;<br>&#8220;Mulțumesc că m-ai ajutat.&#8221;<br>&#8220;S-a pătat. Nu e păcat?&#8221;<br>&#8220;E rochia bunicii…<br>&#8220;Mă scuzați, aveți vicii?<br>&#8220;Să înțeleg că nu sunteți fumătoare.&#8221;<br>&#8220;Încerc să mă las.&#8221;<br>&#8220;Pas.&#8221;<br>&#8220;Vreți să vorbim despre picioare?&#8221;<br>&#8220;Ești drăguță;&#8221;<br>&#8220;Mulțumesc.&#8221;<br>&#8220;pentru o maimuță.<br>Glumesc.&#8221;<br>&#8220;Și tu ești o gorilă&#8221;<br>&#8220;Iubibilă.&#8221;<br>&#8220;Vai, m-am rușinat.&#8221;<br>&#8220;Fricosul, încântat.&#8221;</p>",
-          "type": "paragraph"
+          "id": "block-001",
+          "type": "columns",
+          "html": "<div class=\"ha-columns\"><section><div class=\"ha-audio-block\" data-ha-block-name=\"SUNO // OUTPUT // AUDIO\"><figure><audio src=\"https://iyakuza.github.io/landing-page/media/human-archive/HA-1049/blocks-audio/794d9fc5-6e23-4519-9ba2-d42700c47225-Fricosul.mp3\" controls=\"\" preload=\"none\"></audio><figcaption>Fricosul.mp3</figcaption></figure></div><p data-ha-block-name=\"Lyrics\">O poezie matematică<br>geme de plictis<br>vrea o lume magică,<br>ca de vis.</p><p>În rol principal:<br>Fricosul.<br>Balant,<br>fără provocare,<br>ia tratament<br>cu răbdare.<br>În așteptare<br>la un dans,<br>rușinea e ținută în suspans.<br>El –<br>bolnav de timp, <br>ea –<br>dependentă de ritm;<br>amândoi leagă un gând<br>de un cuvânt.</p><p>Într-o ordine divină,<br>ea interpretează prima;<br>rolul de regină,<br>eroina.</p><p>“Bună ziua,<br>stimate domn.”<br>“Piua!<br>Tu vrei să mă omori în somn-<br>să-mi faci viața grea,<br>să mă controlezi<br>cu rușinea-<br>Vezi?”<br>“Ajută-mă, te rog.<br>Dă-mi un șervețel.”<br>“Iartă-mă, te rog.<br>M-am speriat nițel.”<br>“Nu se duce.”<br>“Ați gândit cu voce tare?”<br>“Ești un dulce,<br>dar mai trebuie sare.”<br>“Doare…”<br>“Aveți rană deschisă?<br>Sunteți suferind de inimă tristă?<br>Vă rog iertați-mi această interogare.”<br>“Este în regulă, iubito.”<br>“Câtă nerușinare!<br>Vă rog, mai allegretto<br>și mai puțină nepăsare.<br>“Iertați-mă!<br>Să vă fac o închinare.”<br>“Ridicați-vă,<br>nu e nici o supărare.<br>Mai mult mă doare<br>că am fost neatentă<br>și-am vărsat cafea peste picioare.”<br>“Vă rog, nu fiți indecentă.”<br>“Ți-e rușine?”<br>“Nu, dar…”<br>“Așa ceva mai rar.”<br>“Ce? În fine.”<br>“Mulțumesc că m-ai ajutat.”<br>“S-a pătat. Nu e păcat?”<br>“E rochia bunicii…<br>“Mă scuzați, aveți vicii?<br>“Să înțeleg că nu sunteți fumătoare.”<br>“Încerc să mă las.”<br>“Pas.”<br>“Vreți să vorbim despre picioare?”<br>“Ești drăguță;”<br>“Mulțumesc.”<br>“pentru o maimuță.<br>Glumesc.”<br>“Și tu ești o gorilă”<br>“Iubibilă.”<br>“Vai, m-am rușinat.”<br>“Fricosul, încântat.”</p></section><section><pre class=\"ha-code-block\" data-ha-block-name=\"SUNO // INPUT // STYLE // PROMPT\">Replica of original uploaded audio file with raw, unaccompanied acapella vocal-only, and reference tempo carried by synchronized human footsteps; preserve the reference audio’s tempo, rhythm, structure, repeated phrasing and female vocal arrangement<code></code></pre><pre data-ha-block-name=\"SUNO // OUTPUT // STYLE // PROMPT\"><code>Acapella vocal music, raw, unaccompanied acapella vocal-only texture following the uploaded audio’s structure, rhythm and repeated phrasing; reference tempo carried by synchronized human footsteps, warm mid-range female half-spoken talk-sing in Romanian with the reference vocal arrangement intact</code></pre></section></div>"
         }
       ],
-      "record_id": 1049,
-      "updated_at": "2026-11-18T14:54:30.200927+00:00",
-      "output_text": "",
-      "lyrics_style": "",
-      "output_media": null,
-      "prompt_style": "",
-      "transmission_body": "",
-      "public_record_id": "HA-1049"
+      "updated_at": "2026-12-12T14:56:33.957Z"
     },
     {
       "blocks": [
