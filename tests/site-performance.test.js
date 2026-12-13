@@ -54,7 +54,7 @@ test('standalone editorial presentation is self-contained and preserves its read
   assert.match(standalonePresentationPage, /old-school-bridge\.js\?v=20261213-old-school-sitewide-2/);
   assert.doesNotMatch(standalonePresentationPage, /game-ui\.js|crystal-loader\.js/);
   assert.match(standaloneMoodBridgeSource, /vha-mood-preset-v2/);
-  assert.match(standaloneMoodBridgeSource, /tools\/mood\.css/);
+  assert.ok(standaloneMoodBridgeSource.includes('mood.css?v='));
   assert.match(standaloneMoodBridgeSource, /old-school-layout\.js/);
   assert.doesNotMatch(standaloneMoodBridgeSource, /game-ui|crystal-loader/);
   assert.match(standalonePresentationPage, /<noscript>/);
