@@ -26,7 +26,7 @@ Eight profiles are predefined visual art directions based on Plutchik's primary 
 - **Disgust:** earthy, direct and uncluttered; a boundary made visible.
 - **Anger:** strong contrast, firm structure and space for intensity.
 - **Anticipation:** a thoughtful, luminous atmosphere oriented toward what may come.
-- **Old School:** a Twenty Fifteen-inspired site-wide layout: personal sidebar with the supplied avatar and original sidebar image, warm white editorial surfaces, serif reading text, sans-serif headings and deep chartreuse-ink links. The sidebar becomes a compact top navigation on smaller screens.
+- **Old School:** a Twenty Fifteen-inspired site-wide layout: personal sidebar with a typographic monogram and local paper texture (the original 2020 avatar and sidebar artwork are pending local import), warm white editorial surfaces, serif reading text, sans-serif headings and deep chartreuse-ink links. The sidebar becomes a compact top navigation on smaller screens.
 
 ## Typography system
 
