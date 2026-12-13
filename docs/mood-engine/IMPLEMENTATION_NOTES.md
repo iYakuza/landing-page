@@ -3,7 +3,8 @@
 ## Current code ownership
 
 - `shared/crystal/crystal.js`: Viewer Tools shell and Match My Mood selector markup.
-- `shared/crystal/tools/mood.js`: nine preset definitions, contrast guardrails, theme application, persistence and reset.
+- `shared/crystal/tools/mood.js`: nine preset definitions, contrast guardrails, theme application, persistence, the Old School layout wrapper and reset.
+- `shared/crystal/tools/mood.css`: site-wide Old School layout and component styling, loaded before the mood renderer.
 - `shared/crystal/crystal.css`: shared Crystal dock, mood panel and helper-text styling.
 - Page stylesheets: page-specific component definitions. They are not the source of individual mood presets.
 
@@ -51,11 +52,11 @@ The renderer retains its contrast guardrails:
 - Page and surface luminance are kept visibly distinct.
 - Focus indicators and interactive states remain explicit.
 
-The renderer applies a site-wide theme marker to the document root and injects the shared overrides and profile-specific typography/spacing rules. Reset removes those injected styles and returns the document to the default theme.
+The renderer applies a site-wide theme marker to the document root and injects the shared overrides and profile-specific typography/spacing rules. Old School additionally mounts a persistent left sidebar on desktop and a compact top navigation on smaller screens. It styles common content surfaces, links, forms, controls, tables, code blocks, dialogs, the Crystal dock, the standalone manuscript and the Poetry Scorecard editor. Reset removes the sidebar and theme overrides and returns the document to the default theme.
 
 ## Privacy
 
-The only persisted mood-related value is the selected preset ID. No free-text emotional content is collected, transmitted, logged or stored remotely.
+The only persisted mood-related value is the selected preset ID. No free-text emotional content is collected, transmitted, logged or stored remotely. When Old School is active, two public images supplied from the former WordPress site are requested from `emanuelstefancu.wordpress.com`; no mood data is sent with those requests.
 
 The retired AI mood Worker and its endpoint are no longer part of the implementation.
 
@@ -89,7 +90,12 @@ For each page verify:
 - [x] Site-wide contrast safeguards retained.
 - [x] Typography, type scale, spacing and geometry tokens defined per preset.
 - [x] Local preset-ID persistence and reset implemented.
+- [x] Old School site-wide sidebar/layout and responsive navigation implemented.
+- [x] Original avatar and sidebar image integrated; official Green Dream logo retained.
+- [x] Old School layout styling covers shared page surfaces, forms, controls, tables, dialogs, Crystal tools, manuscript and Poetry Scorecard.
+- [x] Broad SVG recolouring removed; mood accents are limited to interface icons.
 - [x] Third-party font loading removed from the mood feature.
 - [x] Retired AI Worker endpoint removed from page Content Security Policies.
 - [ ] Add automated contrast, overflow and persistence tests.
-- [ ] Complete manual visual review across all listed page types.
+- [ ] Complete manual visual review across all listed page types at desktop, tablet and mobile widths.
+- [ ] Run Playwright end-to-end checks for theme persistence, reset, navigation and responsive overflow when a browser runtime is available.
