@@ -23,7 +23,7 @@ The catalogue contains eight primary emotions from Plutchik's model plus one add
 - Disgust
 - Anger
 - Anticipation
-- Old School — a warm, text-first editorial atmosphere with serif headlines, a clean sans-serif reading face and a contrast-safe chartreuse-ink accent
+- Old School — a complete, responsive editorial layout inspired by the original personal website and WordPress Twenty Fifteen, with a left profile sidebar, classic typography and a contrast-safe chartreuse-ink accent
 
 There is no free-text prompt composer, AI-generated prompt, AI-generated theme, or remote mood interpretation.
 
@@ -31,7 +31,7 @@ There is no free-text prompt composer, AI-generated prompt, AI-generated theme, 
 
 1. **Input layer** — a single accessible mood selector in the Crystal panel.
 2. **Preset catalogue** — eight emotion profiles and one editorial visual profile in `mood.js`.
-3. **Theme renderer** — applies the chosen profile through CSS custom properties and scoped site-wide selectors.
+3. **Theme renderer** — applies the chosen profile through CSS custom properties; Old School also mounts a shared layout wrapper and sidebar from `mood.css` on every visitor-facing page.
 4. **Contrast safeguards** — adjusts foreground, accent, muted, border and glow colours to preserve readable contrast.
 5. **Persistence** — stores only the selected preset ID in browser local storage so it follows the visitor between pages.
 6. **Reset** — removes the active profile and injected styles, then restores the site's default appearance.
@@ -62,7 +62,7 @@ The renderer uses four local system font stacks: serif, sans-serif, monospace an
 
 ## Privacy
 
-The selector submits no free-text description. The feature makes no network request and does not call an AI service. Local storage contains only the selected preset ID under `vha-mood-preset-v2`.
+The selector submits no free-text description. The feature does not call an AI service or send mood data. Local storage contains only the selected preset ID under `vha-mood-preset-v2`. When Old School is active, the browser loads the two user-supplied public images from `emanuelstefancu.wordpress.com`; the selected mood ID is not included in those image requests.
 
 No raw mood text, profile description or personal emotional narrative is sent to a server, logged, or stored remotely.
 
@@ -88,13 +88,13 @@ No raw mood text, profile description or personal emotional narrative is sent to
 | Anger | Strong contrast, firm structure | Sans-serif / sans-serif |
 | Anticipation | Thoughtful, luminous, forward-looking | Serif / humanist |
 
-The exact design tokens are documented in `MOOD_PROFILES.md`.
+The exact design tokens are documented in `MOOD_PROFILES.md`. Old School is a layout as well as a visual skin: a fixed left editorial sidebar on desktop, a compact navigation header on smaller screens, and a consistent paper-and-ink treatment for page content, controls, cards, tables, dialogs, tools and media frames. The sidebar reuses the supplied 2020 avatar and sidebar image, links to the current site sections and retains the official Green Dream logo.
 
 ## Future work
 
-1. Add a manual visual test matrix for homepage, Green Dream, CV, music, archive and transmission pages.
-2. Add automated tests for preset persistence, reset, contrast and responsive overflow.
-3. Review how the global selectors interact with future site components before expanding the catalogue.
+1. Complete manual visual review on desktop, tablet and mobile for homepage, Green Dream, CV, music, archive, Transmissions, Signals, Guest Notes, standalone presentation, Poetry Scorecard and legal pages.
+2. Add browser-level tests for preset persistence, reset, contrast, responsive overflow and dynamic content.
+3. Review how the shared layout interacts with new page components before expanding the catalogue.
 4. Consider mixed-emotion combinations only if they can be designed and explained without introducing generated themes.
 
 ## Change checklist
