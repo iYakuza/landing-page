@@ -9,56 +9,6 @@
     humanist:'"Trebuchet MS",Arial,sans-serif',
   };
   const isPrivateCms=window.location.pathname.startsWith("/landing-page/cms/");
-  function setOldSchoolLayout(enabled){
-    const id="vha-old-school-sidebar";
-    let sidebar=document.getElementById(id);
-    const meta=document.querySelector('meta[name="theme-color"]');
-    if(!enabled){
-      sidebar?.remove();
-      document.body.classList.remove("vha-old-school-layout");
-      if(meta?.dataset.vhaDefaultThemeColor!==undefined){
-        meta.content=meta.dataset.vhaDefaultThemeColor;
-        delete meta.dataset.vhaDefaultThemeColor;
-      }
-      return;
-    }
-    document.body.classList.add("vha-old-school-layout");
-    if(meta){
-      if(meta.dataset.vhaDefaultThemeColor===undefined)meta.dataset.vhaDefaultThemeColor=meta.content||"";
-      meta.content="#F1F1F1";
-    }
-    if(sidebar)return;
-    sidebar=document.createElement("aside");
-    sidebar.id=id;
-    sidebar.className="vha-old-school-sidebar";
-    sidebar.setAttribute("aria-label","Old School website navigation");
-    sidebar.innerHTML=`
-      <a class="vha-old-school-identity" href="/landing-page/" aria-label="Emanuel Ștefancu — home">
-        <img class="vha-old-school-avatar" src="https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/avatar_e68a8e24105c_128.jpg" alt="Original website avatar" width="64" height="64">
-        <span class="vha-old-school-identity-copy"><strong>Emanuel Ștefancu</strong><small>Tenac superior prin mediocritate.</small></span>
-      </a>
-      <nav class="vha-old-school-nav" aria-label="Website sections">
-        <a href="/landing-page/">Home</a>
-        <a href="/landing-page/green-dream/">Green Dream</a>
-        <a href="/landing-page/transmissions/">Transmissions</a>
-        <a href="/landing-page/human-archive/">Human Archive</a>
-        <a href="/landing-page/signals/">Signals</a>
-        <a href="/landing-page/cv/">About / CV</a>
-      </nav>
-      <div class="vha-old-school-sidebar-footer">
-        <a class="vha-old-school-original" href="https://emanuelstefancu.com/" target="_blank" rel="noopener noreferrer">Original website ↗</a>
-        <a class="vha-old-school-brand" href="/landing-page/" aria-label="Verse After Hours — Know yourself to be yourself">
-          <img src="/landing-page/assets/va-logo-green-dream.svg" alt="" width="34" height="30">
-          <span>KNOW YOURSELF TO BE YOURSELF.</span>
-        </a>
-      </div>`;
-    const current=window.location.pathname.replace(/\/+$/,"")||"/";
-    sidebar.querySelectorAll("nav a").forEach(link=>{
-      const path=new URL(link.href,window.location.href).pathname.replace(/\/+$/,"")||"/";
-      if(path==="/" ? current==="/" : current===path||current.startsWith(path+"/"))link.setAttribute("aria-current","page");
-    });
-    document.body.prepend(sidebar);
-  }
   const moodPresets = {
     joy: {
       id:"joy", mood:"Joy", interpretation:"Warmth, openness and a little room to breathe.",
@@ -368,7 +318,7 @@
       html[data-vha-mood] .gd-panel,html[data-vha-mood] .gd-card,html[data-vha-mood] .gd-radio,html[data-vha-mood] .gd-move,html[data-vha-mood] .post-card,html[data-vha-mood] .posts-note,html[data-vha-mood] .posts-filters,html[data-vha-mood] .viewer-console,html[data-vha-mood] .song-panel,html[data-vha-mood] .song-player-card,html[data-vha-mood] .cv-card,html[data-vha-mood] .cv-section,html[data-vha-mood] .transmission-card,html[data-vha-mood] .cv-wrap{border-radius:var(--vha-mood-radius)!important;box-shadow:var(--vha-mood-shadow)!important;transition:border-radius .35s ease,box-shadow .35s ease,background-color .35s ease}
       html[data-vha-mood] p,html[data-vha-mood] li,html[data-vha-mood] .post-excerpt,html[data-vha-mood] .gd-copy{line-height:var(--vha-mood-line)!important;letter-spacing:var(--vha-mood-spacing)}`;
 
-    if(theme.id==="old-school")setOldSchoolLayout(true);else setOldSchoolLayout(false);
+    if(theme.id==="old-school")window.VHAOldSchoolLayout?.apply();else window.VHAOldSchoolLayout?.reset();
 
     try{localStorage.setItem("vha-mood-preset-v2",theme.id);}catch{}
   }
@@ -379,7 +329,7 @@
     html.style.removeProperty("color-scheme");
     document.body.style.removeProperty("background-color");
     document.body.style.removeProperty("color");
-    setOldSchoolLayout(false);
+    window.VHAOldSchoolLayout?.reset();
     document.getElementById("vha-mood-global-overrides")?.remove();
     document.getElementById("vha-mood-profile")?.remove();
     document.getElementById("vha-mood-fonts")?.remove();
