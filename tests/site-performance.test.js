@@ -207,6 +207,61 @@ test('Human Archive direct-route visibility is restored after the Chamber closes
   assert.match(closeHandler, /searchParams\.delete\('slug'\)/, 'standalone slug deep links must also be cleared when closing');
 });
 
+test('Public Transmissions pages defer CMS access until an owner session exists', () => {
+  movementPages.forEach(page => {
+    assert.doesNotMatch(read(page), /\/cms\/github-(?:client|store)\.js/,
+      page + ' must not preload private CMS modules');
+  });
+  assert.match(postsSource, /function hasStoredGitHubToken\(\)/);
+  assert.match(postsSource, /async function ensurePostCms\(/);
+  assert.match(postsSource, /postStoreLoadPromise=loadPostScript\(githubStoreSrc/);
+  assert.match(postsSource, /await postStoreLoadPromise/);
+  const postCmsLoader = postsSource.slice(postsSource.indexOf('async function ensurePostCms'), postsSource.indexOf('const safe =', postsSource.indexOf('async function ensurePostCms')));
+  assert.ok(postCmsLoader.indexOf('restoreSession()') < postCmsLoader.indexOf('loadPostScript(githubStoreSrc'),
+    'the Transmissions CMS store must load only after the owner session is verified');
+  const sharedEditorLoader = creatorSource.slice(creatorSource.indexOf('async function ensureSharedEditor'), creatorSource.indexOf('async function openNewTransmission'));
+  assert.ok(sharedEditorLoader.indexOf('restoreSession()') < sharedEditorLoader.indexOf('loadScript(GITHUB_STORE_SRC'),
+    'the shared editor CMS store must load only after the owner session is verified');
+  assert.match(postsSource, /if\(!hasStoredGitHubToken\(\)\)/);
+  assert.match(read('signals/index.html'), /transmissions\/posts\.js\?v=20261213-lazy-cms-1/);
+});
+
+test('Human Archive keeps CMS and editor assets out of the public first-load path', () => {
+  const archiveHtml = read('human-archive/index.html');
+  assert.doesNotMatch(archiveHtml, /<script\b[^>]*src=["'][^"']*(?:github-client|github-store|rich-text-editor|block-editor)\.js/i);
+  assert.doesNotMatch(archiveHtml, /editor-ui\/block-editor\.css/i);
+  assert.match(archiveSource, /function hasStoredGitHubToken\(\)/);
+  assert.match(archiveSource, /async function prepareArchiveAdmin/);
+  assert.match(archiveSource, /await loadArchiveScript\(archiveCmsStoreSrc/);
+  assert.match(creatorSource, /sessionStorage\.getItem\(['"]vha\.github\.token\.v1['"]\)/);
+  assert.match(creatorSource, /if \(!hasStoredToken\(\)\)/);
+  assert.match(creatorSource, /github-store\.js\?v=20261121-private-media-perf-5/);
+  assert.match(creatorSource, /block-editor\.js\?v=20261204-deferred-media-1/);
+  assert.match(creatorSource, /rich-text-editor\.js\?v=20261120-github-cms-4/);
+});
+
+test('Admin controls become available after an early direct-link Chamber opens', () => {
+  const initStart = archiveSource.indexOf('async function initArchiveFeatures(){');
+  const initEnd = archiveSource.indexOf('function formatHumanArchiveNicheCode', initStart);
+  assert.ok(initStart >= 0 && initEnd > initStart, 'archive feature initialization must exist');
+  const init = archiveSource.slice(initStart, initEnd);
+  assert.match(init, /await prepareArchiveAdmin\(\);[\s\S]*?const chamberEditButton=recordChamber\?\.querySelector\('\.ha-chamber-edit'\);/);
+  assert.match(init, /chamberEditButton\.hidden=!archiveAdmin\|\|!archiveWriteReady/);
+});
+
+test('Public Transmission chamber navigation loads the reader without editor dependencies', () => {
+  const readerStart = creatorSource.indexOf('async function ensureArchiveReader()');
+  const openStart = creatorSource.indexOf('async function openExistingTransmission(event)');
+  const openEnd = creatorSource.indexOf('function openAddressedTransmission()', openStart);
+  assert.ok(readerStart >= 0, 'a reader-only loader must exist');
+  assert.ok(openStart >= 0 && openEnd > openStart, 'the existing Transmission route must exist');
+  const openHandler = creatorSource.slice(openStart, openEnd);
+  assert.match(openHandler, /if \(edit\) await ensureSharedEditor\(\);\s*else await ensureArchiveReader\(\);/);
+  assert.doesNotMatch(openHandler, /await ensureSharedEditor\(\);\s*window\.dispatchEvent/);
+  assert.match(creatorSource.slice(readerStart, creatorSource.indexOf('async function ensureSharedEditor()', readerStart)), /__vhaArchiveChamberReady/);
+});
+
+
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
   assert.ok(structure, 'HA-1049 saved structure must exist');
@@ -254,12 +309,12 @@ test('the shared Chamber grid is full-width and saved columns collapse responsiv
 });
 
 test('all Transmission routes use the same archive card stylesheet and renderer versions', () => {
-  const creatorPostingScriptVersion = '20261130-legacy-wordpress-sync-1';
+  const creatorPostingScriptVersion = '20261213-lazy-cms-1';
   for (const page of movementPages) {
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
     assert.match(html, /archive-standard\.css\?v=20261211-two-column-ha-parity-3/, page + ' two-column archive layer');
-    assert.match(html, /posts\.js\?v=20261211-canonical-record-route-2/, page + ' canonical record routing');
+    assert.match(html, /posts\.js\?v=20261213-lazy-cms-1/, page + ' canonical record routing');
     assert.match(html, /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/, page + ' shared record-card renderer');
     assert.match(html, /posts\.css\?v=20261211-ha-parity-2/, page + ' two-column archive styles');
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');

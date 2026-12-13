@@ -555,9 +555,10 @@ function makeAttachmentGallery(record,used){
 function syncFavoriteControls(){
  document.querySelectorAll('[data-ha-favorite-id]').forEach(button=>{
   const id=String(button.dataset.haFavoriteId||''),isFavorite=favoriteRecordIds.has(id),title=records.find(record=>String(record.id)===id)?.title||'record';
-  button.hidden=!archiveAdmin;button.disabled=!archiveAdmin;button.textContent=isFavorite?'★':'☆';button.setAttribute('aria-pressed',String(isFavorite));
+  const canManageFavorites=archiveAdmin&&archiveWriteReady;
+  button.hidden=!canManageFavorites;button.disabled=!canManageFavorites;button.textContent=isFavorite?'★':'☆';button.setAttribute('aria-pressed',String(isFavorite));
   button.setAttribute('aria-label',favoriteSaveError?'Saving the favourite failed. Activate to retry.':(isFavorite?'Remove '+title+' as an author favourite':'Mark '+title+' as an author favourite'));
-  button.title=favoriteSaveError?'SAVE FAILED — ACTIVATE TO RETRY':(isFavorite?'REMOVE AUTHOR FAVOURITE':(archiveAdmin?'MARK AS FAVOURITE':''));
+  button.title=favoriteSaveError?'SAVE FAILED — ACTIVATE TO RETRY':(isFavorite?'REMOVE AUTHOR FAVOURITE':(canManageFavorites?'MARK AS FAVOURITE':''));
   button.classList.toggle('is-error',favoriteSaveError);button.classList.toggle('is-saved',isFavorite);
  });
  document.querySelectorAll('[data-ha-favorite-mark]').forEach(mark=>{mark.hidden=!favoriteRecordIds.has(String(mark.dataset.haFavoriteMark||''));});
@@ -771,9 +772,53 @@ async function refreshArchiveAdmin(sessionOverride){
  return archiveAdmin;
 }
 
+const archiveGithubClientSrc='/landing-page/cms/github-client.js?v=20261120-github-cms-4';
+const archiveCmsStoreSrc='/landing-page/cms/github-store.js?v=20261121-private-media-perf-5';
+function hasStoredGitHubToken(){
+ try{return Boolean(sessionStorage.getItem('vha.github.token.v1'));}
+ catch{return false;}
+}
+function loadArchiveScript(src,isReady){
+ if(isReady())return Promise.resolve();
+ const target=new URL(src,document.baseURI).href;
+ let script=[...document.scripts].find(item=>item.src===target);
+ return new Promise((resolve,reject)=>{
+  const loaded=()=>isReady()?resolve():reject(new Error('A Human Archive CMS dependency loaded but did not initialize: '+src));
+  const failed=()=>reject(new Error('A Human Archive CMS dependency could not be loaded: '+src));
+  if(script){
+   script.addEventListener('load',loaded,{once:true});
+   script.addEventListener('error',failed,{once:true});
+   if(isReady())resolve();
+   return;
+  }
+  script=document.createElement('script');
+  script.src=src;script.async=true;
+  script.addEventListener('load',loaded,{once:true});
+  script.addEventListener('error',failed,{once:true});
+  document.head.append(script);
+ });
+}
+async function prepareArchiveAdmin(sessionOverride){
+ if(!hasStoredGitHubToken()){
+  archiveAdmin=false;archiveUserId=null;archiveWriteReady=true;favoriteRecordIds=new Set();
+  return;
+ }
+ try{
+  if(!window.VHAGitHub)await loadArchiveScript(archiveGithubClientSrc,()=>Boolean(window.VHAGitHub));
+  await refreshArchiveAdmin(sessionOverride);
+  if(!archiveAdmin){archiveWriteReady=true;favoriteRecordIds=new Set();return;}
+  await loadArchiveScript(archiveCmsStoreSrc,()=>Boolean(window.VHACMSStore));
+  archivePublicHeadSha=await window.VHAGitHub.getBranchHead('public');
+  archiveWriteReady=true;
+ }catch(error){
+  archiveWriteReady=false;
+  console.error('Human Archive CMS could not be initialized:',error);
+ }
+}
+
 async function toggleArchiveFavorite(recordId,button){
  const id=String(recordId);
- if(!archiveAdmin||!window.VHACMSStore||!/^[0-9]+$/.test(id)||button.disabled)return;
+ if(!archiveAdmin||!archiveWriteReady||!window.VHACMSStore||!/^[0-9]+$/.test(id)||button.disabled)return;
  const wasFavorite=favoriteRecordIds.has(id);button.disabled=true;favoriteSaveError=false;
  button.title=wasFavorite?'REMOVING FAVOURITE…':'SAVING FAVOURITE…';
  try{
@@ -2230,9 +2275,9 @@ async function createHumanArchiveTransmission(trigger){
  }
 }
 async function initArchiveFeatures(){
- if(!window.VHAGitHub||!window.VHACMSStore)throw new Error('The GitHub CMS modules are unavailable.');
- await refreshArchiveAdmin();
- archivePublicHeadSha=archiveAdmin?await window.VHAGitHub.getBranchHead('public'):null;
+ await prepareArchiveAdmin();
+ const chamberEditButton=recordChamber?.querySelector('.ha-chamber-edit');
+ if(chamberEditButton)chamberEditButton.hidden=!archiveAdmin||!archiveWriteReady;
  if(newTransmissionButton){
   newTransmissionButton.hidden=!archiveAdmin||!archiveWriteReady;
   newTransmissionButton.disabled=!archiveAdmin||!archiveWriteReady;
@@ -2242,11 +2287,10 @@ async function initArchiveFeatures(){
   }
  }
  if(hasArchiveIndex)await Promise.all([loadArchiveFavorites(),loadRecordStructureOverrides(),loadTransmissionRecords()]);
- if(!archiveAuthBound){
+ if(window.VHAGitHub&&!archiveAuthBound){
   archiveAuthBound=true;
   window.VHAGitHub.onAuthStateChange(async(_event,session)=>{
-   await refreshArchiveAdmin(session);
-   archivePublicHeadSha=archiveAdmin?await window.VHAGitHub.getBranchHead('public'):null;
+   await prepareArchiveAdmin(session);
    if(newTransmissionButton){newTransmissionButton.hidden=!archiveAdmin||!archiveWriteReady;newTransmissionButton.disabled=!archiveAdmin||!archiveWriteReady;}
    if(hasArchiveIndex){
     await loadArchiveFavorites();
@@ -2274,7 +2318,7 @@ function makeEntry(record,index){
   contentId:'ha-record-'+record.id,
   contentClass:typePrefix==='T-'?'T-entry-content':'HA-entry-content',
   wrapperClass:'ha-record-card '+(typePrefix==='T-'?'T-record-card':'HA-record-card'),
-  canFavorite:archiveAdmin,
+  canFavorite:archiveAdmin&&archiveWriteReady,
   isFavorite:favoriteRecordIds.has(String(record.id)),
   favoriteId:record.id,
   onChamber:async chamber=>{
