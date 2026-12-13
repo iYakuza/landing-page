@@ -1103,7 +1103,7 @@ test('chamber entry points load the current Markdown editor assets rather than s
     'the shared editor loader must request the current block-editor stylesheet when needed');
   assert.ok(creatorPostingSource.includes("const BLOCK_EDITOR_SRC = '/landing-page/editor-ui/block-editor.js?v=20261204-deferred-media-1'"),
     'the shared editor loader must request the current block-editor script when needed');
-  assert.doesNotMatch(archiveHtml, /editor-ui\\/block-editor\\.(?:css|js)/,
+  assert.doesNotMatch(archiveHtml, /editor-ui\/block-editor\.(?:css|js)/,
     'the public Human Archive page must not preload editor assets');
   assert.ok(archiveHtml.includes('archive.js?v=20261212-close-restore-1'),
     'Human Archive must load the current chamber controller');
