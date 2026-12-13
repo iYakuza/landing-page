@@ -53,7 +53,8 @@ test('restoreSession reuses a short-lived verified tab session across page loads
   const { client, values } = createClient(fetchImpl);
 
   const first = await client.restoreSession();
-  const second = await client.restoreSession();
+  const reloadedClient = createClient(fetchImpl, Object.fromEntries(values)).client;
+  const second = await reloadedClient.restoreSession();
 
   assert.equal(first.user.login, 'iYakuza');
   assert.equal(second.user.login, 'iYakuza');
