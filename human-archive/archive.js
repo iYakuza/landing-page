@@ -2291,7 +2291,7 @@ function makeEntry(record,index){
 function render(){
  if(!hasArchiveIndex)return;
  const query=clean(search.value),selectedYear=year.value,selectedCategory=category.value;
- const filtered=records.filter(r=>(!selectedYear||r.year===selectedYear)&&(!query||[r.title,r.excerpt,r.year,r.date,r.id,...(r.categories||[]),searchableBody(r)].some(v=>clean(v).includes(query))));
+ const filtered=records.filter(r=>(!selectedYear||r.year===selectedYear)&&(!query||[r.title,r.excerpt,r.year,r.date,r.id,...(r.categories||[])].some(v=>clean(v).includes(query))||clean(searchableBody(r)).includes(query)));
  const visible=filtered.filter(r=>!selectedCategory||(r.categories||[]).includes(selectedCategory));
  const groups=selectedCategory?[selectedCategory]:categoryOrder.filter(name=>visible.some(r=>(r.categories||[]).includes(name)));
  count.textContent=visible.length+' / '+records.length+' RECORDS';list.replaceChildren();
@@ -2325,7 +2325,8 @@ async function fetchArchiveJson(path,required=false){
  let lastError=null;
  for(let attempt=0;attempt<attempts;attempt++){
   try{
-   const response=await fetch(path,{credentials:'same-origin',cache:'no-store'});
+   // Revalidate cached static JSON instead of forcing a full 1.18 MB download on every visit.
+   const response=await fetch(path,{credentials:'same-origin',cache:'no-cache'});
    if(!response.ok)throw new Error(path+' returned HTTP '+response.status);
    return await response.json();
   }catch(error){
