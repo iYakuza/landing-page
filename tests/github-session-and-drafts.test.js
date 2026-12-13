@@ -99,7 +99,7 @@ test('readJsonFiles batches multiple private JSON blobs into one GraphQL request
 
   assert.equal(calls.length, 1);
   assert.equal(calls[0].path, '/graphql');
-  assert.match(calls[0].body.query, /immutable-commit-sha:cms-data\\/v1\\/drafts\\/transmissions\\/first\\.json/);
+  assert.ok(calls[0].body.query.includes('immutable-commit-sha:cms-data/v1/drafts/transmissions/first.json'));
   assert.equal(records.get('cms-data/v1/drafts/transmissions/first.json').title, 'First draft');
   assert.equal(records.get('cms-data/v1/drafts/transmissions/second.json').title, 'Second draft');
 });
