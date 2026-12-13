@@ -15,7 +15,7 @@
   let canRedesignPosts = false;
   const githubClientSrc='/landing-page/cms/github-client.js?v=20261120-github-cms-4';
   const githubStoreSrc='/landing-page/cms/github-store.js?v=20261121-private-media-perf-5';
-  let postCmsLoadPromise=null,postAuthBound=false;
+  let postClientLoadPromise=null,postStoreLoadPromise=null,postAuthBound=false;
   function hasStoredGitHubToken(){
     try{return Boolean(sessionStorage.getItem('vha.github.token.v1'));}
     catch{return false;}
@@ -40,19 +40,26 @@
       document.head.append(script);
     });
   }
-  async function ensurePostCms(){
-    if(!hasStoredGitHubToken())return false;
-    if(postCmsLoadPromise)return postCmsLoadPromise;
-    postCmsLoadPromise=(async()=>{
-      if(!window.VHAGitHub)await loadPostScript(githubClientSrc,()=>Boolean(window.VHAGitHub));
-      await loadPostScript(githubStoreSrc,()=>Boolean(window.VHACMSStore));
-      if(!postAuthBound){
-        postAuthBound=true;
-        window.VHAGitHub.onAuthStateChange((_event,session)=>window.setTimeout(()=>refreshPostEditorAccess(session),0));
-      }
-      return true;
-    })().catch(error=>{postCmsLoadPromise=null;throw error;});
-    return postCmsLoadPromise;
+  async function ensurePostCms(sessionOverride){
+    if(!hasStoredGitHubToken())return null;
+    if(!window.VHAGitHub){
+      if(!postClientLoadPromise)postClientLoadPromise=loadPostScript(githubClientSrc,()=>Boolean(window.VHAGitHub))
+        .catch(error=>{postClientLoadPromise=null;throw error;});
+      await postClientLoadPromise;
+    }
+    if(!postAuthBound){
+      postAuthBound=true;
+      window.VHAGitHub.onAuthStateChange((_event,session)=>window.setTimeout(()=>refreshPostEditorAccess(session),0));
+    }
+    const session=sessionOverride===undefined?await window.VHAGitHub.restoreSession():sessionOverride;
+    const user=session?.user||null;
+    if(String(user?.login||'').toLowerCase()!=='iyakuza')return session;
+    if(!window.VHACMSStore){
+      if(!postStoreLoadPromise)postStoreLoadPromise=loadPostScript(githubStoreSrc,()=>Boolean(window.VHACMSStore))
+        .catch(error=>{postStoreLoadPromise=null;throw error;});
+      await postStoreLoadPromise;
+    }
+    return session;
   }
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const slugify = value => String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,180);
@@ -444,8 +451,7 @@
   async function refreshPostEditorAccess(sessionOverride){
     if(!hasStoredGitHubToken()){canRedesignPosts=false;favoriteRecordIds.clear();render();return false;}
     try{
-      await ensurePostCms();
-      const session=sessionOverride===undefined?await window.VHAGitHub.restoreSession():sessionOverride;
+      const session=await ensurePostCms(sessionOverride);
       const user=session?.user||null;
       canRedesignPosts=Boolean(user&&String(user.login||'').toLowerCase()==='iyakuza');
       if(!canRedesignPosts){favoriteRecordIds.clear();render();return false;}
