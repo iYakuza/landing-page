@@ -381,7 +381,7 @@ html[data-vha-mood="old-school"],html[data-vha-mood="old-school"] body{
 
 html[data-vha-mood="old-school"]{
   --old-school-page:#f1f1f1;--old-school-paper:#fff;--old-school-ink:#333;
-  --old-school-muted:#767676;--old-school-line:#d8d8d8;--old-school-accent:#5c6000;--old-school-sidebar:#fff;
+  --old-school-muted:#767676;--old-school-line:#d8d8d8;--old-school-accent:#5c6000;
   color-scheme:light!important;
 }
 html[data-vha-mood="old-school"] body.vha-old-school-layout{
@@ -478,7 +478,7 @@ html[data-vha-mood="old-school"] body.vha-old-school-layout .vha-old-school-side
   box-sizing:border-box!important;position:fixed!important;z-index:2147483007!important;inset:0 auto 0 0!important;
   width:260px!important;height:100dvh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;
   gap:18px!important;padding:26px 22px 18px!important;background-color:rgba(255,255,255,.88)!important;
-  background-image:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)),url("https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/160020742873.jpg")!important;
+  background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),url("https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/160020742873.jpg")!important;
   background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
   border-right:1px solid var(--old-school-line)!important;color:var(--old-school-ink)!important;box-shadow:none!important;
 }
