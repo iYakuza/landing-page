@@ -3,8 +3,10 @@
 ## Current code ownership
 
 - `shared/crystal/crystal.js`: Viewer Tools shell and Match My Mood selector markup.
-- `shared/crystal/tools/mood.js`: nine preset definitions, contrast guardrails, theme application, persistence, the Old School layout wrapper and reset.
+- `shared/crystal/tools/mood.js`: nine preset definitions, contrast guardrails, theme application, persistence and reset; delegates Old School layout lifecycle to the shared helper.
+- `shared/crystal/tools/old-school-layout.js`: idempotent sidebar mount/reset lifecycle shared by Crystal and the standalone presentation.
 - `shared/crystal/tools/mood.css`: site-wide Old School layout and component styling, loaded before the mood renderer.
+- `shared/presentation/old-school-bridge.js`: applies a saved Old School selection to the standalone manuscript without loading the Crystal runtime.
 - `shared/crystal/crystal.css`: shared Crystal dock, mood panel and helper-text styling.
 - Page stylesheets: page-specific component definitions. They are not the source of individual mood presets.
 
@@ -52,7 +54,7 @@ The renderer retains its contrast guardrails:
 - Page and surface luminance are kept visibly distinct.
 - Focus indicators and interactive states remain explicit.
 
-The renderer applies a site-wide theme marker to the document root and injects the shared overrides and profile-specific typography/spacing rules. Old School additionally mounts a persistent left sidebar on desktop and a compact top navigation on smaller screens. It styles common content surfaces, links, forms, controls, tables, code blocks, dialogs, the Crystal dock, the standalone manuscript and the Poetry Scorecard editor. Reset removes the sidebar and theme overrides and returns the document to the default theme.
+The renderer applies a site-wide theme marker to the document root and injects the shared overrides and profile-specific typography/spacing rules. Old School additionally mounts a persistent left sidebar on desktop and a compact top navigation on smaller screens. The standalone manuscript reads the same saved preset through its lightweight bridge and remains independent of Crystal. It styles common content surfaces, links, forms, controls, tables, code blocks, dialogs, the Crystal dock, the standalone manuscript and the Poetry Scorecard editor. Reset removes the sidebar and theme overrides and returns the document to the default theme.
 
 ## Privacy
 
