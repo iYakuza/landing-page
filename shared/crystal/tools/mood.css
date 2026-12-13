@@ -430,6 +430,47 @@ html[data-vha-mood="old-school"] body.vha-old-school-layout :is(img,video,audio,
 html[data-vha-mood="old-school"] body.vha-old-school-layout :is([class~="card"],[class*="-card"],[class~="panel"],[class*="-panel"],[class~="surface"],[class*="-surface"],[class~="modal"],[class*="-modal"],[class~="sheet"],[class*="-sheet"],[class~="widget"],[class*="-widget"]){
   background-color:#fff!important;border-color:var(--old-school-line)!important;border-radius:2px!important;box-shadow:none!important;
 }
+/* Apply the editorial ink and divider system to the full component families, not just selected cards. */
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is(
+  [class^="ha-"],[class*=" ha-"],[class^="gn-"],[class*=" gn-"],
+  [class^="gd-"],[class*=" gd-"],[class^="va-"],[class*=" va-"],
+  [class^="cv-"],[class*=" cv-"],[class^="sy-"],[class*=" sy-"],
+  [class^="post-"],[class*=" post-"],[class^="posts-"],[class*=" posts-"],
+  [class^="vm-"],[class*=" vm-"],[class^="sys"],[class*=" sys"]
+){
+  color:var(--old-school-ink)!important;border-color:var(--old-school-line)!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is(
+  .ha-entry,.ha-record-card,.ha-card,.ha-category-group,.ha-chamber-shell,.ha-chamber-main,
+  .ha-chamber-panel,.ha-chamber-output,.ha-chamber-edit-panel,.ha-chamber-metadata-panel,
+  .ha-chamber-attachments-panel,.ha-image-viewer-panel,.ha-embed-card,.ha-callout,.ha-ego-hero,
+  .ha-memorial-intro,.ha-timeline,.ha-list,.ha-grid,.ha-gallery,.ha-playlist,.ha-podcast,
+  .gn-column,.gn-card,.gn-principle,.gn-callout,.gn-prompt,.gn-model,.gn-floating-toc,
+  .gd-panel,.gd-radio,.gd-note,.gd-archive-note,.gd-archive-layout,.gd-archive-player,.gd-move,
+  .va-cv-summary,.va-cv-pathway,.va-lower-panel,.va-movement-card,.va-poem-card,
+  .va-cv-column,.va-cv-fact,.va-cv-profile,.va-cv-skills,.va-cv-file,.va-cv-overview,
+  .va-latest,.va-listening,.va-subscribe,.va-cv-shard,.posts-card,.post-card,.post-record-card,
+  .post-edit-modal,.post-detail-media,.post-media-item,.cv-card,.cv-section,.cv-hero,
+  .cv-summary,.cv-contact-panel,.cv-timeline-item,.cv-experience,.cv-education,.cv-skill,
+  .cv-project,.cv-metric,.sysleft,.sysright,.systemline,.panel,.metric,.metric-detail
+){
+  background-color:#fff!important;border:1px solid var(--old-school-line)!important;
+  border-radius:2px!important;box-shadow:none!important;
+}
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is(
+  .ha-rich-content,.ha-markdown-rendered,.ha-entry-content,.ha-entry-body,.ha-chamber-transmission-body,
+  .gn-section-heading,.gn-title,.gn-deck,.gd-section,.gd-lower,.va-shell,.ha-shell,.posts-content,
+  .posts-main,.post-body,.post-blocks,.post-detail-copy,.vm-body
+){
+  background-color:transparent!important;
+}
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is(.ha-kicker,.ha-meta,.ha-entry-id,.ha-entry-code,.gn-kicker,.gn-meta,.gd-kicker,.va-kicker,.posts-meta,.post-category,.vm-kicker){
+  color:var(--old-school-muted)!important;
+}
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is(.ha-favorite-mark,.ha-favorite-toggle[aria-pressed="true"],.gd-cta,.va-action,.vm-counter){
+  color:var(--old-school-accent)!important;
+}
 html[data-vha-mood="old-school"] body.vha-old-school-layout :is(.cv-hero,.cv-summary,.cv-contact-panel,.cv-timeline-item,.cv-experience,.cv-education,.cv-skill,.cv-project,.cv-metric,.sy-section,.sy-card,.sy-panel,.sy-note,.sy-step,.sy-question,.signal-card,.signal-panel,.signal-composer,.signal-form,.signal-empty){
   background-color:#fff!important;color:var(--old-school-ink)!important;border-color:var(--old-school-line)!important;border-radius:2px!important;box-shadow:none!important;
 }
