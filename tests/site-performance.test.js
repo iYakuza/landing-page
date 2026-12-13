@@ -99,7 +99,7 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodSource, /VHAOldSchoolLayout\?\.apply\(\)/);
   assert.match(moodSource, /VHAOldSchoolLayout\?\.reset\(\)/);
   assert.match(oldSchoolLayoutSource, /window\.VHAOldSchoolLayout/);
-  assert.match(oldSchoolLayoutSource, /path==="\\/landing-page" \\? current===path/);
+  assert.ok(oldSchoolLayoutSource.includes('path==="/landing-page" ? current===path'));
   assert.match(oldSchoolLayoutSource, /EȘ/);
   assert.match(moodCssSource, /\.vha-old-school-avatar/);
   assert.match(moodSource, /oldSchoolOption\.value="old-school"/);
