@@ -134,6 +134,7 @@ jobs:
           grep -Fq '"/landing-page/transmissions/"' shared/crystal/tools/constellation.js
           grep -Fq '"/landing-page/signals/"' shared/crystal/tools/constellation.js
           grep -Fq '/landing-page/signals/' shared/presentation/presentation.js
+          grep -Fq 'old-school-bridge.js?v=20261213-old-school-sitewide-1' presentation/index.html
           # The standalone manuscript is verified before removing its former Crystal entry point.
           grep -Fq 'shared/presentation/presentation.js?v=20261206-relocation-1' presentation/index.html
           grep -Fq '/landing-page/signals/' shared/presentation/presentation.js
