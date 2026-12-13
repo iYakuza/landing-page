@@ -103,6 +103,8 @@
     if (editorLoadPromise) return editorLoadPromise;
     editorLoadPromise = (async () => {
       await loadScript('/landing-page/cms/github-client.js?v=20261120-github-cms-4', () => Boolean(window.VHAGitHub));
+      const session = await window.VHAGitHub.restoreSession();
+      if (String(session?.user?.login || '').toLowerCase() !== 'iyakuza') throw new Error('GITHUB OWNER SESSION REQUIRED.');
       await loadScript(GITHUB_STORE_SRC, () => Boolean(window.VHACMSStore));
       await loadStylesheet();
       await loadBlockEditorStylesheet();
