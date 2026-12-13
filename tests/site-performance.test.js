@@ -216,6 +216,7 @@ test('Public Transmissions pages defer CMS access until an owner session exists'
   assert.match(postsSource, /async function ensurePostCms\(\)/);
   assert.match(postsSource, /await loadPostScript\(githubStoreSrc/);
   assert.match(postsSource, /if\(!hasStoredGitHubToken\(\)\)/);
+  assert.match(read('signals/index.html'), /transmissions\/posts\.js\?v=20261213-lazy-cms-1/);
 });
 
 test('Human Archive keeps CMS and editor assets out of the public first-load path', () => {
@@ -301,12 +302,12 @@ test('the shared Chamber grid is full-width and saved columns collapse responsiv
 });
 
 test('all Transmission routes use the same archive card stylesheet and renderer versions', () => {
-  const creatorPostingScriptVersion = '20261130-legacy-wordpress-sync-1';
+  const creatorPostingScriptVersion = '20261213-lazy-cms-1';
   for (const page of movementPages) {
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
     assert.match(html, /archive-standard\.css\?v=20261211-two-column-ha-parity-3/, page + ' two-column archive layer');
-    assert.match(html, /posts\.js\?v=20261211-canonical-record-route-2/, page + ' canonical record routing');
+    assert.match(html, /posts\\.js\\?v=20261213-lazy-cms-1/, page + ' canonical record routing');
     assert.match(html, /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/, page + ' shared record-card renderer');
     assert.match(html, /posts\.css\?v=20261211-ha-parity-2/, page + ' two-column archive styles');
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');
