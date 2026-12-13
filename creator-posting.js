@@ -4,8 +4,12 @@
   window.__vhaUnifiedNewTransmissionLoaded = true;
 
   const EDITOR_VERSION = '20261126-markdown-syntax-editor-6';
+  const BLOCK_EDITOR_SRC = '/landing-page/editor-ui/block-editor.js?v=20261204-deferred-media-1';
+  const BLOCK_EDITOR_STYLESHEET = '/landing-page/editor-ui/block-editor.css?v=20261126-markdown-syntax-editor-6&build=20261127-native-embed-blocks-1';
+  const RICH_TEXT_EDITOR_SRC = '/landing-page/editor-ui/rich-text-editor.js?v=20261120-github-cms-4';
+  const GITHUB_STORE_SRC = '/landing-page/cms/github-store.js?v=20261121-private-media-perf-5';
   const CHAMBER_VERSION = '20261130-legacy-wordpress-checkbox-1';
-  const ARCHIVE_VERSION = '20261130-legacy-wordpress-sync-1';
+  const ARCHIVE_VERSION = '20261212-close-restore-1';
   let isCreator = false;
   let refreshing = false;
   let authBound = false;
@@ -30,6 +34,11 @@
   document.head.appendChild(style);
 
 
+  function hasStoredToken() {
+    try { return Boolean(sessionStorage.getItem('vha.github.token.v1')); }
+    catch { return false; }
+  }
+
   function loadStylesheet() {
     if (document.querySelector('link[data-vha-chamber-styles]')) return Promise.resolve();
     return new Promise((resolve, reject) => {
@@ -47,7 +56,7 @@
   }
 
   function loadBlockEditorStylesheet() {
-    const target = new URL('/landing-page/editor-ui/block-editor.css?v=' + EDITOR_VERSION, window.location.href).href;
+    const target = new URL(BLOCK_EDITOR_STYLESHEET, window.location.href).href;
     if ([...document.querySelectorAll('link[rel="stylesheet"]')].some(link => link.href === target)) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const link = document.createElement('link');
@@ -88,11 +97,11 @@
     if (editorLoadPromise) return editorLoadPromise;
     editorLoadPromise = (async () => {
       await loadScript('/landing-page/cms/github-client.js?v=20261120-github-cms-4', () => Boolean(window.VHAGitHub));
-      await loadScript('/landing-page/cms/github-store.js?v=20261120-github-cms-4', () => Boolean(window.VHACMSStore));
+      await loadScript(GITHUB_STORE_SRC, () => Boolean(window.VHACMSStore));
       await loadStylesheet();
       await loadBlockEditorStylesheet();
-      await loadScript('/landing-page/editor-ui/block-editor.js?v=' + EDITOR_VERSION, () => Boolean(window.VHABlockEditor?.mountBlockEditor && window.VHABlockEditor?.version === EDITOR_VERSION));
-      await loadScript('/landing-page/editor-ui/rich-text-editor.js?v=' + EDITOR_VERSION, () => Boolean(window.VHAEditorUI?.mountRichTextEditor));
+      await loadScript(BLOCK_EDITOR_SRC, () => Boolean(window.VHABlockEditor?.mountBlockEditor && window.VHABlockEditor?.version === EDITOR_VERSION));
+      await loadScript(RICH_TEXT_EDITOR_SRC, () => Boolean(window.VHAEditorUI?.mountRichTextEditor));
       await loadScript('/landing-page/human-archive/archive.js?v=' + ARCHIVE_VERSION, () => Boolean(window.__vhaArchiveChamberControllerLoaded));
       if (!window.__vhaArchiveChamberReady) throw new Error('The shared Transmission editor did not start.');
       await window.__vhaArchiveChamberReady;
@@ -176,6 +185,10 @@
     if (refreshing) return;
     refreshing = true;
     try {
+      if (!hasStoredToken()) {
+        isCreator = false;
+        return;
+      }
       if (!window.VHAGitHub) {
         await loadScript('/landing-page/cms/github-client.js?v=20261120-github-cms-4', () => Boolean(window.VHAGitHub));
       }
