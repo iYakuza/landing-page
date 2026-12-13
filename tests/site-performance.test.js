@@ -151,8 +151,8 @@ test('every public and admin HTML route loads the current persistent mood runtim
 });
 
 test('Old School image styling uses local assets and does not request remote image hosts', () => {
-  assert.doesNotMatch(moodCssSource, /url\\(\\s*["']?https?:/i, 'Old School CSS images must remain local');
-  assert.doesNotMatch(oldSchoolLayoutSource, /<img\\b[^>]*\\bsrc=["']https?:/i, 'Old School layout images must remain local');
+  assert.doesNotMatch(moodCssSource, /https?:/i, 'Old School CSS images must remain local');
+  assert.doesNotMatch(oldSchoolLayoutSource, /<img[^>]+src=["']https?:/i, 'Old School layout images must remain local');
   assert.ok(oldSchoolLayoutSource.includes('/landing-page/assets/va-logo-green-dream.svg'));
 });
 
