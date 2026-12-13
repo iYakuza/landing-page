@@ -2276,6 +2276,8 @@ async function createHumanArchiveTransmission(trigger){
 }
 async function initArchiveFeatures(){
  await prepareArchiveAdmin();
+ const chamberEditButton=recordChamber?.querySelector('.ha-chamber-edit');
+ if(chamberEditButton)chamberEditButton.hidden=!archiveAdmin||!archiveWriteReady;
  if(newTransmissionButton){
   newTransmissionButton.hidden=!archiveAdmin||!archiveWriteReady;
   newTransmissionButton.disabled=!archiveAdmin||!archiveWriteReady;
