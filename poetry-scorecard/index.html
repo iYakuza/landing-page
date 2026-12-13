@@ -113,4 +113,5 @@ $('human').innerHTML=['Meaning / interpretive depth','Emotional resonance','Dist
 $('scansion').addEventListener('click',e=>{let b=e.target.closest('button[data-stress-key]');if(!b)return;stressOverrides[b.dataset.stressKey]=Number(b.dataset.stressIndex);try{localStorage.setItem('poetry-stress-overrides',JSON.stringify(stressOverrides))}catch(e){}run()});
 editor.addEventListener('scroll',()=>{$('syllableGutter').scrollTop=editor.scrollTop;$('poemHighlight').style.transform='translate('+(-editor.scrollLeft)+'px,'+(-editor.scrollTop)+'px)'});
 editor.addEventListener('input',run);$('lang').addEventListener('change',()=>{let l=$('lang').value;editor.value=localStorage.getItem('poetry-scorecard-'+l)||'';editor.lang=l;run()});try{editor.value=localStorage.getItem('poetry-scorecard-en')||''}catch(e){}$('copy').addEventListener('click',()=>navigator.clipboard.writeText(editor.value));$('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='poem.txt';a.click();URL.revokeObjectURL(u)});$('clear').addEventListener('click',()=>{if(confirm('Clear this draft?')){editor.value='';run()}});run();
-</script></main></body></html>
+</script></main><script src="/landing-page/game-ui.js?v=20261213-old-school-sitewide-1" defer></script>
+</body></html>
