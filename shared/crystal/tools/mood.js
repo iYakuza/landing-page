@@ -34,7 +34,7 @@
     sidebar.setAttribute("aria-label","Old School website navigation");
     sidebar.innerHTML=`
       <a class="vha-old-school-identity" href="/landing-page/" aria-label="Emanuel Ștefancu — home">
-        <img class="vha-old-school-avatar" src="https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/avatar_e68a8e24105c_128.jpg" alt="Emanuel Ștefancu" width="64" height="64">
+        <img class="vha-old-school-avatar" src="https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/avatar_e68a8e24105c_128.jpg" alt="Original website avatar" width="64" height="64">
         <span class="vha-old-school-identity-copy"><strong>Emanuel Ștefancu</strong><small>Tenac superior prin mediocritate.</small></span>
       </a>
       <nav class="vha-old-school-nav" aria-label="Website sections">
