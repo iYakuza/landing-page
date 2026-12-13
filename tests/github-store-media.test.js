@@ -1126,6 +1126,42 @@ test('Markdown text remains visible through the aligned syntax overlay and has a
 });
 
 
+test('Human Archive uploads videos above 30 MB as original GitHub Release assets', async () => {
+  const calls = [];
+  const github = {
+    uploadReleaseAsset: async file => {
+      calls.push({ name: file.name, size: file.size, type: file.type });
+      return {
+        assetId: 12345,
+        url: 'https://github.com/iYakuza/landing-page/releases/download/human-archive-media/video.mp4',
+        name: file.name,
+        mime_type: file.type,
+        size: file.size,
+        storage: 'github-release'
+      };
+    }
+  };
+  const sandbox = vm.createContext({ window: { VHAGitHub: github }, URL, Blob });
+  vm.runInContext(source, sandbox, { filename: 'cms/github-store.js' });
+  const video = new Blob([new Uint8Array(31 * 1024 * 1024)], { type: 'video/mp4' });
+  Object.defineProperty(video, 'name', { value: 'original-video.mp4' });
+  const uploaded = await sandbox.window.VHACMSStore.uploadPublicMedia(1049, [video], 'blocks-video');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].size, 31 * 1024 * 1024);
+  assert.equal(calls[0].type, 'video/mp4');
+  assert.equal(uploaded[0].storage, 'github-release');
+  assert.equal(uploaded[0].assetId, 12345);
+  assert.match(uploaded[0].url, /releases\/download\/human-archive-media\//);
+  assert.equal(uploaded[0].path, '', 'release assets must not be represented as repository media paths');
+});
+
+test('Human Archive only trusts release assets from its dedicated public media release', () => {
+  assert.ok(archiveSource.includes('human-archive-media'));
+  assert.match(archiveSource, /storage==='github-release'/);
+  assert.match(archiveHtml, /media-src[^;]*release-assets\.githubusercontent\.com/);
+  assert.match(archiveHtml, /connect-src[^;]*uploads\.github\.com/);
+});
+
 test('Human Archive stages newly selected block media locally until Save Chamber', () => {
   const start = archiveSource.indexOf('const uploadBlockMedia=async(files,type)=>{');
   const end = archiveSource.indexOf('const getBlockMediaLibrary=', start);

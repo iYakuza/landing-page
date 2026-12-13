@@ -92,6 +92,7 @@ function localMediaUrl(item){
  const storedPath=String(item?.local_path||item?.storage_path||item?.path||'');
   if((storage==='github-public'||storage==='github-transmission')&&storedPath.startsWith('media/'))return archiveSiteBasePath+'/'+storedPath.split('/').map(encodeURIComponent).join('/');
  if(storage==='github-private'&&String(item?.url||'').startsWith('blob:'))return item.url;
+  if(storage==='github-release'&&/^https:\/\/github\.com\/iYakuza\/landing-page\/releases\/download\/human-archive-media\/[a-zA-Z0-9._-]+$/i.test(String(item?.url||'')))return item.url;
  const recordId=(item?.post_ids||[]).map(value=>String(value).trim()).find(value=>/^[0-9]+$/.test(value));
  const filename=storedPath.split('/').pop();
  if(!recordId||!filename)return '';
@@ -160,6 +161,7 @@ function safeArchiveMediaUrl(raw,allowedHosts){
  if(/^media\//.test(rawValue)&&!rawValue.split('/').some(part=>part==='..')&&!rawValue.includes('?')&&!rawValue.includes('#')&&!rawValue.includes(String.fromCharCode(92))){
   return new URL(archiveSiteBasePath+'/'+rawValue.split('/').map(encodeURIComponent).join('/'),window.location.origin).href;
  }
+  if(/^https:\/\/github\.com\/iYakuza\/landing-page\/releases\/download\/human-archive-media\/[a-zA-Z0-9._-]+$/i.test(rawValue))return rawValue;
  const remote=safeExternalUrl(rawValue,new Set(allowedHosts||[]));
  if(remote)return remote;
 try{
@@ -432,7 +434,7 @@ function appendSafeContent(container,source,record,used){
    // arbitrary external/blob sources, but must not reject those mapped upload blobs.
    const privateDraftUrl=resolvePrivateDraftMediaUrl(raw);
    const src=privateDraftUrl||safeArchiveMediaUrl(raw,new Set());
-   const valid=Boolean(privateDraftUrl)||(Boolean(src)&&(()=>{const url=new URL(src);return url.origin===window.location.origin&&(url.pathname.startsWith('/landing-page/'));})());
+   const valid=Boolean(privateDraftUrl)||(Boolean(src)&&(()=>{const url=new URL(src);return (url.origin===window.location.origin&&url.pathname.startsWith('/landing-page/'))||/^https:\/\/github\.com\/iYakuza\/landing-page\/releases\/download\/human-archive-media\//i.test(src);})());
    const mediaNode=document.createElement(tag.toLowerCase());mediaNode.controls=true;mediaNode.preload='none';
    if(valid)mediaNode.src=src;
    if(tag==='VIDEO')mediaNode.playsInline=true;
@@ -1226,9 +1228,9 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
   for(const [localUrl,pending] of pendingPublicBlockMedia){
    const saved=uploaded.get(localUrl);
    if(saved){
-    Object.assign(pending.asset,{url:saved.url,path:saved.path,mime_type:saved.mime_type,storage:'github-public'});
+    Object.assign(pending.asset,{url:saved.url,path:saved.path,mime_type:saved.mime_type,storage:saved.storage||'github-public'});
     delete pending.asset.file;
-    blockMediaUploadedPaths.push(saved.path);
+    if(saved.path)blockMediaUploadedPaths.push(saved.path);
    }else{
     const index=blockMediaUploadedAssets.indexOf(pending.asset);
     if(index>=0)blockMediaUploadedAssets.splice(index,1);
@@ -1426,7 +1428,7 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
   for(const file of files){
    const mime=blockMediaMime(file,acceptedType);
    if(!mime)throw new Error(file.name+' has an unsupported file format.');
-   if(file.size>30*1024*1024)throw new Error(file.name+' exceeds the 30 MB upload limit.');
+   if(file.size>30*1024*1024&&record.source_type==='transmission')throw new Error(file.name+' exceeds the 30 MB private-draft upload limit. Large videos are supported for Human Archive records.');
    const folder=mime.startsWith('image/')?'image':mime.startsWith('audio/')?'audio':mime.startsWith('video/')?'video':'files';
    let asset;
    if(record.source_type==='transmission'){
@@ -1955,9 +1957,9 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
       if(item.file){
        status.textContent='UPLOADING '+kind.toUpperCase()+' TO GITHUB…';
        const uploaded=await window.VHACMSStore.uploadPublicMedia(record.id,[item.file],kind,record._publicCommitSha||archivePublicHeadSha);
-       const media=uploaded[0];uploadedPublicPaths.push(media.path);record._publicCommitSha=media.commitSha;
-       savedItems.push({id:'upload-'+chamberUploadToken(),name:item.name,url:media.url,path:media.path,mime_type:media.mime_type,storage:'github-public'});
-       item.url=media.url;item.path=media.path;item.storage='github-public';item.file=null;
+        const media=uploaded[0];if(media.path)uploadedPublicPaths.push(media.path);record._publicCommitSha=media.commitSha||record._publicCommitSha;
+        savedItems.push({id:'upload-'+chamberUploadToken(),name:item.name,url:media.url,path:media.path,mime_type:media.mime_type,storage:media.storage||'github-public'});
+        item.url=media.url;item.path=media.path;item.storage=media.storage||'github-public';item.file=null;
       }else{
        savedItems.push({
         id:String(item.id||item.path||item.url||chamberUploadToken()),name:String(item.name||record.title),
@@ -1974,7 +1976,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
      if(!rawEditorHtml.includes(localUrl))continue;
      status.textContent='UPLOADING '+pending.file.name+' TO GITHUB…';
      const uploaded=await window.VHACMSStore.uploadPublicMedia(record.id,[pending.file],pending.folder,record._publicCommitSha||archivePublicHeadSha);
-     const media=uploaded[0];record._publicCommitSha=media.commitSha;uploadedPublicPaths.push(media.path);
+     const media=uploaded[0];record._publicCommitSha=media.commitSha||record._publicCommitSha;if(media.path)uploadedPublicPaths.push(media.path);
      pendingBlockUploads.set(localUrl,media);
     }
     const rewritePendingUrls=html=>{
