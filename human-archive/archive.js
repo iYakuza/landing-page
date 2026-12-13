@@ -432,7 +432,7 @@ function appendSafeContent(container,source,record,used){
    // arbitrary external/blob sources, but must not reject those mapped upload blobs.
    const privateDraftUrl=resolvePrivateDraftMediaUrl(raw);
    const src=privateDraftUrl||safeArchiveMediaUrl(raw,new Set());
-   const valid=Boolean(privateDraftUrl)||(Boolean(src)&&(()=>{const url=new URL(src);return url.origin===window.location.origin&&(url.pathname.startsWith('/landing-page/'));})());
+   const valid=Boolean(privateDraftUrl)||(Boolean(src)&&(()=>{const url=new URL(src);return (url.origin===window.location.origin&&url.pathname.startsWith('/landing-page/'))||/^https:\/\/github\.com\/iYakuza\/landing-page\/releases\/download\/human-archive-media\//i.test(src);})());
    const mediaNode=document.createElement(tag.toLowerCase());mediaNode.controls=true;mediaNode.preload='none';
    if(valid)mediaNode.src=src;
    if(tag==='VIDEO')mediaNode.playsInline=true;
@@ -1426,7 +1426,7 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
   for(const file of files){
    const mime=blockMediaMime(file,acceptedType);
    if(!mime)throw new Error(file.name+' has an unsupported file format.');
-   if(file.size>30*1024*1024)throw new Error(file.name+' exceeds the 30 MB upload limit.');
+   if(file.size>30*1024*1024&&record.source_type==='transmission')throw new Error(file.name+' exceeds the 30 MB private-draft upload limit. Large videos are supported for Human Archive records.');
    const folder=mime.startsWith('image/')?'image':mime.startsWith('audio/')?'audio':mime.startsWith('video/')?'video':'files';
    let asset;
    if(record.source_type==='transmission'){
