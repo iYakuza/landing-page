@@ -209,17 +209,30 @@ test('Human Archive direct-route visibility is restored after the Chamber closes
 
 test('Human Archive keeps CMS and editor assets out of the public first-load path', () => {
   const archiveHtml = read('human-archive/index.html');
-  assert.doesNotMatch(archiveHtml, /<script\\b[^>]*src=["'][^"']*(?:github-client|github-store|rich-text-editor|block-editor)\\.js/i);
-  assert.doesNotMatch(archiveHtml, /editor-ui\\/block-editor\\.css/i);
-  assert.match(archiveSource, /function hasStoredGitHubToken\\(\\)/);
+  assert.doesNotMatch(archiveHtml, /<script\b[^>]*src=["'][^"']*(?:github-client|github-store|rich-text-editor|block-editor)\.js/i);
+  assert.doesNotMatch(archiveHtml, /editor-ui\/block-editor\.css/i);
+  assert.match(archiveSource, /function hasStoredGitHubToken\(\)/);
   assert.match(archiveSource, /async function prepareArchiveAdmin/);
-  assert.match(archiveSource, /await loadArchiveScript\\(archiveCmsStoreSrc/);
-  assert.match(creatorSource, /sessionStorage\\.getItem\\(['"]vha\\.github\\.token\\.v1['"]\\)/);
-  assert.match(creatorSource, /if \\(!hasStoredToken\\(\\)\\)/);
-  assert.match(creatorSource, /github-store\\.js\\?v=20261121-private-media-perf-5/);
-  assert.match(creatorSource, /block-editor\\.js\\?v=20261204-deferred-media-1/);
-  assert.match(creatorSource, /rich-text-editor\\.js\\?v=20261120-github-cms-4/);
+  assert.match(archiveSource, /await loadArchiveScript\(archiveCmsStoreSrc/);
+  assert.match(creatorSource, /sessionStorage\.getItem\(['"]vha\.github\.token\.v1['"]\)/);
+  assert.match(creatorSource, /if \(!hasStoredToken\(\)\)/);
+  assert.match(creatorSource, /github-store\.js\?v=20261121-private-media-perf-5/);
+  assert.match(creatorSource, /block-editor\.js\?v=20261204-deferred-media-1/);
+  assert.match(creatorSource, /rich-text-editor\.js\?v=20261120-github-cms-4/);
 });
+
+test('Public Transmission chamber navigation loads the reader without editor dependencies', () => {
+  const readerStart = creatorSource.indexOf('async function ensureArchiveReader()');
+  const openStart = creatorSource.indexOf('async function openExistingTransmission(event)');
+  const openEnd = creatorSource.indexOf('function openAddressedTransmission()', openStart);
+  assert.ok(readerStart >= 0, 'a reader-only loader must exist');
+  assert.ok(openStart >= 0 && openEnd > openStart, 'the existing Transmission route must exist');
+  const openHandler = creatorSource.slice(openStart, openEnd);
+  assert.match(openHandler, /if \(edit\) await ensureSharedEditor\(\);\s*else await ensureArchiveReader\(\);/);
+  assert.doesNotMatch(openHandler, /await ensureSharedEditor\(\);\s*window\.dispatchEvent/);
+  assert.match(creatorSource.slice(readerStart, creatorSource.indexOf('async function ensureSharedEditor()', readerStart)), /__vhaArchiveChamberReady/);
+});
+
 
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
