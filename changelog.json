@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T11:05:06.662026Z",
-  "last_processed_sha": "0ad9fbf8aa1288eece8780ab4809a29103347edc",
+  "updated_at": "2026-12-13T12:28:06.511176Z",
+  "last_processed_sha": "7909a8fab7f28da799f100bc060d18300103080a",
   "entries": [
+    {
+      "id": "7909a8fab7f28da799f100bc060d18300103080a",
+      "timestamp": "2026-12-13T13:27:50+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Save Human Archive editor structure 1049. It updates human-archive.json.",
+      "commit_count": 1,
+      "files": [
+        "content/human-archive.json"
+      ],
+      "commits": [
+        {
+          "message": "Save Human Archive editor structure 1049",
+          "url": "https://github.com/iYakuza/landing-page/commit/7909a8fab7f28da799f100bc060d18300103080a",
+          "files": [
+            "content/human-archive.json"
+          ]
+        }
+      ]
+    },
     {
       "id": "0ad9fbf8aa1288eece8780ab4809a29103347edc",
       "timestamp": "2026-12-13T12:04:48+01:00",
@@ -1212,27 +1233,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/2f6fcbd819a1f40e39f05c53c49d87fd9f77365a",
           "files": [
             "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "59886f339e7fdf9d8fd6d97e1b734d8c5f2cf79e",
-      "timestamp": "2026-12-04T17:46:30+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Upload Human Archive media HA-1579. It updates cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3.",
-      "commit_count": 1,
-      "files": [
-        "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Upload Human Archive media HA-1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/59886f339e7fdf9d8fd6d97e1b734d8c5f2cf79e",
-          "files": [
-            "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
           ]
         }
       ]
