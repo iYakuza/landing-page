@@ -1,8 +1,69 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T12:28:06.511176Z",
-  "last_processed_sha": "7909a8fab7f28da799f100bc060d18300103080a",
+  "updated_at": "2026-12-13T16:35:09.461839Z",
+  "last_processed_sha": "b8c3167ad19d56cb54b3afeb7639a20b866aa999",
   "entries": [
+    {
+      "id": "b8c3167ad19d56cb54b3afeb7639a20b866aa999",
+      "timestamp": "2026-12-13T17:34:54+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together Make Old School a site-wide secondary layout. It updates site-safety.yml, 404.html, index.html, media.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/site-safety.yml",
+        "404.html",
+        "cms/index.html",
+        "cms/media.html",
+        "cv/index.html",
+        "docs/mood-engine/IMPLEMENTATION_NOTES.md",
+        "docs/mood-engine/MOOD_PROFILES.md",
+        "docs/mood-engine/README.md",
+        "game-ui.js",
+        "green-dream/guest-notes/architecture-of-harm/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
+        "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
+        "green-dream/guest-notes/ethical-framework/index.html",
+        "green-dream/guest-notes/ethical-framework/ro/index.html",
+        "green-dream/guest-notes/index.html",
+        "green-dream/guest-notes/integration-without-assimilation/index.html",
+        "green-dream/guest-notes/revision-history/index.html",
+        "green-dream/index.html",
+        "human-archive/index.html",
+        "index.html",
+        "poetry-scorecard/index.html",
+        "presentation/index.html",
+        "privacy-policy.html",
+        "secure-your-soul/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Make Old School a site-wide secondary layout",
+          "url": "https://github.com/iYakuza/landing-page/commit/b8c3167ad19d56cb54b3afeb7639a20b866aa999",
+          "files": [
+            ".github/workflows/site-safety.yml",
+            "404.html",
+            "cms/index.html",
+            "cms/media.html",
+            "cv/index.html",
+            "docs/mood-engine/IMPLEMENTATION_NOTES.md",
+            "docs/mood-engine/MOOD_PROFILES.md",
+            "docs/mood-engine/README.md",
+            "game-ui.js",
+            "green-dream/guest-notes/architecture-of-harm/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
+            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "7909a8fab7f28da799f100bc060d18300103080a",
       "timestamp": "2026-12-13T13:27:50+01:00",
@@ -1212,27 +1273,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/5d4b582c4d5bfca6a9ed714967a5c5242579934f",
           "files": [
             "cms/github-store.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2f6fcbd819a1f40e39f05c53c49d87fd9f77365a",
-      "timestamp": "2026-12-04T17:48:12+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Upload Human Archive media HA-1579. It updates 5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3.",
-      "commit_count": 1,
-      "files": [
-        "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Upload Human Archive media HA-1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/2f6fcbd819a1f40e39f05c53c49d87fd9f77365a",
-          "files": [
-            "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3"
           ]
         }
       ]
