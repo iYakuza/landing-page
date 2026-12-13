@@ -93,6 +93,12 @@
     });
   }
 
+  async function ensureArchiveReader() {
+    await loadScript('/landing-page/human-archive/archive.js?v=' + ARCHIVE_VERSION, () => Boolean(window.__vhaArchiveChamberControllerLoaded));
+    if (!window.__vhaArchiveChamberReady) throw new Error('The Human Archive reader did not start.');
+    await window.__vhaArchiveChamberReady;
+  }
+
   async function ensureSharedEditor() {
     if (editorLoadPromise) return editorLoadPromise;
     editorLoadPromise = (async () => {
@@ -102,9 +108,7 @@
       await loadBlockEditorStylesheet();
       await loadScript(BLOCK_EDITOR_SRC, () => Boolean(window.VHABlockEditor?.mountBlockEditor && window.VHABlockEditor?.version === EDITOR_VERSION));
       await loadScript(RICH_TEXT_EDITOR_SRC, () => Boolean(window.VHAEditorUI?.mountRichTextEditor));
-      await loadScript('/landing-page/human-archive/archive.js?v=' + ARCHIVE_VERSION, () => Boolean(window.__vhaArchiveChamberControllerLoaded));
-      if (!window.__vhaArchiveChamberReady) throw new Error('The shared Transmission editor did not start.');
-      await window.__vhaArchiveChamberReady;
+      await ensureArchiveReader();
     })().catch(error => {
       editorLoadPromise = null;
       throw error;
@@ -141,7 +145,8 @@
     const edit = Boolean(event.detail?.edit);
     if (!slug) return;
     try {
-      await ensureSharedEditor();
+      if (edit) await ensureSharedEditor();
+      else await ensureArchiveReader();
       window.dispatchEvent(new CustomEvent('VHA_OPEN_EXISTING_TRANSMISSION', { detail: { slug, trigger, edit } }));
     } catch (error) {
       console.error('The shared Transmission chamber could not be opened:', error);
