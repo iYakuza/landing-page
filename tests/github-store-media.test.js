@@ -1099,13 +1099,17 @@ test('chamber entry points load the current Markdown editor assets rather than s
     'the stylesheet loader must compare the exact requested asset URL, not accept any older copy');
   assert.ok(creatorPostingSource.includes('window.VHABlockEditor?.version === EDITOR_VERSION'),
     'the script loader must verify the loaded block-editor version');
-  assert.ok(archiveHtml.includes('/editor-ui/block-editor.css?v=' + editorVersion),
-    'Human Archive must load the current block-editor stylesheet');
-  assert.ok(archiveHtml.includes('editor-ui/block-editor.js?v=20261204-deferred-media-1'),
-    'Human Archive must load the current block-editor script');
+  assert.ok(creatorPostingSource.includes("const BLOCK_EDITOR_STYLESHEET = '/landing-page/editor-ui/block-editor.css?v=20261126-markdown-syntax-editor-6&build=20261127-native-embed-blocks-1'"),
+    'the shared editor loader must request the current block-editor stylesheet when needed');
+  assert.ok(creatorPostingSource.includes("const BLOCK_EDITOR_SRC = '/landing-page/editor-ui/block-editor.js?v=20261204-deferred-media-1'"),
+    'the shared editor loader must request the current block-editor script when needed');
+  assert.doesNotMatch(archiveHtml, /editor-ui\\/block-editor\\.(?:css|js)/,
+    'the public Human Archive page must not preload editor assets');
   assert.ok(archiveHtml.includes('archive.js?v=20261212-close-restore-1'),
     'Human Archive must load the current chamber controller');
-  const creatorPostingScriptVersion = '20261130-legacy-wordpress-sync-1';
+  const creatorPostingScriptVersion = '20261213-lazy-cms-1';
+  assert.ok(archiveHtml.includes('creator-posting.js?v=' + creatorPostingScriptVersion),
+    'Human Archive must load the refreshed reader/editor controller');
   creatorPostingPages.forEach((html, index) => {
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion),
       'the shared editor loader must be cache-busted on ' + creatorPostingPagePaths[index]);
