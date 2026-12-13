@@ -544,6 +544,10 @@ html[data-vha-mood="old-school"] body.vha-old-school-layout .vha-old-school-bran
   html[data-vha-mood="old-school"] body.vha-old-school-layout #vha-viewer-tools{left:50%!important;width:calc(100vw - 20px)!important;bottom:8px!important}
 }
 @media(max-width:560px){
+  html[data-vha-mood="old-school"] body.vha-old-school-layout.vha-presentation-active #vha-old-school-sidebar{max-height:150px!important}
+  html[data-vha-mood="old-school"] body.vha-old-school-layout #vha-manuscript{
+    top:150px!important;height:calc(100dvh - 150px)!important;
+  }
   html[data-vha-mood="old-school"] body.vha-old-school-layout .vha-old-school-sidebar{grid-template-columns:minmax(0,1fr)!important}
   html[data-vha-mood="old-school"] body.vha-old-school-layout .vha-old-school-sidebar-footer{gap:10px!important;flex-wrap:wrap!important}
   html[data-vha-mood="old-school"] body.vha-old-school-layout :is(.va-shell,.ha-shell,.gn-shell,.cv-shell,.sy-shell,.wrap,main[data-vha-layout-root]){
