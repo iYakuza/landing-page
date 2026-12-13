@@ -92,7 +92,7 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodSource, /setOldSchoolLayout\(true\)/);
   assert.match(moodSource, /setOldSchoolLayout\(false\)/);
   assert.match(moodSource, /avatar_e68a8e24105c_128\.jpg/);
-  assert.match(moodSource, /160020742873\.jpg/);
+  assert.match(moodCssSource, /160020742873\.jpg/);
   assert.match(moodSource, /oldSchoolOption\.value="old-school"/);
   assert.match(moodSource, /localStorage\.setItem\("vha-mood-preset-v2",theme\.id\)/);
   assert.match(moodCssSource, /html\[data-vha-mood="old-school"\] body\.vha-old-school-layout/);
