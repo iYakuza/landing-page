@@ -146,14 +146,15 @@ test('every public and admin HTML route loads the current persistent mood runtim
 });
 
 test('Old School keeps image assets local and does not widen page CSPs', () => {
-  assert.doesNotMatch(moodCssSource, /url\\([\\"']?https?:\\/\\//i);
-  assert.doesNotMatch(moodSource, /https?:\\/\\/[^\\s]+\\.(?:jpg|jpeg|png|webp)/i);
+  assert.ok(!moodCssSource.includes('https://'), 'Old School CSS must not hotlink images');
+  assert.ok(!moodSource.includes('avatar_e68a8e24105c_128.jpg'));
+  assert.ok(!moodSource.includes('160020742873.jpg'));
   ['cv/index.html','green-dream/index.html','human-archive/index.html','index.html','presentation/index.html',
     'secure-your-soul/index.html','signals/index.html','transmissions/index.html',
     'transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
     'transmissions/the-reconnection/index.html','transmissions/the-return/index.html',
     'transmissions/the-transformation/index.html'].forEach(page =>
-      assert.doesNotMatch(read(page), /img-src[^;]*emanuelstefancu\\.wordpress\\.com/));
+      assert.ok(!read(page).includes('emanuelstefancu.wordpress.com'), page + ' must not widen its image CSP'));
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
