@@ -37,9 +37,6 @@
         <img class="vha-old-school-avatar" src="https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/avatar_e68a8e24105c_128.jpg" alt="Emanuel Ștefancu" width="64" height="64">
         <span class="vha-old-school-identity-copy"><strong>Emanuel Ștefancu</strong><small>Tenac superior prin mediocritate.</small></span>
       </a>
-      <figure class="vha-old-school-cover">
-        <img src="https://emanuelstefancu.wordpress.com/wp-content/uploads/2020/08/160020742873.jpg" alt="Image from the original personal website" width="647" height="1847" loading="lazy" decoding="async">
-      </figure>
       <nav class="vha-old-school-nav" aria-label="Website sections">
         <a href="/landing-page/">Home</a>
         <a href="/landing-page/green-dream/">Green Dream</a>
