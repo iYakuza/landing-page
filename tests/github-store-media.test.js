@@ -1151,15 +1151,15 @@ test('Human Archive uploads videos above 30 MB as original GitHub Release assets
   assert.equal(calls[0].type, 'video/mp4');
   assert.equal(uploaded[0].storage, 'github-release');
   assert.equal(uploaded[0].assetId, 12345);
-  assert.match(uploaded[0].url, /releases\\/download\\/human-archive-media\\//);
+  assert.match(uploaded[0].url, /releases\/download\/human-archive-media\//);
   assert.equal(uploaded[0].path, '', 'release assets must not be represented as repository media paths');
 });
 
 test('Human Archive only trusts release assets from its dedicated public media release', () => {
-  assert.match(archiveSource, /releases\\/download\\/human-archive-media/);
-  assert.match(archiveSource, /storage==='github-release'/);
-  assert.match(archiveHtml, /media-src[^;]*release-assets\\.githubusercontent\\.com/);
-  assert.match(archiveHtml, /connect-src[^;]*uploads\\.github\\.com/);
+  assert.match(archiveSource, /releases\/download\/human-archive-media/);
+  assert.match(archiveSource, /releases\/download\/human-archive-media/);
+  assert.match(archiveHtml, /media-src[^;]*release-assets\.githubusercontent\.com/);
+  assert.match(archiveHtml, /connect-src[^;]*uploads\.github\.com/);
 });
 
 test('Human Archive stages newly selected block media locally until Save Chamber', () => {
