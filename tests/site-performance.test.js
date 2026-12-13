@@ -213,7 +213,7 @@ test('Public Transmissions pages defer CMS access until an owner session exists'
       page + ' must not preload private CMS modules');
   });
   assert.match(postsSource, /function hasStoredGitHubToken\(\)/);
-  assert.match(postsSource, /async function ensurePostCms\(\)/);
+  assert.match(postsSource, /async function ensurePostCms\(/);
   assert.match(postsSource, /await loadPostScript\(githubStoreSrc/);
   const postCmsLoader = postsSource.slice(postsSource.indexOf('async function ensurePostCms'), postsSource.indexOf('const safe =', postsSource.indexOf('async function ensurePostCms')));
   assert.ok(postCmsLoader.indexOf('restoreSession()') < postCmsLoader.indexOf('loadPostScript(githubStoreSrc'),
