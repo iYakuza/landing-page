@@ -5,7 +5,7 @@
   if(selected!=="old-school")return;
   document.documentElement.dataset.vhaMood="old-school";
   const base="/landing-page/shared/crystal/tools/";
-  const version="20261213-old-school-sitewide-1";
+  const version="20261213-old-school-sitewide-2";
   const stylesheet=document.createElement("link");
   stylesheet.rel="stylesheet";
   stylesheet.href=base+"mood.css?v="+version;

@@ -51,7 +51,7 @@ const movementPages = pages.filter(page => /^transmissions\//.test(page));
 
 test('standalone editorial presentation is self-contained and preserves its reader controls', () => {
   assert.match(standalonePresentationPage, /shared\/presentation\/presentation\.js\?v=20261206-relocation-1/);
-  assert.match(standalonePresentationPage, /old-school-bridge\.js\?v=20261213-old-school-sitewide-1/);
+  assert.match(standalonePresentationPage, /old-school-bridge\.js\?v=20261213-old-school-sitewide-2/);
   assert.doesNotMatch(standalonePresentationPage, /game-ui\.js|crystal-loader\.js/);
   assert.match(standaloneMoodBridgeSource, /vha-mood-preset-v2/);
   assert.match(standaloneMoodBridgeSource, /tools\/mood\.css/);
@@ -82,8 +82,8 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
 });
 
 test('homepage loads the active Crystal runtime without the rolled-back Storybook', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261213-old-school-sitewide-1&build=20261129-guide-v22-3'));
-  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261213-old-school-sitewide-1'));
+  assert.ok(homeSource.includes('game-ui.js?v=20261213-old-school-sitewide-2&build=20261129-guide-v22-3'));
+  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261213-old-school-sitewide-2'));
   assert.ok(crystalLoaderSource.includes('await load("crystal.js")'));
   assert.ok(crystalLoaderSource.includes('await load("tools/constellation.js")'));
   assert.doesNotMatch(crystalLoaderSource, /storybook\\.js/);
@@ -111,13 +111,17 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodCssSource, /class\*="-card"/);
   assert.match(moodCssSource, /\.signal-card/);
   assert.match(moodCssSource, /\.cv-hero/);
+  assert.ok(moodCssSource.includes('[class^="ha-"]'));
+  assert.ok(moodCssSource.includes('[class^="gn-"]'));
+  assert.ok(moodCssSource.includes('[class^="gd-"]'));
+  assert.ok(moodCssSource.includes('[class^="va-"]'));
   assert.match(moodCssSource, /@media\(max-width:900px\)/);
   assert.doesNotMatch(moodSource, /html\[data-vha-mood\]\s+svg\s+:is/,
     'mood colours must not indiscriminately recolour brand and content SVG artwork');
   assert.match(crystalLoaderSource, /tools\/mood\.css/);
   assert.match(crystalLoaderSource, /await Promise\.all\(styles\)/);
-  assert.match(crystalLoaderSource, /20261213-old-school-sitewide-1/);
-  assert.match(gameUiSource, /crystal-loader\.js\?v=20261213-old-school-sitewide-1/);
+  assert.match(crystalLoaderSource, /20261213-old-school-sitewide-2/);
+  assert.match(gameUiSource, /crystal-loader\.js\?v=20261213-old-school-sitewide-2/);
 });
 
 test('every public and admin HTML route loads the current persistent mood runtime', () => {
@@ -142,7 +146,7 @@ test('every public and admin HTML route loads the current persistent mood runtim
     'transmissions/index.html','transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
     'transmissions/the-reconnection/index.html','transmissions/the-return/index.html','transmissions/the-transformation/index.html'
   ];
-  moodPages.forEach(page => assert.match(read(page), /game-ui\.js\?v=20261213-old-school-sitewide-1/,
+  moodPages.forEach(page => assert.match(read(page), /game-ui\.js\?v=20261213-old-school-sitewide-2/,
     page + ' must load the current persistent mood runtime'));
 });
 

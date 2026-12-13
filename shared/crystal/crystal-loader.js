@@ -4,7 +4,7 @@
   window.__vhaCrystalLoaderStarted = true;
   const base = "/landing-page/shared/crystal/";
   const sharedVersion = "20261125-media-performance-1";
-  const moodVersion = "20261213-old-school-sitewide-1";
+  const moodVersion = "20261213-old-school-sitewide-2";
   const load = (src, version = sharedVersion) => new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = base + src + "?v=" + version;
