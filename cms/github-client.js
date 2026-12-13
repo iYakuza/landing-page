@@ -113,7 +113,7 @@
         release = await request(releasePath);
       }
     }
-    const uploadBase = String(release.upload_url || '').replace(/\\{\\?name,label\\}$/, '');
+    const uploadBase = String(release.upload_url || '').replace(/\{\?name,label\}$/, '');
     if (!uploadBase.startsWith('https://uploads.github.com/')) {
       throw new GitHubError('GitHub did not provide a valid Release asset upload endpoint.', 0, 'INVALID_RELEASE_UPLOAD_URL');
     }
