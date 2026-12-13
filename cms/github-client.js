@@ -65,10 +65,11 @@
     headers.set('Accept', 'application/vnd.github+json');
     headers.set('Authorization', 'Bearer ' + token);
     headers.set('X-GitHub-Api-Version', '2022-11-28');
-    if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    if (options.body && !headers.has('Content-Type') && !(typeof Blob !== 'undefined' && options.body instanceof Blob) && !(options.body instanceof ArrayBuffer)) headers.set('Content-Type', 'application/json');
     let response;
     try {
-      response = await fetch(CONFIG.api + path, { ...options, headers, credentials: 'omit', cache: 'no-store' });
+      const url = /^https:\/\/(?:api\.github\.com|uploads\.github\.com)\//.test(path) ? path : CONFIG.api + path;
+      response = await fetch(url, { ...options, headers, credentials: 'omit', cache: 'no-store' });
     } catch {
       throw new GitHubError('GitHub could not be reached. Check your connection and try again.', 0, 'NETWORK_ERROR');
     }
@@ -81,6 +82,60 @@
       throw new GitHubError(message, response.status, code);
     }
     return body;
+  }
+
+  async function uploadReleaseAsset(file) {
+    if (typeof Blob === 'undefined' || !(file instanceof Blob) || !file.size) {
+      throw new GitHubError('Choose a non-empty video file before uploading.', 0, 'INVALID_MEDIA_FILE');
+    }
+    if (file.size > 2 * 1024 * 1024 * 1024) {
+      throw new GitHubError('GitHub Release assets cannot exceed 2 GB.', 413, 'MEDIA_TOO_LARGE');
+    }
+    const releasePath = '/repos/' + repoFullName('public') + '/releases/tags/human-archive-media';
+    let release;
+    try {
+      release = await request(releasePath);
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      try {
+        release = await request('/repos/' + repoFullName('public') + '/releases', {
+          method: 'POST',
+          body: JSON.stringify({
+            tag_name: 'human-archive-media',
+            name: 'Human Archive Media Assets',
+            body: 'Original media files attached to Human Archive records through the Green Dream CMS.',
+            draft: false,
+            prerelease: false
+          })
+        });
+      } catch (createError) {
+        if (createError.status !== 422) throw createError;
+        release = await request(releasePath);
+      }
+    }
+    const uploadBase = String(release.upload_url || '').replace(/\\{\\?name,label\\}$/, '');
+    if (!uploadBase.startsWith('https://uploads.github.com/')) {
+      throw new GitHubError('GitHub did not provide a valid Release asset upload endpoint.', 0, 'INVALID_RELEASE_UPLOAD_URL');
+    }
+    const originalName = String(file.name || 'video.mp4').normalize('NFKD')
+      .replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(-110) || 'video.mp4';
+    const uniqueName = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) + '-' + originalName;
+    const asset = await request(uploadBase + '?name=' + encodeURIComponent(uniqueName), {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream' },
+      body: file
+    });
+    if (!asset?.browser_download_url || !Number.isSafeInteger(Number(asset.id))) {
+      throw new GitHubError('GitHub accepted the upload but did not return a usable media URL.', 0, 'INVALID_RELEASE_ASSET');
+    }
+    return {
+      assetId: Number(asset.id),
+      url: asset.browser_download_url,
+      name: asset.name || uniqueName,
+      mime_type: file.type || 'application/octet-stream',
+      size: Number(asset.size || file.size),
+      storage: 'github-release'
+    };
   }
 
   async function verifyToken(token) {
@@ -302,6 +357,7 @@
     getUser,
     onAuthStateChange,
     request,
+    uploadReleaseAsset,
     getBranchHead,
     readFile,
     listFiles,
