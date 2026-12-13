@@ -109,7 +109,7 @@
       bodyFont:"serif", displayFont:"humanist", shadow:0.28, typeScale:1.02
     },
     "old-school": {
-      id:"old-school", mood:"Old School", interpretation:"A quiet, text-first journal with classic editorial typography and the warmth of printed pages.",
+      id:"old-school", mood:"Old School", interpretation:"A complete editorial layout inspired by the original personal website and WordPress Twenty Fifteen.",
       page:"#F1F1F1", surface:"#FFFFFF", accent:"#5C6000", muted:"#767676", border:"#888888", glow:"#5C6000",
       radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28,
       bodyFont:"serif", displayFont:"sans", shadow:0, typeScale:1.02
