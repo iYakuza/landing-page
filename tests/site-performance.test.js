@@ -207,6 +207,20 @@ test('Human Archive direct-route visibility is restored after the Chamber closes
   assert.match(closeHandler, /searchParams\.delete\('slug'\)/, 'standalone slug deep links must also be cleared when closing');
 });
 
+test('Human Archive keeps CMS and editor assets out of the public first-load path', () => {
+  const archiveHtml = read('human-archive/index.html');
+  assert.doesNotMatch(archiveHtml, /<script\\b[^>]*src=["'][^"']*(?:github-client|github-store|rich-text-editor|block-editor)\\.js/i);
+  assert.doesNotMatch(archiveHtml, /editor-ui\\/block-editor\\.css/i);
+  assert.match(archiveSource, /function hasStoredGitHubToken\\(\\)/);
+  assert.match(archiveSource, /async function prepareArchiveAdmin/);
+  assert.match(archiveSource, /await loadArchiveScript\\(archiveCmsStoreSrc/);
+  assert.match(creatorSource, /sessionStorage\\.getItem\\(['"]vha\\.github\\.token\\.v1['"]\\)/);
+  assert.match(creatorSource, /if \\(!hasStoredToken\\(\\)\\)/);
+  assert.match(creatorSource, /github-store\\.js\\?v=20261121-private-media-perf-5/);
+  assert.match(creatorSource, /block-editor\\.js\\?v=20261204-deferred-media-1/);
+  assert.match(creatorSource, /rich-text-editor\\.js\\?v=20261120-github-cms-4/);
+});
+
 test('Human Archive record HA-1049 resolves its local cover and renders both Suno prompts as code blocks', () => {
   const structure = humanArchiveCollection.editor_structures.find(item => item.record_id === 1049);
   assert.ok(structure, 'HA-1049 saved structure must exist');
