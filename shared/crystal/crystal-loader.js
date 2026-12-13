@@ -4,7 +4,7 @@
   window.__vhaCrystalLoaderStarted = true;
   const base = "/landing-page/shared/crystal/";
   const sharedVersion = "20261125-media-performance-1";
-  const moodVersion = "20261212-old-school-mood-1";
+  const moodVersion = "20261213-old-school-sitewide-1";
   const load = (src, version = sharedVersion) => new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = base + src + "?v=" + version;
@@ -13,12 +13,17 @@
     script.onerror = () => reject(new Error("Crystal module failed: " + src));
     document.head.appendChild(script);
   });
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = base + "crystal.css?v=" + moodVersion;
-  document.head.appendChild(css);
+  const styles = ["crystal.css","tools/mood.css"].map(file => new Promise((resolve,reject) => {
+    const link=document.createElement("link");
+    link.rel="stylesheet";
+    link.href=base+file+"?v="+moodVersion;
+    link.onload=resolve;
+    link.onerror=()=>reject(new Error("Crystal stylesheet failed: "+file));
+    document.head.appendChild(link);
+  }));
   (async () => {
     try {
+      await Promise.all(styles);
       await load("runtime.js");
       await load("crystal.js");
       await load("tools/registry.js");
