@@ -215,6 +215,12 @@ test('Public Transmissions pages defer CMS access until an owner session exists'
   assert.match(postsSource, /function hasStoredGitHubToken\(\)/);
   assert.match(postsSource, /async function ensurePostCms\(\)/);
   assert.match(postsSource, /await loadPostScript\(githubStoreSrc/);
+  const postCmsLoader = postsSource.slice(postsSource.indexOf('async function ensurePostCms'), postsSource.indexOf('const safe =', postsSource.indexOf('async function ensurePostCms')));
+  assert.ok(postCmsLoader.indexOf('restoreSession()') < postCmsLoader.indexOf('loadPostScript(githubStoreSrc'),
+    'the Transmissions CMS store must load only after the owner session is verified');
+  const sharedEditorLoader = creatorSource.slice(creatorSource.indexOf('async function ensureSharedEditor'), creatorSource.indexOf('async function openNewTransmission'));
+  assert.ok(sharedEditorLoader.indexOf('restoreSession()') < sharedEditorLoader.indexOf('loadScript(GITHUB_STORE_SRC'),
+    'the shared editor CMS store must load only after the owner session is verified');
   assert.match(postsSource, /if\(!hasStoredGitHubToken\(\)\)/);
   assert.match(read('signals/index.html'), /transmissions\/posts\.js\?v=20261213-lazy-cms-1/);
 });
