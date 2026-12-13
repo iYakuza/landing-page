@@ -31,6 +31,7 @@
       await load("tools/changelog.js");
       await load("tools/star-patterns.js");
       await load("tools/radio.js");
+      await load("tools/old-school-layout.js", moodVersion);
       await load("tools/mood.js", moodVersion);
       await load("tools/presentation.js");
       document.documentElement.dataset.vhaCrystalRuntime = "ready";
