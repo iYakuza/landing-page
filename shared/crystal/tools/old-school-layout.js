@@ -37,7 +37,7 @@
     const current=window.location.pathname.replace(/\/+$/,"")||"/";
     sidebar.querySelectorAll("nav a").forEach(link=>{
       const path=new URL(link.href,window.location.href).pathname.replace(/\/+$/,"")||"/";
-      if(path==="/" ? current==="/" : current===path||current.startsWith(path+"/"))link.setAttribute("aria-current","page");
+      if(path==="/landing-page" ? current===path : current===path||current.startsWith(path+"/"))link.setAttribute("aria-current","page");
     });
     document.body.prepend(sidebar);
   }
