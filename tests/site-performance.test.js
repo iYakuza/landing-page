@@ -150,7 +150,7 @@ test('Old School keeps image assets local and does not widen page CSPs', () => {
   assert.ok(!moodCssSource.includes('https://'), 'Old School CSS must not hotlink images');
   assert.ok(!moodSource.includes('avatar_e68a8e24105c_128.jpg'));
   assert.ok(!moodSource.includes('160020742873.jpg'));
-  ['cv/index.html','green-dream/index.html','human-archive/index.html','index.html','presentation/index.html',
+  ['cms/index.html','cms/media.html','cv/index.html','green-dream/index.html','human-archive/index.html','index.html','presentation/index.html',
     'secure-your-soul/index.html','signals/index.html','transmissions/index.html',
     'transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
     'transmissions/the-reconnection/index.html','transmissions/the-return/index.html',
