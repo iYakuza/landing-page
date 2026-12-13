@@ -31,7 +31,7 @@ There is no free-text prompt composer, AI-generated prompt, AI-generated theme, 
 
 1. **Input layer** — a single accessible mood selector in the Crystal panel.
 2. **Preset catalogue** — eight emotion profiles and one editorial visual profile in `mood.js`.
-3. **Theme renderer** — applies the chosen profile through CSS custom properties; Old School also mounts a shared layout wrapper and sidebar from `mood.css` on every visitor-facing page.
+3. **Theme renderer** — applies the chosen profile through CSS custom properties; Old School mounts a shared layout wrapper and sidebar from `mood.css` on every page using Crystal. The standalone manuscript uses a small bridge that reads the same saved preset without loading Crystal.
 4. **Contrast safeguards** — adjusts foreground, accent, muted, border and glow colours to preserve readable contrast.
 5. **Persistence** — stores only the selected preset ID in browser local storage so it follows the visitor between pages.
 6. **Reset** — removes the active profile and injected styles, then restores the site's default appearance.
