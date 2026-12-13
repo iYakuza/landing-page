@@ -307,7 +307,7 @@ test('all Transmission routes use the same archive card stylesheet and renderer 
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
     assert.match(html, /archive-standard\.css\?v=20261211-two-column-ha-parity-3/, page + ' two-column archive layer');
-    assert.match(html, /posts\\.js\\?v=20261213-lazy-cms-1/, page + ' canonical record routing');
+    assert.match(html, /posts\.js\?v=20261213-lazy-cms-1/, page + ' canonical record routing');
     assert.match(html, /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/, page + ' shared record-card renderer');
     assert.match(html, /posts\.css\?v=20261211-ha-parity-2/, page + ' two-column archive styles');
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');
