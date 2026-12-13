@@ -370,19 +370,36 @@
   async function uploadPublicMedia(recordId, files, folder = 'blocks', _expectedHeadSha) {
     const record = Number(recordId);
     if (!Number.isSafeInteger(record) || record < 1) throw new Error('A valid Human Archive record ID is required.');
+    const selected = [...(files || [])];
+    if (selected.length === 1 && selected[0] instanceof Blob && selected[0].size > CONFIG.maxMediaBytes) {
+      const file = selected[0];
+      if (!String(file.type || '').toLowerCase().startsWith('video/')) {
+        throw new Error('Files larger than 30 MB are currently supported only for video uploads.');
+      }
+      if (typeof github().uploadReleaseAsset !== 'function') {
+        throw new Error('Large video upload support is not available in this CMS version. Refresh the page and try again.');
+      }
+      const uploaded = await github().uploadReleaseAsset(file);
+      return [{
+        path: '',
+        url: uploaded.url,
+        name: uploaded.name,
+        mime_type: uploaded.mime_type,
+        size: uploaded.size,
+        storage: uploaded.storage,
+        assetId: uploaded.assetId
+      }];
+    }
     const safeFolder = String(folder || 'blocks').replace(/[^a-z0-9_-]/gi, '').slice(0, 40) || 'blocks';
     const changes = [];
-    for (const file of files || []) {
+    for (const file of selected) {
       if (!(file instanceof Blob)) throw new Error('A media upload must be a browser File or Blob.');
-      if (file.size > CONFIG.maxMediaBytes) throw new Error(file.name + ' exceeds the 30 MB upload limit.');
+      if (file.size > CONFIG.maxMediaBytes) throw new Error(file.name + ' exceeds the 30 MB upload limit. Upload large videos one at a time.');
       const name = String(file.name || 'media').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(-110) || 'media';
       const suffix = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
       changes.push({ path: 'media/human-archive/HA-' + String(record).padStart(4, '0') + '/' + safeFolder + '/' + suffix + '-' + name, content: file });
     }
     if (!changes.length) return [];
-    // The visitor-changelog workflow also commits to the public branch after
-    // uploads. A repository-wide SHA is therefore not a stable editor version.
-    // Rebase these uniquely named media additions on the latest branch head.
     let result = null;
     for (let attempt = 0; attempt < 3; attempt++) {
       const head = await currentHead('public');
@@ -396,7 +413,7 @@
     if (!result) throw new Error('The media upload could not be committed. Please try again.');
     return changes.map((change, index) => ({
       path: change.path, url: '/landing-page/' + change.path, name: change.path.split('/').pop(),
-      mime_type: files[index].type || 'application/octet-stream', commitSha: result.commitSha
+      mime_type: files[index].type || 'application/octet-stream', storage: 'github-public', commitSha: result.commitSha
     }));
   }
 
