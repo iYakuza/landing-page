@@ -1157,7 +1157,7 @@ test('Human Archive uploads videos above 30 MB as original GitHub Release assets
 
 test('Human Archive only trusts release assets from its dedicated public media release', () => {
   assert.match(archiveSource, /releases\/download\/human-archive-media/);
-  assert.match(archiveSource, /releases\/download\/human-archive-media/);
+  assert.match(archiveSource, /storage==='github-release'/);
   assert.match(archiveHtml, /media-src[^;]*release-assets\.githubusercontent\.com/);
   assert.match(archiveHtml, /connect-src[^;]*uploads\.github\.com/);
 });
