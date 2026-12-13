@@ -221,6 +221,15 @@ test('Human Archive keeps CMS and editor assets out of the public first-load pat
   assert.match(creatorSource, /rich-text-editor\.js\?v=20261120-github-cms-4/);
 });
 
+test('Admin controls become available after an early direct-link Chamber opens', () => {
+  const initStart = archiveSource.indexOf('async function initArchiveFeatures(){');
+  const initEnd = archiveSource.indexOf('function formatHumanArchiveNicheCode', initStart);
+  assert.ok(initStart >= 0 && initEnd > initStart, 'archive feature initialization must exist');
+  const init = archiveSource.slice(initStart, initEnd);
+  assert.match(init, /await prepareArchiveAdmin\(\);[\s\S]*?const chamberEditButton=recordChamber\?\.querySelector\('\.ha-chamber-edit'\);/);
+  assert.match(init, /chamberEditButton\.hidden=!archiveAdmin\|\|!archiveWriteReady/);
+});
+
 test('Public Transmission chamber navigation loads the reader without editor dependencies', () => {
   const readerStart = creatorSource.indexOf('async function ensureArchiveReader()');
   const openStart = creatorSource.indexOf('async function openExistingTransmission(event)');
