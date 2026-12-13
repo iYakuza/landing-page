@@ -13,6 +13,47 @@
   let posts = [];
   const availableMediaPaths = new Set();
   let canRedesignPosts = false;
+  const githubClientSrc='/landing-page/cms/github-client.js?v=20261120-github-cms-4';
+  const githubStoreSrc='/landing-page/cms/github-store.js?v=20261121-private-media-perf-5';
+  let postCmsLoadPromise=null,postAuthBound=false;
+  function hasStoredGitHubToken(){
+    try{return Boolean(sessionStorage.getItem('vha.github.token.v1'));}
+    catch{return false;}
+  }
+  function loadPostScript(src,isReady){
+    if(isReady())return Promise.resolve();
+    const target=new URL(src,document.baseURI).href;
+    let script=[...document.scripts].find(item=>item.src===target);
+    return new Promise((resolve,reject)=>{
+      const loaded=()=>isReady()?resolve():reject(new Error('A Transmissions CMS dependency loaded but did not initialize: '+src));
+      const failed=()=>reject(new Error('A Transmissions CMS dependency could not be loaded: '+src));
+      if(script){
+        script.addEventListener('load',loaded,{once:true});
+        script.addEventListener('error',failed,{once:true});
+        if(isReady())resolve();
+        return;
+      }
+      script=document.createElement('script');
+      script.src=src;script.async=true;
+      script.addEventListener('load',loaded,{once:true});
+      script.addEventListener('error',failed,{once:true});
+      document.head.append(script);
+    });
+  }
+  async function ensurePostCms(){
+    if(!hasStoredGitHubToken())return false;
+    if(postCmsLoadPromise)return postCmsLoadPromise;
+    postCmsLoadPromise=(async()=>{
+      if(!window.VHAGitHub)await loadPostScript(githubClientSrc,()=>Boolean(window.VHAGitHub));
+      await loadPostScript(githubStoreSrc,()=>Boolean(window.VHACMSStore));
+      if(!postAuthBound){
+        postAuthBound=true;
+        window.VHAGitHub.onAuthStateChange((_event,session)=>window.setTimeout(()=>refreshPostEditorAccess(session),0));
+      }
+      return true;
+    })().catch(error=>{postCmsLoadPromise=null;throw error;});
+    return postCmsLoadPromise;
+  }
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const slugify = value => String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,180);
   const prettyDate = value => {
@@ -401,8 +442,9 @@
     catch(error){console.warn('Human Archive favourites could not be loaded on Posts:',error);favoriteRecordIds.clear();}
   }
   async function refreshPostEditorAccess(sessionOverride){
-    if(!window.VHAGitHub||!window.VHACMSStore){canRedesignPosts=false;favoriteRecordIds.clear();return false;}
+    if(!hasStoredGitHubToken()){canRedesignPosts=false;favoriteRecordIds.clear();render();return false;}
     try{
+      await ensurePostCms();
       const session=sessionOverride===undefined?await window.VHAGitHub.restoreSession():sessionOverride;
       const user=session?.user||null;
       canRedesignPosts=Boolean(user&&String(user.login||'').toLowerCase()==='iyakuza');
@@ -430,10 +472,7 @@
       document.querySelectorAll('[data-ha-favorite-mark="'+id+'"]').forEach(mark=>{mark.hidden=!favoriteRecordIds.has(id);});
     }
   }
-  if(window.VHAGitHub){
-    window.VHAGitHub.onAuthStateChange((_event,session)=>window.setTimeout(()=>refreshPostEditorAccess(session),0));
-    refreshPostEditorAccess();
-  }
+  refreshPostEditorAccess();
   async function load(){
     postsOffset=0;postsHasMore=false;if(loadMoreButton)loadMoreButton.hidden=true;
     try{

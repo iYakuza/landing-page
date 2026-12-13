@@ -207,6 +207,17 @@ test('Human Archive direct-route visibility is restored after the Chamber closes
   assert.match(closeHandler, /searchParams\.delete\('slug'\)/, 'standalone slug deep links must also be cleared when closing');
 });
 
+test('Public Transmissions pages defer CMS access until an owner session exists', () => {
+  movementPages.forEach(page => {
+    assert.doesNotMatch(read(page), /\/cms\/github-(?:client|store)\.js/,
+      page + ' must not preload private CMS modules');
+  });
+  assert.match(postsSource, /function hasStoredGitHubToken\(\)/);
+  assert.match(postsSource, /async function ensurePostCms\(\)/);
+  assert.match(postsSource, /await loadPostScript\(githubStoreSrc/);
+  assert.match(postsSource, /if\(!hasStoredGitHubToken\(\)\)/);
+});
+
 test('Human Archive keeps CMS and editor assets out of the public first-load path', () => {
   const archiveHtml = read('human-archive/index.html');
   assert.doesNotMatch(archiveHtml, /<script\b[^>]*src=["'][^"']*(?:github-client|github-store|rich-text-editor|block-editor)\.js/i);
