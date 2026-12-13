@@ -88,14 +88,15 @@ No raw mood text, profile description or personal emotional narrative is sent to
 | Anger | Strong contrast, firm structure | Sans-serif / sans-serif |
 | Anticipation | Thoughtful, luminous, forward-looking | Serif / humanist |
 
-The exact design tokens are documented in `MOOD_PROFILES.md`. Old School is a layout as well as a visual skin: a fixed left editorial sidebar on desktop, a compact navigation header on smaller screens, and a consistent paper-and-ink treatment for page content, controls, cards, tables, dialogs, tools and media frames. The sidebar reuses the supplied 2020 avatar and sidebar image, links to the current site sections and retains the official Green Dream logo.
+The exact design tokens are documented in `MOOD_PROFILES.md`. Old School is a layout as well as a visual skin: a fixed left editorial sidebar on desktop, a compact navigation header on smaller screens, and a consistent paper-and-ink treatment for page content, controls, cards, tables, dialogs, tools and media frames. The sidebar links to the current site sections and retains the official Green Dream logo. It currently uses a typographic monogram and local paper texture; the original 2020 avatar and sidebar artwork are awaiting local import. External image hotlinks are intentionally not used.
 
 ## Future work
 
-1. Complete manual visual review on desktop, tablet and mobile for homepage, Green Dream, CV, music, archive, Transmissions, Signals, Guest Notes, standalone presentation, Poetry Scorecard and legal pages.
-2. Add browser-level tests for preset persistence, reset, contrast, responsive overflow and dynamic content.
-3. Review how the shared layout interacts with new page components before expanding the catalogue.
-4. Consider mixed-emotion combinations only if they can be designed and explained without introducing generated themes.
+1. Add the original 2020 avatar and sidebar artwork to the public repository, then replace the temporary monogram and paper texture with those local assets.
+2. Complete manual visual review on desktop, tablet and mobile for homepage, Green Dream, CV, music, archive, Transmissions, Signals, Guest Notes, standalone presentation, Poetry Scorecard and legal pages.
+3. Add browser-level tests for preset persistence, reset, contrast, responsive overflow and dynamic content.
+4. Review how the shared layout interacts with new page components before expanding the catalogue.
+5. Consider mixed-emotion combinations only if they can be designed and explained without introducing generated themes.
 
 ## Change checklist
 
