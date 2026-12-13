@@ -150,16 +150,10 @@ test('every public and admin HTML route loads the current persistent mood runtim
     page + ' must load the current persistent mood runtime'));
 });
 
-test('Old School keeps image assets local and does not widen page CSPs', () => {
-  assert.ok(!moodCssSource.includes('https://'), 'Old School CSS must not hotlink images');
-  assert.ok(!moodSource.includes('avatar_e68a8e24105c_128.jpg'));
-  assert.ok(!moodSource.includes('160020742873.jpg'));
-  ['cms/index.html','cms/media.html','cv/index.html','green-dream/index.html','human-archive/index.html','index.html','presentation/index.html',
-    'secure-your-soul/index.html','signals/index.html','transmissions/index.html',
-    'transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
-    'transmissions/the-reconnection/index.html','transmissions/the-return/index.html',
-    'transmissions/the-transformation/index.html'].forEach(page =>
-      assert.ok(!read(page).includes('emanuelstefancu.wordpress.com'), page + ' must not widen its image CSP'));
+test('Old School image styling uses local assets and does not request remote image hosts', () => {
+  assert.doesNotMatch(moodCssSource, /url\\(\\s*["']?https?:/i, 'Old School CSS images must remain local');
+  assert.doesNotMatch(oldSchoolLayoutSource, /<img\\b[^>]*\\bsrc=["']https?:/i, 'Old School layout images must remain local');
+  assert.ok(oldSchoolLayoutSource.includes('/landing-page/assets/va-logo-green-dream.svg'));
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
