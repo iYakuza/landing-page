@@ -99,6 +99,9 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodCssSource, /\.vha-old-school-sidebar/);
   assert.match(moodCssSource, /#vha-manuscript/);
   assert.match(moodCssSource, /\.editor-shell/);
+  assert.match(moodCssSource, /class\*="-card"/);
+  assert.match(moodCssSource, /\.signal-card/);
+  assert.match(moodCssSource, /\.cv-hero/);
   assert.match(moodCssSource, /@media\(max-width:900px\)/);
   assert.doesNotMatch(moodSource, /html\[data-vha-mood\]\s+svg\s+:is/,
     'mood colours must not indiscriminately recolour brand and content SVG artwork');
