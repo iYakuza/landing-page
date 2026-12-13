@@ -422,6 +422,12 @@ html[data-vha-mood="old-school"] body.vha-old-school-layout :is(pre,code,kbd,sam
   color:#333!important;border-color:var(--old-school-line)!important;text-shadow:none!important;
 }
 html[data-vha-mood="old-school"] body.vha-old-school-layout :is(img,video,audio,iframe,canvas){max-width:100%}
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is([class~="card"],[class*="-card"],[class~="panel"],[class*="-panel"],[class~="surface"],[class*="-surface"],[class~="modal"],[class*="-modal"],[class~="sheet"],[class*="-sheet"],[class~="widget"],[class*="-widget"]){
+  background-color:#fff!important;border-color:var(--old-school-line)!important;border-radius:2px!important;box-shadow:none!important;
+}
+html[data-vha-mood="old-school"] body.vha-old-school-layout :is(.cv-hero,.cv-summary,.cv-contact-panel,.cv-timeline-item,.cv-experience,.cv-education,.cv-skill,.cv-project,.cv-metric,.sy-section,.sy-card,.sy-panel,.sy-note,.sy-step,.sy-question,.signal-card,.signal-panel,.signal-composer,.signal-form,.signal-empty){
+  background-color:#fff!important;color:var(--old-school-ink)!important;border-color:var(--old-school-line)!important;border-radius:2px!important;box-shadow:none!important;
+}
 html[data-vha-mood="old-school"] body.vha-old-school-layout :is(.gd-panel,.gd-card,.gd-radio,.gd-move,.post-card,.posts-note,.posts-filters,.viewer-console,.song-panel,.song-player-card,.cv-card,.cv-section,.transmission-card,.cv-wrap,.va-lower-panel,.va-movement-card,.va-poem-card,.gn-column,.gn-card,.gn-principle,.ha-card,.ha-chamber-panel,.ha-chamber-output,.ha-chamber-header,.ha-chamber-editor-field,.panel,.stat,.tile,.metric,.metric-detail,.scansion,.notice){
   background:#fff!important;background-image:none!important;color:var(--old-school-ink)!important;
   border:1px solid var(--old-school-line)!important;border-radius:2px!important;box-shadow:none!important;
