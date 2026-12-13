@@ -56,7 +56,7 @@ The renderer applies a site-wide theme marker to the document root and injects t
 
 ## Privacy
 
-The only persisted mood-related value is the selected preset ID. No free-text emotional content is collected, transmitted, logged or stored remotely. When Old School is active, two public images supplied from the former WordPress site are requested from `emanuelstefancu.wordpress.com`; no mood data is sent with those requests.
+The only persisted mood-related value is the selected preset ID. No free-text emotional content is collected, transmitted, logged or stored remotely. The mood feature makes no external image requests. The original 2020 WordPress images are not hotlinked; they must be imported into the public repository before replacing the current monogram and paper-texture placeholders.
 
 The retired AI mood Worker and its endpoint are no longer part of the implementation.
 
@@ -91,7 +91,8 @@ For each page verify:
 - [x] Typography, type scale, spacing and geometry tokens defined per preset.
 - [x] Local preset-ID persistence and reset implemented.
 - [x] Old School site-wide sidebar/layout and responsive navigation implemented.
-- [x] Original avatar and sidebar image integrated; official Green Dream logo retained.
+- [x] Temporary monogram and local paper-texture sidebar are in place; official Green Dream logo retained.
+- [ ] Import the original 2020 avatar and sidebar image into the public repository before replacing those local placeholders.
 - [x] Old School layout styling covers shared page surfaces, forms, controls, tables, dialogs, Crystal tools, manuscript and Poetry Scorecard.
 - [x] Broad SVG recolouring removed; mood accents are limited to interface icons.
 - [x] Third-party font loading removed from the mood feature.
