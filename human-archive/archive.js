@@ -1226,9 +1226,9 @@ function renderRecordStructureEditor(record,grid,status,editButton,expandButton,
   for(const [localUrl,pending] of pendingPublicBlockMedia){
    const saved=uploaded.get(localUrl);
    if(saved){
-    Object.assign(pending.asset,{url:saved.url,path:saved.path,mime_type:saved.mime_type,storage:'github-public'});
+    Object.assign(pending.asset,{url:saved.url,path:saved.path,mime_type:saved.mime_type,storage:saved.storage||'github-public'});
     delete pending.asset.file;
-    blockMediaUploadedPaths.push(saved.path);
+    if(saved.path)blockMediaUploadedPaths.push(saved.path);
    }else{
     const index=blockMediaUploadedAssets.indexOf(pending.asset);
     if(index>=0)blockMediaUploadedAssets.splice(index,1);
@@ -1974,7 +1974,7 @@ if(!readOnly&&typeof window.VHABlockEditor?.mountBlockEditor!=='function'){
      if(!rawEditorHtml.includes(localUrl))continue;
      status.textContent='UPLOADING '+pending.file.name+' TO GITHUB…';
      const uploaded=await window.VHACMSStore.uploadPublicMedia(record.id,[pending.file],pending.folder,record._publicCommitSha||archivePublicHeadSha);
-     const media=uploaded[0];record._publicCommitSha=media.commitSha;uploadedPublicPaths.push(media.path);
+     const media=uploaded[0];record._publicCommitSha=media.commitSha||record._publicCommitSha;if(media.path)uploadedPublicPaths.push(media.path);
      pendingBlockUploads.set(localUrl,media);
     }
     const rewritePendingUrls=html=>{
