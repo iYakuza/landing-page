@@ -16,6 +16,8 @@ const gameUiSource = read('game-ui.js');
 const crystalLoaderSource = read('shared/crystal/crystal-loader.js');
 const moodSource = read('shared/crystal/tools/mood.js');
 const moodCssSource = read('shared/crystal/tools/mood.css');
+const oldSchoolLayoutSource = read('shared/crystal/tools/old-school-layout.js');
+const standaloneMoodBridgeSource = read('shared/presentation/old-school-bridge.js');
 const standalonePresentationSource = read('shared/presentation/presentation.js');
 const standalonePresentationPage = read('presentation/index.html');
 const crystalPresentationSource = read('shared/crystal/tools/presentation.js');
@@ -49,7 +51,12 @@ const movementPages = pages.filter(page => /^transmissions\//.test(page));
 
 test('standalone editorial presentation is self-contained and preserves its reader controls', () => {
   assert.match(standalonePresentationPage, /shared\/presentation\/presentation\.js\?v=20261206-relocation-1/);
-  assert.match(standalonePresentationPage, /game-ui\.js\?v=20261213-old-school-sitewide-1/);
+  assert.match(standalonePresentationPage, /old-school-bridge\.js\?v=20261213-old-school-sitewide-1/);
+  assert.doesNotMatch(standalonePresentationPage, /game-ui\.js|crystal-loader\.js/);
+  assert.match(standaloneMoodBridgeSource, /vha-mood-preset-v2/);
+  assert.match(standaloneMoodBridgeSource, /tools\/mood\.css/);
+  assert.match(standaloneMoodBridgeSource, /old-school-layout\.js/);
+  assert.doesNotMatch(standaloneMoodBridgeSource, /game-ui|crystal-loader/);
   assert.match(standalonePresentationPage, /<noscript>/);
   assert.match(standalonePresentationSource, /const manuscriptSlides = \[/);
   assert.match(standalonePresentationSource, /createElement\("main"\)/);
@@ -89,10 +96,11 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodSource, /isPrivateCms&&emotion==="old-school"/);
   assert.match(moodSource, /if\(!isPrivateCms&&emotionSelect/);
   assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
-  assert.match(moodSource, /setOldSchoolLayout\(true\)/);
-  assert.match(moodSource, /setOldSchoolLayout\(false\)/);
-  assert.match(moodSource, /avatar_e68a8e24105c_128\.jpg/);
-  assert.match(moodCssSource, /160020742873\.jpg/);
+  assert.match(moodSource, /VHAOldSchoolLayout\?\.apply\(\)/);
+  assert.match(moodSource, /VHAOldSchoolLayout\?\.reset\(\)/);
+  assert.match(oldSchoolLayoutSource, /window\.VHAOldSchoolLayout/);
+  assert.match(oldSchoolLayoutSource, /EȘ/);
+  assert.match(moodCssSource, /\.vha-old-school-avatar/);
   assert.match(moodSource, /oldSchoolOption\.value="old-school"/);
   assert.match(moodSource, /localStorage\.setItem\("vha-mood-preset-v2",theme\.id\)/);
   assert.match(moodCssSource, /html\[data-vha-mood="old-school"\] body\.vha-old-school-layout/);
@@ -128,7 +136,7 @@ test('every public and admin HTML route loads the current persistent mood runtim
     'green-dream/guest-notes/index.html',
     'green-dream/guest-notes/integration-without-assimilation/index.html',
     'green-dream/guest-notes/revision-history/index.html','green-dream/index.html',
-    'human-archive/index.html','index.html','poetry-scorecard/index.html','presentation/index.html',
+    'human-archive/index.html','index.html','poetry-scorecard/index.html',
     'privacy-policy.html','secure-your-soul/index.html','signals/index.html','terms-of-service.html',
     'transmissions/index.html','transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
     'transmissions/the-reconnection/index.html','transmissions/the-return/index.html','transmissions/the-transformation/index.html'
@@ -137,16 +145,15 @@ test('every public and admin HTML route loads the current persistent mood runtim
     page + ' must load the current persistent mood runtime'));
 });
 
-test('Old School image references are permitted only by the exact public image host in page CSPs', () => {
-  const cspPages = [
-    'cv/index.html','green-dream/index.html','human-archive/index.html','index.html','presentation/index.html',
+test('Old School keeps image assets local and does not widen page CSPs', () => {
+  assert.doesNotMatch(moodCssSource, /url\\([\\"']?https?:\\/\\//i);
+  assert.doesNotMatch(moodSource, /https?:\\/\\/[^\\s]+\\.(?:jpg|jpeg|png|webp)/i);
+  ['cv/index.html','green-dream/index.html','human-archive/index.html','index.html','presentation/index.html',
     'secure-your-soul/index.html','signals/index.html','transmissions/index.html',
     'transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
     'transmissions/the-reconnection/index.html','transmissions/the-return/index.html',
-    'transmissions/the-transformation/index.html'
-  ];
-  cspPages.forEach(page => assert.match(read(page), /img-src 'self' data: blob: https:\/\/emanuelstefancu\.wordpress\.com;/,
-    page + ' must allow only the supplied original-site image host'));
+    'transmissions/the-transformation/index.html'].forEach(page =>
+      assert.doesNotMatch(read(page), /img-src[^;]*emanuelstefancu\\.wordpress\\.com/));
 });
 
 test('Crystal storybook recovers when its opening event precedes asynchronous initialization', () => {
