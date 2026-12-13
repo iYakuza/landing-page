@@ -260,11 +260,14 @@
   async function listDrafts(atCommit) {
     const commitSha = atCommit || await currentHead('private');
     if (!commitSha) return [];
-    const files = await github().listFiles('private', privatePath('drafts/transmissions'), { atCommit: commitSha });
-    const drafts = await Promise.all(files.filter(item => item.path.endsWith('.json')).map(async file => {
-      const record = await github().readJson('private', file.path, { atCommit: commitSha });
-      return record?.data ? { ...record.data, _path: file.path, _sha: file.sha, _repoCommitSha: commitSha } : null;
-    }));
+    const files = (await github().listFiles('private', privatePath('drafts/transmissions'), { atCommit: commitSha }))
+      .filter(item => item.path.endsWith('.json'));
+    if (!files.length) return [];
+    const records = await github().readJsonFiles('private', files.map(file => file.path), { atCommit: commitSha });
+    const drafts = files.map(file => {
+      const record = records.get(file.path);
+      return record ? { ...record, _path: file.path, _sha: file.sha, _repoCommitSha: commitSha } : null;
+    });
     return drafts.filter(Boolean).sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
   }
 
