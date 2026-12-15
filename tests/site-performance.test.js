@@ -272,7 +272,7 @@ test('Human Archive record deep links open the Chamber before rendering the arch
   assert.ok(init.indexOf('const directRecordOpened=openRequestedRecordFromUrl()') < init.indexOf('await initArchiveFeatures()'), 'the requested record must open before slower CMS initialization');
   assert.match(init, /if\(!directRecordOpened\)render\(\)/);
   assert.match(archiveCssSource, /\.ha-direct-record-route body>\.ha-shell\{visibility:hidden!important\}/);
-  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261212-close-restore-1/);
+  assert.match(read('human-archive/index.html'), /archive\.js\?v=20261215-archive-sort-1/);
 });
 
 test('Human Archive direct-route visibility is restored after the Chamber closes', () => {
@@ -337,9 +337,9 @@ test('all Transmission routes use the same archive card stylesheet and renderer 
     const html = read(page);
     assert.match(html, /human-archive\/archive\.css\?v=20261122-responsive-card-video-1/, page + ' shared Human Archive styles');
     assert.match(html, /archive-standard\.css\?v=20261211-two-column-ha-parity-3/, page + ' two-column archive layer');
-    assert.match(html, /posts\.js\?v=20261211-canonical-record-route-2/, page + ' canonical record routing');
+    assert.match(html, /posts\.js\?v=20261215-archive-sort-1/, page + ' canonical record routing');
     assert.match(html, /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/, page + ' shared record-card renderer');
-    assert.match(html, /posts\.css\?v=20261211-ha-parity-2/, page + ' two-column archive styles');
+    assert.match(html, /posts\.css\?v=20261215-archive-sort-1/, page + ' two-column archive styles');
     assert.ok(html.includes('creator-posting.js?v=' + creatorPostingScriptVersion), page + ' shared Chamber bridge');
   }
 });
