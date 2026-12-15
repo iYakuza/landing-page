@@ -95,6 +95,8 @@ jobs:
 
   deploy:
     needs: build
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -107,3 +109,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  smoke:
+    name: Smoke-test published routes
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the deployed website and critical content routes
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SITE_URL"
+          for route in "" human-archive/ transmissions/ signals/ presentation/ content/human-archive.json; do
+            url="${SITE_URL%/}/$route"
+            echo "Checking $url"
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "$url" -o /dev/null
+          done

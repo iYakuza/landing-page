@@ -72,3 +72,16 @@ For visual design, browser testing, independent planning reviews or security aud
 The Green Dream logo, established chartreuse/acid-yellow identity, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
 
 Do not install Playwright, browser binaries, security scanners, plugins, paid services or new dependencies without explicit approval. Do not claim that a third-party skill/plugin ran unless it was actually available and executed. The three selected Trail of Bits skills are differential-review, insecure-defaults and static-analysis; their upstream plugins are multi-file packages, so do not present a partial copy as a complete installation.
+
+
+## Verification commands
+
+- This repository is a static website and intentionally has no root package manifest or framework build step. Do not invent `npm`, `pnpm` or `yarn` scripts.
+- For JavaScript changes, run the repository's built-in checks:
+  ```bash
+  while IFS= read -r -d '' file; do node --check "$file" || exit 1; done < <(find . -type f -name '*.js' -not -path './.git/*' -not -path '*/node_modules/*' -print0)
+  node --test tests/*.test.js
+  ```
+- The same commands run in `.github/workflows/ci.yml` on every pull request and push to `main`. Static-site invariants run in `.github/workflows/site-safety.yml`.
+- The deployment workflow performs HTTP smoke checks against the published routes after GitHub Pages deployment.
+- Playwright is not installed in this repository. Do not claim browser automation was run unless a real Playwright/browser session was available and executed. Do not add browser tooling without the user's approval.
