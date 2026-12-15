@@ -358,6 +358,19 @@
   }
   restoreMoodTheme();
   const emotionSelect=root.querySelector("#vha-mood-emotion");
+  if(!isPrivateCms&&emotionSelect&&!emotionSelect.querySelector('option[value="old-school"]')){
+    const visualGroup=document.createElement("optgroup");
+    visualGroup.label="Visual direction";
+    const oldSchoolOption=document.createElement("option");
+    oldSchoolOption.value="old-school";
+    oldSchoolOption.textContent="Old School";
+    visualGroup.append(oldSchoolOption);
+    emotionSelect.append(visualGroup);
+    const moodLabel=root.querySelector('label[for="vha-mood-emotion"]');
+    if(moodLabel)moodLabel.textContent="Choose a mood or visual atmosphere";
+    const moodNote=root.querySelector("#vha-mood-note");
+    if(moodNote)moodNote.textContent="Eight emotional atmospheres, plus Old School: a complete editorial layout inspired by the original website. Your choice stays in this browser.";
+  }
   const trigger = root.querySelector(".vha-tools-trigger");
   const panel = root.querySelector(".vha-tools-panel");
 
