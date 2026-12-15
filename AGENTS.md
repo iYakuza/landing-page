@@ -65,6 +65,8 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 
 ## Specialist development methods
 
+For problem framing and task refinement, read `docs/development/AI-WORKFLOW.md`. The pstack `reframe` and `sharpen` skills are explicit, on-demand methods; do not impose them on routine work. Reframe clarifies an ambiguous problem and teaches verified expert vocabulary; Sharpen improves a task specification and returns the refined prompt. They do not replace Ponytail or override the user's scope, decisions or approval requirements.
+
 For visual design, browser testing, independent planning reviews or security audits, read `docs/DEVELOPMENT_METHODS.md` and use only the methods relevant to the task. Ponytail Full remains the default engineering workflow.
 
 The Green Dream logo, established chartreuse/acid-yellow identity, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
