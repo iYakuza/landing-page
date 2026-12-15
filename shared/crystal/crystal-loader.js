@@ -4,7 +4,7 @@
   window.__vhaCrystalLoaderStarted = true;
   const base = "/landing-page/shared/crystal/";
   const sharedVersion = "20261125-media-performance-1";
-  const moodVersion = "20261213-old-school-sitewide-2";
+  const moodVersion = "20261215-old-school-choice-1";
   const load = (src, version = sharedVersion) => new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = base + src + "?v=" + version;
@@ -25,7 +25,7 @@
     try {
       await Promise.all(styles);
       await load("runtime.js");
-      await load("crystal.js");
+      await load("crystal.js", moodVersion);
       await load("tools/registry.js");
       await load("tools/constellation.js");
       await load("tools/changelog.js");

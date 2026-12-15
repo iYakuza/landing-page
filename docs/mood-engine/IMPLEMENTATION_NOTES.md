@@ -14,7 +14,7 @@
 
 The visitor selects one of eight fixed emotions and activates **Apply this atmosphere**. The renderer applies the corresponding palette, font stacks, type scale, line height, letter spacing, spacing, panel padding, corner radius and shadow.
 
-The selected preset ID is stored in local storage under `vha-mood-preset-v2`. On page load, the renderer validates the saved ID against the known preset catalogue and reapplies that preset. Reset clears the saved ID and removes injected theme styles.
+The selected preset ID is stored in local storage under `vha-mood-preset-v2`. Old School additionally requires the explicit-selection marker `vha-mood-old-school-explicit-v1`; older saved Old School values without that marker are cleared rather than becoming the default. On page load, the renderer validates the saved ID against the known preset catalogue and reapplies an intentionally selected preset. Reset clears both values and removes injected theme styles.
 
 No free-text description is collected. The mood feature does not call an AI endpoint or any remote service.
 
@@ -58,7 +58,7 @@ The renderer applies a site-wide theme marker to the document root and injects t
 
 ## Privacy
 
-The only persisted mood-related value is the selected preset ID. No free-text emotional content is collected, transmitted, logged or stored remotely. The mood feature makes no external image requests. The original 2020 WordPress images are not hotlinked; they must be imported into the public repository before replacing the current monogram and paper-texture placeholders.
+Persisted mood state consists of the selected preset ID and, only for Old School, an explicit-selection marker. No free-text emotional content is collected, transmitted, logged or stored remotely. The mood feature makes no external image requests. The original 2020 WordPress images are not hotlinked; they must be imported into the public repository before replacing the current monogram and paper-texture placeholders.
 
 The retired AI mood Worker and its endpoint are no longer part of the implementation.
 

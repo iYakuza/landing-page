@@ -33,7 +33,7 @@ There is no free-text prompt composer, AI-generated prompt, AI-generated theme, 
 2. **Preset catalogue** — eight emotion profiles and one editorial visual profile in `mood.js`.
 3. **Theme renderer** — applies the chosen profile through CSS custom properties; Old School mounts a shared layout wrapper and sidebar from `mood.css` on every page using Crystal. The standalone manuscript uses a small bridge that reads the same saved preset without loading Crystal.
 4. **Contrast safeguards** — adjusts foreground, accent, muted, border and glow colours to preserve readable contrast.
-5. **Persistence** — stores only the selected preset ID in browser local storage so it follows the visitor between pages.
+5. **Persistence** — stores the selected preset ID in browser local storage so it follows the visitor between pages. Old School is restored only after an explicit selection; an older saved Old School value without that selection marker is cleared.
 6. **Reset** — removes the active profile and injected styles, then restores the site's default appearance.
 
 ## Theme contract
@@ -62,7 +62,7 @@ The renderer uses four local system font stacks: serif, sans-serif, monospace an
 
 ## Privacy
 
-The selector submits no free-text description. The feature does not call an AI service or send mood data. Local storage contains only the selected preset ID under `vha-mood-preset-v2`. When Old School is active, the browser loads the two user-supplied public images from `emanuelstefancu.wordpress.com`; the selected mood ID is not included in those image requests.
+The selector submits no free-text description. The feature does not call an AI service or send mood data. Local storage contains the selected preset ID under `vha-mood-preset-v2` and an explicit-selection marker under `vha-mood-old-school-explicit-v1` when Old School is deliberately chosen. When Old School is active, the browser loads the two user-supplied public images from `emanuelstefancu.wordpress.com`; the selected mood ID is not included in those image requests.
 
 No raw mood text, profile description or personal emotional narrative is sent to a server, logged, or stored remotely.
 
