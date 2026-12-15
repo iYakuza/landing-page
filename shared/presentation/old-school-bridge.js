@@ -2,7 +2,9 @@
 (() => {
   let selected="";
   try{selected=localStorage.getItem("vha-mood-preset-v2")||"";}catch{return;}
-  if(selected!=="old-school")return;
+  let explicitlySelected=false;
+  try{explicitlySelected=localStorage.getItem("vha-mood-old-school-explicit-v1")==="true";}catch{return;}
+  if(selected!=="old-school"||!explicitlySelected)return;
   document.documentElement.dataset.vhaMood="old-school";
   const base="/landing-page/shared/crystal/tools/";
   const version="20261213-old-school-sitewide-2";

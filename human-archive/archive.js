@@ -24,7 +24,7 @@ function ensureArchiveLayout(){
 const initialArchiveParams=new URLSearchParams(window.location.search);
 if(initialArchiveParams.get('record')||initialArchiveParams.get('slug'))document.documentElement.classList.add('ha-direct-record-route');
 ensureArchiveLayout();
-const search=document.getElementById('ha-search'),year=document.getElementById('ha-year'),category=document.getElementById('ha-category'),list=document.getElementById('ha-list'),count=document.getElementById('ha-count'),mediaStatus=document.getElementById('ha-media-status');
+const search=document.getElementById('ha-search'),year=document.getElementById('ha-year'),category=document.getElementById('ha-category'),sort=document.getElementById('ha-sort'),list=document.getElementById('ha-list'),count=document.getElementById('ha-count'),mediaStatus=document.getElementById('ha-media-status');
 const newTransmissionButton=document.getElementById('ha-new-transmission'),createTransmissionStatus=document.getElementById('ha-create-status');
 const hasArchiveIndex=Boolean(search&&year&&category&&list&&count);
 const archiveSiteBasePath='/landing-page';
@@ -2288,17 +2288,25 @@ function makeEntry(record,index){
  });
 }
 
+function compareArchiveRecords(a,b,mode){
+ const [field,direction]=String(mode||'published-desc').split('-');
+ if(field==='title')return String(a.title||'').localeCompare(String(b.title||''),undefined,{sensitivity:'base'})*(direction==='desc'?-1:1);
+ const stamp=record=>Date.parse(String(field==='published'?(record.published_at||record.date):field==='created'?(record.created_at||record.date):(record.updated_at||'')));
+ const left=stamp(a),right=stamp(b);
+ if(!Number.isFinite(left)||!Number.isFinite(right))return Number.isFinite(right)?1:Number.isFinite(left)?-1:0;
+ return (right-left)*(direction==='asc'?-1:1)||String(a.id).localeCompare(String(b.id));
+}
 function render(){
  if(!hasArchiveIndex)return;
- const query=clean(search.value),selectedYear=year.value,selectedCategory=category.value;
+ const query=clean(search.value),selectedYear=year.value,selectedCategory=category.value,sortMode=sort?.value||'published-desc';
  const filtered=records.filter(r=>(!selectedYear||r.year===selectedYear)&&(!query||[r.title,r.excerpt,r.year,r.date,r.id,...(r.categories||[]),searchableBody(r)].some(v=>clean(v).includes(query))));
- const visible=filtered.filter(r=>!selectedCategory||(r.categories||[]).includes(selectedCategory));
- const groups=selectedCategory?[selectedCategory]:categoryOrder.filter(name=>visible.some(r=>(r.categories||[]).includes(name)));
+ const visible=filtered.filter(r=>!selectedCategory||(r.categories||[]).includes(selectedCategory)).sort((a,b)=>compareArchiveRecords(a,b,sortMode));
+ const groups=selectedCategory?[selectedCategory]:categoryOrder.filter(name=>visible.some(r=>(r.categories||[]).includes(name))).sort((a,b)=>visible.findIndex(r=>(r.categories||[]).includes(a))-visible.findIndex(r=>(r.categories||[]).includes(b)));
  count.textContent=visible.length+' / '+records.length+' RECORDS';list.replaceChildren();
  if(!visible.length){const empty=document.createElement('p');empty.className='ha-empty';empty.textContent='NO RECORDS MATCH THIS SEARCH. TRY ANOTHER CATEGORY, WORD OR YEAR.';list.append(empty);return;}
  const fragment=document.createDocumentFragment();
  groups.forEach(name=>{
-  const items=visible.filter(r=>(r.categories||[]).includes(name)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);if(!items.length)return;
+  const items=visible.filter(r=>(r.categories||[]).includes(name));if(!items.length)return;
   const section=document.createElement('section');section.className='ha-category-group';section.dataset.category=name;
   const heading=document.createElement('div');heading.className='ha-category-heading';const toggle=document.createElement('button');toggle.type='button';toggle.className='ha-category-toggle';toggle.setAttribute('aria-expanded',String(expandedCategories.has(name)));const h=document.createElement('span');h.className='ha-category-title';h.textContent=name;const marker=document.createElement('span');marker.className='ha-category-marker';marker.setAttribute('aria-hidden','true');marker.textContent=expandedCategories.has(name)?'−':'+';const total=document.createElement('span');total.className='ha-category-total';total.textContent=String(items.length).padStart(2,'0')+' RECORDS';toggle.append(h,marker);heading.append(toggle,total);section.append(heading);
   const entries=document.createElement('div');entries.className='ha-category-entries';entries.hidden=!expandedCategories.has(name);
@@ -2409,7 +2417,7 @@ window.addEventListener('VHA_OPEN_EXISTING_TRANSMISSION',async event=>{
 });
 if(hasArchiveIndex){
  bindEgoPortraitViewer();
- search.addEventListener('input',render);year.addEventListener('change',render);category.addEventListener('change',render);
+ search.addEventListener('input',render);year.addEventListener('change',render);category.addEventListener('change',render);sort?.addEventListener('change',render);
  window.__vhaArchiveChamberReady=init();
 }else{
  window.__vhaArchiveChamberReady=initArchiveFeatures();

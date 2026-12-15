@@ -51,7 +51,7 @@ const movementPages = pages.filter(page => /^transmissions\//.test(page));
 
 test('standalone editorial presentation is self-contained and preserves its reader controls', () => {
   assert.match(standalonePresentationPage, /shared\/presentation\/presentation\.js\?v=20261206-relocation-1/);
-  assert.match(standalonePresentationPage, /old-school-bridge\.js\?v=20261213-old-school-sitewide-2/);
+  assert.match(standalonePresentationPage, /old-school-bridge\.js\?v=20261215-old-school-choice-1/);
   assert.doesNotMatch(standalonePresentationPage, /game-ui\.js|crystal-loader\.js/);
   assert.match(standaloneMoodBridgeSource, /vha-mood-preset-v2/);
   assert.ok(standaloneMoodBridgeSource.includes('mood.css?v='));
@@ -82,8 +82,8 @@ test('Crystal storybook remains crisp and above the blur layer during first entr
 });
 
 test('homepage loads the active Crystal runtime without the rolled-back Storybook', () => {
-  assert.ok(homeSource.includes('game-ui.js?v=20261213-old-school-sitewide-2&build=20261129-guide-v22-3'));
-  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261213-old-school-sitewide-2'));
+  assert.ok(homeSource.includes('game-ui.js?v=20261215-old-school-choice-1&build=20261129-guide-v22-3'));
+  assert.ok(gameUiSource.includes('shared/crystal/crystal-loader.js?v=20261215-old-school-choice-1'));
   assert.ok(crystalLoaderSource.includes('await load("crystal.js")'));
   assert.ok(crystalLoaderSource.includes('await load("tools/constellation.js")'));
   assert.doesNotMatch(crystalLoaderSource, /storybook\\.js/);
@@ -94,7 +94,11 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodSource, /page:"#F1F1F1", surface:"#FFFFFF", accent:"#5C6000"/);
   assert.match(moodSource, /id:"old-school"[\s\S]*?bodyFont:"serif", displayFont:"sans"/);
   assert.match(moodSource, /isPrivateCms&&emotion==="old-school"/);
-  assert.match(moodSource, /if\(!isPrivateCms&&emotionSelect/);
+  assert.match(crystalSource, /<optgroup label="Visual direction"><option value="old-school">Old School<\/option><\/optgroup>/);
+  assert.match(moodSource, /oldSchoolWasExplicit/);
+  assert.match(moodSource, /localStorage\.setItem\("vha-mood-old-school-explicit-v1","true"\)/);
+  assert.match(standaloneMoodBridgeSource, /vha-mood-old-school-explicit-v1/);
+  assert.doesNotMatch(moodSource, /if\(!isPrivateCms&&emotionSelect/);
   assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
   assert.match(moodSource, /VHAOldSchoolLayout\?\.apply\(\)/);
   assert.match(moodSource, /VHAOldSchoolLayout\?\.reset\(\)/);
@@ -104,6 +108,7 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodCssSource, /\.vha-old-school-avatar/);
   assert.match(moodSource, /oldSchoolOption\.value="old-school"/);
   assert.match(moodSource, /localStorage\.setItem\("vha-mood-preset-v2",theme\.id\)/);
+  assert.match(moodSource, /localStorage\.removeItem\("vha-mood-old-school-explicit-v1"\)/);
   assert.match(moodCssSource, /html\[data-vha-mood="old-school"\] body\.vha-old-school-layout/);
   assert.match(moodCssSource, /\.vha-old-school-sidebar/);
   assert.match(moodCssSource, /#vha-manuscript/);
@@ -120,8 +125,8 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
     'mood colours must not indiscriminately recolour brand and content SVG artwork');
   assert.match(crystalLoaderSource, /tools\/mood\.css/);
   assert.match(crystalLoaderSource, /await Promise\.all\(styles\)/);
-  assert.match(crystalLoaderSource, /20261213-old-school-sitewide-2/);
-  assert.match(gameUiSource, /crystal-loader\.js\?v=20261213-old-school-sitewide-2/);
+  assert.match(crystalLoaderSource, /20261215-old-school-choice-1/);
+  assert.match(gameUiSource, /crystal-loader\.js\?v=20261215-old-school-choice-1/);
 });
 
 test('every public and admin HTML route loads the current persistent mood runtime', () => {
@@ -146,7 +151,7 @@ test('every public and admin HTML route loads the current persistent mood runtim
     'transmissions/index.html','transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
     'transmissions/the-reconnection/index.html','transmissions/the-return/index.html','transmissions/the-transformation/index.html'
   ];
-  moodPages.forEach(page => assert.match(read(page), /game-ui\.js\?v=20261213-old-school-sitewide-2/,
+  moodPages.forEach(page => assert.match(read(page), /game-ui\.js\?v=20261215-old-school-choice-1/,
     page + ' must load the current persistent mood runtime'));
 });
 
@@ -218,6 +223,20 @@ test('Human Archive and Transmissions use the same record-card renderer and inte
   assert.equal(target3005?.id, 'T-0003');
   assert.equal(target3005?.human_archive_id, 'HA-3005');
   assert.match(read('human-archive/index.html'), /shared\/components\/archive-record-card\.js\?v=20261211-shared-ha-card-1/);
+});
+
+test('all public post archives expose consistent date and title sorting', () => {
+  for (const [page, id] of [['human-archive/index.html','ha-sort'],['transmissions/index.html','post-sort'],['signals/index.html','post-sort']]) {
+    assert.match(read(page), new RegExp('id="'+id+'"'));
+    assert.match(read(page), /PUBLISHED — NEWEST/);
+    assert.match(read(page), /UPDATED — OLDEST/);
+    assert.match(read(page), /TITLE — A–Z/);
+  }
+  assert.match(archiveSource, /compareArchiveRecords/);
+  assert.match(archiveSource, /sort\?\.addEventListener\('change',render\)/);
+  assert.match(postsSource, /comparePosts/);
+  assert.match(postsSource, /sortFilter\?\.addEventListener\('change',render\)/);
+  assert.match(postsSource, /updated_at:item\.updated_at/);
 });
 
 test('Transmission chamber actions and record permalinks use the canonical Human Archive route', () => {

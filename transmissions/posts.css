@@ -9,6 +9,7 @@
 .posts-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .posts-content h2,.posts-note h2{font-size:clamp(32px,5vw,60px);letter-spacing:-.055em;line-height:.95;margin:0}
 .posts-search input{width:min(290px,40vw);background:#080e09;border:1px solid #EFF00050;color:#e9f2e8;padding:13px 14px;font:9px monospace;letter-spacing:1px;border-radius:0}
+.posts-sort{display:block;min-width:0}.posts-sort select{max-width:100%;background:#080e09;border:1px solid #EFF00050;color:#e9f2e8;padding:13px 10px;font:9px monospace;letter-spacing:1px;border-radius:0}.posts-sort select:focus{outline:2px solid var(--acid);outline-offset:3px}
 .posts-search input:focus{outline:2px solid var(--acid);outline-offset:3px}
 .posts-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .post-card{display:flex;flex-direction:column;min-height:235px;padding:24px;border:1px solid #EFF00035;background:linear-gradient(145deg,#101a11,#080c09);transition:border-color .2s,transform .2s}

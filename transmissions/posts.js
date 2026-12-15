@@ -3,6 +3,7 @@
   const search = document.getElementById('post-search');
   const categoryFilter = document.getElementById('category-filter');
   const yearFilter = document.getElementById('post-year');
+  const sortFilter = document.getElementById('post-sort');
   const controls = document.getElementById('posts-controls');
   const count = document.getElementById('post-count');
   let requestedSlug = new URLSearchParams(window.location.search).get('post');
@@ -346,13 +347,21 @@
   function renderSunoColumns(post,media,titleHtml,excerptHtml,lead,titleRow,permalinkBack,shapeClass){
     return '<article class="post-card '+shapeClass+' post-archive-composition suno-three-column" id="post-'+safe(post.slug)+'">'+lead+titleRow+renderSunoGrid(post,media,titleHtml,excerptHtml)+shareActions(post)+permalinkBack+'</article>';
   }
+  function comparePosts(a,b,mode){
+    const [field,direction]=String(mode||'published-desc').split('-');
+    if(field==='title')return String(a.title||'').localeCompare(String(b.title||''),undefined,{sensitivity:'base'})*(direction==='desc'?-1:1);
+    const stamp=post=>Date.parse(String(field==='published'?(post.published_at||post.created_at||''):field==='created'?(post.created_at||''):(post.updated_at||'')));
+    const left=stamp(a),right=stamp(b);
+    if(!Number.isFinite(left)||!Number.isFinite(right))return Number.isFinite(right)?1:Number.isFinite(left)?-1:0;
+    return (right-left)*(direction==='asc'?-1:1)||String(a.id||'').localeCompare(String(b.id||''));
+  }
   const baseDocumentTitle=document.title;
   function render(){
     const permalink=Boolean(isCommunityArchive&&requestedSlug);
     if(controls)controls.hidden=permalink;
-    const searchLabel=search?.closest('label'),categoryLabel=categoryFilter?.closest('label'),yearLabel=yearFilter?.closest('label');
+    const searchLabel=search?.closest('label'),categoryLabel=categoryFilter?.closest('label'),yearLabel=yearFilter?.closest('label'),sortLabel=sortFilter?.closest('label');
     if(permalink){
-      searchLabel?.setAttribute('hidden','');categoryLabel?.setAttribute('hidden','');yearLabel?.setAttribute('hidden','');
+      searchLabel?.setAttribute('hidden','');categoryLabel?.setAttribute('hidden','');yearLabel?.setAttribute('hidden','');sortLabel?.setAttribute('hidden','');
       const found=posts.find(post=>post.slug===requestedSlug);
       count.textContent=found?'SINGLE TRANSMISSION':'TRANSMISSION NOT FOUND';
       if(!found){list.innerHTML='<p class="ha-empty">THIS TRANSMISSION COULD NOT BE FOUND. IT MAY HAVE BEEN MOVED OR UNPUBLISHED. <a href="./">RETURN TO THE ARCHIVE ↗</a></p>';return;}
@@ -362,19 +371,19 @@
       return;
     }
     document.title=baseDocumentTitle;
-    searchLabel?.removeAttribute('hidden');yearLabel?.removeAttribute('hidden');
+    searchLabel?.removeAttribute('hidden');yearLabel?.removeAttribute('hidden');sortLabel?.removeAttribute('hidden');
     if(categoryLabel)categoryLabel.hidden=Boolean(requestedMovement)||isCommunityArchive;
-    const query=search.value.trim().toLowerCase(),selectedCategory=categoryFilter?.value||'',selectedYear=yearFilter?.value||'';
+    const query=search.value.trim().toLowerCase(),selectedCategory=categoryFilter?.value||'',selectedYear=yearFilter?.value||'',sortMode=sortFilter?.value||'published-desc';
     const scoped=posts.filter(post=>displayCategory(post.category)!=='HUMAN ARCHIVE'&&(!requestedMovement||displayCategory(post.category)===requestedMovement));
     const visible=scoped.filter(post=>{
       const searchable=[post.title,post.category,post.excerpt,post.content_html,post.slug,post.archive_record_id,postDate(post)].join(' ').replace(/<[^>]*>/g,' ').toLowerCase();
       return (!selectedCategory||displayCategory(post.category)===selectedCategory)&&(!selectedYear||postYear(post)===selectedYear)&&(!query||searchable.includes(query));
     });
-    visible.sort((a,b)=>postDate(b).localeCompare(postDate(a))||Number(b.archive_record_id||b.id)-Number(a.archive_record_id||a.id));
+    visible.sort((a,b)=>comparePosts(a,b,sortMode));
     count.textContent=visible.length+' / '+scoped.length+' RECORDS';
     list.classList.add('ha-list');
     if(!visible.length){list.innerHTML='<p class="ha-empty">NO RECORDS MATCH THIS SEARCH. TRY ANOTHER CATEGORY, WORD OR YEAR.</p>';return;}
-    const groups=selectedCategory?[selectedCategory]:CATEGORY_ORDER.filter(name=>visible.some(post=>displayCategory(post.category)===name));
+    const groups=selectedCategory?[selectedCategory]:CATEGORY_ORDER.filter(name=>visible.some(post=>displayCategory(post.category)===name)).sort((a,b)=>visible.findIndex(post=>displayCategory(post.category)===a)-visible.findIndex(post=>displayCategory(post.category)===b));
     list.innerHTML=groups.map(name=>{
       const items=visible.filter(post=>displayCategory(post.category)===name);
       if(!items.length)return '';
@@ -456,7 +465,7 @@
           content_html:item.body?'<p>'+safe(item.body).replace(/\n/g,'<br>')+'</p>':'',
           media_url:(item.media_items||[]).find(media=>media?.status==='available')?.src||'',media_items:(item.media_items||[]).filter(media=>media?.status==='available').map(media=>({...media,url:media.src||media.url})),
           media_type:item.medium==='photograph'?'image':item.medium==='video'?'video':'audio',
-          created_at:item.created_at,published_at:item.published_at||item.created_at,community:true
+          created_at:item.created_at,published_at:item.published_at||item.created_at,updated_at:item.updated_at,community:true
         }))
         : collection.records.filter(item=>item&&item.status==='published').map(item=>({
           ...normalizePublicTransmissionMedia(item),
@@ -734,5 +743,5 @@
     submissionForm.querySelectorAll('input,textarea,select').forEach(control=>{control.disabled=true;});
     setSubmissionStatus('COMMUNITY SUBMISSIONS ARE CURRENTLY PAUSED. THE EXISTING SIGNALS ARCHIVE REMAINS AVAILABLE. THE FORM WILL RETURN IN A FUTURE UPDATE.');
   }
-  search.addEventListener('input',render);categoryFilter?.addEventListener('change',render);yearFilter?.addEventListener('change',render);loadMoreButton?.addEventListener('click',loadMorePosts);load();
+  search.addEventListener('input',render);categoryFilter?.addEventListener('change',render);yearFilter?.addEventListener('change',render);sortFilter?.addEventListener('change',render);loadMoreButton?.addEventListener('click',loadMorePosts);load();
 })();
