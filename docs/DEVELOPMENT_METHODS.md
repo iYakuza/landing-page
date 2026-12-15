@@ -26,7 +26,17 @@ A specialist skill must never silently override a higher-level requirement. If t
 
 Apply Ponytail Full to all development work. Read the root `AGENTS.md` and the relevant skill in `skills/ponytail*/`. Inspect existing implementation, callers, tests, docs and workflows before editing. Make the smallest complete change, test it, inspect the diff and report exact verification.
 
-## 2. Unslop — visual craft and design review
+## 2. pstack Reframe and Sharpen — task framing
+
+The project carries the upstream pstack Agent Skills in `.agents/skills/reframe/` and `.agents/skills/sharpen/`. Their full routing and ChatGPT/Codex usage rules are in `docs/development/AI-WORKFLOW.md`.
+
+- **Reframe** is for unclear problem statements or when the user cannot name the underlying thing they want built. It starts from the actual project files and the user's description, distinguishes plausible interpretations, teaches 8–12 ranked and source-verified expert terms, compares 2–3 neighboring disciplines, identifies omissions, and rewrites the description. It is an understanding/clarification step, not implementation authorization.
+- **Sharpen** is for a task that is understood but would benefit from a more expert specification. It identifies what a top professional would add, the raw source material, methods/tools and an independent check, then rewrites the task deeper rather than broader. It leaves genuine product/preference choices open. It is a prompt-refinement step, not implementation authorization.
+- Use these explicitly or when the user asks for them. Do not add ceremony to routine, well-scoped fixes. If both are requested, Reframe first and Sharpen second.
+- Preserve the upstream wording and MIT attribution. Review the upstream source before updating the local copies.
+- In ChatGPT Projects, repository files are not automatically loaded as native skills or slash commands. Follow the short routing instruction in the Green Dream Project settings and use the repository skill definitions when available. In Codex, invoke the discovered project skills as `$reframe` and `$sharpen`; the accompanying `agents/openai.yaml` files prevent implicit invocation.
+
+## 3. Unslop — visual craft and design review
 
 Use the adapted source skill at `skills/unslop/SKILL.md` for visual audits and interface refinement.
 
@@ -40,7 +50,7 @@ Use the adapted source skill at `skills/unslop/SKILL.md` for visual audits and i
 - Do not generate or purchase imagery, connect paid services, add dependencies or create story videos without explicit approval.
 - Keep the CC BY 4.0 attribution in the local skill and any adaptation.
 
-## 3. Taste — redesigning an existing project
+## 4. Taste — redesigning an existing project
 
 Use `skills/taste-redesign/SKILL.md` as a secondary design-review reference for existing pages. It is not a mandate to replace the project's typography, accent colors, layout or visual language.
 
@@ -50,7 +60,7 @@ Use `skills/taste-redesign/SKILL.md` as a secondary design-review reference for 
 - Never rewrite an existing page from scratch merely to satisfy a design checklist.
 - Retain the MIT license and original attribution in the local skill.
 
-## 4. Playwright — browser verification
+## 5. Playwright — browser verification
 
 Use the official Playwright CLI documentation: https://playwright.dev/docs/getting-started-cli
 
@@ -61,7 +71,7 @@ Use the official Playwright CLI documentation: https://playwright.dev/docs/getti
 - If Playwright is unavailable, use the existing tests and available browser/manual checks, and state what could not be verified.
 - Never claim browser testing was performed unless an actual browser session and the relevant scenarios were run.
 
-## 5. EGM — independent review of substantial plans
+## 6. EGM — independent review of substantial plans
 
 Use the Elephant-Goldfish Model for significant new features, architectural changes, complex workflows or high-impact decisions, not routine fixes.
 
@@ -75,7 +85,7 @@ Use the Elephant-Goldfish Model for significant new features, architectural chan
 
 Official resources: https://egm.dev/ and https://github.com/google/elephant-goldfish-model
 
-## 6. Trail of Bits — selected security skills
+## 7. Trail of Bits — selected security skills
 
 Use only these three selected skills from https://github.com/trailofbits/skills:
 
@@ -96,11 +106,12 @@ Operational limits:
 
 ## Combined workflow
 
-1. Ponytail Full inspects and scopes the task.
-2. EGM is used only if the task is substantial enough to benefit from an independently reviewed specification.
-3. Unslop and Taste are consulted for interface work, with the brand and existing product behavior protected.
-4. Trail of Bits skills are selected according to the security risk.
-5. Playwright is used for browser verification when available and approved.
-6. Ponytail closes the loop with tests, diff review and a transparent report.
+1. For ambiguous problem statements, Reframe clarifies the problem; for complex or consequential tasks, Sharpen refines the specification. Neither is mandatory for routine work.
+2. Ponytail Full inspects, scopes and implements the task.
+3. EGM is used only if the task is substantial enough to benefit from an independently reviewed specification.
+4. Unslop and Taste are consulted for interface work, with the brand and existing product behavior protected.
+5. Trail of Bits skills are selected according to the security risk.
+6. Playwright is used for browser verification when available and approved.
+7. Ponytail closes the loop with tests, diff review and a transparent report.
 
 No method authorises merging or deploying to `main`; explicit user approval remains required.

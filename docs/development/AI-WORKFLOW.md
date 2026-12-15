@@ -1,0 +1,46 @@
+# Green Dream AI development workflow
+
+This document connects the project's permanent instructions with optional task-framing skills. It does not replace `AGENTS.md`, Ponytail Full, or the user's decisions.
+
+## Sources of truth
+
+- **ChatGPT Green Dream Project instructions:** conversational operating rules for ChatGPT in this Project.
+- **`AGENTS.md`:** canonical repository instructions for coding agents working in this repository.
+- **`.agents/skills/`:** reusable, version-controlled Agent Skills for compatible coding agents such as Codex.
+- **`docs/DEVELOPMENT_METHODS.md`:** when and how specialist methods complement the default engineering workflow.
+
+Keep the same intent across these locations, but do not assume that one location automatically updates or installs the others.
+
+## Task routing
+
+Use the following conversational requests in the ChatGPT Green Dream Project:
+
+- **"Reframe this" / "Use Reframe":** apply the project copy of the pstack Reframe skill. First inspect relevant project files and the user's actual description. If multiple problem interpretations are plausible, distinguish them and identify the evidence that would separate them. Teach 8–12 ranked expert terms, connect them to verified real projects/papers/systems, compare 2–3 neighboring disciplines, identify missing considerations, and rewrite the request using the more precise language. Verify every cited source before including it. Do not implement merely because Reframe was requested.
+- **"Sharpen this" / "Use Sharpen":** apply the project copy of the pstack Sharpen skill. Identify what a top professional would add, the primary/raw source material, the methods and tools, and an independent acceptance check. Return a deeper, not broader, task prompt. Prototype experimentally decidable choices and recommend based on observations; leave genuine product/preference decisions to the user. Do not implement merely because Sharpen was requested.
+- **"Reframe and sharpen":** Reframe first, then Sharpen the resulting task. Stop before implementation and present the refined task for the user's direction.
+- **Normal development request:** do not force Reframe or Sharpen onto every task. Use judgment; Ponytail Full remains the default. Invoke a framing skill when the problem is unclear or when a consequential task would benefit from a more rigorous specification.
+
+## Codex skill installation and invocation
+
+The repository includes:
+
+- `.agents/skills/reframe/SKILL.md`
+- `.agents/skills/sharpen/SKILL.md`
+
+Each skill also includes `agents/openai.yaml` to prevent implicit invocation in Codex while keeping explicit invocation available. In a Codex session opened on this repository, invoke them as `$reframe` and `$sharpen` (or select them from the available skill list). Skill discovery depends on the active agent and repository being opened in a supported way; a ChatGPT Project chat does not automatically load this directory or expose native slash commands.
+
+## ChatGPT Green Dream Project instructions
+
+Add the following short routing rule to the Green Dream Project's instructions. This is a manual ChatGPT Project setting; a GitHub commit cannot edit ChatGPT's Project settings:
+
+> **Task framing:** For unclear problem statements, use the repository's Reframe method before proposing a solution: inspect relevant project files, distinguish plausible interpretations, teach verified expert terminology and neighboring-field concepts, identify omissions, and restate the request. For complex or consequential tasks, use Sharpen to identify expert practice, primary source material, methods/tools and an independent acceptance check, then produce a deeper—not broader—task specification. "Reframe and sharpen" means run them in that order. These are explicit, on-demand methods, not mandatory ceremony for every task. Reframe and Sharpen do not authorize implementation; follow the user's actual request and existing approval rules. Ponytail Full remains the default engineering method.
+
+The ChatGPT Project instruction is deliberately concise: the full, versioned skill definitions remain in GitHub. If the ChatGPT Project cannot access the repository during a conversation, use the skill text supplied in the Project's files or ask the user to attach it; do not pretend the repository skill was loaded.
+
+## License and provenance
+
+The two skill definitions are copied from `backnotprop/pstack` and retain their upstream wording and metadata. The upstream MIT license is included at `docs/development/PSTACK-LICENSE.txt`. Review upstream changes before updating these local copies.
+
+- Upstream: https://github.com/backnotprop/pstack
+- Reframe: https://github.com/backnotprop/pstack/tree/main/skills/reframe
+- Sharpen: https://github.com/backnotprop/pstack/tree/main/skills/sharpen
