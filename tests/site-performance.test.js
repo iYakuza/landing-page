@@ -94,11 +94,11 @@ test('Old School is a persistent site-wide Twenty Fifteen-inspired layout', () =
   assert.match(moodSource, /page:"#F1F1F1", surface:"#FFFFFF", accent:"#5C6000"/);
   assert.match(moodSource, /id:"old-school"[\s\S]*?bodyFont:"serif", displayFont:"sans"/);
   assert.match(moodSource, /isPrivateCms&&emotion==="old-school"/);
-  assert.match(crystalSource, /<optgroup label="Visual direction"><option value="old-school">Old School<\/option><\/optgroup>/);
+  assert.match(moodSource, /oldSchoolOption\.value="old-school"/);
   assert.match(moodSource, /oldSchoolWasExplicit/);
   assert.match(moodSource, /localStorage\.setItem\("vha-mood-old-school-explicit-v1","true"\)/);
   assert.match(standaloneMoodBridgeSource, /vha-mood-old-school-explicit-v1/);
-  assert.doesNotMatch(moodSource, /if\(!isPrivateCms&&emotionSelect/);
+  assert.match(moodSource, /if\(!isPrivateCms&&emotionSelect/);
   assert.match(moodSource, /radius:4, lineHeight:1.82, letterSpacing:0, gap:24, padding:28/);
   assert.match(moodSource, /VHAOldSchoolLayout\?\.apply\(\)/);
   assert.match(moodSource, /VHAOldSchoolLayout\?\.reset\(\)/);
