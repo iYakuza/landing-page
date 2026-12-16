@@ -77,4 +77,4 @@ body.no-webgl #fibre-canvas{display:none}
  .hero-actions{gap:8px}.button{padding:12px 14px;font-size:8px}.button-light{gap:12px}.nav-cta{font-size:7px}.kpi strong{font-size:18px}
  .dash-middle{grid-template-columns:1fr}.payout{grid-column:auto}.chart-area{height:90px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scroll-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.energy-nav{opacity:1}.scroll-hint{display:none}}

@@ -159,7 +159,7 @@
   }
   document.querySelectorAll('[data-story]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();toStory(Number(link.dataset.story));}));
   window.addEventListener('scroll',()=>{targetS=clamp(scrollY/(.22*innerHeight),0,18);if(reduce.matches){smoothS=targetS;story=storyTime(smoothS);updateDOM(story,smoothS);draw();}},{passive:true});
-  window.addEventListener('resize',()=>{resize();targetS=clamp(scrollY/(.22*innerHeight),0,18);},{passive:true});
+  window.addEventListener('resize',()=>{resize();targetS=clamp(scrollY/(.22*innerHeight),0,18);if(reduce.matches){smoothS=targetS;story=storyTime(smoothS);updateDOM(story,smoothS);draw();}},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else if(!document.hidden&&!reduce.matches&&!raf){last=performance.now();raf=requestAnimationFrame(frame);}});
   reduce.addEventListener?.('change',()=>{if(raf)cancelAnimationFrame(raf);raf=0;last=performance.now();if(reduce.matches){targetS=smoothS;story=storyTime(smoothS);frame(performance.now());}else raf=requestAnimationFrame(frame);});
   try{resize();if(!setup())stage.classList.add('no-webgl');}catch(error){console.error('[Ambrel Grid] WebGL initialisation failed.',error);stage.classList.add('no-webgl');}
