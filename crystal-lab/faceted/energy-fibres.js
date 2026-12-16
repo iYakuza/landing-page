@@ -53,7 +53,8 @@
     vec2 pixelTangent=normalize((after-before)*vec2(uResolution.x/uResolution.y,1.0));
     vec2 pixelNormal=vec2(-pixelTangent.y,pixelTangent.x);
     float widthPx=1.1+seed*1.7+abs(sin(seed*8.0+uTime*.3))*.6+uDolly*.0005;
-    p+=pixelNormal*side*widthPx*vec2(2.0/uResolution.x,2.0/uResolution.y);\n    float depth=(seed-.5)*1.4,dolly=uDolly*(1.0-smoothstep(5.4,8.0,uStory));p*=6.0/(6.0-depth-dolly*.9);
+    p+=pixelNormal*side*widthPx*vec2(2.0/uResolution.x,2.0/uResolution.y);
+    float depth=(seed-.5)*1.4,dolly=uDolly*(1.0-smoothstep(5.4,8.0,uStory));p*=6.0/(6.0-depth-dolly*.9);
     float growth=clamp((clamp(uReveal)-t)/.055);
     vAlpha=smoothstep(0.0,1.0,growth)*smoothstep(0.0,.06,1.0-t);
     vGlow=.55+seed*1.1;vDepth=seed;vSeed=seed;vAlong=t;
