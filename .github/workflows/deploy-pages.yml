@@ -11,6 +11,7 @@ on:
       - 'index.html'
       - '**/index.html'
       - 'cms/**'
+      - 'crystal-lab/**'
       - '404.html'
   # Wait until the visitor changelog has finished updating, so a public
   # content push results in one deployment containing both site files and feed.
