@@ -1,8 +1,53 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T11:40:46.635168Z",
-  "last_processed_sha": "79af13bfdb56eff16bc7c832973e02db73ab6195",
+  "updated_at": "2026-12-16T17:04:32.142209Z",
+  "last_processed_sha": "04fc71a73b82b9ec763231f7c26bf155a1539f59",
   "entries": [
+    {
+      "id": "04fc71a73b82b9ec763231f7c26bf155a1539f59",
+      "timestamp": "2026-12-16T18:04:01+01:00",
+      "category": "FEATURE",
+      "component": "Website Updates",
+      "title": "New capabilities for Website Updates",
+      "description": "This update brings together Add reference component replication skill; Add isolated Crystal Lab prototype. It updates SKILL.md, openai.yaml, AGENTS.md, README.md and related project files.",
+      "commit_count": 2,
+      "files": [
+        ".agents/skills/reference-component-replication/SKILL.md",
+        ".agents/skills/reference-component-replication/agents/openai.yaml",
+        "AGENTS.md",
+        "crystal-lab/README.md",
+        "crystal-lab/crystal-lab.css",
+        "crystal-lab/crystal-lab.js",
+        "crystal-lab/index.html",
+        "crystal-lab/storage-sandbox.js",
+        "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "docs/development/AI-WORKFLOW.md"
+      ],
+      "commits": [
+        {
+          "message": "Add reference component replication skill",
+          "url": "https://github.com/iYakuza/landing-page/commit/f5d3980cdb6e13b630f86bdf84871fe07a20ea00",
+          "files": [
+            ".agents/skills/reference-component-replication/SKILL.md",
+            ".agents/skills/reference-component-replication/agents/openai.yaml",
+            "AGENTS.md",
+            "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+            "docs/development/AI-WORKFLOW.md"
+          ]
+        },
+        {
+          "message": "Add isolated Crystal Lab prototype",
+          "url": "https://github.com/iYakuza/landing-page/commit/04fc71a73b82b9ec763231f7c26bf155a1539f59",
+          "files": [
+            "crystal-lab/README.md",
+            "crystal-lab/crystal-lab.css",
+            "crystal-lab/crystal-lab.js",
+            "crystal-lab/index.html",
+            "crystal-lab/storage-sandbox.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "79af13bfdb56eff16bc7c832973e02db73ab6195",
       "timestamp": "2026-12-16T12:40:27+01:00",
@@ -1330,27 +1375,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/66149506e6a7bdd805c78f00e7125c9fed48951c",
           "files": [
             "editor-ui/block-editor.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "714038e7aed04006417589406c23daf1c5598067",
-      "timestamp": "2026-12-04T17:59:17+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Defer Human Archive block media uploads until Save Chamber. It updates archive.js.",
-      "commit_count": 1,
-      "files": [
-        "human-archive/archive.js"
-      ],
-      "commits": [
-        {
-          "message": "Defer Human Archive block media uploads until Save Chamber",
-          "url": "https://github.com/iYakuza/landing-page/commit/714038e7aed04006417589406c23daf1c5598067",
-          "files": [
-            "human-archive/archive.js"
           ]
         }
       ]
