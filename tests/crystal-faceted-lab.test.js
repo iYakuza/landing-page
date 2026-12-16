@@ -20,6 +20,7 @@ test('Faceted Gateway is isolated and loads the shared Crystal rather than a cop
   assert.doesNotMatch(page, /crystal-lab\.js|cinematic\.js/);
   assert.match(page, /id="vha-viewer-tools"/);
   assert.match(page, /aria-controls="vha-world-map"/);
+  assert.match(page, /class="faceted-fullscreen"/);
   assert.doesNotMatch(sitemap, /crystal-lab/);
 });
 
@@ -42,6 +43,9 @@ test('the artwork is a faceted gemstone with accessible motion and fallback hand
   assert.doesNotMatch(script, /cubeToSphere|WebGL|three\.js/i);
   assert.match(style, /#EFF000/);
   assert.match(style, /focus-visible/);
+  assert.match(style, /width:clamp\(320px,55vw,680px\)/);
+  assert.match(script, /requestFullscreen/);
+  assert.match(script, /exitFullscreen/);
 });
 
 test('the experiment uses its own browser-storage namespace', () => {

@@ -257,6 +257,34 @@
     if(reducedMotion)render(performance.now());
   }
 
+
+  const fullscreenButton=document.querySelector(".faceted-fullscreen");
+  if(fullscreenButton) {
+    const syncFullscreen=()=>{
+      const active=Boolean(document.fullscreenElement);
+      fullscreenButton.textContent=active?"EXIT FULLSCREEN":"ENTER FULLSCREEN";
+      fullscreenButton.setAttribute("aria-pressed",String(active));
+    };
+    if(!document.documentElement.requestFullscreen||!document.exitFullscreen) {
+      fullscreenButton.disabled=true;
+      fullscreenButton.textContent="FULLSCREEN UNAVAILABLE";
+    } else {
+      fullscreenButton.addEventListener("click",async()=>{
+        try {
+          if(document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch(error) {
+          fullscreenButton.textContent="FULLSCREEN BLOCKED";
+          console.warn("[Faceted Crystal] Fullscreen request was not granted.",error);
+        }
+      });
+      document.addEventListener("fullscreenchange",syncFullscreen);
+      document.addEventListener("fullscreenerror",()=>{
+        fullscreenButton.textContent="FULLSCREEN BLOCKED";
+      });
+    }
+  }
+
   const mountCurrentCrystal=event=>{
     const button=event?.detail?.map?.ownerDocument?.querySelector("#vha-viewer-tools .vha-map-toggle")
       ||document.querySelector("#vha-viewer-tools .vha-map-toggle");
