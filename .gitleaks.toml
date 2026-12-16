@@ -17,3 +17,8 @@ id = "generic-api-key"
   regexTarget = "line"
   paths = ['''(^|/)game-ui\.js$''']
   regexes = ['''constellationPositionKey''']
+
+  [[rules.allowlists]]
+  description = "Supabase publishable keys are public client identifiers; secret keys and legacy service_role keys are not allowlisted."
+  regexTarget = "secret"
+  regexes = ['''^sb_publishable_[A-Za-z0-9_-]+$''']

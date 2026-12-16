@@ -71,6 +71,8 @@ Use the official Playwright CLI documentation: https://playwright.dev/docs/getti
 - If Playwright is unavailable, use the existing tests and available browser/manual checks, and state what could not be verified.
 - Never claim browser testing was performed unless an actual browser session and the relevant scenarios were run.
 
+Current automated verification is defined in `.github/workflows/ci.yml` (JavaScript syntax and Node regression tests), `.github/workflows/site-safety.yml` (static-site invariants), and `.github/workflows/deploy-pages.yml` (post-deployment HTTP smoke checks). These checks do not replace browser-level Playwright verification.
+
 ## 6. EGM — independent review of substantial plans
 
 Use the Elephant-Goldfish Model for significant new features, architectural changes, complex workflows or high-impact decisions, not routine fixes.
