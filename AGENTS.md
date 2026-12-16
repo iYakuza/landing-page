@@ -69,7 +69,7 @@ For problem framing and task refinement, read `docs/development/AI-WORKFLOW.md`.
 
 For visual design, browser testing, independent planning reviews or security audits, read `docs/DEVELOPMENT_METHODS.md` and use only the methods relevant to the task. For an explicitly requested external component recreation, also read `.agents/skills/reference-component-replication/SKILL.md`; inspect the reference and host code before proposing implementation. Ponytail Full remains the default engineering workflow.
 
-The Green Dream logo, established chartreuse/acid-yellow identity, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
+The Green Dream logo, exact official accent `#EFF000`, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
 
 Do not install Playwright, browser binaries, security scanners, plugins, paid services or new dependencies without explicit approval. Do not claim that a third-party skill/plugin ran unless it was actually available and executed. The three selected Trail of Bits skills are differential-review, insecure-defaults and static-analysis; their upstream plugins are multi-file packages, so do not present a partial copy as a complete installation.
 
