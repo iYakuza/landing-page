@@ -180,7 +180,7 @@
         let sector=0;
         if(!reducedMotion && morph<1) {
           const relative=(point.angle+TAU*.18)%TAU;
-          sector=smooth(-.2,.72,sweep-relative);
+          sector=smooth(0,.72,sweep-relative);
         } else sector=1;
         const blend=sector*sector*(3-2*sector);
         const v=[
