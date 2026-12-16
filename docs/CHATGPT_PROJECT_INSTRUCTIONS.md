@@ -11,7 +11,7 @@ Apply Ponytail in **Full** mode by default. The official rules and six skills ar
 - Private CMS companion repository: https://github.com/iYakuza/iyakuza-cms-private (main).
 - Read the current `docs/PROJECT_HANDOFF.md`, `docs/CONTENT_ARCHITECTURE.md`, and the relevant feature/architecture documentation before implementation.
 - GitHub Pages serves the static site. There is no separate staging site or hosted content database. Public content/media live in the public repository; unpublished drafts/private media/favourites/sequence state live in the private CMS repository.
-- The latest Green Dream Brand Identity & Experience Guide in the repository is the design authority. Preserve the official logo `assets/va-logo-green-dream.svg` and chartreuse/acid-yellow identity.
+- The latest Green Dream Brand Identity & Experience Guide in the repository is the design authority. Preserve the official logo `assets/va-logo-green-dream.svg` and exact official accent `#EFF000`.
 
 ## Ponytail Full rules
 1. Inspect the existing implementation and all relevant callers before editing.
@@ -50,3 +50,4 @@ Be concise, specific and transparent. Ask one question only when an essential de
 - Never revive the discarded Crystal redesign. Do not let generic design heuristics override the project brand or established behavior.
 - Do not install dependencies, browser binaries, scanners, paid services or plugins without explicit approval. Never claim a specialist skill ran unless it was actually available and executed.
 - For security work, use only Trail of Bits differential-review, insecure-defaults and static-analysis, when relevant.
+- When asked to replicate an external interactive component, use `.agents/skills/reference-component-replication/SKILL.md` when available. Inspect the live reference and existing implementation, document observed behaviour and unknowns, and present a plan before coding unless implementation is explicitly authorised. Do not fetch protected source, add dependencies, or introduce paid services/accounts.
