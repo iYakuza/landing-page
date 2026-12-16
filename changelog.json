@@ -1,8 +1,43 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T18:44:40.203734Z",
-  "last_processed_sha": "6b112c09bd459ab432a2087714c57a62318ccefb",
+  "updated_at": "2026-12-16T19:00:58.947476Z",
+  "last_processed_sha": "ece4dac4c65e5efc0ccbbc3c0307da17a92c9873",
   "entries": [
+    {
+      "id": "ece4dac4c65e5efc0ccbbc3c0307da17a92c9873",
+      "timestamp": "2026-12-16T20:00:37+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Replace Faceted Crystal lab with Ambrel Energy Fibres. It updates README.md, energy-fibres.css, energy-fibres.js, faceted-crystal.css and related project files.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/faceted/README.md",
+        "crystal-lab/faceted/energy-fibres.css",
+        "crystal-lab/faceted/energy-fibres.js",
+        "crystal-lab/faceted/faceted-crystal.css",
+        "crystal-lab/faceted/faceted-crystal.js",
+        "crystal-lab/faceted/index.html",
+        "crystal-lab/faceted/storage-sandbox.js",
+        "tests/crystal-faceted-lab.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Replace Faceted Crystal lab with Ambrel Energy Fibres",
+          "url": "https://github.com/iYakuza/landing-page/commit/ece4dac4c65e5efc0ccbbc3c0307da17a92c9873",
+          "files": [
+            "crystal-lab/faceted/README.md",
+            "crystal-lab/faceted/energy-fibres.css",
+            "crystal-lab/faceted/energy-fibres.js",
+            "crystal-lab/faceted/faceted-crystal.css",
+            "crystal-lab/faceted/faceted-crystal.js",
+            "crystal-lab/faceted/index.html",
+            "crystal-lab/faceted/storage-sandbox.js",
+            "tests/crystal-faceted-lab.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "6b112c09bd459ab432a2087714c57a62318ccefb",
       "timestamp": "2026-12-16T19:44:23+01:00",
@@ -1395,27 +1430,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/acbcf17a4854c7bbcde419f1afd903bd36ca2677",
           "files": [
             "cms/github-store.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "d62bf65c89a2968b3cb17cc596a9965a918dd806",
-      "timestamp": "2026-12-05T13:33:34+01:00",
-      "category": "FEATURE",
-      "component": "Creator Workshop",
-      "title": "New capabilities for Creator Workshop",
-      "description": "This update brings together Add owner Media Library page. It updates media.html.",
-      "commit_count": 1,
-      "files": [
-        "cms/media.html"
-      ],
-      "commits": [
-        {
-          "message": "Add owner Media Library page",
-          "url": "https://github.com/iYakuza/landing-page/commit/d62bf65c89a2968b3cb17cc596a9965a918dd806",
-          "files": [
-            "cms/media.html"
           ]
         }
       ]
