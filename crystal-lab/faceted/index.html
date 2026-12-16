@@ -3,49 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#030403">
+  <meta name="theme-color" content="#0e0904">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://www.youtube.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; upgrade-insecure-requests">
-  <title>Crystal Lab — Faceted Gateway — Green Dream</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests">
+  <title>Energy Fibres — Ambrel Grid / Green Dream Lab</title>
   <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg">
-  <link rel="stylesheet" href="/landing-page/game-ui.css">
-  <link rel="stylesheet" href="/landing-page/tools.css">
-  <link rel="stylesheet" href="/landing-page/green-dream/style.css">
-  <link rel="stylesheet" href="/landing-page/crystal-lab/faceted/faceted-crystal.css">
+  <link rel="stylesheet" href="/landing-page/crystal-lab/faceted/energy-fibres.css">
 </head>
-<body class="vha-game-interface crystal-faceted-page">
-  <div class="faceted-chrome" role="banner">
-    <div class="faceted-brand">
-      <span class="faceted-kicker">GREEN DREAM / CRYSTAL STUDIES</span>
-      <h1>THE <span>CRYSTAL</span></h1>
-      <p>EXPERIMENT 03 / FACETED GATEWAY</p>
-    </div>
-    <div class="faceted-instructions">
-      <span><i></i> AN EXPERIMENT IN FORM AND NAVIGATION</span>
-      <p>A cut crystal, not a sphere. Turn it with a drag; open it to reveal the website constellation. Every star remains a real page.</p>
-    </div>
-    <div class="faceted-actions">
-      <button class="faceted-fullscreen" type="button" aria-pressed="false">ENTER FULLSCREEN</button>
-      <a class="faceted-exit" href="/landing-page/" aria-label="Return to the live website">EXIT LAB <span>↗</span></a>
-    </div>
-  </div>
+<body class="energy-fibres-page">
+  <div id="track" aria-hidden="true"></div>
+  <main id="stage">
+    <canvas id="fibre-canvas" aria-hidden="true"></canvas>
+    <header class="energy-nav">
+      <a class="energy-brand" href="#top" aria-label="Ambrel Grid home">
+        <svg viewBox="0 0 42 36" aria-hidden="true"><defs><linearGradient id="brand-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d898"/><stop offset="1" stop-color="#c8913f"/></linearGradient></defs><path d="M4 28 15 4h7L11 28zM17 28 28 4h7L24 28zM30 28 39 8v20z" fill="url(#brand-gold)"/></svg>
+        <span>Ambrel <b>Grid</b></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#platform" data-story="4.8">PRODUCT</a>
+        <a href="#solution" data-story="14">FEATURES +</a>
+        <a href="#solution" data-story="14">SOLUTIONS</a>
+        <a href="#dashboard" data-story="20.2">PRICING</a>
+      </nav>
+      <a class="nav-cta" href="#dashboard" data-story="20.2">GET STARTED <span>↗</span></a>
+    </header>
 
-  <div class="faceted-caption" aria-hidden="true">
-    <span>THE CRYSTAL IS THE GATEWAY</span>
-    <span>THE CONSTELLATION IS THE MAP</span>
-    <span>THE STARS ARE THE PAGES</span>
-  </div>
+    <section class="story-copy hero-copy" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow"><i></i> GRID INTELLIGENCE</p>
+      <h1 id="hero-title">Next-Generation<br>Energy Networks</h1>
+      <p class="body-copy">A resilient platform for storage, routing and load balancing in real time. Plan, monitor and scale clean power without limits.</p>
+      <div class="hero-actions">
+        <a class="button button-light" href="#dashboard" data-story="20.2">GET STARTED <span>＋</span></a>
+        <a class="button button-dark" href="#dashboard" data-story="20.2">REQUEST DEMO</a>
+      </div>
+    </section>
 
-  <aside id="vha-viewer-tools" aria-label="Crystal viewer controls" data-open="false" data-mood-open="false">
-    <div class="ego-bottom-hud vha-universal-nav" role="navigation" aria-label="Main navigation">
-      <button class="vha-map-toggle" type="button" aria-expanded="false" aria-controls="vha-world-map" aria-label="Enter the website constellation" title="Enter the website constellation">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3 37 16 24 45 11 16 24 3Z"/><path d="M11 16h26M24 3v42M11 16l13 10 13-10"/></svg>
-      </button>
-    </div>
-  </aside>
+    <section class="story-copy platform-copy" id="platform" aria-labelledby="platform-title">
+      <p class="eyebrow"><i></i> ABOUT THE PLATFORM</p>
+      <h2 id="platform-title">One Platform.<br>Endless Energy Possibilities.</h2>
+      <p class="body-copy">We unify generation, storage and demand into a single solution — so you can focus on growth, not maintaining the grid.</p>
+    </section>
 
-  <script src="/landing-page/crystal-lab/faceted/storage-sandbox.js"></script>
-  <script src="/landing-page/shared/crystal/crystal-loader.js"></script>
-  <script src="/landing-page/crystal-lab/faceted/faceted-crystal.js"></script>
+    <section class="story-copy solution-copy" id="solution" aria-labelledby="solution-title">
+      <p class="eyebrow"><i></i> THE SOLUTION</p>
+      <h2 id="solution-title">The Future of Clean Power<br>Starts Here</h2>
+    </section>
+
+    <section class="dashboard-wrap" id="dashboard" aria-label="Ambrel Grid product dashboard">
+      <div class="dashboard-card">
+        <aside class="dash-sidebar">
+          <div class="dash-mark">A<span>G</span></div>
+          <p class="dash-side-label">WORKSPACE</p>
+          <a class="active" href="#dashboard">◫ <span>Dashboard</span></a>
+          <a href="#dashboard">◌ <span>Generation</span></a>
+          <a href="#dashboard">▤ <span>Storage</span></a>
+          <a href="#dashboard">⌁ <span>Transmission</span></a>
+          <a href="#dashboard">⚙ <span>Settings</span></a>
+          <div class="dash-profile"><span class="avatar">AG</span><span>Ambrel Energy<small>Enterprise</small></span></div>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-topline"><div><small>OVERVIEW / MONITORING</small><h2>Energy Dashboard</h2></div><div class="dash-status"><span class="status-dot"></span> All systems operational <b>⌄</b></div></div>
+          <div class="kpi-grid">
+            <article class="kpi"><small>Total Output <span>↗</span></small><strong>19,270 <em>MWh</em></strong><label>↑ 12.8% <span>vs last month</span></label></article>
+            <article class="kpi"><small>Stored <span>◉</span></small><strong>284 <em>MWh</em></strong><label>↑ 8.4% <span>vs last month</span></label></article>
+            <article class="kpi"><small>Peak Load <span>⌁</span></small><strong>1,140 <em>MW</em></strong><label>↓ 2.1% <span>vs last month</span></label></article>
+            <article class="kpi"><small>Credits <span>✧</span></small><strong>12.45<em>K</em></strong><label>97% <span>operations score</span></label></article>
+          </div>
+          <div class="dash-middle">
+            <article class="payout"><div><small>UPCOMING PAYOUT</small><strong>$5,343.00</strong><span>Next settlement · 24 April 2025</span></div><a href="#dashboard">Request Payment <b>→</b></a></article>
+            <article class="output-card"><div class="card-heading"><div><small>ENERGY PERFORMANCE</small><h3>Output Overview</h3></div><span>Last 7 days⌄</span></div><div class="chart-area"><div class="chart-y"><span>20k</span><span>15k</span><span>10k</span><span>5k</span><span>0</span></div><div class="bars"><i style="--bar:86%"></i><i style="--bar:58%"></i><i style="--bar:36%"></i><i style="--bar:24%"></i><i style="--bar:14%"></i></div></div><div class="chart-x"><span>Apr 12</span><span>Apr 13</span><span>Apr 14</span><span>Apr 15</span><span>Apr 16</span><span>Apr 17</span></div></article>
+            <article class="news-card"><div class="card-heading"><div><small>GRID UPDATES</small><h3>Latest News</h3></div><span>View all →</span></div><div class="news-item"><i>↗</i><div><b>Grid capacity expands</b><small>New regional connections are now online.</small><time>2 hours ago</time></div></div><div class="news-item"><i>✧</i><div><b>Storage milestone reached</b><small>Battery network passes a new benchmark.</small><time>Yesterday</time></div></div></article>
+          </div>
+          <article class="opportunities"><div class="card-heading"><div><small>CONNECTED ASSETS</small><h3>Renewable Opportunities</h3></div><span>Explore network →</span></div><div class="asset-grid"><div><i>⌁</i><b>Wind Park</b><strong>12.5 <small>MW</small></strong><span>● Active</span></div><div><i>☼</i><b>Solar Park</b><strong>24.0 <small>MW</small></strong><span>● Active</span></div><div><i>≈</i><b>Hydro Unit</b><strong>18.0 <small>MW</small></strong><span>● Active</span></div><div><i>▥</i><b>Battery Hub</b><strong>40.0 <small>MWh</small></strong><span>● Charging</span></div></div></article>
+        </div>
+      </div>
+    </section>
+    <div class="scroll-hint" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i></i></div>
+    <div class="story-progress" aria-hidden="true"><span id="progress-fill"></span></div>
+  </main>
+  <script src="/landing-page/crystal-lab/faceted/energy-fibres.js"></script>
 </body>
 </html>
