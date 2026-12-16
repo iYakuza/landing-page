@@ -128,3 +128,39 @@ body.crystal-faceted-page #vha-viewer-tools[data-open="true"] { width:min(1240px
     scroll-behavior:auto!important;transition:none!important;animation:none!important;
   }
 }
+
+/* Keep the gateway centered without letting the dock's transform redefine fixed positioning. */
+body.crystal-faceted-page #vha-viewer-tools {
+  position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;z-index:2147483008!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:clamp(230px,31vw,360px)!important;height:clamp(290px,48vh,440px)!important;
+  min-height:0!important;padding:0!important;gap:0!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;overflow:visible!important;
+}
+body.crystal-faceted-page #vha-viewer-tools>.ego-bottom-hud.vha-universal-nav {
+  position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
+  transform:none!important;order:0!important;flex:1 1 auto!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+}
+body.crystal-faceted-page #vha-viewer-tools[data-open="true"] {
+  left:50%!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;
+  width:min(1240px,calc(100vw - 24px))!important;height:auto!important;min-height:64px!important;
+  padding:5px 12px!important;gap:10px!important;border:1px solid var(--theme-border,rgba(185,215,122,.35))!important;
+  background:color-mix(in srgb,var(--theme-surface,#080e09) 94%,transparent)!important;
+  box-shadow:0 8px 28px #0009!important;backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+}
+body.crystal-faceted-page #vha-viewer-tools[data-open="true"]>.ego-bottom-hud.vha-universal-nav {
+  flex:0 0 58px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;order:2!important;
+}
+@media(max-width:760px) {
+  body.crystal-faceted-page #vha-viewer-tools { width:min(76vw,310px)!important;height:min(46vh,390px)!important; }
+  body.crystal-faceted-page #vha-viewer-tools[data-open="true"] {
+    width:calc(100vw - 12px)!important;height:auto!important;min-height:54px!important;bottom:6px!important;padding:4px 5px!important;
+  }
+  body.crystal-faceted-page #vha-viewer-tools[data-open="true"]>.ego-bottom-hud.vha-universal-nav {
+    flex:0 0 46px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+  }
+}
