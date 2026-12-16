@@ -90,7 +90,7 @@
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion=reduced.matches;
     let width=1,height=1,dpr=1,visible=true,running=false,raf=0;
-    let start=performance.now(),yaw=-.34,pitch=.13,roll=0,hover=0,targetHover=0;
+    let start=performance.now(),yaw=-.34,pitch=.13,dragPitch=0,roll=0,hover=0,targetHover=0;
     let pointer=null,suppressClickUntil=0;
     const sparkles=Array.from({length:34},(_,index)=>{
       const angle=index*2.399963229728653;
@@ -112,12 +112,12 @@
       const elapsed=Math.max(0,now-start)/1000;
       if(!reducedMotion) {
         yaw+=.0009;
-        pitch=.13+Math.sin(elapsed*.37)*.045;
+        pitch=.13+Math.sin(elapsed*.37)*.045+dragPitch;
         roll=Math.sin(elapsed*.23)*.018;
       }
       hover+=(targetHover-hover)*.12;
-      const scale=Math.min(width*.34,height*.30);
-      const cx=width/2,cy=height*.48;
+      const scale=Math.min(width*.42,height*.38);
+      const cx=width/2,cy=height*.52;
       const halo=ctx.createRadialGradient(cx,cy,scale*.12,cx,cy,scale*1.55);
       halo.addColorStop(0,"rgba(239,240,0,"+(.12+hover*.07)+")");
       halo.addColorStop(.48,"rgba(239,240,0,"+(.055+hover*.035)+")");
@@ -151,7 +151,7 @@
 
       for(const face of faceDraw) {
         const points=face.indices.map(index=>projected[index]);
-        const alpha=.025+face.front*(.075+face.illumination*.17)+face.shimmer*.035*face.front+hover*.035;
+        const alpha=.025+face.front*(.075+face.illumination*.17)+face.shimmer*.012*face.front+hover*.035;
         ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
         ctx.lineTo(points[1].x,points[1].y);ctx.lineTo(points[2].x,points[2].y);ctx.closePath();
         ctx.fillStyle="rgba(239,240,0,"+alpha+")";ctx.fill();
@@ -168,8 +168,8 @@
         const depth=clamp((a.z+b.z+2)/4);
         const pulse=reducedMotion?0:(Math.sin(elapsed*1.7-index*.31)+1)*.5;
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle="rgba(239,240,0,"+(.16+depth*.38+pulse*.16+hover*.12)+")";
-        ctx.lineWidth=.55+depth*.55+pulse*.18;
+        ctx.strokeStyle="rgba(239,240,0,"+(.16+depth*.38+pulse*.045+hover*.12)+")";
+        ctx.lineWidth=.55+depth*.55+pulse*.06;
         ctx.stroke();
       }
       ctx.restore();
@@ -219,7 +219,7 @@
       if(Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>5)pointer.moved=true;
       pointer.lastX=event.clientX;pointer.lastY=event.clientY;
       if(pointer.moved&&!reducedMotion) {
-        yaw+=dx*.009;pitch=clamp(pitch+dy*.008,-.72,.72);
+        yaw+=dx*.009;dragPitch=clamp(dragPitch+dy*.008,-.45,.45);
         startLoop();
       }
     });
