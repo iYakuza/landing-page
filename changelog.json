@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T19:00:58.947476Z",
-  "last_processed_sha": "ece4dac4c65e5efc0ccbbc3c0307da17a92c9873",
+  "updated_at": "2026-12-16T19:10:04.450199Z",
+  "last_processed_sha": "eaa65285709798ea623b086abd5e662d6898000a",
   "entries": [
+    {
+      "id": "eaa65285709798ea623b086abd5e662d6898000a",
+      "timestamp": "2026-12-16T20:09:44+01:00",
+      "category": "FEATURE",
+      "component": "Website Updates",
+      "title": "New capabilities for Website Updates",
+      "description": "This update brings together Add Cursor Ring Field to Ambrel Energy Fibres. It updates README.md, cursor-ring-field.js, energy-fibres.css, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/faceted/README.md",
+        "crystal-lab/faceted/cursor-ring-field.js",
+        "crystal-lab/faceted/energy-fibres.css",
+        "crystal-lab/faceted/index.html",
+        "tests/crystal-faceted-lab.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Add Cursor Ring Field to Ambrel Energy Fibres",
+          "url": "https://github.com/iYakuza/landing-page/commit/eaa65285709798ea623b086abd5e662d6898000a",
+          "files": [
+            "crystal-lab/faceted/README.md",
+            "crystal-lab/faceted/cursor-ring-field.js",
+            "crystal-lab/faceted/energy-fibres.css",
+            "crystal-lab/faceted/index.html",
+            "tests/crystal-faceted-lab.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "ece4dac4c65e5efc0ccbbc3c0307da17a92c9873",
       "timestamp": "2026-12-16T20:00:37+01:00",
@@ -1401,35 +1430,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/f71db71ca323523c8815c98c1ee2a757cff56c27",
           "files": [
             "cms/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "acbcf17a4854c7bbcde419f1afd903bd36ca2677",
-      "timestamp": "2026-12-05T13:34:57+01:00",
-      "category": "FIX",
-      "component": "Creator Workshop",
-      "title": "More reliable Creator Workshop",
-      "description": "This update brings together Implement interactive GitHub Media Library; Correct media MIME handling and block-level removal. It updates github-store.js, media-library.js.",
-      "commit_count": 2,
-      "files": [
-        "cms/github-store.js",
-        "cms/media-library.js"
-      ],
-      "commits": [
-        {
-          "message": "Implement interactive GitHub Media Library",
-          "url": "https://github.com/iYakuza/landing-page/commit/07a3a29e4fb9620fc8dab18fd2e038bb4a0c76cf",
-          "files": [
-            "cms/media-library.js"
-          ]
-        },
-        {
-          "message": "Correct media MIME handling and block-level removal",
-          "url": "https://github.com/iYakuza/landing-page/commit/acbcf17a4854c7bbcde419f1afd903bd36ca2677",
-          "files": [
-            "cms/github-store.js"
           ]
         }
       ]
