@@ -20,6 +20,8 @@ test('Faceted Gateway is isolated and loads the shared Crystal rather than a cop
   assert.doesNotMatch(page, /crystal-lab\.js|cinematic\.js/);
   assert.match(page, /id="vha-viewer-tools"/);
   assert.match(page, /aria-controls="vha-world-map"/);
+  assert.match(page, /<div class="faceted-chrome" role="banner">/);
+  assert.doesNotMatch(page, /<header class="faceted-chrome">/);
   assert.match(page, /class="faceted-fullscreen"/);
   assert.doesNotMatch(sitemap, /crystal-lab/);
 });
