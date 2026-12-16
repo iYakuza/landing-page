@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T18:23:13.595444Z",
-  "last_processed_sha": "93416c18fa5b2c43b2a35b6a5a8d209403628c14",
+  "updated_at": "2026-12-16T18:35:59.796841Z",
+  "last_processed_sha": "8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
   "entries": [
+    {
+      "id": "8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
+      "timestamp": "2026-12-16T19:35:30+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Faceted Crystal lab controls being removed on load (#192). It updates index.html, crystal-faceted-lab.test.js.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/faceted/index.html",
+        "tests/crystal-faceted-lab.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Faceted Crystal lab controls being removed on load (#192)",
+          "url": "https://github.com/iYakuza/landing-page/commit/8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
+          "files": [
+            "crystal-lab/faceted/index.html",
+            "tests/crystal-faceted-lab.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "93416c18fa5b2c43b2a35b6a5a8d209403628c14",
       "timestamp": "2026-12-16T19:22:53+01:00",
@@ -1389,35 +1412,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/f164e1fb0b5b0b622cb52ae0067f9dd89a5f3791",
           "files": [
             "cms/github-store.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "16f5cd9bb660ae9e38419d03e392388cea1f17fb",
-      "timestamp": "2026-12-05T12:49:09+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Upload Human Archive media HA-1579; Save Human Archive editor structure 1579. It updates human-archive.json, ce8d9b00-4e0c-443c-9f70-2be25838370b-Whole...-and-free-udio2audacity.mp3.",
-      "commit_count": 2,
-      "files": [
-        "content/human-archive.json",
-        "media/human-archive/HA-1579/blocks-audio/ce8d9b00-4e0c-443c-9f70-2be25838370b-Whole...-and-free-udio2audacity.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Upload Human Archive media HA-1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/92a0ca600b79d1338418557a3da056c1c116d773",
-          "files": [
-            "media/human-archive/HA-1579/blocks-audio/ce8d9b00-4e0c-443c-9f70-2be25838370b-Whole...-and-free-udio2audacity.mp3"
-          ]
-        },
-        {
-          "message": "Save Human Archive editor structure 1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/16f5cd9bb660ae9e38419d03e392388cea1f17fb",
-          "files": [
-            "content/human-archive.json"
           ]
         }
       ]
