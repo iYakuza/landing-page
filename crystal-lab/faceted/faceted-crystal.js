@@ -8,6 +8,7 @@
   const clamp = (value,min=0,max=1) => Math.max(min,Math.min(max,value));
   const sub = (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
   const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const normalise = v => {
     const length = Math.hypot(...v) || 1;
     return v.map(value=>value/length);
