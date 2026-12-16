@@ -6,10 +6,8 @@
 
   const TAU = Math.PI * 2;
   const clamp = (value,min=0,max=1) => Math.max(min,Math.min(max,value));
-  const add = (a,b) => [a[0]+b[0],a[1]+b[1],a[2]+b[2]];
   const sub = (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
   const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const normalise = v => {
     const length = Math.hypot(...v) || 1;
     return v.map(value=>value/length);
@@ -69,23 +67,23 @@
 
   function mount(button) {
     if(!button||button.dataset.facetedCrystal==="ready")return;
+    const showFallback=()=>{
+      button.dataset.facetedCrystal="fallback";
+      button.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3 37 16 24 45 11 16 24 3Z"/><path d="M11 16h26M24 3v42M11 16l13 10 13-10"/></svg>';
+    };
     button.dataset.facetedCrystal="ready";
     button.setAttribute("aria-label","Enter the website constellation");
     button.title="Enter the website constellation";
     button.innerHTML='<canvas class="faceted-crystal-canvas" aria-hidden="true"></canvas><span class="faceted-enter-label" aria-hidden="true">ENTER THE CONSTELLATION</span>';
     const canvas=button.querySelector("canvas");
     const ctx=canvas?.getContext("2d",{alpha:true,desynchronized:true});
-    if(!ctx) {
-      button.dataset.facetedCrystal="fallback";
-      button.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3 37 16 24 45 11 16 24 3Z"/><path d="M11 16h26M24 3v42M11 16l13 10 13-10"/></svg>';
-      return;
-    }
+    if(!ctx) { showFallback();return; }
 
     let gem;
     try { gem=createGem(); }
     catch(error) {
       console.error("[Faceted Crystal]",error);
-      button.dataset.facetedCrystal="fallback";
+      showFallback();
       return;
     }
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
