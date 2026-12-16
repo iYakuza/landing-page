@@ -102,7 +102,7 @@ body.crystal-lab-page #vha-viewer-tools .vha-map-toggle .crystal-lab-canvas {
   width:112px; height:112px; max-width:none; transform:translate(-50%,-50%);
   pointer-events:none; overflow:visible;
 }
-body.crystal-lab-page #vha-viewer-tools .vha-map-toggle svg { display:none!important; }
+body.crystal-lab-page #vha-viewer-tools .vha-map-toggle svg { display:none!important; }\nbody.crystal-lab-page #vha-viewer-tools .vha-map-toggle[data-crystal-lab-ready="fallback"] svg { display:block!important; }
 body.crystal-lab-page #vha-viewer-tools[data-open="true"] { width:min(1240px,calc(100vw - 24px))!important; }
 
 @media(max-width:760px) {
