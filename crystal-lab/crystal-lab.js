@@ -354,13 +354,13 @@
     if(reducedMotion)render(performance.now());
   }
 
-  document.addEventListener("vha-constellation-ready",event=>{
-    const button=event.detail?.map?.ownerDocument?.querySelector("#vha-viewer-tools .vha-map-toggle")
+  const mountCurrentCrystal=event=>{
+    const button=event?.detail?.map?.ownerDocument?.querySelector("#vha-viewer-tools .vha-map-toggle")
       ||document.querySelector("#vha-viewer-tools .vha-map-toggle");
     mount(button);
-  },{once:true});
+  };
+  document.addEventListener("vha-constellation-ready",mountCurrentCrystal,{once:true});
 
-  // If the shared Crystal finished loading before this page script was evaluated.
-  const existing=document.querySelector("#vha-viewer-tools .vha-map-toggle");
-  if(existing)mount(existing);
+  // Handle an unusually fast loader without mounting before the Crystal replaces its button markup.
+  if(document.getElementById("vha-world-map"))mountCurrentCrystal();
 })();
