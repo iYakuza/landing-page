@@ -112,7 +112,7 @@
       ctx.clearRect(0,0,width,height);
       const elapsed=Math.max(0,now-start)/1000;
       if(!reducedMotion) {
-        yaw+=.0009*16;
+        yaw+=.0009;
         pitch=.13+Math.sin(elapsed*.37)*.045;
         roll=Math.sin(elapsed*.23)*.018;
       }
@@ -180,12 +180,12 @@
         const perspective=2.9/(2.9-p[2]*.32);
         const x=cx+p[0]*scale*1.36*perspective;
         const y=cy-p[1]*scale*1.36*perspective;
-        const twinkle=reducedMotion?.38:(.18+(.5+.5*Math.sin(elapsed*1.2+sparkle.phase))*.55);
+        const twinkle=reducedMotion ? .38 : (.18+(.5+.5*Math.sin(elapsed*1.2+sparkle.phase))*.55);
         ctx.beginPath();ctx.arc(x,y,sparkle.size,0,TAU);
         ctx.fillStyle="rgba(239,240,0,"+twinkle+")";ctx.fill();
       }
 
-      const glint=projected[1+Math.floor(((elapsed*.16)%1)*8)];
+      const glint=projected[1+(reducedMotion?3:Math.floor(((elapsed*.16)%1)*8))];
       ctx.save();ctx.globalCompositeOperation="screen";
       const glintGlow=ctx.createRadialGradient(glint.x,glint.y,0,glint.x,glint.y,scale*.24);
       glintGlow.addColorStop(0,"rgba(255,255,210,"+(.26+hover*.18)+")");
