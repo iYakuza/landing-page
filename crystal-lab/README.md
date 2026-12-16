@@ -5,7 +5,7 @@ This is an isolated, unlisted prototype for exploring a new Crystal button.
 - Route: `/landing-page/crystal-lab/`
 - The page is marked `noindex,nofollow` and is not added to the main navigation or sitemap.
 - It reuses the existing Crystal runtime, constellation, radio, mood tools and route definitions.
-- The production Crystal button and all existing production files remain unchanged.
+- The production Crystal button and all existing production files remain unchanged. The lab namespaces its local/session storage keys so constellation positions, mood selection and radio cache do not overwrite the live site's saved settings.
 - The sphere artwork is a clean-room Canvas 2D study based on the public behaviour description of OriginKit's Wobbling Lattice Sphere. It does not import OriginKit source, remote scripts, fonts, media, APIs or packages.
 - Official Green Dream accent: `#EFF000`.
 
