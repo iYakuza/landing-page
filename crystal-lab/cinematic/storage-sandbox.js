@@ -9,6 +9,8 @@
     try { store = window[name]; } catch { isolated = false; continue; }
     if (!store) continue;
 
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(store),"length");
+    const nativeLength = lengthDescriptor?.get ? lengthDescriptor.get.bind(store) : () => store.length;
     const native = {
       getItem: store.getItem.bind(store),
       setItem: store.setItem.bind(store),
@@ -18,7 +20,7 @@
     };
     const scopedKeys = () => {
       const result = [];
-      for (let i=0;i<store.length;i++) {
+      for (let i=0;i<nativeLength();i++) {
         const key = native.key(i);
         if (key && key.startsWith(prefix)) result.push(key.slice(prefix.length));
       }
