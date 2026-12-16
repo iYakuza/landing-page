@@ -38,7 +38,7 @@ test('the artwork is a faceted gemstone with accessible motion and fallback hand
   assert.match(script, /prefers-reduced-motion/);
   assert.match(script, /ResizeObserver/);
   assert.match(script, /IntersectionObserver/);
-  assert.match(script, /dataset\\.facetedCrystal="fallback"/);
+  assert.match(script, /dataset\.facetedCrystal="fallback"/);
   assert.doesNotMatch(script, /cubeToSphere|WebGL|three\.js/i);
   assert.match(style, /#EFF000/);
   assert.match(style, /focus-visible/);
