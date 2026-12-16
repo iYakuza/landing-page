@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T18:14:29.231859Z",
-  "last_processed_sha": "7ecd104febdd9916cfb8da599f13e95252b6f124",
+  "updated_at": "2026-12-16T18:23:13.595444Z",
+  "last_processed_sha": "93416c18fa5b2c43b2a35b6a5a8d209403628c14",
   "entries": [
+    {
+      "id": "93416c18fa5b2c43b2a35b6a5a8d209403628c14",
+      "timestamp": "2026-12-16T19:22:53+01:00",
+      "category": "FEATURE",
+      "component": "Website Updates",
+      "title": "New capabilities for Website Updates",
+      "description": "This update brings together Enlarge the faceted Crystal and add fullscreen control (#191). It updates faceted-crystal.css, faceted-crystal.js, index.html, crystal-faceted-lab.test.js.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/faceted/faceted-crystal.css",
+        "crystal-lab/faceted/faceted-crystal.js",
+        "crystal-lab/faceted/index.html",
+        "tests/crystal-faceted-lab.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Enlarge the faceted Crystal and add fullscreen control (#191)",
+          "url": "https://github.com/iYakuza/landing-page/commit/93416c18fa5b2c43b2a35b6a5a8d209403628c14",
+          "files": [
+            "crystal-lab/faceted/faceted-crystal.css",
+            "crystal-lab/faceted/faceted-crystal.js",
+            "crystal-lab/faceted/index.html",
+            "tests/crystal-faceted-lab.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "7ecd104febdd9916cfb8da599f13e95252b6f124",
       "timestamp": "2026-12-16T19:14:13+01:00",
@@ -1389,35 +1416,6 @@
         {
           "message": "Save Human Archive editor structure 1579",
           "url": "https://github.com/iYakuza/landing-page/commit/16f5cd9bb660ae9e38419d03e392388cea1f17fb",
-          "files": [
-            "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "061ae776f3477196d0b6295cff8306131bfe5b1b",
-      "timestamp": "2026-12-04T18:07:18+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Upload Human Archive media HA-1579; Save Human Archive editor structure 1579. It updates human-archive.json, 2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3.",
-      "commit_count": 2,
-      "files": [
-        "content/human-archive.json",
-        "media/human-archive/HA-1579/blocks-audio/2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Upload Human Archive media HA-1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/019a3c3198f46ddd84d882dd7e9e44851787b7ff",
-          "files": [
-            "media/human-archive/HA-1579/blocks-audio/2487b51a-0bbf-4715-a4eb-52c87a8c2731-Whole...-and-free-suno.mp3"
-          ]
-        },
-        {
-          "message": "Save Human Archive editor structure 1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/061ae776f3477196d0b6295cff8306131bfe5b1b",
           "files": [
             "content/human-archive.json"
           ]
