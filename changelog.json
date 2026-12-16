@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T19:10:04.450199Z",
-  "last_processed_sha": "eaa65285709798ea623b086abd5e662d6898000a",
+  "updated_at": "2026-12-16T19:32:21.800712Z",
+  "last_processed_sha": "c4b6ca1f1b6bbc3cebd1b611a2c3f974b021d545",
   "entries": [
+    {
+      "id": "c4b6ca1f1b6bbc3cebd1b611a2c3f974b021d545",
+      "timestamp": "2026-12-16T20:32:03+01:00",
+      "category": "FEATURE",
+      "component": "Website Updates",
+      "title": "New capabilities for Website Updates",
+      "description": "This update brings together Add circuit-board background to Crystal Lab (#196). It updates deploy-pages.yml, crystal-lab.css.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "crystal-lab/crystal-lab.css"
+      ],
+      "commits": [
+        {
+          "message": "Add circuit-board background to Crystal Lab (#196)",
+          "url": "https://github.com/iYakuza/landing-page/commit/c4b6ca1f1b6bbc3cebd1b611a2c3f974b021d545",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "crystal-lab/crystal-lab.css"
+          ]
+        }
+      ]
+    },
     {
       "id": "eaa65285709798ea623b086abd5e662d6898000a",
       "timestamp": "2026-12-16T20:09:44+01:00",
@@ -1393,43 +1416,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/951f7474b01b30093a47e87edc54e2e24007df83",
           "files": [
             "cms/github-store.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f71db71ca323523c8815c98c1ee2a757cff56c27",
-      "timestamp": "2026-12-05T13:35:30+01:00",
-      "category": "FEATURE",
-      "component": "Creator Workshop",
-      "title": "New capabilities for Creator Workshop",
-      "description": "This update brings together Add WordPress-style attachment metadata details; Show complete attachment details and month filters; Link the Media Library from the Admin Console. It updates index.html, media-library.js, media.html.",
-      "commit_count": 3,
-      "files": [
-        "cms/index.html",
-        "cms/media-library.js",
-        "cms/media.html"
-      ],
-      "commits": [
-        {
-          "message": "Add WordPress-style attachment metadata details",
-          "url": "https://github.com/iYakuza/landing-page/commit/d05e71757da26710dc53d386a7565cb4b666ef1b",
-          "files": [
-            "cms/media.html"
-          ]
-        },
-        {
-          "message": "Show complete attachment details and month filters",
-          "url": "https://github.com/iYakuza/landing-page/commit/035340b35bd5b1daec59fa3cce3f14d54b14f4f1",
-          "files": [
-            "cms/media-library.js"
-          ]
-        },
-        {
-          "message": "Link the Media Library from the Admin Console",
-          "url": "https://github.com/iYakuza/landing-page/commit/f71db71ca323523c8815c98c1ee2a757cff56c27",
-          "files": [
-            "cms/index.html"
           ]
         }
       ]
