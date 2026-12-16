@@ -58,6 +58,7 @@
     pointer.targetY = y;
     pointer.active = true;
     pointer.lastMove = performance.now();
+    if (reduceMotion.matches) { pointer.x = x; pointer.y = y; }
     if (moved > 8) pointer.pulseAt = pointer.lastMove;
     if (reduceMotion.matches) render(pointer.lastMove);
     else start();
