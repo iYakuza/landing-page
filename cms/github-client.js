@@ -8,6 +8,8 @@
     publicBranch: 'main',
     privateBranch: 'main',
     tokenKey: 'vha.github.token.v1',
+    sessionCacheKey: 'vha.github.session-cache.v1',
+    sessionCacheTtlMs: 2 * 60 * 1000,
     api: 'https://api.github.com'
   });
 
@@ -33,8 +35,48 @@
     catch { throw new GitHubError('This browser does not allow session storage. Enable it for this site and try again.', 0, 'SESSION_STORAGE_UNAVAILABLE'); }
   }
 
+  // This fingerprint binds a short-lived UI/session hint to the current tab
+  // token. It is not an authentication credential or a security boundary.
+  function tokenFingerprint(token) {
+    let hash = 2166136261;
+    for (let index = 0; index < token.length; index++) {
+      hash ^= token.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return (hash >>> 0).toString(16) + ':' + token.length;
+  }
+
+  function readSessionCache(token) {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CONFIG.sessionCacheKey) || 'null');
+      const age = Date.now() - Number(cached?.validatedAt);
+      if (!cached || cached.tokenFingerprint !== tokenFingerprint(token) ||
+          !Number.isFinite(age) || age < 0 || age > CONFIG.sessionCacheTtlMs ||
+          String(cached.user?.login || '').toLowerCase() !== CONFIG.owner.toLowerCase()) return null;
+      return cached;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSessionCache(token, user, repositories) {
+    const cached = {
+      tokenFingerprint: tokenFingerprint(token),
+      validatedAt: Date.now(),
+      user: { login: user.login, name: user.name || user.login, avatar_url: user.avatar_url || '' },
+      repositories: {
+        public: { full_name: repositories.public.full_name, private: repositories.public.private },
+        private: { full_name: repositories.private.full_name, private: repositories.private.private }
+      }
+    };
+    try { sessionStorage.setItem(CONFIG.sessionCacheKey, JSON.stringify(cached)); } catch {}
+  }
+
   function clearToken() {
-    try { sessionStorage.removeItem(CONFIG.tokenKey); } catch {}
+    try {
+      sessionStorage.removeItem(CONFIG.tokenKey);
+      sessionStorage.removeItem(CONFIG.sessionCacheKey);
+    } catch {}
     memory.user = null;
     memory.repos = null;
     memory.trees.clear();
@@ -161,6 +203,7 @@
     memory.user = { login: user.login, name: user.name || user.login, avatar_url: user.avatar_url || '' };
     memory.repos = { public: publicRepo, private: privateRepo };
     memory.trees.clear();
+    writeSessionCache(clean, memory.user, memory.repos);
     window.dispatchEvent(new CustomEvent(authEvent, { detail: { authenticated: true, user: memory.user } }));
     return { user: memory.user, repositories: memory.repos };
   }
@@ -250,6 +293,48 @@
     catch { throw new GitHubError('The repository file ' + path + ' contains invalid JSON.', 0, 'INVALID_JSON'); }
   }
 
+  // Read multiple JSON blobs from one immutable commit with a single GraphQL
+  // request per batch, rather than one REST blob request for every draft.
+  async function readJsonFiles(key, paths, options = {}) {
+    if (!Array.isArray(paths)) throw new GitHubError('A list of repository paths is required.', 0, 'INVALID_PATH');
+    const safePaths = [...new Set(paths.map(safePath))];
+    const results = new Map();
+    if (!safePaths.length) return results;
+    const commitSha = options.atCommit || await getBranchHead(key);
+    if (!commitSha) return results;
+
+    const batchSize = 20;
+    for (let offset = 0; offset < safePaths.length; offset += batchSize) {
+      const batch = safePaths.slice(offset, offset + batchSize);
+      const fields = batch.map((path, index) =>
+        'file' + index + ': object(expression: ' + JSON.stringify(commitSha + ':' + path) + ') { ... on Blob { text } }'
+      ).join(' ');
+      const query = 'query { repository(owner: ' + JSON.stringify(CONFIG.owner) +
+        ', name: ' + JSON.stringify(repoName(key)) + ') { ' + fields + ' } }';
+      const response = await request('/graphql', {
+        method: 'POST',
+        body: JSON.stringify({ query })
+      });
+      if (Array.isArray(response?.errors) && response.errors.length) {
+        const message = response.errors.map(item => String(item?.message || 'GraphQL request failed.')).join('; ');
+        throw new GitHubError(message, 0, 'GITHUB_GRAPHQL_ERROR');
+      }
+      const objects = response?.data?.repository;
+      if (!objects) throw new GitHubError('GitHub did not return the requested repository blobs.', 0, 'INVALID_GRAPHQL_RESPONSE');
+
+      batch.forEach((path, index) => {
+        const blobText = objects['file' + index]?.text;
+        if (typeof blobText !== 'string') {
+          results.set(path, null);
+          return;
+        }
+        try { results.set(path, JSON.parse(blobText)); }
+        catch { throw new GitHubError('The repository file ' + path + ' contains invalid JSON.', 0, 'INVALID_JSON'); }
+      });
+    }
+    return results;
+  }
+
   async function createBlob(key, bytes) {
     const result = await request('/repos/' + repoFullName(key) + '/git/blobs', {
       method: 'POST', body: JSON.stringify({ content: encodeBytes(bytes), encoding: 'base64' })
@@ -332,18 +417,33 @@
   }
 
   async function restoreSession() {
-    if (!tokenFromSession()) return null;
+    const token = tokenFromSession();
+    if (!token) return null;
+    const cached = readSessionCache(token);
+    if (cached) {
+      memory.user = cached.user;
+      memory.repos = cached.repositories;
+      return { user: memory.user, repositories: memory.repos };
+    }
     try {
       const user = await getUser(true);
       const [publicRepo, privateRepo] = await Promise.all([
         request('/repos/' + repoFullName('public')),
         request('/repos/' + repoFullName('private'))
       ]);
-      if (publicRepo.private || !privateRepo.private) throw new GitHubError('Repository visibility no longer matches the CMS configuration.', 403, 'REPOSITORY_VISIBILITY_MISMATCH');
+      if (publicRepo.private || !privateRepo.private) {
+        throw new GitHubError('Repository visibility no longer matches the CMS configuration.', 403, 'REPOSITORY_VISIBILITY_MISMATCH');
+      }
       memory.repos = { public: publicRepo, private: privateRepo };
+      writeSessionCache(token, user, memory.repos);
       return { user, repositories: memory.repos };
     } catch (error) {
-      clearToken();
+      // A transient network/API outage must not erase a valid tab session.
+      // Credentials are cleared only when GitHub explicitly rejects them or
+      // the owner/repository identity checks fail.
+      if (error?.status === 401 || error?.status === 403 ||
+          error?.code === 'WRONG_GITHUB_USER' ||
+          error?.code === 'REPOSITORY_VISIBILITY_MISMATCH') clearToken();
       throw error;
     }
   }
@@ -362,6 +462,7 @@
     readFile,
     listFiles,
     readJson,
+    readJsonFiles,
     commitFiles,
     initializePrivateRepository
   });
