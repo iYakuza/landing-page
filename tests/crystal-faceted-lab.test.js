@@ -46,6 +46,9 @@ test('the artwork is a faceted gemstone with accessible motion and fallback hand
   assert.match(style, /#EFF000/);
   assert.match(style, /focus-visible/);
   assert.match(style, /width:clamp\(320px,55vw,680px\)/);
+  assert.match(script, /Math\.min\(width\*\.42,height\*\.38\)/);
+  assert.match(script, /\+dragPitch/);
+  assert.match(style, /\.vha-map-toggle:hover \{/);
   assert.match(script, /requestFullscreen/);
   assert.match(script, /exitFullscreen/);
 });
