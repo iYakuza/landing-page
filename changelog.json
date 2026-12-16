@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T18:35:59.796841Z",
-  "last_processed_sha": "8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
+  "updated_at": "2026-12-16T18:44:40.203734Z",
+  "last_processed_sha": "6b112c09bd459ab432a2087714c57a62318ccefb",
   "entries": [
+    {
+      "id": "6b112c09bd459ab432a2087714c57a62318ccefb",
+      "timestamp": "2026-12-16T19:44:23+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Enlarge and stabilize the Faceted Crystal (#193). It updates faceted-crystal.css, faceted-crystal.js, crystal-faceted-lab.test.js.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/faceted/faceted-crystal.css",
+        "crystal-lab/faceted/faceted-crystal.js",
+        "tests/crystal-faceted-lab.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Enlarge and stabilize the Faceted Crystal (#193)",
+          "url": "https://github.com/iYakuza/landing-page/commit/6b112c09bd459ab432a2087714c57a62318ccefb",
+          "files": [
+            "crystal-lab/faceted/faceted-crystal.css",
+            "crystal-lab/faceted/faceted-crystal.js",
+            "tests/crystal-faceted-lab.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
       "timestamp": "2026-12-16T19:35:30+01:00",
@@ -1391,27 +1416,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/d62bf65c89a2968b3cb17cc596a9965a918dd806",
           "files": [
             "cms/media.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f164e1fb0b5b0b622cb52ae0067f9dd89a5f3791",
-      "timestamp": "2026-12-05T13:32:39+01:00",
-      "category": "FEATURE",
-      "component": "Creator Workshop",
-      "title": "New capabilities for Creator Workshop",
-      "description": "This update brings together Add GitHub-backed Media Library storage operations. It updates github-store.js.",
-      "commit_count": 1,
-      "files": [
-        "cms/github-store.js"
-      ],
-      "commits": [
-        {
-          "message": "Add GitHub-backed Media Library storage operations",
-          "url": "https://github.com/iYakuza/landing-page/commit/f164e1fb0b5b0b622cb52ae0067f9dd89a5f3791",
-          "files": [
-            "cms/github-store.js"
           ]
         }
       ]
