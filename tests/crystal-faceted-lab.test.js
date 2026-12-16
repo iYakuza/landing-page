@@ -53,3 +53,19 @@ test('the experience has responsive and reduced-motion fallbacks', () => {
   assert.match(script, /visibilitychange/);
   assert.ok(script.includes('if(reduce.matches){smoothS=targetS'));
 });
+
+
+test('the cursor ring field is isolated behind the fibre scene and remains dependency-free', () => {
+  assert.match(page, /id="cursor-ring-canvas"/);
+  assert.match(page, /cursor-ring-field\.js/);
+  const cursor = read('crystal-lab/faceted/cursor-ring-field.js');
+  assert.match(cursor, /pointermove/);
+  assert.match(cursor, /pointerdown/);
+  assert.match(cursor, /requestAnimationFrame/);
+  assert.match(cursor, /prefers-reduced-motion/);
+  assert.match(cursor, /visibilitychange/);
+  assert.match(cursor, /roundRect/);
+  assert.ok(!cursor.includes('https://'));
+  assert.ok(!cursor.includes('http://'));
+  assert.match(style, /#cursor-ring-canvas/);
+});

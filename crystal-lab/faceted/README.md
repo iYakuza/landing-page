@@ -12,3 +12,11 @@
 ## Verification notes
 
 Repository CI checks JavaScript syntax and Node regression tests. A real browser pass is still required to assess the WebGL shader output, bloom quality, scroll timing, mobile dashboard and reduced-motion behavior at desktop and portrait sizes. Treat this branch as an isolated visual experiment until that review is complete.
+
+
+## Cursor Ring Field layer
+
+- Added a self-contained, repository-owned Canvas 2D recreation inspired by the public OriginKit Cursor Ring Field description.
+- A subtle capsule-particle grid sits behind the fibre renderer; pointer movement displaces and brightens particles in a travelling expanding ring.
+- The recreation uses no OriginKit source, remote scripts, API keys, libraries or runtime network requests. It is not claimed to be the original component or a pixel-perfect copy of its inaccessible base preset.
+- The field is pointer-transparent, responsive, pauses while the tab is hidden, caps device-pixel ratio at 1.5 and respects reduced-motion preferences.

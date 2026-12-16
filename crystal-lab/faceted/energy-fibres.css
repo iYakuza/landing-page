@@ -2,8 +2,12 @@
 :root{--u:min(0.069444vw,0.111111vh);--stage:#0e0904;--highlight:#f7e6c4;--gold:#e7bd64;--deep:#a56e36;--ink:#f5f4f7;--muted:rgba(245,244,247,.62);color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--stage);color:var(--ink);font-family:Geist,Arial,Helvetica,sans-serif}
 html{scroll-behavior:auto}body{overflow-x:hidden}#track{height:496vh;pointer-events:none}
-#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 68% 42%,rgba(165,110,54,.08),transparent 40%),var(--stage);isolation:isolate}\n#stage::before{content:'';position:absolute;inset:-8%;z-index:0;pointer-events:none;opacity:var(--bokeh-opacity,1);filter:blur(8px);background:radial-gradient(circle at 12% 18%,rgba(247,230,196,.5) 0 2px,rgba(231,189,100,.18) 8px,transparent 35px),radial-gradient(circle at 26% 74%,rgba(231,189,100,.32) 0 3px,transparent 54px),radial-gradient(circle at 43% 22%,rgba(247,230,196,.26) 0 2px,transparent 38px),radial-gradient(circle at 57% 65%,rgba(231,189,100,.24) 0 2px,transparent 46px),radial-gradient(circle at 74% 26%,rgba(247,230,196,.32) 0 3px,transparent 60px),radial-gradient(circle at 89% 78%,rgba(231,189,100,.3) 0 2px,transparent 50px),radial-gradient(circle at 7% 56%,rgba(231,189,100,.24) 0 2px,transparent 44px),radial-gradient(circle at 92% 38%,rgba(247,230,196,.24) 0 2px,transparent 36px);animation:bokeh-drift 22s ease-in-out infinite alternate}\n#fibre-canvas{z-index:1}\n@keyframes bokeh-drift{to{transform:translate3d(-1.5%,1%,0) scale(1.025)}}
-#fibre-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 68% 42%,rgba(165,110,54,.08),transparent 40%),var(--stage);isolation:isolate}
+#stage::before{content:'';position:absolute;inset:-8%;z-index:0;pointer-events:none;opacity:var(--bokeh-opacity,1);filter:blur(8px);background:radial-gradient(circle at 12% 18%,rgba(247,230,196,.5) 0 2px,rgba(231,189,100,.18) 8px,transparent 35px),radial-gradient(circle at 26% 74%,rgba(231,189,100,.32) 0 3px,transparent 54px),radial-gradient(circle at 43% 22%,rgba(247,230,196,.26) 0 2px,transparent 38px),radial-gradient(circle at 57% 65%,rgba(231,189,100,.24) 0 2px,transparent 46px),radial-gradient(circle at 74% 26%,rgba(247,230,196,.32) 0 3px,transparent 60px),radial-gradient(circle at 89% 78%,rgba(231,189,100,.3) 0 2px,transparent 50px),radial-gradient(circle at 7% 56%,rgba(231,189,100,.24) 0 2px,transparent 44px),radial-gradient(circle at 92% 38%,rgba(247,230,196,.24) 0 2px,transparent 36px);animation:bokeh-drift 22s ease-in-out infinite alternate}
+#cursor-ring-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;opacity:.88}
+#fibre-canvas{z-index:2}
+@keyframes bokeh-drift{to{transform:translate3d(-1.5%,1%,0) scale(1.025)}}
+#fibre-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
 .energy-nav{position:absolute;z-index:5;inset:0 0 auto;height:calc(92 * var(--u));min-height:66px;display:flex;align-items:center;padding:0 clamp(22px,calc(71 * var(--u)),7vw);gap:30px;opacity:0;animation:nav-in .8s .06s forwards}
 @keyframes nav-in{to{opacity:1}}
 .energy-brand{display:flex;align-items:center;gap:12px;color:#f5f4f7;text-decoration:none;font-size:clamp(16px,calc(18 * var(--u)),22px);font-weight:500;white-space:nowrap}
@@ -77,4 +81,4 @@ body.no-webgl #fibre-canvas{display:none}
  .hero-actions{gap:8px}.button{padding:12px 14px;font-size:8px}.button-light{gap:12px}.nav-cta{font-size:7px}.kpi strong{font-size:18px}
  .dash-middle{grid-template-columns:1fr}.payout{grid-column:auto}.chart-area{height:90px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.energy-nav{opacity:1}.scroll-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.energy-nav{opacity:1}.scroll-hint{display:none}#cursor-ring-canvas{opacity:.55}}
