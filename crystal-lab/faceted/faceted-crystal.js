@@ -141,9 +141,9 @@
       const faceDraw=gem.faces.map((indices,index)=>{
         const a=transformed[indices[0]],b=transformed[indices[1]],c=transformed[indices[2]];
         const normal=normalise(cross(sub(b,a),sub(c,a)));
-        const illumination=Math.max(0,dot(normal,light));
+        const illumination=Math.abs(dot(normal,light));
         const depth=(a[2]+b[2]+c[2])/3;
-        const front=clamp((normal[2]+.12)/1.12);
+        const front=clamp((Math.abs(normal[2])-.08)/.92);
         const shimmer=reducedMotion?0:(Math.sin(elapsed*1.15+index*1.71)+1)*.5;
         return {indices,depth,front,illumination,shimmer,index};
       }).sort((a,b)=>a.depth-b.depth);
