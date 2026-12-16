@@ -191,40 +191,40 @@ body.crystal-lab-page.vha-crystal-open .vha-constellation-lines {
   opacity:.78!important;
   filter:drop-shadow(0 0 4px rgba(16,185,129,.22))!important;
 }
-body.crystal-lab-page.vha-crystal-open .vha-map-node {
+body.crystal-lab-page.vha-crystal-open .vha-map-node svg {
   opacity:0;
   animation:crystal-circuit-node-in .45s cubic-bezier(.2,.7,.2,1) .8s both;
 }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(1) { animation-delay:.80s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(2) { animation-delay:.85s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(3) { animation-delay:.90s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(4) { animation-delay:.95s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(5) { animation-delay:1.00s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(6) { animation-delay:1.05s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(7) { animation-delay:1.10s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(8) { animation-delay:1.15s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(9) { animation-delay:1.20s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(10) { animation-delay:1.25s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(11) { animation-delay:1.30s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(12) { animation-delay:1.35s; }
-body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(13) { animation-delay:1.40s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(1) svg { animation-delay:.80s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(2) svg { animation-delay:.85s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(3) svg { animation-delay:.90s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(4) svg { animation-delay:.95s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(5) svg { animation-delay:1.00s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(6) svg { animation-delay:1.05s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(7) svg { animation-delay:1.10s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(8) svg { animation-delay:1.15s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(9) svg { animation-delay:1.20s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(10) svg { animation-delay:1.25s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(11) svg { animation-delay:1.30s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(12) svg { animation-delay:1.35s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(13) svg { animation-delay:1.40s; }
 
 @keyframes crystal-circuit-reveal {
   from { opacity:0; }
   to { opacity:1; }
 }
 @keyframes crystal-circuit-node-in {
-  from { opacity:0; transform:translate(-50%,-50%) translateY(20px) scale(.72); }
-  to { opacity:1; transform:translate(-50%,-50%) translateY(0) scale(1); }
+  from { opacity:0; transform:translateY(20px) scale(.72); }
+  to { opacity:1; transform:translateY(0) scale(1); }
 }
 @media(prefers-reduced-motion:reduce) {
   body.crystal-lab-page.vha-crystal-open #vha-world-map::before {
     opacity:1;
     animation:none!important;
   }
-  body.crystal-lab-page.vha-crystal-open .vha-map-node {
+  body.crystal-lab-page.vha-crystal-open .vha-map-node svg {
     opacity:1;
     animation:none!important;
-    transform:translate(-50%,-50%)!important;
+    transform:none!important;
   }
 }
