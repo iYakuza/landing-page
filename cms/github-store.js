@@ -257,8 +257,8 @@
     return write('public', [{ path, content: json(value) }], message || 'Update public CMS content', head);
   }
 
-  async function listDrafts() {
-    const commitSha = await currentHead('private');
+  async function listDrafts(atCommit) {
+    const commitSha = atCommit || await currentHead('private');
     if (!commitSha) return [];
     const files = await github().listFiles('private', privatePath('drafts/transmissions'), { atCommit: commitSha });
     const drafts = await Promise.all(files.filter(item => item.path.endsWith('.json')).map(async file => {
@@ -280,11 +280,10 @@
     if (!draft || typeof draft !== 'object') throw new Error('A draft object is required.');
     const draftId = id(draft.draft_id || draft.id);
     const path = privatePath('drafts/transmissions/' + draftId + '.json');
-    const head = await currentHead('private') || await github().initializePrivateRepository();
-    if (expectedHeadSha && head !== expectedHeadSha) throw new Error('The private CMS repository changed. Reload before saving.');
     const { _path, _sha, _repoCommitSha, commitSha, ...draftData } = draft;
     const value = { ...draftData, draft_id: draftId, revision: Number(draft.revision || 0) + 1, updated_at: new Date().toISOString() };
-    const result = await write('private', [{ path, content: json(value) }], 'Save Transmission draft ' + draftId, head);
+    // commitFiles checks the supplied parent through its non-forced ref update.
+    const result = await write('private', [{ path, content: json(value) }], 'Save Transmission draft ' + draftId, expectedHeadSha);
     return { draft: value, commitSha: result.commitSha };
   }
 
@@ -744,7 +743,7 @@
   async function createEditDraft(postId) {
     const privateHead = await currentHead('private') || await github().initializePrivateRepository();
     if (privateHead) {
-      const existing = (await listDrafts()).find(item => item.post_id === postId && item.source === 'existing');
+      const existing = (await listDrafts(privateHead)).find(item => item.post_id === postId && item.source === 'existing');
       if (existing) return existing;
     }
     const publicHead = await currentHead('public');

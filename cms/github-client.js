@@ -284,25 +284,20 @@
       if (paths.has(path)) throw new GitHubError('A commit cannot contain duplicate paths.', 0, 'DUPLICATE_PATH');
       paths.add(path);
     }
-    let parent = await getBranchHead(key);
+    // An expected parent is a compare-and-swap lease: the final non-forced
+    // ref update succeeds only while the branch still points at this parent.
+    // Reuse it instead of spending another round trip reading the branch head.
+    let parent = options.expectedHeadSha || await getBranchHead(key);
     if (!parent && key === 'private') parent = await initializePrivateRepository();
     if (!parent && key === 'public') throw new GitHubError('The configured public recovery branch does not exist.', 404, 'BRANCH_NOT_FOUND');
-    if (options.expectedHeadSha && parent !== options.expectedHeadSha) {
-      throw new GitHubError('The repository changed since this editor loaded it. Reload before saving to avoid overwriting another edit.', 409, 'EDIT_CONFLICT');
-    }
-    const entries = [];
-    for (const change of changes) {
+    const entries = await Promise.all(changes.map(async change => {
       const path = safePath(change.path);
-      if (change.delete === true) {
-        entries.push({ path, mode: '100644', type: 'blob', sha: null });
-        continue;
-      }
+      if (change.delete === true) return { path, mode: '100644', type: 'blob', sha: null };
       let value = change.content;
       if (typeof Blob !== 'undefined' && value instanceof Blob) value = await value.arrayBuffer();
-      const bytes = asBytes(value);
-      const sha = await createBlob(key, bytes);
-      entries.push({ path, mode: change.executable ? '100755' : '100644', type: 'blob', sha });
-    }
+      const sha = await createBlob(key, asBytes(value));
+      return { path, mode: change.executable ? '100755' : '100644', type: 'blob', sha };
+    }));
     const baseCommit = await request('/repos/' + repoFullName(key) + '/git/commits/' + parent);
     const tree = await request('/repos/' + repoFullName(key) + '/git/trees', {
       method: 'POST', body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree: entries })
