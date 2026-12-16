@@ -30,7 +30,7 @@
   }
   vec2 positionAt(float t,float seed){
     float ang=(seed-.5)*2.1,len=2.0+rnd(seed+5.0)*.35;
-    vec2 fan=fanPoint(t,seed,ang,len,1.05,.05,.12);
+    float push=smoothstep(3.2,4.6,uStory);vec2 fan=fanPoint(t,seed,ang,len,1.05,.05,mix(.12,.23,push));fan.y-=push*.25;
     vec2 brush=fanPoint(t,seed,ang,1.32,1.2,1.15,.16)+vec2(.34,-.03);
     vec2 beam=vec2(.64-t*(1.7+rnd(seed+7.0)*.5),.03+sin(ang)*(.08+.32*sin(t*3.14159265))+sin(t*4.0+seed*8.0)*.012);
     float a=seed*6.2831853,twist=mix(.6,2.75,t),radius=mix(1.0,1.35,abs(t-.5)*2.0),waist=1.0-abs(t-.5)*2.0;
@@ -53,7 +53,7 @@
     vec2 pixelTangent=normalize((after-before)*vec2(uResolution.x/uResolution.y,1.0));
     vec2 pixelNormal=vec2(-pixelTangent.y,pixelTangent.x);
     float widthPx=1.1+seed*1.7+abs(sin(seed*8.0+uTime*.3))*.6+uDolly*.0005;
-    p+=pixelNormal*side*widthPx*vec2(2.0/uResolution.x,2.0/uResolution.y);
+    p+=pixelNormal*side*widthPx*vec2(2.0/uResolution.x,2.0/uResolution.y);\n    float depth=(seed-.5)*1.4,dolly=uDolly*(1.0-smoothstep(5.4,8.0,uStory));p*=6.0/(6.0-depth-dolly*.9);
     float growth=clamp((clamp(uReveal)-t)/.055);
     vAlpha=smoothstep(0.0,1.0,growth)*smoothstep(0.0,.06,1.0-t);
     vGlow=.55+seed*1.1;vDepth=seed;vSeed=seed;vAlong=t;
@@ -115,10 +115,10 @@
     gl.uniform2f(gl.getUniformLocation(program,'uResolution'),width,height);gl.uniform1f(gl.getUniformLocation(program,'uTime'),elapsed);
     gl.uniform1f(gl.getUniformLocation(program,'uStory'),t);gl.uniform1f(gl.getUniformLocation(program,'uReveal'),reveal);gl.uniform1f(gl.getUniformLocation(program,'uDolly'),dolly);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,192,count);gl.disable(gl.BLEND);
-    drawBlur(full,targets.qA,1,0);drawBlur(targets.qA,targets.qB,0,1);drawBlur(targets.qB,targets.qA,1,0);
-    drawBlur(full,targets.eA,1,0);drawBlur(targets.eA,targets.eB,0,1);drawBlur(targets.eB,targets.eA,1,0);
+    drawBlur(full,targets.qA,1,0);drawBlur(targets.qA,targets.qB,0,1);
+    drawBlur(full,targets.eA,1,0);drawBlur(targets.eA,targets.eB,0,1);
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,width,height);gl.useProgram(postProgram);
-    [full,targets.qA,targets.eA].forEach((item,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,item.texture);gl.uniform1i(gl.getUniformLocation(postProgram,['uSharp','uBlurQ','uBlurE'][i]),i);});
+    [full,targets.qB,targets.eB].forEach((item,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,item.texture);gl.uniform1i(gl.getUniformLocation(postProgram,['uSharp','uBlurQ','uBlurE'][i]),i);});
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
   function resize(){

@@ -50,6 +50,5 @@ test('the experience has responsive and reduced-motion fallbacks', () => {
   assert.match(style, /prefers-reduced-motion:reduce/);
   assert.match(script, /prefers-reduced-motion/);
   assert.match(script, /no-webgl/);
-  assert.match(script, /visibilitychange/);
-  assert.match(script, /if\(reduce\.matches\)\{smoothS=targetS/);
+  assert.match(script, /visibilitychange/);\n  assert.match(script, /if\\(reduce\\.matches\\)\\{smoothS=targetS/);
 });
