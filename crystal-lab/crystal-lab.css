@@ -138,3 +138,93 @@ body.crystal-lab-page #vha-viewer-tools[data-open="true"] { width:min(1240px,cal
     scroll-behavior:auto!important; transition:none!important; animation:none!important;
   }
 }
+
+
+/* Crystal Lab experiment: circuit-board atmosphere appears only while Crystal mode is open. */
+body.crystal-lab-page.vha-crystal-open #vha-world-map {
+  isolation:isolate;
+  background:#0a0a0a!important;
+}
+body.crystal-lab-page.vha-crystal-open #vha-world-map::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  display:block;
+  pointer-events:none;
+  opacity:0;
+  background-color:#0a0a0a;
+  background-image:
+    radial-gradient(circle 3px at 8% 12%,rgba(52,211,153,.48) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 20% 34%,rgba(52,211,153,.42) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 36% 18%,rgba(52,211,153,.44) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 52% 42%,rgba(52,211,153,.48) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 68% 20%,rgba(52,211,153,.42) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 84% 34%,rgba(52,211,153,.46) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 94% 14%,rgba(52,211,153,.4) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 14% 66%,rgba(52,211,153,.43) 0 2px,transparent 3px),
+    radial-gradient(circle 3px at 30% 82%,rgba(52,211,153,.46) 0 2px,transparent 3px),
+    radial-gradient(circle 4px at 46% 68%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 62% 88%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 78% 66%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 92% 84%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 6% 92%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 40% 48%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 58% 12%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 72% 48%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    radial-gradient(circle 4px at 88% 56%,transparent 0 2px,rgba(16,185,129,.3) 2.5px 3px,transparent 3.5px),
+    repeating-linear-gradient(0deg,transparent 0 52px,rgba(16,185,129,.15) 52px 53px,transparent 53px 106px),
+    repeating-linear-gradient(90deg,transparent 0 126px,rgba(16,185,129,.15) 126px 127px,transparent 127px 254px),
+    radial-gradient(ellipse at 18% 28%,rgba(16,185,129,.09),transparent 30%),
+    radial-gradient(ellipse at 78% 72%,rgba(16,185,129,.07),transparent 32%),
+    radial-gradient(ellipse at center,transparent 28%,#0a0a0a 100%);
+  background-repeat:no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat,
+    no-repeat, no-repeat, no-repeat;
+  animation:crystal-circuit-reveal 1.15s ease-out both;
+}
+body.crystal-lab-page.vha-crystal-open .vha-constellation-field {
+  z-index:1;
+}
+body.crystal-lab-page.vha-crystal-open .vha-constellation-lines {
+  opacity:.78!important;
+  filter:drop-shadow(0 0 4px rgba(16,185,129,.22))!important;
+}
+body.crystal-lab-page.vha-crystal-open .vha-map-node {
+  opacity:0;
+  animation:crystal-circuit-node-in .45s cubic-bezier(.2,.7,.2,1) .8s both;
+}
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(1) { animation-delay:.80s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(2) { animation-delay:.85s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(3) { animation-delay:.90s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(4) { animation-delay:.95s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(5) { animation-delay:1.00s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(6) { animation-delay:1.05s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(7) { animation-delay:1.10s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(8) { animation-delay:1.15s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(9) { animation-delay:1.20s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(10) { animation-delay:1.25s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(11) { animation-delay:1.30s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(12) { animation-delay:1.35s; }
+body.crystal-lab-page.vha-crystal-open .vha-map-node:nth-child(13) { animation-delay:1.40s; }
+
+@keyframes crystal-circuit-reveal {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes crystal-circuit-node-in {
+  from { opacity:0; transform:translate(-50%,-50%) translateY(20px) scale(.72); }
+  to { opacity:1; transform:translate(-50%,-50%) translateY(0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.crystal-lab-page.vha-crystal-open #vha-world-map::before {
+    opacity:1;
+    animation:none!important;
+  }
+  body.crystal-lab-page.vha-crystal-open .vha-map-node {
+    opacity:1;
+    animation:none!important;
+    transform:translate(-50%,-50%)!important;
+  }
+}
