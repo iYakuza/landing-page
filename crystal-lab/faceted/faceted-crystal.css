@@ -96,7 +96,9 @@ body.crystal-faceted-page #vha-viewer-tools .vha-map-toggle {
   background:transparent!important;color:#EFF000!important;cursor:pointer!important;
   touch-action:none!important;-webkit-tap-highlight-color:transparent;
 }
-body.crystal-faceted-page #vha-viewer-tools .vha-map-toggle:hover,
+body.crystal-faceted-page #vha-viewer-tools .vha-map-toggle:hover {
+  border:0!important;outline:0!important;background:transparent!important;
+}
 body.crystal-faceted-page #vha-viewer-tools .vha-map-toggle:focus-visible {
   border:0!important;outline:2px solid rgba(239,240,0,.72)!important;outline-offset:10px!important;
   background:transparent!important;
