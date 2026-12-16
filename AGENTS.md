@@ -53,7 +53,7 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 
 ### Design and product constraints
 - Treat the latest Green Dream Brand Identity & Experience Guide in the repository as the design authority; check its current version before visual changes.
-- Preserve the official emblem at `assets/va-logo-green-dream.svg`, chartreuse/acid-yellow identity, and established visual language.
+- Preserve the official emblem at `assets/va-logo-green-dream.svg`, the exact official accent `#EFF000`, and the established visual language.
 - Do not redesign unrelated areas or silently expand scope.
 - Maintain accessibility, responsive behavior, reduced-motion support, security boundaries and clear admin/public separation.
 
@@ -67,7 +67,7 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 
 For problem framing and task refinement, read `docs/development/AI-WORKFLOW.md`. The pstack `reframe` and `sharpen` skills are explicit, on-demand methods; do not impose them on routine work. Reframe clarifies an ambiguous problem and teaches verified expert vocabulary; Sharpen improves a task specification and returns the refined prompt. They do not replace Ponytail or override the user's scope, decisions or approval requirements.
 
-For visual design, browser testing, independent planning reviews or security audits, read `docs/DEVELOPMENT_METHODS.md` and use only the methods relevant to the task. Ponytail Full remains the default engineering workflow.
+For visual design, browser testing, independent planning reviews or security audits, read `docs/DEVELOPMENT_METHODS.md` and use only the methods relevant to the task. For an explicitly requested external component recreation, also read `.agents/skills/reference-component-replication/SKILL.md`; inspect the reference and host code before proposing implementation. Ponytail Full remains the default engineering workflow.
 
 The Green Dream logo, established chartreuse/acid-yellow identity, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
 
