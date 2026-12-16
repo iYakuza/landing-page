@@ -1,8 +1,39 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T17:38:40.059522Z",
-  "last_processed_sha": "a6ea971c23e8305b497054543198564b203ac49e",
+  "updated_at": "2026-12-16T18:14:29.231859Z",
+  "last_processed_sha": "7ecd104febdd9916cfb8da599f13e95252b6f124",
   "entries": [
+    {
+      "id": "7ecd104febdd9916cfb8da599f13e95252b6f124",
+      "timestamp": "2026-12-16T19:14:13+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Prototype a faceted Crystal gateway in the isolated lab (#190). It updates README.md, faceted-crystal.css, faceted-crystal.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/faceted/README.md",
+        "crystal-lab/faceted/faceted-crystal.css",
+        "crystal-lab/faceted/faceted-crystal.js",
+        "crystal-lab/faceted/index.html",
+        "crystal-lab/faceted/storage-sandbox.js",
+        "tests/crystal-faceted-lab.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Prototype a faceted Crystal gateway in the isolated lab (#190)",
+          "url": "https://github.com/iYakuza/landing-page/commit/7ecd104febdd9916cfb8da599f13e95252b6f124",
+          "files": [
+            "crystal-lab/faceted/README.md",
+            "crystal-lab/faceted/faceted-crystal.css",
+            "crystal-lab/faceted/faceted-crystal.js",
+            "crystal-lab/faceted/index.html",
+            "crystal-lab/faceted/storage-sandbox.js",
+            "tests/crystal-faceted-lab.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "a6ea971c23e8305b497054543198564b203ac49e",
       "timestamp": "2026-12-16T18:09:31+01:00",
@@ -1389,29 +1420,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/061ae776f3477196d0b6295cff8306131bfe5b1b",
           "files": [
             "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "a57b91e3e8fdee8d8bd06f6db791d7a5ffc4d068",
-      "timestamp": "2026-12-04T18:00:14+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Remove duplicate unreferenced Human Archive audio uploads for HA-1579. It updates 5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3, cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3.",
-      "commit_count": 1,
-      "files": [
-        "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3",
-        "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Remove duplicate unreferenced Human Archive audio uploads for HA-1579",
-          "url": "https://github.com/iYakuza/landing-page/commit/a57b91e3e8fdee8d8bd06f6db791d7a5ffc4d068",
-          "files": [
-            "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3",
-            "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
           ]
         }
       ]
