@@ -10,7 +10,6 @@
   if (!document.querySelector('link[href*="crystal-lab.css"]')) document.head.appendChild(style);
 
   const TAU = Math.PI * 2;
-  const ACCENT = [239, 240, 0];
   const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
   const smooth = (a, b, x) => {
     const t = clamp((x - a) / (b - a));
@@ -124,10 +123,9 @@
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
     let reducedMotion=reduced.matches;
     let width=112,height=112,dpr=1,visible=true,running=false,raf=0;
-    let start=performance.now(),lastTime=start,hover=0,targetHover=0;
+    let start=performance.now(),hover=0,targetHover=0;
     let dragQuat=[0,0,0,1],currentQuat=[0,0,0,1],activePointer=null,suppressClickUntil=0;
     const ripples=[];
-    let currentProjected=[];
     const resize=()=>{
       const rect=canvas.getBoundingClientRect();
       width=Math.max(1,rect.width||112);height=Math.max(1,rect.height||112);
@@ -190,7 +188,6 @@
         ];
         return project(v,currentQuat,cx,cy,baseScale);
       });
-      currentProjected=working;
 
       const shellReveal=reducedMotion?1:smooth(.38,1.0,morph);
       const shellLimit=1.035+shellReveal*.26;
@@ -284,8 +281,9 @@
     const makeRipple=event=>{
       if(reducedMotion){render(performance.now());return;}
       const rect=button.getBoundingClientRect();
-      const x=clamp(((event.clientX-rect.left)/rect.width)*2-1,-.82,.82);
-      const y=clamp(-(((event.clientY-rect.top)/rect.height)*2-1),-.82,.82);
+      const hasPointerPosition=event.detail!==0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY);
+      const x=hasPointerPosition?clamp(((event.clientX-rect.left)/rect.width)*2-1,-.82,.82):0;
+      const y=hasPointerPosition?clamp(-(((event.clientY-rect.top)/rect.height)*2-1),-.82,.82):0;
       const z=Math.sqrt(Math.max(.02,1-x*x-y*y));
       const inverse=[-currentQuat[0],-currentQuat[1],-currentQuat[2],currentQuat[3]];
       const origin=norm(qRotate([x,y,z],inverse));
