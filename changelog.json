@@ -1,8 +1,74 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T17:04:32.142209Z",
-  "last_processed_sha": "04fc71a73b82b9ec763231f7c26bf155a1539f59",
+  "updated_at": "2026-12-16T17:38:40.059522Z",
+  "last_processed_sha": "a6ea971c23e8305b497054543198564b203ac49e",
   "entries": [
+    {
+      "id": "a6ea971c23e8305b497054543198564b203ac49e",
+      "timestamp": "2026-12-16T18:09:31+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Add isolated cinematic Crystal experiment page; Add reduced-motion-aware Crystal entrance; Isolate cinematic Crystal experiment storage; and 4 more related changes. It updates README.md, cinematic.js, index.html, storage-sandbox.js.",
+      "commit_count": 7,
+      "files": [
+        "crystal-lab/cinematic/README.md",
+        "crystal-lab/cinematic/cinematic.js",
+        "crystal-lab/cinematic/index.html",
+        "crystal-lab/cinematic/storage-sandbox.js"
+      ],
+      "commits": [
+        {
+          "message": "Add isolated cinematic Crystal experiment page",
+          "url": "https://github.com/iYakuza/landing-page/commit/a8a52ec5c1778c8d32d486aa56cfff0eb96dd25d",
+          "files": [
+            "crystal-lab/cinematic/index.html"
+          ]
+        },
+        {
+          "message": "Add reduced-motion-aware Crystal entrance",
+          "url": "https://github.com/iYakuza/landing-page/commit/99fb2128534f4b8ed4042dde139e42e43512e8dc",
+          "files": [
+            "crystal-lab/cinematic/cinematic.js"
+          ]
+        },
+        {
+          "message": "Isolate cinematic Crystal experiment storage",
+          "url": "https://github.com/iYakuza/landing-page/commit/2f5e8a6d0643ac4c51cc3f35a237e1236ca240c1",
+          "files": [
+            "crystal-lab/cinematic/storage-sandbox.js"
+          ]
+        },
+        {
+          "message": "Document cinematic Crystal experiment",
+          "url": "https://github.com/iYakuza/landing-page/commit/ec3be31fcd651323262a258884a1dcd6f0a1f909",
+          "files": [
+            "crystal-lab/cinematic/README.md"
+          ]
+        },
+        {
+          "message": "Clarify the Crystal entry cue",
+          "url": "https://github.com/iYakuza/landing-page/commit/63f5bf1528adaaab7a045b66852a7ffaa5c6c281",
+          "files": [
+            "crystal-lab/cinematic/index.html"
+          ]
+        },
+        {
+          "message": "Harden cinematic lab storage isolation fallback",
+          "url": "https://github.com/iYakuza/landing-page/commit/795436fbde99e4604956891126c288653e84a314",
+          "files": [
+            "crystal-lab/cinematic/storage-sandbox.js"
+          ]
+        },
+        {
+          "message": "Correct storage namespace enumeration fallback",
+          "url": "https://github.com/iYakuza/landing-page/commit/528c59f27523b3f657597916b0f36624a4070f87",
+          "files": [
+            "crystal-lab/cinematic/storage-sandbox.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "04fc71a73b82b9ec763231f7c26bf155a1539f59",
       "timestamp": "2026-12-16T18:04:01+01:00",
@@ -1346,35 +1412,6 @@
           "files": [
             "media/human-archive/HA-1579/blocks-audio/5daf79f2-57ce-49ae-9bf0-96d475bc0a53-Whole...-and-free-suno.mp3",
             "media/human-archive/HA-1579/blocks-audio/cc36758d-cde4-455b-b680-8e23625644fc-Whole...-and-free-suno.mp3"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ff027b46482f0d4924611e315e3e055e5ba6cc17",
-      "timestamp": "2026-12-04T17:59:34+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Support deferred Human Archive media URL replacement; Allow the Human Archive picker to label local media insertion accurately. It updates block-editor.js, archive.js.",
-      "commit_count": 2,
-      "files": [
-        "editor-ui/block-editor.js",
-        "human-archive/archive.js"
-      ],
-      "commits": [
-        {
-          "message": "Support deferred Human Archive media URL replacement",
-          "url": "https://github.com/iYakuza/landing-page/commit/9defbd0f30fbcaf4c5415d84034049fdd00a9647",
-          "files": [
-            "human-archive/archive.js"
-          ]
-        },
-        {
-          "message": "Allow the Human Archive picker to label local media insertion accurately",
-          "url": "https://github.com/iYakuza/landing-page/commit/66149506e6a7bdd805c78f00e7125c9fed48951c",
-          "files": [
-            "editor-ui/block-editor.js"
           ]
         }
       ]
