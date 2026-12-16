@@ -65,6 +65,7 @@ test('the cursor ring field is isolated behind the fibre scene and remains depen
   assert.match(cursor, /prefers-reduced-motion/);
   assert.match(cursor, /visibilitychange/);
   assert.match(cursor, /roundRect/);
-  assert.doesNotMatch(cursor, /https?:\\/\\//);
+  assert.ok(!cursor.includes('https://'));
+  assert.ok(!cursor.includes('http://'));
   assert.match(style, /#cursor-ring-canvas/);
 });
