@@ -26,11 +26,13 @@ test('universe uses native WebGL and no third-party runtime code',()=>{
   assert.doesNotMatch(scene,/from\s+["']three/);
   assert.doesNotMatch(scene,/gsap|p5\.js|three\.js/i);
 });
-test('the scene reads the public sitemap and represents its routes',()=>{
+test('the scene reads every public sitemap route as a destination',()=>{
   assert.match(scene,/fetch\(BASE\+"sitemap\.xml"/);
   assert.match(scene,/querySelectorAll\("url > loc"\)/);
   assert.match(scene,/function positionFor/);
   assert.match(scene,/DESTINATIONS/);
+  assert.equal((sitemap.match(/<url>/g)||[]).length,13,'the current public sitemap contains 13 destinations');
+  assert.doesNotMatch(sitemap,/\\/cms\\//);
 });
 test('orbit, zoom, selection, accessible navigation and reduced motion are present',()=>{
   for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/])assert.match(page+style+scene,pattern);
