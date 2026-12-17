@@ -32,7 +32,7 @@ test('the scene reads every public sitemap route as a destination',()=>{
   assert.match(scene,/function positionFor/);
   assert.match(scene,/DESTINATIONS/);
   assert.equal((sitemap.match(/<url>/g)||[]).length,13,'the current public sitemap contains 13 destinations');
-  assert.doesNotMatch(sitemap,/\\/cms\\//);
+  assert.equal(sitemap.includes("/cms/"),false);
 });
 test('orbit, zoom, selection, accessible navigation and reduced motion are present',()=>{
   for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/])assert.match(page+style+scene,pattern);
