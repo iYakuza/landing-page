@@ -263,7 +263,7 @@
       let scrollTarget = 0, scrollSmooth = 0, scrollCurrent = 0;
       let drift = 0, rotation = 0, t0 = performance.now() / 1000;
       const appearStart = performance.now();
-      let running = false, raf = 0;
+      let running = false, raf = 0, failed = false;
 
       const onMove = event => {
         pointer.x = event.clientX / Math.max(1, window.innerWidth) * 2 - 1;
@@ -293,6 +293,7 @@
       };
 
       const render = now => {
+        if (failed) return;
         const time = now / 1000;
         const dt = Math.min(0.05, Math.max(0, time - t0));
         t0 = time;
@@ -376,7 +377,7 @@
         else { running = false; raf = 0; }
       };
       const start = () => {
-        if (running || !document.body.classList.contains("vha-crystal-open")) return;
+        if (failed || running || !document.body.classList.contains("vha-crystal-open")) return;
         running = true;
         if (reducedMotion) render(performance.now());
         else raf = requestAnimationFrame(loop);
@@ -421,6 +422,7 @@
       reduced.addEventListener?.("change", onReduced);
       canvas.addEventListener("webglcontextlost", event => {
         event.preventDefault();
+        failed = true;
         stop();
         document.body.classList.remove("crystal-starfield-active");
         document.documentElement.classList.remove("crystal-starfield-open");
