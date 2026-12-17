@@ -53,9 +53,12 @@ test('selectable constellation presets and cinematic camera sequences are availa
   assert.match(scene,/function updateFlight\(/);
 });
 
-test('main-page links are stronger than parent-to-subpage links',()=>{
-  assert.match(scene,/shape\.edges\.forEach/);
+test('main pages form a sequential route and subpages remain attached to their parent',()=>{
+  assert.match(scene,/for\(let i=0;i<main\.length-1;i\+\+\)strong\.push\(\.\.\.main\[i\]\.position,\.\.\.main\[i\+1\]\.position\)/);
   assert.match(scene,/pages\.filter\(p=>p\.group==="child"\)/);
+  assert.match(scene,/journeyStep/);
+  assert.match(scene,/function drawJourney\(/);
+  assert.match(scene,/journeyBuffer/);
   assert.match(scene,/drawLines\(strongBuffer/);
   assert.match(scene,/drawLines\(weakBuffer/);
   assert.match(scene,/\.88\)/);
@@ -65,5 +68,5 @@ test('main-page links are stronger than parent-to-subpage links',()=>{
 });
 
 test('orbit, zoom, accessible navigation and reduced motion remain supported',()=>{
-  for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/])assert.match(page+style+scene,pattern);
+  for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/,/id="zoom-in"/,/id="zoom-out"/,/function zoomBy\(/])assert.match(page+style+scene,pattern);
 });
