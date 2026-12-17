@@ -7,7 +7,8 @@ An isolated, unlisted 3D navigation prototype. It reads public destinations from
 - Choose **Ursa Major**, **Scorpius**, **Heart**, or **Green Dream** to rearrange the same website destinations into a different constellation.
 - Select a star to fly the camera toward that page, inspect its details, and follow its travel link.
 - Start **Cinematic Tour** for a guided camera journey through the main pages.
-- Drag to orbit, scroll to zoom, and reset the view at any time. The automated camera tour is paused when the device requests reduced motion.
+- Drag to orbit, use the mouse wheel or the on-screen + / − controls to zoom, and reset the view at any time.
+- Main pages are numbered in sitemap order and connected as a single predecessor/next-page route. A yellow pulse travels forward along that route to show its direction. Transmissions movements remain quieter child nodes connected only to their parent. The automated camera tour is paused when the device requests reduced motion.
 
 ## Visual hierarchy
 
