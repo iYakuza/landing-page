@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T16:32:54.048397Z",
-  "last_processed_sha": "09fec3cb5b7f641ae8b203cde2574d0111434a80",
+  "updated_at": "2026-12-17T17:05:49.450455Z",
+  "last_processed_sha": "4d44864ee7424bf4bbef69dbed34f28a407bd7c4",
   "entries": [
+    {
+      "id": "4d44864ee7424bf4bbef69dbed34f28a407bd7c4",
+      "timestamp": "2026-12-17T18:05:29+01:00",
+      "category": "FEATURE",
+      "component": "Website Updates",
+      "title": "New capabilities for Website Updates",
+      "description": "This update brings together Add isolated native 3D Green Dream universe prototype (#198). It updates README.md, index.html, universe.css, universe.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/universe/README.md",
+        "crystal-lab/universe/index.html",
+        "crystal-lab/universe/universe.css",
+        "crystal-lab/universe/universe.js",
+        "tests/crystal-universe.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Add isolated native 3D Green Dream universe prototype (#198)",
+          "url": "https://github.com/iYakuza/landing-page/commit/4d44864ee7424bf4bbef69dbed34f28a407bd7c4",
+          "files": [
+            "crystal-lab/universe/README.md",
+            "crystal-lab/universe/index.html",
+            "crystal-lab/universe/universe.css",
+            "crystal-lab/universe/universe.js",
+            "tests/crystal-universe.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "09fec3cb5b7f641ae8b203cde2574d0111434a80",
       "timestamp": "2026-12-17T17:32:36+01:00",
@@ -1403,27 +1432,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/bfb5129fc2957eb22591451bb572d5cc79ed082d",
           "files": [
             "cms/SETUP.md"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "9ec05980455a703f96e7983bcfec765d1a79d205",
-      "timestamp": "2026-12-05T13:38:31+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Creator Workshop",
-      "title": "A refined Creator Workshop",
-      "description": "This update brings together Avoid duplicate library loads and handle failed image previews. It updates media-library.js.",
-      "commit_count": 1,
-      "files": [
-        "cms/media-library.js"
-      ],
-      "commits": [
-        {
-          "message": "Avoid duplicate library loads and handle failed image previews",
-          "url": "https://github.com/iYakuza/landing-page/commit/9ec05980455a703f96e7983bcfec765d1a79d205",
-          "files": [
-            "cms/media-library.js"
           ]
         }
       ]
