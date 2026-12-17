@@ -110,7 +110,7 @@
     updateFlight(now);updatePositions(now);syncBuffers();drawBackground(t);
     gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
     const vp=multiply(perspective(Math.PI/3,w/Math.max(1,h),.1,120),cameraMatrix()),lines=makeLines();
-    drawLines(strongBuffer,lines.strong.length/3,vp,.88);drawLines(weakBuffer,lines.weak.length/3,vp,.2);
+    gl.depthMask(false);drawLines(strongBuffer,lines.strong.length/3,vp,.88);drawLines(weakBuffer,lines.weak.length/3,vp,.2);gl.depthMask(true);
     gl.useProgram(starProgram);gl.uniformMatrix4fv(gl.getUniformLocation(starProgram,"uVP"),false,vp);gl.uniform1f(gl.getUniformLocation(starProgram,"uPixelRatio"),Math.min(devicePixelRatio||1,2));gl.uniform1f(gl.getUniformLocation(starProgram,"uTime"),t);
     gl.bindBuffer(gl.ARRAY_BUFFER,starBuffer);gl.enableVertexAttribArray(glState.starPosition);gl.vertexAttribPointer(glState.starPosition,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(glState.starSize);gl.vertexAttribPointer(glState.starSize,1,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(glState.starTint);gl.vertexAttribPointer(glState.starTint,1,gl.FLOAT,false,24,16);gl.enableVertexAttribArray(glState.starSelected);gl.vertexAttribPointer(glState.starSelected,1,gl.FLOAT,false,24,20);gl.drawArrays(gl.POINTS,0,starCount);
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
