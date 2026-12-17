@@ -120,7 +120,7 @@
   }
   function loop(now){if(last&&now-last<16){raf=requestAnimationFrame(loop);return;}last=now;draw(now);}
   function focusPage(p,duration=1700,onDone=null){if(p)flyCamera({yaw:yaw+.42,pitch:.16,distance:8.2,center:p.position},duration,onDone);}
-  function cancelTour(){tour=null;tourButton.setAttribute("aria-pressed","false");tourButton.innerHTML='CINEMATIC TOUR <span>▶</span>';}
+  function cancelTour(){tour=null;flight=null;tourButton.setAttribute("aria-pressed","false");tourButton.innerHTML='CINEMATIC TOUR <span>▶</span>';}
   function updateTour(now){
     if(!tour||flight||now<tourWaitUntil)return;tour.index++;
     if(tour.index>=tour.order.length){tour=null;tourButton.setAttribute("aria-pressed","false");tourButton.innerHTML='CINEMATIC TOUR <span>▶</span>';flyCamera({yaw:yaw+.65,pitch:-.12,distance:19,center:[0,0,0]},2200);return;}
