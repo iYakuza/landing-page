@@ -79,7 +79,7 @@
     "  color+=texture2D(uTexture,vUv-uDirection*1.384615).rgb*0.316216;",
     "  color+=texture2D(uTexture,vUv+uDirection*3.230769).rgb*0.070270;",
     "  color+=texture2D(uTexture,vUv-uDirection*3.230769).rgb*0.070270;",
-    "  gl_FragColor=vec4(color,1.0);",
+    "  gl_FragColor=vec4(pow(max(color,vec3(0.0)),vec3(1.0/2.2)),1.0);",
     "}"
   ].join("\n");
   const FINAL_FRAGMENT = [
@@ -276,11 +276,13 @@
         const tan = Math.tan(Math.PI / 8), aspect = width / Math.max(1, height);
         const dir = [pointer.x * aspect * tan, pointer.y * tan, -1];
         const cameraZ = 5 - scrollCurrent * CONFIG.scrollPush;
-        const t = -cameraZ / dir[2];
+        const length = Math.hypot(dir[0], dir[1], dir[2]);
+        const ray = [dir[0] / length, dir[1] / length, dir[2] / length];
+        const t = -cameraZ / ray[2];
+        const cameraX = mouse.x * CONFIG.parallax, cameraY = mouse.y * CONFIG.parallax;
         let targetWorld = [0,0,0];
-        if (Math.abs(dir[2]) > 1e-4 && t > 0 && Number.isFinite(t)) {
-          const length = Math.hypot(dir[0], dir[1], dir[2]);
-          targetWorld = [dir[0] / length * t + mouse.x * CONFIG.parallax, dir[1] / length * t + mouse.y * CONFIG.parallax, 0];
+        if (Math.abs(ray[2]) > 1e-4 && t > 0 && Number.isFinite(t)) {
+          targetWorld = [cameraX + ray[0] * t, cameraY + ray[1] * t, 0];
         }
         pointer.world[0] = lerp(pointer.world[0], targetWorld[0], 0.12);
         pointer.world[1] = lerp(pointer.world[1], targetWorld[1], 0.12);
@@ -333,8 +335,8 @@
         gl.drawArrays(gl.POINTS, 0, COUNT);
         gl.disable(gl.BLEND);
 
-        blur(diffuseTarget, blurTarget, 1 / blurTarget.width, 0);
-        blur(blurTarget, bloomTarget, 0, 1 / bloomTarget.height);
+        blur(diffuseTarget, blurTarget, 1 / diffuseTarget.width, 0);
+        blur(blurTarget, bloomTarget, 0, 1 / blurTarget.height);
 
         // The supplied scene defines no separate torus geometry; this target is intentionally empty.
         gl.bindFramebuffer(gl.FRAMEBUFFER, torusTarget.framebuffer);
@@ -421,7 +423,11 @@
         event.preventDefault();
         stop();
         document.body.classList.remove("crystal-starfield-active");
-        console.warn("[Crystal Lab] WebGL context lost; the circuit backdrop remains available after reload.");
+        document.documentElement.classList.remove("crystal-starfield-open");
+        canvas.remove();
+        scrollHost.remove();
+        map.dataset.starfieldReady = "fallback";
+        console.warn("[Crystal Lab] WebGL context lost; the circuit backdrop remains available.");
       });
 
       resize();
