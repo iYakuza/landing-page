@@ -166,9 +166,34 @@
   }
   function resetView(){cancelTour();flyCamera({yaw:.35,pitch:-.12,distance:19,center:[0,0,0]},1800);if(reduce.matches)draw(performance.now());}
   function pick(event){let best=-1,score=Infinity;const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top,vp=multiply(perspective(Math.PI/3,canvas.width/Math.max(1,canvas.height),.1,120),cameraMatrix());pages.forEach((p,i)=>{const q=project(p.position,vp,rect.width,rect.height);if(!q)return;const d=Math.hypot(q.x-x,q.y-y);if(d<score&&d<27){score=d;best=i;}});if(best>=0)select(best);}
-  canvas.addEventListener("pointerdown",e=>{if(e.button!==undefined&&e.button!==0)return;cancelTour();drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.lastX,dy=e.clientY-drag.lastY;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;if(drag.moved){yaw-=dx*.006;pitch=clamp(pitch+dy*.005,-1.15,1.15);flight=null;}drag.lastX=e.clientX;drag.lastY=e.clientY;if(reduce.matches)draw(performance.now());});
-  canvas.addEventListener("pointerup",e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.moved)pick(e);drag=null;});canvas.addEventListener("pointercancel",()=>drag=null);
+  const activePointers=new Map();let pinchDistance=0;
+  canvas.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    cancelTour();canvas.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(activePointers.size===1)drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};
+    else if(activePointers.size===2){drag=null;const points=[...activePointers.values()];pinchDistance=Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y);flight=null;}
+  });
+  canvas.addEventListener("pointermove",e=>{
+    if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(activePointers.size>=2){
+      const points=[...activePointers.values()],nextDistance=Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y);
+      if(pinchDistance>0&&nextDistance>0){distance=clamp(distance*(pinchDistance/nextDistance),6,42);flight=null;}
+      pinchDistance=nextDistance;if(reduce.matches)draw(performance.now());return;
+    }
+    if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.lastX,dy=e.clientY-drag.lastY;
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
+    if(drag.moved){yaw-=dx*.006;pitch=clamp(pitch+dy*.005,-1.15,1.15);flight=null;}
+    drag.lastX=e.clientX;drag.lastY=e.clientY;if(reduce.matches)draw(performance.now());
+  });
+  function releasePointer(e,allowPick){
+    if(!activePointers.has(e.pointerId))return;
+    if(allowPick&&activePointers.size===1&&drag?.id===e.pointerId&&!drag.moved)pick(e);
+    activePointers.delete(e.pointerId);pinchDistance=0;
+    if(activePointers.size===1){const [id,p]=[...activePointers.entries()][0];drag={id,x:p.x,y:p.y,lastX:p.x,lastY:p.y,moved:true};}
+    else drag=null;
+  }
+  canvas.addEventListener("pointerup",e=>releasePointer(e,true));
+  canvas.addEventListener("pointercancel",e=>releasePointer(e,false));
   canvas.addEventListener("wheel",e=>{e.preventDefault();cancelTour();distance=clamp(distance+e.deltaY*.012,6,42);flight=null;if(reduce.matches)draw(performance.now());},{passive:false});
   function zoomBy(factor){cancelTour();flyCamera({...cameraState(),distance:clamp(distance*factor,6,42)},260);}
   $("zoom-in").addEventListener("click",()=>zoomBy(.78));

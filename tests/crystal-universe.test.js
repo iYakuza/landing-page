@@ -68,5 +68,6 @@ test('main pages form a sequential route and subpages remain attached to their p
 });
 
 test('orbit, zoom, accessible navigation and reduced motion remain supported',()=>{
-  for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/,/id="zoom-in"/,/id="zoom-out"/,/function zoomBy\(/])assert.match(page+style+scene,pattern);
+  for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/,/id="zoom-in"/,/id="zoom-out"/,/function zoomBy\(/,/const activePointers=new Map\(\)/,/activePointers\.size>=2/,/pinchDistance\/nextDistance/,/pointercancel/])assert.match(page+style+scene,pattern);
+  assert.match(style,/#sky\{[^}]*touch-action:none/);
 });
