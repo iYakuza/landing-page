@@ -5,7 +5,7 @@
   const title=$("destination-title"),description=$("destination-description"),panel=$("destination"),travel=$("travel-link");
   const counter=$("page-count"),coords=$("coordinate-readout"),fallback=$("fallback");
   const patternSelect=$("constellation-select"),tourButton=$("tour-view");
-  const BASE="/landing-page/",reduce=window.matchMedia("(prefers-reduced-motion: reduce)";
+  const BASE="/landing-page/",reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
   tourButton.disabled=reduce.matches;
   if(reduce.matches)tourButton.title="Camera tour disabled while reduced motion is enabled.";
   const META={
