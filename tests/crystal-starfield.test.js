@@ -26,6 +26,7 @@ test('the scene is a dependency-free native WebGL 1 implementation', () => {
   assert.match(scene, /createProgram/);
   assert.match(scene, /createFramebuffer/);
   assert.match(scene, /drawArrays\(gl\.POINTS, 0, COUNT\)/);
+  assert.match(scene, /blendFunc\(gl\.SRC_ALPHA, gl\.ONE\)/);
   assert.doesNotMatch(scene, /https?:\/\//);
   assert.doesNotMatch(scene, /from\s+["']three/);
   assert.doesNotMatch(scene, /import\s*\(/);
