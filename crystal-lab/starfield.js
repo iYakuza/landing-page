@@ -27,20 +27,21 @@
     "uniform vec3 uCursor; uniform float uRepelRadius; uniform float uRepelStrength; uniform float uActivity;",
     "uniform vec3 uColorA; uniform vec3 uColorB; uniform vec3 uColorC; uniform vec3 uCamera;",
     "uniform vec2 uResolution; uniform float uPixelRatio; uniform float uRotation;",
-    "varying vec3 vColor; varying float vTwinkle;",
+    "varying vec3 vColor; varying float vTwinkle; varying float vFog;",
     "void main(){",
     "  vec3 pos=aPosition;",
     "  pos.z=mod(pos.z+uDrift+(uDepth*0.5),uDepth)-(uDepth*0.5);",
     "  float tw=sin(uTime*1.6+aPhase*6.2831);",
     "  vTwinkle=(1.0-uTwinkle)+uTwinkle*(0.55+0.45*tw);",
     "  float c=cos(uRotation),s=sin(uRotation);",
-    "  pos.xy=mat2(c,-s,s,c)*pos.xy;",
+    "  pos.xy=mat2(c,s,-s,c)*pos.xy;",
     "  vec3 modelPosition=pos;",
     "  vec3 toParticle=modelPosition-uCursor;",
     "  float dist=length(toParticle);",
     "  float falloff=1.0-smoothstep(0.0,uRepelRadius,dist);",
     "  modelPosition+=normalize(toParticle+vec3(0.0001))*falloff*uRepelStrength*uActivity;",
     "  vec3 viewPosition=modelPosition-uCamera;",
+    "  vFog=1.0-smoothstep(0.0,15.0,-viewPosition.z);",
     "  float focal=1.0/tan(radians(45.0)*0.5);",
     "  float aspect=uResolution.x/max(1.0,uResolution.y);",
     "  float nearPlane=0.1,farPlane=80.0;",
@@ -53,16 +54,16 @@
   ].join("\n");
 
   const STAR_FRAGMENT = [
-    "precision highp float;",
+    "precision mediump float;",
     "uniform float uOpacity; uniform float uBrightness;",
-    "varying vec3 vColor; varying float vTwinkle;",
+    "varying vec3 vColor; varying float vTwinkle; varying float vFog;",
     "void main(){",
     "  vec2 uv=gl_PointCoord-0.5;",
     "  float d=length(uv);",
     "  if(d>0.5)discard;",
     "  float strength=pow(1.0-d*2.0,4.0);",
     "  vec3 color=mix(vec3(0.0),vColor,strength);",
-    "  gl_FragColor=vec4(color*uBrightness,strength*uOpacity*vTwinkle);",
+    "  gl_FragColor=vec4(color*uBrightness*vFog,strength*uOpacity*vTwinkle*vFog);",
     "}"
   ].join("\n");
 
@@ -71,7 +72,7 @@
     "void main(){vUv=aPosition*0.5+0.5;gl_Position=vec4(aPosition,0.0,1.0);}"
   ].join("\n");
   const BLUR_FRAGMENT = [
-    "precision highp float; uniform sampler2D uTexture; uniform vec2 uDirection; varying vec2 vUv;",
+    "precision mediump float; uniform sampler2D uTexture; uniform vec2 uDirection; varying vec2 vUv;",
     "void main(){",
     "  vec3 color=texture2D(uTexture,vUv).rgb*0.227027;",
     "  color+=texture2D(uTexture,vUv+uDirection*1.384615).rgb*0.316216;",
@@ -82,7 +83,7 @@
     "}"
   ].join("\n");
   const FINAL_FRAGMENT = [
-    "precision highp float;",
+    "precision mediump float;",
     "uniform float iTime; uniform sampler2D tDiffuse; uniform sampler2D bloomTexture; uniform sampler2D torusTexture; uniform sampler2D haloTexture;",
     "uniform vec3 uBg; uniform vec3 uFlameA; uniform vec3 uFlameB; uniform float uFlameAmt; varying vec2 vUv;",
     "vec3 warp3d(vec3 pos,float t){float curv=0.8,a=1.9,b=0.7;pos*=2.0;",
@@ -279,7 +280,7 @@
         let targetWorld = [0,0,0];
         if (Math.abs(dir[2]) > 1e-4 && t > 0 && Number.isFinite(t)) {
           const length = Math.hypot(dir[0], dir[1], dir[2]);
-          targetWorld = [dir[0] / length * t, dir[1] / length * t, 0];
+          targetWorld = [dir[0] / length * t + mouse.x * CONFIG.parallax, dir[1] / length * t + mouse.y * CONFIG.parallax, 0];
         }
         pointer.world[0] = lerp(pointer.world[0], targetWorld[0], 0.12);
         pointer.world[1] = lerp(pointer.world[1], targetWorld[1], 0.12);
