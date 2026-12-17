@@ -15,7 +15,7 @@ test('universe prototype is isolated, unlisted and self-hosted',()=>{
   assert.match(page,/universe\.css/);
   assert.match(page,/universe\.js/);
   assert.doesNotMatch(sitemap,/crystal-lab\/universe/);
-  assert.doesNotMatch(page,/https?:\/\/(?!iyakuza\.github\.io)/);
+  assert.doesNotMatch(page,/https?:\\/\\//);
 });
 test('universe uses native WebGL and no third-party runtime code',()=>{
   assert.match(scene,/getContext\("webgl"/);
