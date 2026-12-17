@@ -344,7 +344,8 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.disable(gl.BLEND);
-        drawQuad(finalProgram, finalPosition);
+        gl.useProgram(finalProgram);
+        bindQuad(finalPosition);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, diffuseTarget.texture);
         gl.uniform1i(finalUniforms.tDiffuse, 0);
