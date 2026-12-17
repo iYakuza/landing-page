@@ -44,6 +44,10 @@
         <option value="heart">HEART</option>
         <option value="dream">GREEN DREAM</option>
       </select>
+      <div class="zoom-controls" role="group" aria-label="Zoom controls">
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">＋</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+      </div>
       <button id="tour-view" type="button" aria-pressed="false">CINEMATIC TOUR <span>▶</span></button>
     </section>
 
@@ -58,7 +62,7 @@
 
     <footer class="controls">
       <div class="gesture"><span class="gesture-icon">↔</span><span>DRAG TO ORBIT</span></div>
-      <div class="gesture"><span class="gesture-icon">＋</span><span>SCROLL TO ZOOM</span></div>
+      <div class="gesture"><span class="gesture-icon">＋</span><span>SCROLL OR USE + / − TO ZOOM</span></div>
       <button id="reset-view" type="button">RESET VIEW <span>↺</span></button>
       <span class="page-count" id="page-count">LOADING DESTINATIONS</span>
     </footer>
