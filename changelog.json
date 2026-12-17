@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T16:01:32.095648Z",
-  "last_processed_sha": "d20e3db6cd89ac2f26e11f1fad3b36b5a4d34145",
+  "updated_at": "2026-12-17T16:32:54.048397Z",
+  "last_processed_sha": "09fec3cb5b7f641ae8b203cde2574d0111434a80",
   "entries": [
+    {
+      "id": "09fec3cb5b7f641ae8b203cde2574d0111434a80",
+      "timestamp": "2026-12-17T17:32:36+01:00",
+      "category": "FEATURE",
+      "component": "Website Updates",
+      "title": "New capabilities for Website Updates",
+      "description": "This update brings together Add native WebGL starfield to Crystal Lab. It updates README.md, index.html, starfield.css, starfield.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/README.md",
+        "crystal-lab/index.html",
+        "crystal-lab/starfield.css",
+        "crystal-lab/starfield.js",
+        "tests/crystal-starfield.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Add native WebGL starfield to Crystal Lab",
+          "url": "https://github.com/iYakuza/landing-page/commit/09fec3cb5b7f641ae8b203cde2574d0111434a80",
+          "files": [
+            "crystal-lab/README.md",
+            "crystal-lab/index.html",
+            "crystal-lab/starfield.css",
+            "crystal-lab/starfield.js",
+            "tests/crystal-starfield.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "d20e3db6cd89ac2f26e11f1fad3b36b5a4d34145",
       "timestamp": "2026-12-17T17:01:13+01:00",
@@ -1395,27 +1424,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/9ec05980455a703f96e7983bcfec765d1a79d205",
           "files": [
             "cms/media-library.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "594e045e094cdf9ecc93b32cb86f09206dd449eb",
-      "timestamp": "2026-12-05T13:38:04+01:00",
-      "category": "FIX",
-      "component": "Creator Workshop",
-      "title": "More reliable Creator Workshop",
-      "description": "This update brings together Resolve legacy WordPress media aliases in post edits and deletions. It updates github-store.js.",
-      "commit_count": 1,
-      "files": [
-        "cms/github-store.js"
-      ],
-      "commits": [
-        {
-          "message": "Resolve legacy WordPress media aliases in post edits and deletions",
-          "url": "https://github.com/iYakuza/landing-page/commit/594e045e094cdf9ecc93b32cb86f09206dd449eb",
-          "files": [
-            "cms/github-store.js"
           ]
         }
       ]
