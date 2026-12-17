@@ -1,8 +1,29 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T16:00:31.309700Z",
-  "last_processed_sha": "455593012794c9cfe38606057d17061895a23436",
+  "updated_at": "2026-12-17T16:01:32.095648Z",
+  "last_processed_sha": "d20e3db6cd89ac2f26e11f1fad3b36b5a4d34145",
   "entries": [
+    {
+      "id": "d20e3db6cd89ac2f26e11f1fad3b36b5a4d34145",
+      "timestamp": "2026-12-17T17:01:13+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website",
+      "title": "A refined Website",
+      "description": "This update brings together Revert accidental Starfield file from production branch. It updates starfield.js.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/starfield.js"
+      ],
+      "commits": [
+        {
+          "message": "Revert accidental Starfield file from production branch",
+          "url": "https://github.com/iYakuza/landing-page/commit/d20e3db6cd89ac2f26e11f1fad3b36b5a4d34145",
+          "files": [
+            "crystal-lab/starfield.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "455593012794c9cfe38606057d17061895a23436",
       "timestamp": "2026-12-17T17:00:01+01:00",
@@ -1393,27 +1414,6 @@
         {
           "message": "Resolve legacy WordPress media aliases in post edits and deletions",
           "url": "https://github.com/iYakuza/landing-page/commit/594e045e094cdf9ecc93b32cb86f09206dd449eb",
-          "files": [
-            "cms/github-store.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6705ef43c55515724583cfb29e1838bd947c2947",
-      "timestamp": "2026-12-05T13:36:33+01:00",
-      "category": "FIX",
-      "component": "Creator Workshop",
-      "title": "More reliable Creator Workshop",
-      "description": "This update brings together Correct unused-media status and metadata fallbacks. It updates github-store.js.",
-      "commit_count": 1,
-      "files": [
-        "cms/github-store.js"
-      ],
-      "commits": [
-        {
-          "message": "Correct unused-media status and metadata fallbacks",
-          "url": "https://github.com/iYakuza/landing-page/commit/6705ef43c55515724583cfb29e1838bd947c2947",
           "files": [
             "cms/github-store.js"
           ]
