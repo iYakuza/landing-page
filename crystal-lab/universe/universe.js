@@ -5,7 +5,9 @@
   const title=$("destination-title"),description=$("destination-description"),panel=$("destination"),travel=$("travel-link");
   const counter=$("page-count"),coords=$("coordinate-readout"),fallback=$("fallback");
   const patternSelect=$("constellation-select"),tourButton=$("tour-view");
-  const BASE="/landing-page/",reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const BASE="/landing-page/",reduce=window.matchMedia("(prefers-reduced-motion: reduce)";
+  tourButton.disabled=reduce.matches;
+  if(reduce.matches)tourButton.title="Camera tour disabled while reduced motion is enabled.";
   const META={
     "index.html":["HOME","THE ORIGIN NODE","The point where the Green Dream universe begins."],
     "presentation":["PRESENTATION","THE EXPERIENCE","A guided passage through the Green Dream world."],
@@ -146,6 +148,7 @@
   tourButton.addEventListener("click",()=>{if(tour)cancelTour();else startTour();});
   $("reset-view").addEventListener("click",resetView);
   window.addEventListener("resize",()=>{resize();if(reduce.matches)draw(performance.now());},{passive:true});
+  reduce.addEventListener("change",()=>{tourButton.disabled=reduce.matches;if(reduce.matches){cancelTour();if(raf)cancelAnimationFrame(raf);draw(performance.now());}else{last=0;raf=requestAnimationFrame(loop);}});
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden&&!reduce.matches){last=0;raf=requestAnimationFrame(loop);}});
   async function loadPages(){
     const response=await fetch(BASE+"sitemap.xml",{cache:"no-cache"});if(!response.ok)throw Error("Sitemap unavailable");
