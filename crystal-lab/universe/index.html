@@ -9,6 +9,7 @@
   <title>Green Dream Universe — Crystal Lab</title>
   <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg">
   <link rel="stylesheet" href="/landing-page/crystal-lab/universe/universe.css">
+  <script src="/landing-page/shared/storybook/routes.js" defer></script>
   <script src="/landing-page/crystal-lab/universe/universe.js" defer></script>
 </head>
 <body>
@@ -20,20 +21,31 @@
         <span class="wordmark-mark">GD</span>
         <span><strong>GREEN DREAM</strong><small>AN INTERACTIVE UNIVERSE</small></span>
       </a>
-      <div class="edition"><span class="live-dot"></span> CRYSTAL LAB <span class="edition-divider">/</span> EXPERIMENT 03</div>
+      <div class="edition"><span class="live-dot"></span> CRYSTAL LAB <span class="edition-divider">/</span> EXPERIMENT 04</div>
       <a class="exit" href="/landing-page/">EXIT EXPERIMENT <span>↗</span></a>
     </header>
 
     <section class="intro" aria-label="Universe introduction">
       <p class="eyebrow">A MAP OF WHAT WE HAVE MADE</p>
       <h1>Every page,<br><em>a place in space.</em></h1>
-      <p class="intro-copy">A star for every public page.<br>Choose a destination and travel into its world.</p>
+      <p class="intro-copy">One universe. Different constellations.<br>Choose a pattern and travel through the story.</p>
     </section>
 
     <div class="coordinates" aria-hidden="true">
       <span>GD / DEEP FIELD</span>
       <span id="coordinate-readout">RA 00h 00m · DEC +00° 00′</span>
     </div>
+
+    <section class="sky-console" aria-label="Universe camera and constellation controls">
+      <label for="constellation-select">CONSTELLATION</label>
+      <select id="constellation-select">
+        <option value="ursa">URSA MAJOR</option>
+        <option value="scorpius">SCORPIUS</option>
+        <option value="heart">HEART</option>
+        <option value="dream">GREEN DREAM</option>
+      </select>
+      <button id="tour-view" type="button" aria-pressed="false">CINEMATIC TOUR <span>▶</span></button>
+    </section>
 
     <div class="node-layer" id="node-layer" aria-label="Website destinations"></div>
 

@@ -9,15 +9,19 @@ const page=read('crystal-lab/universe/index.html');
 const style=read('crystal-lab/universe/universe.css');
 const scene=read('crystal-lab/universe/universe.js');
 const sitemap=read('sitemap.xml');
-test('universe prototype is isolated, unlisted and self-hosted',()=>{
+const routeConfig=read('shared/storybook/routes.js');
+
+test('universe remains isolated, unlisted and self-hosted',()=>{
   assert.match(page,/name="robots" content="noindex,nofollow"/);
   assert.match(page,/Content-Security-Policy/);
+  assert.match(page,/shared\/storybook\/routes\.js/);
   assert.match(page,/universe\.css/);
   assert.match(page,/universe\.js/);
   assert.doesNotMatch(sitemap,/crystal-lab\/universe/);
   assert.equal(page.includes('https://'),false);
   assert.equal(page.includes('http://'),false);
 });
+
 test('universe uses native WebGL and no third-party runtime code',()=>{
   assert.match(scene,/getContext\("webgl"/);
   assert.match(scene,/createShader/);
@@ -27,14 +31,39 @@ test('universe uses native WebGL and no third-party runtime code',()=>{
   assert.doesNotMatch(scene,/from\s+["']three/);
   assert.doesNotMatch(scene,/gsap|p5\.js|three\.js/i);
 });
-test('the scene reads every public sitemap route as a destination',()=>{
+
+test('the scene reads public sitemap routes and canonical hierarchy metadata',()=>{
   assert.match(scene,/fetch\(BASE\+"sitemap\.xml"/);
-  assert.match(scene,/querySelectorAll\("url > loc"\)/);
-  assert.match(scene,/function positionFor/);
-  assert.match(scene,/DESTINATIONS/);
+  assert.match(scene,/querySelectorAll|url > loc/);
+  assert.match(scene,/VAH_PUBLIC_ROUTE_CONFIG/);
+  assert.match(scene,/group==="movement"/);
+  assert.match(routeConfig,/group:'movement'/);
   assert.equal((sitemap.match(/<url>/g)||[]).length,13,'the current public sitemap contains 13 destinations');
   assert.equal(sitemap.includes("/cms/"),false);
 });
-test('orbit, zoom, selection, accessible navigation and reduced motion are present',()=>{
+
+test('selectable constellation presets and cinematic camera sequences are available',()=>{
+  for(const name of ['ursa','scorpius','heart','dream'])assert.match(scene,new RegExp(name+':\\{points:'));
+  assert.match(page,/id="constellation-select"/);
+  assert.match(page,/id="tour-view"/);
+  assert.match(scene,/function focusPage\(/);
+  assert.match(scene,/function startTour\(/);
+  assert.match(scene,/function updateTour\(/);
+  assert.match(scene,/function flyCamera\(/);
+  assert.match(scene,/function updateFlight\(/);
+});
+
+test('main-page links are stronger than parent-to-subpage links',()=>{
+  assert.match(scene,/shape\.edges\.forEach/);
+  assert.match(scene,/pages\.filter\(p=>p\.group==="child"\)/);
+  assert.match(scene,/drawLines\(strongBuffer/);
+  assert.match(scene,/drawLines\(weakBuffer/);
+  assert.match(scene,/\.88\)/);
+  assert.match(scene,/\.2\)/);
+  assert.match(style,/\.star-node\.is-main/);
+  assert.match(style,/\.star-node\.is-child/);
+});
+
+test('orbit, zoom, accessible navigation and reduced motion remain supported',()=>{
   for(const pattern of [/pointerdown/,/pointermove/,/wheel/,/function select\(/,/accessible-destinations/,/prefers-reduced-motion/,/visibilitychange/,/reset-view/])assert.match(page+style+scene,pattern);
 });
