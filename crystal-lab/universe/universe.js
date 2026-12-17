@@ -40,7 +40,7 @@
   const QUADVERT='attribute vec2 aPosition;varying vec2 vUv;void main(){vUv=aPosition*.5+.5;gl_Position=vec4(aPosition,0.,1.);}';
   const BGFRAG='precision mediump float;uniform float uTime;varying vec2 vUv;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}void main(){vec2 uv=vUv;float n=noise(uv*5.0+uTime*.012)*.55+noise(uv*11.0-uTime*.008)*.25;float cloud=smoothstep(.48,.92,n);vec3 base=vec3(.012,.021,.052);vec3 nebula=mix(vec3(.018,.055,.092),vec3(.09,.075,.19),cloud)*smoothstep(.15,.85,n);float vignette=1.0-smoothstep(.25,1.0,length((uv-.5)*vec2(1.0,.8)));gl_FragColor=vec4(base+nebula*vignette*.75,1.0);}';
   let pages=[],nodes=[],selected=-1,gl=null,starProgram=null,lineProgram=null,bgProgram=null;
-  let starBuffer=null,strongBuffer=null,weakBuffer=null,quadBuffer=null,starCount=0,glState=null,starData=null;
+  let starBuffer=null,strongBuffer=null,weakBuffer=null,journeyBuffer=null,quadBuffer=null,starCount=0,journeyCount=0,glState=null,starData=null;
   let yaw=.35,pitch=-.12,distance=19,center=[0,0,0],drag=null,raf=0,last=0,flight=null,tour=null,tourWaitUntil=0;
   let currentPattern="ursa",positionsFrom=[],positionsTo=[],patternStarted=0,patternDuration=0;
 
@@ -53,11 +53,17 @@
   function routeConfig(){return Array.isArray(window.VAH_PUBLIC_ROUTE_CONFIG)?window.VAH_PUBLIC_ROUTE_CONFIG:[];}
   function renderNodes(){
     layer.replaceChildren();accessible.replaceChildren();
+    let journeyStep=0;
     nodes=pages.map((p,i)=>{
       const b=document.createElement("button");b.type="button";b.className="star-node "+(p.group==="child"?"is-child":"is-main");
       const core=document.createElement("span");core.className="star-core";core.setAttribute("aria-hidden","true");
       const label=document.createElement("span");label.className="star-label";label.textContent=p.title;
-      b.append(core,label);b.setAttribute("aria-label",p.title+" — "+p.subtitle);b.addEventListener("click",()=>select(i));layer.appendChild(b);
+      b.append(core);
+      if(p.group==="main"){
+        const step=document.createElement("span");step.className="star-step";step.textContent=String(++journeyStep).padStart(2,"0");b.append(step);
+        b.setAttribute("aria-label","Journey stop "+journeyStep+": "+p.title+" — "+p.subtitle);
+      }else b.setAttribute("aria-label",p.title+" — "+p.subtitle);
+      b.append(label);b.addEventListener("click",()=>select(i));layer.appendChild(b);
       const a=document.createElement("a");a.href=p.href;a.textContent=p.title+" — "+p.subtitle;accessible.appendChild(a);return b;
     });
     counter.textContent=String(pages.length).padStart(2,"0")+" DESTINATIONS / "+String(pages.filter(p=>p.group==="main").length).padStart(2,"0")+" MAIN NODES";
@@ -70,8 +76,8 @@
     return pages.map(p=>map.get(p)||[0,0,0]);
   }
   function makeLines(){
-    const shape=SHAPES[currentPattern]||SHAPES.ursa,main=pages.filter(p=>p.group==="main"),hub=main.find(p=>p.key==="transmissions")||main[0],strong=[],weak=[];
-    shape.edges.forEach(([a,b])=>{if(main[a]&&main[b])strong.push(...main[a].position,...main[b].position);});
+    const main=pages.filter(p=>p.group==="main"),hub=main.find(p=>p.key==="transmissions")||main[0],strong=[],weak=[];
+    for(let i=0;i<main.length-1;i++)strong.push(...main[i].position,...main[i+1].position);
     pages.filter(p=>p.group==="child").forEach(p=>weak.push(...hub.position,...p.position));
     return{strong:new Float32Array(strong),weak:new Float32Array(weak)};
   }
@@ -84,7 +90,7 @@
   function initGL(){
     gl=canvas.getContext("webgl",{alpha:false,antialias:true,powerPreference:"high-performance"});if(!gl)throw Error("WebGL unavailable");
     starProgram=makeProgram(VERT,FRAG);lineProgram=makeProgram(LINEVERT,LINEFRAG);bgProgram=makeProgram(QUADVERT,BGFRAG);
-    starBuffer=gl.createBuffer();strongBuffer=gl.createBuffer();weakBuffer=gl.createBuffer();quadBuffer=gl.createBuffer();
+    starBuffer=gl.createBuffer();strongBuffer=gl.createBuffer();weakBuffer=gl.createBuffer();journeyBuffer=gl.createBuffer();quadBuffer=gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER,quadBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
     glState={bgPosition:gl.getAttribLocation(bgProgram,"aPosition"),linePosition:gl.getAttribLocation(lineProgram,"aPosition"),starPosition:gl.getAttribLocation(starProgram,"aPosition"),starSize:gl.getAttribLocation(starProgram,"aSize"),starTint:gl.getAttribLocation(starProgram,"aTint"),starSelected:gl.getAttribLocation(starProgram,"aSelected")};
@@ -92,6 +98,26 @@
   function resize(){const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);if(gl)gl.viewport(0,0,canvas.width,canvas.height);}
   function drawBackground(t){gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(bgProgram);gl.bindBuffer(gl.ARRAY_BUFFER,quadBuffer);gl.enableVertexAttribArray(glState.bgPosition);gl.vertexAttribPointer(glState.bgPosition,2,gl.FLOAT,false,0,0);gl.uniform1f(gl.getUniformLocation(bgProgram,"uTime"),t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
   function drawLines(buffer,vertexCount,vp,alpha){gl.useProgram(lineProgram);gl.uniformMatrix4fv(gl.getUniformLocation(lineProgram,"uVP"),false,vp);gl.uniform1f(gl.getUniformLocation(lineProgram,"uAlpha"),alpha);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(glState.linePosition);gl.vertexAttribPointer(glState.linePosition,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.LINES,0,vertexCount);}
+  function drawJourney(t,vp){
+    const main=pages.filter(p=>p.group==="main"),segments=main.length-1;if(segments<1)return;
+    const progress=(t*.32)%segments,data=[];
+    for(let trail=3;trail>=0;trail--){
+      const at=progress-trail*.075;if(at<0)continue;
+      const edge=Math.min(Math.floor(at),segments-1),fraction=clamp(at-edge,0,1),a=main[edge].position,b=main[edge+1].position;
+      const point=a.map((v,i)=>mix(v,b[i],fraction));
+      data.push(...point,trail===0?12:Math.max(3.5,8-trail*1.4),0,trail===0?1:.78);
+    }
+    journeyCount=data.length/6;gl.bindBuffer(gl.ARRAY_BUFFER,journeyBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+    if(!journeyCount)return;
+    gl.useProgram(starProgram);gl.uniformMatrix4fv(gl.getUniformLocation(starProgram,"uVP"),false,vp);
+    gl.uniform1f(gl.getUniformLocation(starProgram,"uPixelRatio"),Math.min(devicePixelRatio||1,2));gl.uniform1f(gl.getUniformLocation(starProgram,"uTime"),t);
+    gl.bindBuffer(gl.ARRAY_BUFFER,journeyBuffer);
+    gl.enableVertexAttribArray(glState.starPosition);gl.vertexAttribPointer(glState.starPosition,3,gl.FLOAT,false,24,0);
+    gl.enableVertexAttribArray(glState.starSize);gl.vertexAttribPointer(glState.starSize,1,gl.FLOAT,false,24,12);
+    gl.enableVertexAttribArray(glState.starTint);gl.vertexAttribPointer(glState.starTint,1,gl.FLOAT,false,24,16);
+    gl.enableVertexAttribArray(glState.starSelected);gl.vertexAttribPointer(glState.starSelected,1,gl.FLOAT,false,24,20);
+    gl.drawArrays(gl.POINTS,0,journeyCount);
+  }
   function cameraState(){return{yaw,pitch,distance,center:center.slice()};}
   function flyCamera(to,duration=1500,onDone=null){
     const end={yaw:to.yaw,pitch:to.pitch,distance:to.distance,center:to.center.slice()};
@@ -114,7 +140,7 @@
     const vp=multiply(perspective(Math.PI/3,w/Math.max(1,h),.1,120),cameraMatrix()),lines=makeLines();
     gl.depthMask(false);drawLines(strongBuffer,lines.strong.length/3,vp,.88);drawLines(weakBuffer,lines.weak.length/3,vp,.2);gl.depthMask(true);
     gl.useProgram(starProgram);gl.uniformMatrix4fv(gl.getUniformLocation(starProgram,"uVP"),false,vp);gl.uniform1f(gl.getUniformLocation(starProgram,"uPixelRatio"),Math.min(devicePixelRatio||1,2));gl.uniform1f(gl.getUniformLocation(starProgram,"uTime"),t);
-    gl.bindBuffer(gl.ARRAY_BUFFER,starBuffer);gl.enableVertexAttribArray(glState.starPosition);gl.vertexAttribPointer(glState.starPosition,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(glState.starSize);gl.vertexAttribPointer(glState.starSize,1,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(glState.starTint);gl.vertexAttribPointer(glState.starTint,1,gl.FLOAT,false,24,16);gl.enableVertexAttribArray(glState.starSelected);gl.vertexAttribPointer(glState.starSelected,1,gl.FLOAT,false,24,20);gl.drawArrays(gl.POINTS,0,starCount);
+    gl.bindBuffer(gl.ARRAY_BUFFER,starBuffer);gl.enableVertexAttribArray(glState.starPosition);gl.vertexAttribPointer(glState.starPosition,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(glState.starSize);gl.vertexAttribPointer(glState.starSize,1,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(glState.starTint);gl.vertexAttribPointer(glState.starTint,1,gl.FLOAT,false,24,16);gl.enableVertexAttribArray(glState.starSelected);gl.vertexAttribPointer(glState.starSelected,1,gl.FLOAT,false,24,20);gl.drawArrays(gl.POINTS,0,starCount);drawJourney(t,vp);
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
     pages.forEach((p,i)=>{const pt=project(p.position,vp,w,h),b=nodes[i];if(!pt||pt.z>70){b.classList.remove("is-visible");return;}b.classList.add("is-visible");b.style.left=(pt.x/w*100)+"%";b.style.top=(pt.y/h*100)+"%";b.classList.toggle("is-distant",pt.z>28);});
     const ra=((yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*24;coords.textContent="RA "+String(Math.floor(ra)).padStart(2,"0")+"h "+String(Math.floor((ra%1)*60)).padStart(2,"0")+"m · DEC "+(pitch<0?"−":"+")+String(Math.round(Math.abs(pitch)*57.3)).padStart(2,"0")+"°";
@@ -144,6 +170,9 @@
   canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.lastX,dy=e.clientY-drag.lastY;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;if(drag.moved){yaw-=dx*.006;pitch=clamp(pitch+dy*.005,-1.15,1.15);flight=null;}drag.lastX=e.clientX;drag.lastY=e.clientY;if(reduce.matches)draw(performance.now());});
   canvas.addEventListener("pointerup",e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.moved)pick(e);drag=null;});canvas.addEventListener("pointercancel",()=>drag=null);
   canvas.addEventListener("wheel",e=>{e.preventDefault();cancelTour();distance=clamp(distance+e.deltaY*.012,6,42);flight=null;if(reduce.matches)draw(performance.now());},{passive:false});
+  function zoomBy(factor){cancelTour();flyCamera({...cameraState(),distance:clamp(distance*factor,6,42)},260);}
+  $("zoom-in").addEventListener("click",()=>zoomBy(.78));
+  $("zoom-out").addEventListener("click",()=>zoomBy(1/.78));
   patternSelect.addEventListener("change",()=>applyPattern(patternSelect.value,true));
   tourButton.addEventListener("click",()=>{if(tour)cancelTour();else startTour();});
   $("reset-view").addEventListener("click",resetView);
