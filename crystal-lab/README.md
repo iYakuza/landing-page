@@ -21,3 +21,18 @@ This is an isolated, unlisted prototype for exploring a new Crystal button.
 - Original SVG fallback if Canvas 2D is unavailable.
 
 The exact live `preset=base` values and frame-by-frame appearance still need direct visual comparison. This page is for feedback and iteration, not a claim of pixel-perfect parity or approval to replace the live Crystal.
+
+
+## Starfield Close
+
+A second isolated visual experiment renders the Crystal-open background with native WebGL 1.
+
+- No Three.js, imported libraries, third-party scripts, remote assets or scene network requests.
+- 4,200 procedural point stars in a wrapped 3D volume, tinted mint, jade and bone.
+- Custom vertex/fragment shaders for depth, twinkle, additive light and cursor repulsion.
+- Native framebuffer passes for separable bloom and final corner-flame compositing.
+- Scroll-driven forward travel, mouse parallax, barrel rotation and pointer steering.
+- The full-window scene is inserted behind the existing constellation only while Crystal mode is open; the existing Crystal button, route nodes and tools remain in place.
+- Reduced-motion, hidden-tab pause, resize and WebGL failure fallback are supported.
+
+The reference describes a Three.js torus pass but defines no torus geometry. The native implementation therefore keeps that intermediate texture empty and applies the visible starfield, bloom and halo passes. Browser-level shader compilation and visual comparison remain required before calling this pixel-perfect.

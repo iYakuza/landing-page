@@ -1,0 +1,57 @@
+/* Starfield Close: native WebGL backdrop, active only inside Crystal mode. */
+html.crystal-starfield-open {
+  height:100%;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  scrollbar-color:rgba(174,246,207,.28) #0a0a24;
+}
+body.crystal-lab-page.crystal-starfield-active {
+  height:300vh!important;
+  min-height:300vh!important;
+  overflow-x:hidden!important;
+  overflow-y:visible!important;
+  background:#000!important;
+}
+#crystal-starfield-scroll-host {
+  position:absolute!important;
+  z-index:-1!important;
+  top:0!important;
+  left:0!important;
+  width:1px!important;
+  height:300vh!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body.crystal-lab-page.vha-crystal-open.crystal-starfield-active #vha-world-map {
+  background:transparent!important;
+}
+body.crystal-lab-page.vha-crystal-open.crystal-starfield-active #vha-world-map::before {
+  content:none!important;
+  display:none!important;
+}
+body.crystal-lab-page.vha-crystal-open.crystal-starfield-active #vha-world-map .crystal-starfield-canvas {
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100vw!important;
+  height:100vh!important;
+  height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  pointer-events:none!important;
+  background:#000!important;
+}
+body.crystal-lab-page.vha-crystal-open.crystal-starfield-active #vha-world-map .vha-constellation-field {
+  position:absolute!important;
+  z-index:1!important;
+  isolation:isolate;
+}
+body.crystal-lab-page.vha-crystal-open.crystal-starfield-active #crystal-starfield-scroll-host {
+  filter:none!important;
+  pointer-events:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  html.crystal-starfield-open { scroll-behavior:auto!important; }
+}
