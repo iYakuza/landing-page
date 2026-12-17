@@ -33,6 +33,8 @@ a{color:inherit}
 .sky-console button:hover:not(:disabled),.sky-console button[aria-pressed=true]{background:rgba(239,240,0,.09);border-color:var(--acid)}
 .sky-console button:disabled{opacity:.42;cursor:not-allowed}
 .sky-console button span{float:right}
+.zoom-controls{display:flex;gap:8px;justify-content:flex-end}
+.sky-console .zoom-controls button{min-width:42px;width:42px;padding:8px 0;text-align:center;font-size:15px;line-height:1}
 .node-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
 .star-node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:9px;padding:8px 10px;border:0;background:transparent;color:#dce5f6;cursor:pointer;text-align:left;white-space:nowrap;opacity:0;transition:opacity .35s ease,color .2s}
 .star-node.is-visible{opacity:1}
@@ -44,6 +46,8 @@ a{color:inherit}
 .star-node:nth-child(3n) .star-core{background:#d4c8ff}
 .star-node:nth-child(4n) .star-core{background:#bcebdc}
 .star-node.is-selected .star-core{background:var(--acid);box-shadow:0 0 8px 2px rgba(239,240,0,.9),0 0 28px 8px rgba(239,240,0,.28)}
+.star-step{color:var(--acid);font:7px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-shadow:0 0 10px rgba(239,240,0,.4)}
+.star-node.is-child .star-step{display:none}
 .star-label{font:8px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-shadow:0 1px 9px #020614,0 1px 3px #020614}
 .star-node.is-child .star-label{font-size:7px;opacity:.68}
 .star-node.is-distant .star-label{opacity:.55}
