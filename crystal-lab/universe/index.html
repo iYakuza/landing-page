@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050817">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; upgrade-insecure-requests">
+  <title>Green Dream Universe — Crystal Lab</title>
+  <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg">
+  <link rel="stylesheet" href="/landing-page/crystal-lab/universe/universe.css">
+  <script src="/landing-page/crystal-lab/universe/universe.js" defer></script>
+</head>
+<body>
+  <main class="universe" id="universe">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="wordmark" href="/landing-page/" aria-label="Green Dream home">
+        <span class="wordmark-mark">GD</span>
+        <span><strong>GREEN DREAM</strong><small>AN INTERACTIVE UNIVERSE</small></span>
+      </a>
+      <div class="edition"><span class="live-dot"></span> CRYSTAL LAB <span class="edition-divider">/</span> EXPERIMENT 03</div>
+      <a class="exit" href="/landing-page/">EXIT EXPERIMENT <span>↗</span></a>
+    </header>
+
+    <section class="intro" aria-label="Universe introduction">
+      <p class="eyebrow">A MAP OF WHAT WE HAVE MADE</p>
+      <h1>Every page,<br><em>a place in space.</em></h1>
+      <p class="intro-copy">A star for every public page.<br>Choose a destination and travel into its world.</p>
+    </section>
+
+    <div class="coordinates" aria-hidden="true">
+      <span>GD / DEEP FIELD</span>
+      <span id="coordinate-readout">RA 00h 00m · DEC +00° 00′</span>
+    </div>
+
+    <div class="node-layer" id="node-layer" aria-label="Website destinations"></div>
+
+    <aside class="destination" id="destination" aria-live="polite">
+      <p class="eyebrow">SELECTED DESTINATION</p>
+      <h2 id="destination-title">THE GREEN DREAM UNIVERSE</h2>
+      <p id="destination-description">Select one of the stars to inspect its destination.</p>
+      <a id="travel-link" href="/landing-page/" aria-disabled="true">TRAVEL TO DESTINATION <span>↗</span></a>
+    </aside>
+
+    <footer class="controls">
+      <div class="gesture"><span class="gesture-icon">↔</span><span>DRAG TO ORBIT</span></div>
+      <div class="gesture"><span class="gesture-icon">＋</span><span>SCROLL TO ZOOM</span></div>
+      <button id="reset-view" type="button">RESET VIEW <span>↺</span></button>
+      <span class="page-count" id="page-count">LOADING DESTINATIONS</span>
+    </footer>
+    <p class="fallback" id="fallback" hidden>3D graphics are unavailable in this browser. You can still visit every destination below.</p>
+    <nav class="accessible-destinations" id="accessible-destinations" aria-label="All website destinations"></nav>
+  </main>
+</body>
+</html>
