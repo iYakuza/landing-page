@@ -30,7 +30,8 @@ a{color:inherit}
 .sky-console select,.sky-console button{min-width:170px;padding:10px 12px;border:1px solid rgba(190,207,238,.2);background:rgba(5,9,24,.76);color:#e4ebf8;font:8px ui-monospace,monospace;letter-spacing:.12em;backdrop-filter:blur(10px)}
 .sky-console select{cursor:pointer}
 .sky-console button{cursor:pointer;text-align:left;color:var(--acid);border-color:rgba(239,240,0,.32)}
-.sky-console button:hover,.sky-console button[aria-pressed=true]{background:rgba(239,240,0,.09);border-color:var(--acid)}
+.sky-console button:hover:not(:disabled),.sky-console button[aria-pressed=true]{background:rgba(239,240,0,.09);border-color:var(--acid)}
+.sky-console button:disabled{opacity:.42;cursor:not-allowed}
 .sky-console button span{float:right}
 .node-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
 .star-node{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:9px;padding:8px 10px;border:0;background:transparent;color:#dce5f6;cursor:pointer;text-align:left;white-space:nowrap;opacity:0;transition:opacity .35s ease,color .2s}
