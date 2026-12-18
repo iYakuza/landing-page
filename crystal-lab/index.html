@@ -1,49 +1,59 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#030403">
-  <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com https://www.youtube.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; upgrade-insecure-requests">
-  <title>Crystal Lab — Green Dream</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030403"><meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests">
+  <title>Campfire Effects — Green Dream Lab</title>
   <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg">
-  <link rel="stylesheet" href="/landing-page/game-ui.css">
-  <link rel="stylesheet" href="/landing-page/tools.css">
-  <link rel="stylesheet" href="/landing-page/green-dream/style.css">
-  <link rel="stylesheet" href="/landing-page/crystal-lab/crystal-lab.css">
-  <link rel="stylesheet" href="/landing-page/crystal-lab/starfield.css">
+  <link rel="stylesheet" href="/landing-page/crystal-lab/campfire-lab.css">
+  <script src="/landing-page/crystal-lab/campfire-lab.js" defer></script>
 </head>
-<body class="vha-game-interface crystal-lab-page">
-  <div class="crystal-lab-chrome" aria-label="Crystal experiment information">
-    <div class="crystal-lab-brand">
-      <span class="crystal-lab-kicker">GREEN DREAM / EXPERIMENTAL SPACE</span>
-      <h1>CRYSTAL <span>LAB</span></h1>
-      <p>02 / STARFIELD CLOSE</p>
-    </div>
-    <div class="crystal-lab-instructions">
-      <span><i></i> PROTOTYPE — NOT THE LIVE CRYSTAL</span>
-      <p>Enter the constellation to reveal the starfield. Scroll to dive, move to steer and push nearby stars aside.</p>
-    </div>
-    <a class="crystal-lab-exit" href="/landing-page/" aria-label="Return to the live website">EXIT LAB <span>↗</span></a>
-  </div>
-
-  <div class="crystal-lab-bottom-note">
-    <span>HUMAN DIRECTION × GPT EXPLORATION</span>
-    <span>OFFICIAL ACCENT / #EFF000</span>
-  </div>
-
-  <aside id="vha-viewer-tools" aria-label="Crystal viewer controls" data-open="false" data-mood-open="false">
-    <div class="ego-bottom-hud vha-universal-nav" role="navigation" aria-label="Main navigation">
-      <button class="vha-map-toggle" type="button" aria-expanded="false" aria-controls="vha-world-map" aria-label="Open the constellation" title="Open the constellation">
-        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3 37 16 24 45 11 16 24 3Z"/><path d="M11 16h26M24 3v42M11 16l13 10 13-10"/></svg>
-      </button>
-    </div>
-  </aside>
-
-  <script src="/landing-page/crystal-lab/storage-sandbox.js"></script>
-  <script src="/landing-page/shared/crystal/crystal-loader.js"></script>
-  <script src="/landing-page/crystal-lab/crystal-lab.js"></script>
-  <script src="/landing-page/crystal-lab/starfield.js"></script>
-</body>
-</html>
+<body class="campfire-lab">
+  <canvas id="campfire-grid" aria-hidden="true"></canvas><div class="scanlines" aria-hidden="true"></div>
+  <header class="lab-header">
+    <a class="brand" href="/landing-page/" aria-label="Green Dream home"><img src="/landing-page/assets/va-logo-green-dream.svg" alt="" width="34" height="34"><span><small>GREEN DREAM / EXPERIMENTAL SPACE</small><strong>CAMPFIRE <i>EFFECTS</i></strong></span></a>
+    <div class="header-note"><span class="live-dot"></span> HUMAN DIRECTION × GPT EXPLORATION <b>/</b> LAB 03</div>
+    <a class="exit-link" href="/landing-page/">EXIT LAB <span>↗</span></a>
+  </header>
+  <main class="lab-layout">
+    <section class="intro"><p class="eyebrow">A LIVING INTERFACE STUDY</p><h1><span class="decode-title" data-decode="order out of noise">order out of noise</span><span class="cursor">_</span></h1><p class="intro-copy">A small system of signals, glyphs and motion. Move through the field. Change its shape. See what emerges from the noise.</p><div class="meta-line">CANVAS / INTERACTION / TYPOGRAPHY <span>—</span> <b>#EFF000</b></div></section>
+    <section class="terminal terminal-primary" aria-label="Interactive effects demo">
+      <div class="terminal-bar"><span class="traffic"><i></i><i></i><i></i></span><span class="terminal-label">~ green-dream / campfire</span><button class="replay" type="button" id="replay-effects">↻ REPLAY</button></div>
+      <div class="terminal-body">
+        <nav class="tabs" aria-label="Demo categories"><button type="button" class="tab active" data-tab="effects" aria-pressed="true">EFFECTS</button><button type="button" class="tab" data-tab="chrome" aria-pressed="false">CHROME</button><button type="button" class="tab" data-tab="tokens" aria-pressed="false">TOKENS</button></nav>
+        <div class="demo-list" id="effects-list" aria-live="polite">
+          <div class="demo-row"><span class="line-no">01</span><span class="fx-name">GlitchReveal</span><span class="fx-live" data-effect="glitch">signal acquired</span><button class="source-trigger" data-source="GlitchReveal" aria-label="Show GlitchReveal source">▸</button></div>
+          <div class="demo-row"><span class="line-no">02</span><span class="fx-name">DecodeText</span><span class="fx-live" data-effect="decode">order out of noise</span><button class="source-trigger" data-source="DecodeText" aria-label="Show DecodeText source">▸</button></div>
+          <div class="demo-row"><span class="line-no">03</span><span class="fx-name">DecodeToScramble</span><span class="fx-live" data-effect="decode-loop">never quite settles</span><button class="source-trigger" data-source="DecodeToScramble" aria-label="Show DecodeToScramble source">▸</button></div>
+          <div class="demo-row"><span class="line-no">04</span><span class="fx-name">ScrambleText</span><span class="fx-live" data-effect="scramble">stable, mostly</span><button class="source-trigger" data-source="ScrambleText" aria-label="Show ScrambleText source">▸</button></div>
+          <div class="demo-row"><span class="line-no">05</span><span class="fx-name">TypewriterReveal</span><span class="fx-live" data-effect="type">typed with intent</span><button class="source-trigger" data-source="TypewriterReveal" aria-label="Show TypewriterReveal source">▸</button></div>
+          <div class="demo-row"><span class="line-no">06</span><span class="fx-name">PacManReveal</span><span class="fx-live" data-effect="pacman">eats its way across</span><button class="source-trigger" data-source="PacManReveal" aria-label="Show PacManReveal source">▸</button></div>
+          <div class="demo-row"><span class="line-no">07</span><span class="fx-name">ProgressReveal</span><span class="fx-live" data-effect="progress">loading, honestly</span><button class="source-trigger" data-source="ProgressReveal" aria-label="Show ProgressReveal source">▸</button></div>
+          <div class="demo-row"><span class="line-no">08</span><span class="fx-name">SlideReveal</span><span class="fx-live" data-effect="slide">arrives from the left</span><button class="source-trigger" data-source="SlideReveal" aria-label="Show SlideReveal source">▸</button></div>
+        </div>
+        <div class="demo-list hidden" id="chrome-list">
+          <div class="demo-row"><span class="line-no">01</span><span class="fx-name">TerminalWindow</span><span class="fx-live">the frame you're looking at</span><button class="source-trigger" data-source="TerminalWindow" aria-label="Show TerminalWindow source">▸</button></div>
+          <div class="demo-row"><span class="line-no">02</span><span class="fx-name">TerminalLine</span><span class="fx-live">numbered signal rows</span><button class="source-trigger" data-source="TerminalLine" aria-label="Show TerminalLine source">▸</button></div>
+          <div class="demo-row"><span class="line-no">03</span><span class="fx-name">Cursor</span><span class="fx-live">a blinking block <span class="cursor">█</span></span><button class="source-trigger" data-source="Cursor" aria-label="Show Cursor source">▸</button></div>
+          <div class="demo-row"><span class="line-no">04</span><span class="fx-name">ThinkingDots</span><span class="fx-live thinking">thinking<span>.</span><span>.</span><span>.</span></span><button class="source-trigger" data-source="ThinkingDots" aria-label="Show ThinkingDots source">▸</button></div>
+          <div class="demo-row"><span class="line-no">05</span><span class="fx-name">CornerAccent</span><span class="fx-live corners">┏ <span>┓</span> &nbsp; ┗ <span>┛</span></span><button class="source-trigger" data-source="CornerAccent" aria-label="Show CornerAccent source">▸</button></div>
+        </div>
+        <div class="demo-list hidden" id="tokens-list">
+          <div class="demo-row"><span class="line-no">01</span><span class="fx-name">ACCENT</span><span class="fx-live"><i class="swatch acid"></i> #EFF000</span><button class="source-trigger" data-source="tokens" aria-label="Show design tokens">▸</button></div>
+          <div class="demo-row"><span class="line-no">02</span><span class="fx-name">SURFACE</span><span class="fx-live"><i class="swatch black"></i> #030403</span><button class="source-trigger" data-source="tokens" aria-label="Show design tokens">▸</button></div>
+          <div class="demo-row"><span class="line-no">03</span><span class="fx-name">GLYPHS</span><span class="fx-live">▓░▒█ αβγ カタナ ᚠᚢᚦ</span><button class="source-trigger" data-source="glyphs" aria-label="Show glyph set">▸</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="source-panel terminal" aria-label="Component source viewer">
+      <div class="terminal-bar"><span class="traffic"><i></i><i></i><i></i></span><span class="terminal-label" id="source-title">~ source / waiting</span><button class="replay" type="button" id="close-source">× CLOSE</button></div>
+      <div class="terminal-body source-body"><p class="source-hint" id="source-hint"><b>▸</b> Select the arrow beside any component to inspect its implementation notes.</p><div class="source-content hidden" id="source-content"><div class="source-head"><span id="source-name">Component</span><button type="button" id="copy-source">COPY</button></div><pre id="source-code"></pre></div></div>
+    </section>
+    <section class="glyph-controls terminal" aria-label="Glyph field controls">
+      <div class="terminal-bar"><span class="traffic"><i></i><i></i><i></i></span><span class="terminal-label">~ have_fun_with_glyphs</span><span class="terminal-status">FIELD ONLINE</span></div>
+      <div class="terminal-body"><div class="control-row"><span class="prompt">&gt;</span><span class="control-label">FORMATION</span><button class="formation active" data-formation="scatter" aria-pressed="true">SCATTER</button><button class="formation" data-formation="cluster" aria-pressed="false">CLUSTER</button><button class="formation" data-formation="ring" aria-pressed="false">RING</button><button class="formation" data-formation="campfire" aria-pressed="false">CAMPFIRE</button><button class="wave-button" id="wave-button">▚ WAVE</button></div><p class="control-hint">Move your pointer through the glyph field. It notices. Touch works too.</p></div>
+    </section>
+  </main>
+  <footer class="lab-footer"><span>HUMAN DIRECTION × GPT EXPLORATION</span><span>KNOW YOURSELF TO BE YOURSELF.</span><span>OPEN SOURCE STUDY / MIT</span></footer>
+</body></html>

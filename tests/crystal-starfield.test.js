@@ -11,13 +11,15 @@ const page = read('crystal-lab/index.html');
 const style = read('crystal-lab/starfield.css');
 const scene = read('crystal-lab/starfield.js');
 
-test('Starfield Close loads only as an unlisted Crystal Lab experiment', () => {
+test('Campfire Effects replaces the prior Crystal Lab experiment and remains unlisted', () => {
   assert.match(page, /name="robots" content="noindex,nofollow"/);
-  assert.match(page, /starfield\.css/);
-  assert.match(page, /starfield\.js/);
-  assert.match(page, /02 \/ STARFIELD CLOSE/);
-  assert.match(style, /body\.crystal-lab-page\.vha-crystal-open\.crystal-starfield-active/);
-  assert.match(style, /height:300vh/);
+  assert.match(page, /campfire-lab\.css/);
+  assert.match(page, /campfire-lab\.js/);
+  assert.match(page, /CAMPFIRE <i>EFFECTS<\/i>/);
+  assert.doesNotMatch(page, /starfield\.css|starfield\.js|crystal-lab\.js|crystal-loader\.js/);
+  assert.match(page, /#EFF000/);
+  assert.match(page, /va-logo-green-dream\.svg/);
+  assert.doesNotMatch(page, /https?:\/\//);
 });
 
 test('the scene is a dependency-free native WebGL 1 implementation', () => {
