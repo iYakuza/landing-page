@@ -15,7 +15,7 @@ a{color:inherit}
 .edition,.exit,.eyebrow,.coordinates,.controls,.destination>a,.fallback,.sky-console{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em}
 .edition{font-size:8px;color:#c7c7ae}
 .live-dot{display:inline-block;width:5px;height:5px;margin-right:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px rgba(239,240,0,.65)}
-.edition-divider{padding:0 8px;color:#56637a}
+.edition-divider{padding:0 8px;color:#77774b}
 .exit{font-size:8px;text-decoration:none;color:#dedecb;transition:color .2s}
 .exit:hover{color:var(--acid)}
 .exit span{padding-left:8px;color:var(--acid)}
