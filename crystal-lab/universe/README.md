@@ -2,7 +2,11 @@
 
 An isolated, unlisted 3D navigation prototype. It reads public destinations from the site's `sitemap.xml` and uses the existing Green Dream Storybook route configuration to distinguish main pages from the five Transmissions movements. It uses native WebGL 1, custom GLSL shaders and browser APIs only; no Three.js, GSAP, p5.js, external scripts, fonts, assets or runtime services.
 
-## Brand identity\n\nThe experiment uses the unmodified official Green Dream emblem, the exact `#EFF000` accent, near-black space, light Avenir Next / Segoe UI / Arial typography, and restrained chartreuse light. The navigation constellation remains the same; only its visual presentation is branded.\n\n## Navigation
+## Brand identity
+
+The experiment uses the unmodified official Green Dream emblem, the exact `#EFF000` accent, near-black space, light Avenir Next / Segoe UI / Arial typography, and restrained chartreuse light. The navigation constellation remains the same; only its visual presentation is branded.
+
+## Navigation
 
 - Choose **Ursa Major**, **Scorpius**, **Heart**, or **Green Dream** to rearrange the same website destinations into a different constellation.
 - Select a star to fly the camera toward that page, inspect its details, and follow its travel link.
