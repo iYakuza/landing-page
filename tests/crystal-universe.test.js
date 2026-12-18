@@ -22,6 +22,15 @@ test('universe remains isolated, unlisted and self-hosted',()=>{
   assert.equal(page.includes('http://'),false);
 });
 
+test('universe carries the official Green Dream visual identity',()=>{
+  assert.match(page,/assets\/va-logo-green-dream\.svg/);
+  assert.match(page,/KNOW YOURSELF TO BE YOURSELF/);
+  assert.match(style,/#EFF000/i);
+  assert.match(style,/"Avenir Next","Segoe UI",Arial,sans-serif/);
+  assert.match(style,/\.wordmark-logo/);
+  assert.match(scene,/vec4\(\.58,\.59,\.12,uAlpha\)/);
+});
+
 test('universe uses native WebGL and no third-party runtime code',()=>{
   assert.match(scene,/getContext\("webgl"/);
   assert.match(scene,/createShader/);
