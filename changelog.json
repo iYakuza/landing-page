@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-18T09:52:04.632682Z",
-  "last_processed_sha": "b10791b5b8148d8c28fb2ee4c35749914484a543",
+  "updated_at": "2026-12-18T10:09:30.536983Z",
+  "last_processed_sha": "c97e3a14903be3525db9128e063c5fe6e834db2e",
   "entries": [
+    {
+      "id": "c97e3a14903be3525db9128e063c5fe6e834db2e",
+      "timestamp": "2026-12-18T11:09:14+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Brand Crystal Lab Universe with Green Dream identity. It updates README.md, index.html, universe.css, universe.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        "crystal-lab/universe/README.md",
+        "crystal-lab/universe/index.html",
+        "crystal-lab/universe/universe.css",
+        "crystal-lab/universe/universe.js",
+        "tests/crystal-universe.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Brand Crystal Lab Universe with Green Dream identity",
+          "url": "https://github.com/iYakuza/landing-page/commit/c97e3a14903be3525db9128e063c5fe6e834db2e",
+          "files": [
+            "crystal-lab/universe/README.md",
+            "crystal-lab/universe/index.html",
+            "crystal-lab/universe/universe.css",
+            "crystal-lab/universe/universe.js",
+            "tests/crystal-universe.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "b10791b5b8148d8c28fb2ee4c35749914484a543",
       "timestamp": "2026-12-18T10:51:47+01:00",
@@ -1285,80 +1314,6 @@
             "transmissions/the-reconnection/index.html",
             "transmissions/the-return/index.html",
             "transmissions/the-transformation/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
-      "timestamp": "2026-12-06T12:16:25+01:00",
-      "category": "FEATURE",
-      "component": "Website Experience",
-      "title": "New capabilities for Website Experience",
-      "description": "This update brings together Add Green Dream development, design and security workflow (#156); Relocate Green Dream presentation into standalone page. It updates copilot-instructions.md, site-safety.yml, AGENTS.md, CHATGPT_PROJECT_INSTRUCTIONS.md and related project files.",
-      "commit_count": 2,
-      "files": [
-        ".github/copilot-instructions.md",
-        ".github/workflows/site-safety.yml",
-        "AGENTS.md",
-        "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
-        "docs/DEVELOPMENT_METHODS.md",
-        "presentation/index.html",
-        "shared/crystal/README.md",
-        "shared/crystal/crystal.js",
-        "shared/crystal/tools/presentation.js",
-        "shared/presentation/presentation.js",
-        "sitemap.xml",
-        "skills/ponytail-audit/SKILL.md",
-        "skills/ponytail-debt/SKILL.md",
-        "skills/ponytail-gain/SKILL.md",
-        "skills/ponytail-help/SKILL.md",
-        "skills/ponytail-review/SKILL.md",
-        "skills/ponytail/SKILL.md",
-        "skills/taste-redesign/LICENSE",
-        "skills/taste-redesign/SKILL.md",
-        "skills/unslop/LICENSE",
-        "skills/unslop/SKILL.md",
-        "skills/unslop/references/cjk.md",
-        "skills/unslop/references/effects.md",
-        "skills/unslop/references/refs.md",
-        "skills/unslop/references/rtl.md",
-        "skills/unslop/references/signs.md",
-        "skills/unslop/references/tokens.md",
-        "skills/unslop/references/visuals.md",
-        "tests/site-performance.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add Green Dream development, design and security workflow (#156)",
-          "url": "https://github.com/iYakuza/landing-page/commit/30e563c7af5d1b8e4c3b8520e535029b478c506c",
-          "files": [
-            ".github/copilot-instructions.md",
-            "AGENTS.md",
-            "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
-            "docs/DEVELOPMENT_METHODS.md",
-            "skills/ponytail-audit/SKILL.md",
-            "skills/ponytail-debt/SKILL.md",
-            "skills/ponytail-gain/SKILL.md",
-            "skills/ponytail-help/SKILL.md",
-            "skills/ponytail-review/SKILL.md",
-            "skills/ponytail/SKILL.md",
-            "skills/taste-redesign/LICENSE",
-            "skills/taste-redesign/SKILL.md"
-          ]
-        },
-        {
-          "message": "Relocate Green Dream presentation into standalone page",
-          "url": "https://github.com/iYakuza/landing-page/commit/df091af1e029c6ca04da6bb2647b16dbe29fb1b0",
-          "files": [
-            ".github/workflows/site-safety.yml",
-            "presentation/index.html",
-            "shared/crystal/README.md",
-            "shared/crystal/crystal.js",
-            "shared/crystal/tools/presentation.js",
-            "shared/presentation/presentation.js",
-            "sitemap.xml",
-            "tests/site-performance.test.js"
           ]
         }
       ]
