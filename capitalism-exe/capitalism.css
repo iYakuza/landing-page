@@ -34,3 +34,10 @@ body[data-scene="4"] .sun-halo{transform:scale(1.08);opacity:.9}
 @media(max-width:700px){.skyline-back,.skyline-front{animation-duration:32s}.tree-nodes:before{display:block}.tree-node:before{display:block}}
 @media(prefers-reduced-motion:reduce){.intro-narrative.scene-change,.intro-copy h1,.skyline-back,.skyline-front{animation:none}}
 body.reduce-motion .intro-narrative.scene-change,body.reduce-motion .intro-copy h1,body.reduce-motion .skyline-back,body.reduce-motion .skyline-front{animation:none}
+
+/* Data bars are driven through CSP-compatible style properties, never inline style attributes. */
+.attribute-bar i b.tone-oligo{background:var(--amber);box-shadow:0 0 9px #e5b76d55}
+.attribute-bar i b.tone-turbo{background:var(--cyan);box-shadow:0 0 9px #83c1c255}
+.attribute-bar i b.tone-turbat{background:var(--coral);box-shadow:0 0 9px #e47e6855}
+.metric-line i b.metric-ro{background:var(--acid)}
+.metric-line i b.metric-eu{background:#8ca99a}
