@@ -4,7 +4,7 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 let reduced = prefersReduced.matches;
-let currentClass = "oligo", currentView = "classes", activeTab = "mechanism";
+let currentClass = "oligo", activeTab = "mechanism";
 let xp = 0, visited = new Set(), rewards = new Set(), unlocked = new Set(["oligo-1","turbo-1","turbat-1"]);
 let introFinished = false, bootFrame = 0;
 const classOrder = ["oligo","turbo","turbat"];
@@ -97,9 +97,8 @@ function updateProgress(){
  $("#rank-label").textContent=level>=3?"SYSTEMS CARTOGRAPHER":level>=2?"INCENTIVE DETECTIVE":"UNLICENSED OBSERVER";
  $("#tree-xp").textContent=xp+" XP";$("#unlocked-count").textContent=unlocked.size+"/9";
 }
-function award(key,amount){if(rewards.has(key))return;rewards.add(key);xp+=amount;updateProgress();const reward=$(".xp-reward",$("#dossier"));if(reward){reward.classList.add("reward-flash");setTimeout(()=>reward.classList.remove("reward-flash"),650)}}
+function award(key,amount){if(rewards.has(key))return;rewards.add(key);xp+=amount;updateProgress();const reward=$(".xp-reward",$("#panel-"+activeTab));if(reward){reward.classList.add("reward-flash");setTimeout(()=>reward.classList.remove("reward-flash"),650)}}
 function showView(name){
- currentView=name;
  $("#dashboard").hidden=false;$("#dossier").hidden=true;$("#finale").hidden=true;
  $$(".view-panel").forEach(p=>{const active=p.id==="panel-"+name;p.hidden=!active;p.classList.toggle("active",active)});
  $$(".nav-tab").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
