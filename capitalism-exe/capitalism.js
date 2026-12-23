@@ -6,6 +6,7 @@ const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 let reduced = prefersReduced.matches;
 let currentClass = "oligo", currentView = "classes", activeTab = "mechanism";
 let xp = 0, visited = new Set(), rewards = new Set(), unlocked = new Set(["oligo-1","turbo-1","turbat-1"]);
+let introFinished = false, bootFrame = 0;
 const classOrder = ["oligo","turbo","turbat"];
 const profiles = {
  oligo:{
@@ -108,14 +109,25 @@ function showView(name){
  if(name==="compare")renderComparison();
 }
 function finishIntro(){
+ if(introFinished)return;
+ introFinished=true;cancelAnimationFrame(bootFrame);
  $("#intro").classList.add("exit");
  window.setTimeout(()=>{$("#intro").hidden=true;$("#dashboard").hidden=false;showView("classes")},reduced?0:720);
 }
 function boot(){
- const start=performance.now(),duration=reduced?0:3100;
+ cancelAnimationFrame(bootFrame);introFinished=false;
+ $("#enter-system").disabled=true;$("#boot-progress").style.width="0%";$("#boot-percent").textContent="00%";
+ const start=performance.now(),duration=reduced?0:4300;
  const statuses=["ESTABLISHING CONNECTION","LOCATING INCENTIVE NETWORKS","LOADING ROMANIA FIELD DATA","SIMULATION READY"];
- function tick(now){const p=duration?Math.min(1,(now-start)/duration):1;const n=Math.round(p*100);$("#boot-progress").style.width=n+"%";$("#boot-percent").textContent=String(n).padStart(2,"0")+"%";$("#boot-status").textContent=statuses[Math.min(3,Math.floor(p*4))];if(p<1)requestAnimationFrame(tick);else{$("#enter-system").disabled=false;$("#boot-line").innerHTML="CONNECTION ESTABLISHED <span>▮</span>"}}
- requestAnimationFrame(tick);
+ const scenes=["A country enters the global supply chain.","The numbers rise. The gains do not land evenly.","Follow the incentive. Trace the cost.","The simulation is yours."];
+ let lastScene=-1;
+ function tick(now){
+  const p=duration?Math.min(1,(now-start)/duration):1,n=Math.round(p*100),scene=Math.min(3,Math.floor(p*4));
+  $("#boot-progress").style.width=n+"%";$("#boot-percent").textContent=String(n).padStart(2,"0")+"%";$("#boot-status").textContent=statuses[scene];
+  if(scene!==lastScene){lastScene=scene;const narrative=$("#intro-narrative");narrative.classList.remove("scene-change");void narrative.offsetWidth;narrative.textContent=scenes[scene];narrative.classList.add("scene-change");document.body.dataset.scene=String(scene+1)}
+  if(p<1)bootFrame=requestAnimationFrame(tick);else{$("#enter-system").disabled=false;$("#boot-line").innerHTML="CONNECTION ESTABLISHED <span>▮</span>"}
+ }
+ bootFrame=requestAnimationFrame(tick);
 }
 $("#enter-system").addEventListener("click",finishIntro);$("#skip-intro").addEventListener("click",finishIntro);
 $("#motion-toggle").addEventListener("click",()=>{reduced=!reduced;document.body.classList.toggle("reduce-motion",reduced);$("#motion-toggle").setAttribute("aria-pressed",String(reduced));$("#motion-toggle").innerHTML="MOTION <b>"+(reduced?"OFF":"ON")+"</b>";if(reduced){cancelAnimationFrame(animFrame);if(!$("#enter-system").disabled)$("#boot-progress").style.width="100%";}});
@@ -151,11 +163,11 @@ function renderComparison(){
  $("#metric-grid").replaceChildren(...metrics.map(m=>{const card=document.createElement("article");card.className="metric-card";const left=m.labels?.[0]||"ROMANIA",right=m.labels?.[1]||"EU AVG";const fmt=v=>m.unit==="€"?(v/1000).toFixed(1)+"k":v+"%";card.innerHTML='<span>'+m.label+'</span><strong>'+fmt(m.ro)+' <small>vs</small> '+fmt(m.eu)+'</strong><small>'+m.year+'</small><div class="metric-bars"><div class="metric-line"><span>'+left+'</span><i><b style="--value:'+(m.ro/m.max*100)+'%;--bar:var(--acid)"></b></i><em>'+fmt(m.ro)+'</em></div><div class="metric-line"><span>'+right+'</span><i><b style="--value:'+(m.eu/m.max*100)+'%;--bar:#8ca99a"></b></i><em>'+fmt(m.eu)+'</em></div></div><p>'+m.note+'</p><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">'+m.source+' ↗</a>';return card}));
 }
 function showFinale(){$("#dashboard").hidden=true;$("#dossier").hidden=true;$("#finale").hidden=false;$("#final-xp").textContent=xp;$("#final-unlocks").textContent=unlocked.size+"/9";window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})}
-$("#restart").addEventListener("click",()=>{xp=0;visited=new Set();rewards=new Set();unlocked=new Set(["oligo-1","turbo-1","turbat-1"]);updateProgress();$("#finale").hidden=true;$("#intro").hidden=false;$("#intro").classList.remove("exit");$("#enter-system").disabled=false;$("#boot-progress").style.width="100%";$("#boot-percent").textContent="100%";$("#boot-status").textContent="SIMULATION READY";showView("classes");$("#dashboard").hidden=true;window.scrollTo(0,0)});
+$("#restart").addEventListener("click",()=>{xp=0;visited=new Set();rewards=new Set();unlocked=new Set(["oligo-1","turbo-1","turbat-1"]);updateProgress();$("#finale").hidden=true;$("#intro").hidden=false;$("#intro").classList.remove("exit");$("#boot-line").innerHTML="BOOT SEQUENCE INITIATED <span>▮</span>";showView("classes");$("#dashboard").hidden=true;window.scrollTo(0,0);boot()});
 const canvas=$("#world"),ctx=canvas.getContext("2d");let w=0,h=0,particles=[],animFrame=0,lastDraw=0;
 function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let seed=2026;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};particles=Array.from({length:Math.min(100,Math.floor(w*h/11500))},()=>({x:rand()*w,y:rand()*h,r:rand()*1.25+.25,a:rand()*.45+.06,s:rand()*.22+.04,phase:rand()*6.28}))}
 function draw(now){if(document.hidden||reduced)return;animFrame=requestAnimationFrame(draw);if(now-lastDraw<32)return;lastDraw=now;ctx.clearRect(0,0,w,h);for(const p of particles){const pulse=.65+Math.sin(now*.00055+p.phase)*.35;ctx.fillStyle="rgba(210,226,207,"+(p.a*pulse)+")";ctx.fillRect(p.x,p.y,p.r,p.r);p.y-=p.s;if(p.y<0)p.y=h}}
 function startCanvas(){cancelAnimationFrame(animFrame);if(!reduced)animFrame=requestAnimationFrame(draw)}
 window.addEventListener("resize",()=>{resize();startCanvas()},{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(animFrame);else startCanvas()});prefersReduced.addEventListener?.("change",e=>{reduced=e.matches;document.body.classList.toggle("reduce-motion",reduced);startCanvas()});
-resize();startCanvas();updateProgress();boot();
+resize();startCanvas();updateProgress();document.body.classList.toggle("reduce-motion",reduced);$("#motion-toggle").setAttribute("aria-pressed",String(reduced));$("#motion-toggle").innerHTML="MOTION <b>"+(reduced?"OFF":"ON")+"</b>";boot();
 })();
