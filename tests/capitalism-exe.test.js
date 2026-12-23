@@ -79,3 +79,10 @@ test("project documentation explains progress, sources and limitations", () => {
   assert.match(readme, /Country Report Romania \(2026\)/);
   assert.match(readme, /not access-controlled/i);
 });
+
+test("dynamic data charts remain compatible with the page's strict CSP", () => {
+  assert.doesNotMatch(js, /style=["']--(?:value|bar):/);
+  assert.match(js, /fill\.style\.width/);
+  assert.match(css, /metric-line i b\.metric-eu/);
+  assert.match(css, /attribute-bar i b\.tone-oligo/);
+});
