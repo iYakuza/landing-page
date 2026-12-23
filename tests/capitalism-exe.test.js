@@ -34,7 +34,7 @@ test("skill tree contains three branches and nine progression nodes", () => {
   assert.equal((js.match(/id:"(?:oligo|turbo|turbat)-[123]"/g) || []).length, 9);
   assert.match(js, /xp-=node\.cost/);
   assert.match(js, /unlocked\.add\(node\.id\)/);
-  assert.match(js, /unlocked\.size+"\/9"/);
+  assert.match(js, /unlocked\.size\+"\/9"/);
 });
 
 test("attributes are explicitly editorial, not national economic measurements", () => {
