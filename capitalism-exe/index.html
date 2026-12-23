@@ -8,95 +8,120 @@
 <meta name="theme-color" content="#070909">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="description" content="An unlisted satirical field guide to three ways of describing capitalism, read through contemporary Romanian society.">
+<meta name="description" content="CAPITALISM.EXE — an interactive, satirical RPG field guide to three economic operating modes, explored through contemporary Romania.">
 <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg">
 <link rel="stylesheet" href="/landing-page/capitalism-exe/capitalism.css">
-<title>CAPITALISM.EXE — Choose Your Economic Nightmare</title>
+<title>CAPITALISM.EXE — The Romanian System Simulation</title>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to experience</a>
-<canvas id="signal-field" aria-hidden="true"></canvas>
-<div class="scanlines" aria-hidden="true"></div>
-<header class="topline">
-  <a class="brand" href="/landing-page/" aria-label="Green Dream home"><img src="/landing-page/assets/va-logo-green-dream.svg" alt="" width="34" height="34"><span>GREEN DREAM <i>// AFTER HOURS DIVISION</i></span></a>
-  <div class="top-status"><span class="status-dot"></span> UNLISTED BUILD <span class="slash">/</span> ROMANIA SIMULATION</div>
+<a class="skip-link" href="#command">Skip cinematic intro</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="/landing-page/" aria-label="Green Dream home"><img src="/landing-page/assets/va-logo-green-dream.svg" alt="" width="32" height="32"><span>GREEN DREAM <i>// AFTER HOURS DIVISION</i></span></a>
+  <div class="top-meta"><span class="live-dot"></span><span>SIMULATION ONLINE</span><span class="meta-divider">/</span><span>ROMANIA BUILD 2026</span></div>
+  <button class="sound-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Toggle cinematic motion">MOTION <b>ON</b></button>
 </header>
-<main id="main">
-<section class="gate screen active" id="gate" aria-labelledby="gate-title">
-  <div class="gate-copy">
-    <p class="eyebrow"><span>GD–X03</span> UNAUTHORIZED CULTURAL SOFTWARE</p>
-    <h1 id="gate-title">CAPITALISM<span class="acid">.EXE</span></h1>
-    <p class="subhead">CHOOSE YOUR ECONOMIC NIGHTMARE.</p>
-    <p class="gate-intro">A field trip through three operating systems currently running in the background of society. Romanian build. English interface. No refunds from history.</p>
-    <div class="gate-warning"><span class="warning-mark">!</span><span>HUMOUR CLEARANCE REQUIRED<br><small>Serious questions. Unserious operating conditions.</small></span></div>
-    <button class="enter-button" id="enter" type="button"><span> I CAN TAKE A JOKE </span><b>↗</b></button>
-    <p class="microcopy">By entering, you acknowledge that satire is not a statistical method.</p>
+<main id="command">
+<section class="cinematic" id="intro" aria-labelledby="intro-title">
+  <div class="intro-grid" aria-hidden="true"></div>
+  <div class="city-scene" aria-hidden="true">
+    <div class="sun-halo"></div><div class="sun-core"></div>
+    <div class="skyline skyline-back"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="skyline skyline-front"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="road-grid"></div><div class="data-rain"></div>
+    <div class="scan-beam"></div>
   </div>
-  <div class="gate-art" aria-hidden="true">
-    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-    <div class="core"><span>€</span><i></i></div>
-    <div class="orbit-label label-a">GROWTH // 24-7</div><div class="orbit-label label-b">HUMAN INPUT</div><div class="orbit-label label-c">SYSTEM ERROR?</div>
-    <div class="art-cross cross-a">+</div><div class="art-cross cross-b">+</div>
+  <div class="intro-copy">
+    <p class="eyebrow"><span class="eyebrow-mark">GD–X03</span> // UNAUTHORIZED CULTURAL SOFTWARE</p>
+    <p class="pre-title" id="boot-line">BOOT SEQUENCE INITIATED <span>▮</span></p>
+    <h1 id="intro-title">CAPITALISM<span>.EXE</span></h1>
+    <p class="intro-subtitle">THREE OPERATING MODES. ONE SHARED REALITY.</p>
+    <p class="intro-narrative" id="intro-narrative">Somewhere between the spreadsheet and the street, the system starts telling on itself.</p>
+    <div class="boot-readout"><div class="boot-track"><i id="boot-progress"></i></div><div><span id="boot-status">ESTABLISHING CONNECTION</span><b id="boot-percent">00%</b></div></div>
+    <button class="enter-system" id="enter-system" type="button" disabled><span>ENTER THE SIMULATION</span><b>↗</b></button>
   </div>
-  <div class="gate-foot"><span>NOT A REAL ECONOMIC TAXONOMY</span><span>PRESS ENTER TO DISAGREE</span></div>
+  <div class="intro-coordinates"><span>44°25' N / 26°06' E</span><span>BUCHAREST NODE // SIGNAL DETECTED</span><span>NO HEROES. JUST INCENTIVES.</span></div>
+  <button class="skip-intro" id="skip-intro" type="button">SKIP INTRO ↗</button>
+  <div class="intro-disclaimer">SATIRE IS NOT A STATISTICAL METHOD. DATA IS CITED. INTERPRETATION IS LABELED.</div>
 </section>
 
-<section class="screen selection" id="selection" aria-labelledby="selection-title" hidden>
-  <div class="section-head">
-    <div><p class="eyebrow">CHARACTER CREATION // 01 OF 03</p><h2 id="selection-title">Pick your <em>operating system.</em></h2></div>
-    <p class="head-note">Three lenses. One country. A suspicious amount of familiar behaviour.</p>
+<section class="command-deck view" id="dashboard" hidden aria-labelledby="dashboard-title">
+  <div class="dashboard-head">
+    <div><p class="eyebrow">COMMAND DECK // SESSION <span id="session-code">GD-001</span></p><h2 id="dashboard-title">Choose your <em>operating mode.</em></h2><p class="lede">Three satirical lenses. A country in motion. Explore the mechanics, inspect the evidence, then decide what the metaphor can—and cannot—explain.</p></div>
+    <div class="player-panel"><div class="player-orbit"><span>LVL</span><b id="level-value">01</b></div><div class="player-stats"><strong>FIELD ANALYST</strong><span><b id="xp-value">0</b> / <span id="next-xp">100</span> XP</span><div class="xp-track"><i id="xp-fill"></i></div><small id="rank-label">UNLICENSED OBSERVER</small></div></div>
   </div>
-  <div class="faction-grid">
-    <button class="faction faction-oligo" data-faction="oligo" type="button" aria-describedby="oligo-desc">
-      <span class="faction-index">01 / THE FEEDBACK LOOP</span><span class="faction-glyph glyph-loop" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="faction-name">OLIGOPHRENIC</span><span class="faction-tag">THE SYSTEM THAT EATS ITS OWN LOGIC</span>
-      <span class="faction-desc" id="oligo-desc">Perfectly rational moves. Collectively ridiculous outcomes.</span><span class="faction-cta">INSPECT PROFILE <b>↗</b></span>
-    </button>
-    <button class="faction faction-turbo" data-faction="turbo" type="button" aria-describedby="turbo-desc">
-      <span class="faction-index">02 / THE ACCELERATOR</span><span class="faction-glyph glyph-turbo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="faction-name">TURBO</span><span class="faction-tag">THE MARKET WITH THE FOOT DOWN</span>
-      <span class="faction-desc" id="turbo-desc">More speed. More competition. Fewer brakes.</span><span class="faction-cta">INSPECT PROFILE <b>↗</b></span>
-    </button>
-    <button class="faction faction-turbat" data-faction="turbat" type="button" aria-describedby="turbat-desc">
-      <span class="faction-index">03 / THE RABID ENGINE</span><span class="faction-glyph glyph-bite" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="faction-name">TURBAT</span><span class="faction-tag">THE ENGINE THAT WON'T SWITCH OFF</span>
-      <span class="faction-desc" id="turbat-desc">Growth as compulsion. Accumulation as reflex.</span><span class="faction-cta">INSPECT PROFILE <b>↗</b></span>
-    </button>
-  </div>
-  <div class="selection-foot"><span>YOUR CHOICE IS A LENS, NOT A DIAGNOSIS.</span><span>ROMANIA // FIELD NOTES 2025–26</span></div>
+  <nav class="main-nav" aria-label="Simulation sections">
+    <button class="nav-tab active" data-view="classes" aria-current="page">01 / CLASSES</button>
+    <button class="nav-tab" data-view="tree">02 / SKILL TREE <span class="nav-count" id="unlocked-count">0/9</span></button>
+    <button class="nav-tab" data-view="attributes">03 / ATTRIBUTES</button>
+    <button class="nav-tab" data-view="compare">04 / COMPARISON</button>
+    <button class="nav-tab" data-view="fieldnotes">05 / FIELD NOTES</button>
+  </nav>
+
+  <section class="view-panel active" id="panel-classes" aria-labelledby="classes-heading">
+    <div class="panel-heading"><div><p class="eyebrow">SELECT A LENS // NOT A DIAGNOSIS</p><h3 id="classes-heading">Three ways the machine <em>misbehaves.</em></h3></div><span class="panel-index">01—03</span></div>
+    <div class="class-grid">
+      <button class="class-card oligo" data-class="oligo" type="button"><span class="card-top"><b>01 / FEEDBACK LOOP</b><i>↗</i></span><div class="class-emblem emblem-loop" aria-hidden="true"><i></i><i></i><i></i><span>∿</span></div><span class="class-name">OLIGOPHRENIC</span><span class="class-sub">THE SELF-DEFEATING SYSTEM</span><span class="class-blurb">Locally rational decisions. Collectively irrational outcomes.</span><span class="card-foot"><span>UNLOCK DOSSIER</span><b>01 →</b></span></button>
+      <button class="class-card turbo" data-class="turbo" type="button"><span class="card-top"><b>02 / ACCELERATOR</b><i>↗</i></span><div class="class-emblem emblem-turbo" aria-hidden="true"><i></i><i></i><i></i><i></i><span>»</span></div><span class="class-name">TURBO</span><span class="class-sub">THE PERMANENT ACCELERATOR</span><span class="class-blurb">Competition, speed and restructuring—with uneven brakes.</span><span class="card-foot"><span>UNLOCK DOSSIER</span><b>02 →</b></span></button>
+      <button class="class-card turbat" data-class="turbat" type="button"><span class="card-top"><b>03 / RABID ENGINE</b><i>↗</i></span><div class="class-emblem emblem-bite" aria-hidden="true"><i></i><i></i><i></i><span>✳</span></div><span class="class-name">TURBAT</span><span class="class-sub">THE COMPULSION TO EXPAND</span><span class="class-blurb">Accumulation becomes reflex. Growth forgets its purpose.</span><span class="card-foot"><span>UNLOCK DOSSIER</span><b>03 →</b></span></button>
+    </div>
+    <div class="deck-bottom"><span>PROGRESS IS SESSION-ONLY // NOTHING IS STORED</span><span>TIP: EXPLORE EVERY DOSSIER TO EARN INTELLIGENCE XP</span></div>
+  </section>
+
+  <section class="view-panel" id="panel-tree" hidden aria-labelledby="tree-heading">
+    <div class="panel-heading"><div><p class="eyebrow">PROGRESSION MAP // INTELLIGENCE UNLOCKS</p><h3 id="tree-heading">The <em>skill tree.</em></h3><p class="section-intro">Earn XP by reading mechanisms, field examples, evidence and counterpoints. Unlock each node to reveal a deeper analytical tool.</p></div><span class="panel-index">09 NODES</span></div>
+    <div class="tree-legend"><span><i class="legend-dot unlocked"></i> UNLOCKED</span><span><i class="legend-dot available"></i> AVAILABLE</span><span><i class="legend-dot locked"></i> LOCKED</span><span class="tree-points">AVAILABLE INTEL: <b id="tree-xp">0 XP</b></span></div>
+    <div class="skill-trees" id="skill-trees">
+      <section class="skill-branch branch-oligo"><header><span>01</span><div><b>OLIGOPHRENIC</b><small>TRACE THE FEEDBACK LOOP</small></div></header><div class="tree-nodes" id="tree-oligo"></div></section>
+      <section class="skill-branch branch-turbo"><header><span>02</span><div><b>TURBO</b><small>MAP THE ACCELERATION</small></div></header><div class="tree-nodes" id="tree-turbo"></div></section>
+      <section class="skill-branch branch-turbat"><header><span>03</span><div><b>TURBAT</b><small>IDENTIFY THE COMPULSION</small></div></header><div class="tree-nodes" id="tree-turbat"></div></section>
+    </div>
+    <div class="unlock-detail" id="unlock-detail" aria-live="polite"><span class="detail-kicker">INTEL ARCHIVE</span><b>Select an unlocked node.</b><p>Your analytical tools will appear here.</p></div>
+  </section>
+
+  <section class="view-panel" id="panel-attributes" hidden aria-labelledby="attributes-heading">
+    <div class="panel-heading"><div><p class="eyebrow">ARCHETYPE PARAMETERS // INTERPRETIVE MODEL</p><h3 id="attributes-heading">Attributes & <em>stats.</em></h3><p class="section-intro">These are comparative design scores for the three fictional archetypes—not measured Romanian economic indicators. They describe the metaphor, not the country.</p></div><span class="panel-index">0–5 SCALE</span></div>
+    <div class="attribute-layout"><div class="attribute-chart" id="attribute-chart"></div><aside class="attribute-key"><h4>HOW TO READ THIS</h4><p><b>0</b> = not central to the archetype.</p><p><b>5</b> = defining mechanic.</p><p>The values are editorial judgements used to make the metaphors comparable. The evidence dashboard is separate and uses published statistics.</p><div class="attribute-warning">DO NOT QUOTE THESE SCORES AS ECONOMIC DATA.</div></aside></div>
+  </section>
+
+  <section class="view-panel" id="panel-compare" hidden aria-labelledby="compare-heading">
+    <div class="panel-heading"><div><p class="eyebrow">SIDE-BY-SIDE ANALYSIS // THREE LENSES</p><h3 id="compare-heading">Compare the <em>systems.</em></h3><p class="section-intro">First compare the metaphors; then compare the real-world indicators that prompted the Romanian field notes.</p></div><span class="panel-index">MATRIX + DATA</span></div>
+    <div class="matrix-wrap"><table class="comparison-matrix"><thead><tr><th>DIMENSION</th><th>OLIGOPHRENIC</th><th>TURBO</th><th>TURBAT</th></tr></thead><tbody id="matrix-body"></tbody></table></div>
+    <div class="evidence-heading"><div><p class="eyebrow">ROMANIA VS EU // OFFICIAL INDICATORS</p><h4>Reality check.</h4></div><span>YEAR SHOWN PER INDICATOR</span></div>
+    <div class="metric-grid" id="metric-grid"></div>
+    <p class="data-method">Comparisons use the same indicator, year and denominator where available. Do not compare unlike measures. Values are rounded as shown in the cited sources; the interpretive archetypes do not cause these outcomes.</p>
+  </section>
+
+  <section class="view-panel" id="panel-fieldnotes" hidden aria-labelledby="fieldnotes-heading">
+    <div class="panel-heading"><div><p class="eyebrow">ROMANIA // FIELD INTELLIGENCE</p><h3 id="fieldnotes-heading">The country is not <em>the punchline.</em></h3><p class="section-intro">A mixed picture: convergence and real strengths coexist with stubborn gaps. Read the source, then inspect the interpretation.</p></div><span class="panel-index">2024—2026</span></div>
+    <div class="fieldnotes-grid">
+      <article class="fieldnote"><span>01 / CONVERGENCE</span><strong>~80%</strong><h4>GDP per capita, PPS</h4><p>Romania approached 80% of the EU average in 2024, up from 44% at EU accession.</p><a href="https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/country-report-romania_en" target="_blank" rel="noopener noreferrer">EU Commission report ↗</a></article>
+      <article class="fieldnote"><span>02 / PRODUCTIVITY</span><strong>4.5% → 2%</strong><h4>Annual labour productivity growth</h4><p>Average growth slowed from 2015–2019 to 2020–2025. A trend worth investigating—not a verdict on any one cause.</p><a href="https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/country-report-romania_en" target="_blank" rel="noopener noreferrer">EU Commission report ↗</a></article>
+      <article class="fieldnote"><span>03 / DIGITAL DIVIDE</span><strong>44% vs 71%</strong><h4>SMEs with basic digital intensity</h4><p>Romania vs EU in 2025. Strong improvement since 2023, but still a wide adoption gap.</p><a href="https://ec.europa.eu/eurostat/web/interactive-publications/digitalisation-2026" target="_blank" rel="noopener noreferrer">Eurostat 2026 ↗</a></article>
+      <article class="fieldnote"><span>04 / REGIONAL GAP</span><strong>81.1% / 61.7%</strong><h4>Employment rate, 2025</h4><p>București-Ilfov vs Sud-Vest Oltenia. National averages can hide very different local realities.</p><a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Labour_market_statistics_at_regional_level" target="_blank" rel="noopener noreferrer">Eurostat regional data ↗</a></article>
+    </div>
+    <div class="sources-panel"><h4>PRIMARY SOURCES</h4><a href="https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/country-report-romania_en" target="_blank" rel="noopener noreferrer">European Commission — Country Report Romania (2026) ↗</a><a href="https://ec.europa.eu/eurostat/web/interactive-publications/digitalisation-2026" target="_blank" rel="noopener noreferrer">Eurostat — Digitalisation in Europe 2026 ↗</a><a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Labour_market_statistics_at_regional_level" target="_blank" rel="noopener noreferrer">Eurostat — Labour market statistics at regional level ↗</a><a href="https://www.oecd.org/en/publications/oecd-economic-surveys-romania-2026_4844067e-en.html" target="_blank" rel="noopener noreferrer">OECD — Economic Surveys: Romania 2026 ↗</a></div>
+  </section>
 </section>
 
-<section class="screen dossier" id="dossier" aria-labelledby="dossier-title" hidden>
-  <div class="dossier-top"><button class="back-button" id="back" type="button">← CHANGE CLASS</button><span class="eyebrow" id="dossier-kicker">PROFILE // 01</span><span class="dossier-code" id="dossier-code">GD–OLG</span></div>
-  <div class="dossier-layout">
-    <aside class="dossier-aside"><div class="portrait-frame" id="portrait-frame" aria-hidden="true"><div class="portrait-grid"></div><div class="portrait-symbol" id="portrait-symbol">∿</div><div class="portrait-stamp">ROMANIA<br>BUILD 2026</div></div><p class="class-caption" id="class-caption">THE FEEDBACK LOOP</p><div class="meter-label"><span>SYSTEM PRESSURE</span><span id="pressure-value">HIGH</span></div><div class="meter"><i id="pressure-meter"></i></div><p class="disclaimer">Satirical archetype. Not a formal economic classification.</p></aside>
-    <article class="dossier-main">
-      <p class="eyebrow">FIELD DOSSIER <span class="slash">/</span> CONTEMPORARY ROMANIA</p>
-      <h2 id="dossier-title">The system that eats its own logic.</h2>
-      <p class="thesis" id="dossier-thesis"></p>
-      <div class="dossier-tabs" role="tablist" aria-label="Profile sections">
-        <button class="tab active" id="tab-mechanism" role="tab" aria-selected="true" aria-controls="panel-mechanism">THE MECHANISM</button>
-        <button class="tab" id="tab-romania" role="tab" aria-selected="false" aria-controls="panel-romania">ROMANIA IRL</button>
-        <button class="tab" id="tab-counter" role="tab" aria-selected="false" aria-controls="panel-counter">COUNTERPOINT</button>
-      </div>
-      <section class="tab-panel" id="panel-mechanism" role="tabpanel" aria-labelledby="tab-mechanism"><h3>How the machine behaves</h3><p id="mechanism-copy"></p><div class="example-strip"><span>FIELD EXAMPLE</span><p id="example-copy"></p></div></section>
-      <section class="tab-panel" id="panel-romania" role="tabpanel" aria-labelledby="tab-romania" hidden><h3>Signals from the Romanian build</h3><div id="evidence-list" class="evidence-list"></div></section>
-      <section class="tab-panel" id="panel-counter" role="tabpanel" aria-labelledby="tab-counter" hidden><h3>Don't confuse the metaphor with the data</h3><p id="counter-copy"></p><p class="counter-note">A country is not a single economic personality. Romania has made substantial gains in income convergence, connectivity and investment. The point is to examine tensions, not flatten a society into a punchline.</p></section>
-      <div class="dossier-actions"><button class="next-button" id="next-class" type="button">NEXT CLASS <span>→</span></button><button class="all-button" id="all-classes" type="button">VIEW ALL THREE</button></div>
-    </article>
-  </div>
-  <footer class="source-footer"><span>RESEARCH NOTES // CLICK SOURCES IN ROMANIA IRL</span><span>INTERPRETATION ≠ CAUSATION</span></footer>
+<section class="dossier-view view" id="dossier" hidden aria-labelledby="dossier-title">
+  <div class="dossier-top"><button class="back-link" id="back-dashboard" type="button">← COMMAND DECK</button><span class="eyebrow" id="dossier-index">DOSSIER // 01</span><span class="dossier-code" id="dossier-code">GD–OLG</span></div>
+  <div class="dossier-hero"><div class="dossier-art" id="dossier-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core" id="dossier-symbol">∿</div><div class="art-coordinate">FIELD SIGNAL<br>44.4268° N / 26.1025° E</div></div><div class="dossier-title-block"><p class="eyebrow">FIELD DOSSIER // CONTEMPORARY ROMANIA</p><p class="dossier-kicker" id="dossier-kicker">THE FEEDBACK LOOP</p><h2 id="dossier-title">The system that eats its own logic.</h2><p class="dossier-thesis" id="dossier-thesis"></p><div class="dossier-tags" id="dossier-tags"></div></div></div>
+  <div class="dossier-tabs" role="tablist" aria-label="Dossier sections"><button class="dossier-tab active" id="tab-mechanism" role="tab" aria-selected="true" aria-controls="panel-mechanism">01 / MECHANISM</button><button class="dossier-tab" id="tab-romania" role="tab" aria-selected="false" aria-controls="panel-romania">02 / ROMANIA IRL</button><button class="dossier-tab" id="tab-counter" role="tab" aria-selected="false" aria-controls="panel-counter">03 / COUNTERPOINT</button></div>
+  <section class="dossier-panel" id="panel-mechanism" role="tabpanel" aria-labelledby="tab-mechanism"><div class="mechanism-layout"><div><p class="eyebrow">HOW THE MACHINE BEHAVES</p><h3>Mechanics of the <em>loop.</em></h3><p id="mechanism-copy"></p></div><aside class="field-example"><span>FIELD EXAMPLE // SIMULATED SCENARIO</span><p id="example-copy"></p></aside></div><div class="xp-reward"><span>INTELLIGENCE GAINED</span><b>+20 XP</b><small>Reading the mechanism</small></div></section>
+  <section class="dossier-panel" id="panel-romania" role="tabpanel" aria-labelledby="tab-romania" hidden><div class="evidence-list" id="evidence-list"></div><div class="xp-reward"><span>INTELLIGENCE GAINED</span><b>+25 XP</b><small>Inspecting the evidence</small></div></section>
+  <section class="dossier-panel" id="panel-counter" role="tabpanel" aria-labelledby="tab-counter" hidden><div class="mechanism-layout"><div><p class="eyebrow">LIMITS OF THE METAPHOR</p><h3>Every model needs a <em>counterpoint.</em></h3><p id="counter-copy"></p></div><aside class="counter-card"><span>CRITICAL THINKING // +15 XP</span><p>Can the same evidence support another explanation? What would change your mind?</p></aside></div><div class="xp-reward"><span>INTELLIGENCE GAINED</span><b>+15 XP</b><small>Reading the counterpoint</small></div></section>
+  <div class="dossier-footer"><button class="secondary-button" id="previous-class" type="button">← PREVIOUS</button><button class="primary-button" id="next-class" type="button">NEXT DOSSIER <span>→</span></button><button class="secondary-button" id="compare-from-dossier" type="button">COMPARE ALL</button></div>
 </section>
 
-<section class="screen finale" id="finale" hidden>
-  <p class="eyebrow">SIMULATION COMPLETE // YOU HAVE BEEN PERCEIVED</p>
-  <h2>Three names.<br><em>One very real world.</em></h2>
-  <p class="final-copy">These are not competing scientific theories. They are three satirical lenses: irrational outcomes, accelerated market logic, and compulsive accumulation. Real life can run all three processes at once.</p>
-  <div class="final-equation"><span>OLIGOPHRENIC</span><b>+</b><span>TURBO</span><b>+</b><span>TURBAT</span><b>=</b><strong>THE HUMAN VARIABLE</strong></div>
-  <button class="restart-button" id="restart" type="button">REBOOT THE SIMULATION ↺</button>
-  <p class="final-signoff">KNOW YOURSELF TO BE YOURSELF.</p>
+<section class="finale view" id="finale" hidden>
+  <p class="eyebrow">SIMULATION COMPLETE // FIELD ANALYST PROMOTED</p><h2>You found the <em>pattern.</em></h2><p class="final-copy">Three metaphors. One complicated reality. The point was never to turn a country into a character sheet—it was to make incentives, trade-offs and contradictions easier to see.</p>
+  <div class="final-stats"><div><b id="final-xp">0</b><span>INTELLIGENCE XP</span></div><div><b id="final-unlocks">0/9</b><span>SKILLS UNLOCKED</span></div><div><b>03</b><span>DOSSIERS READ</span></div></div>
+  <div class="final-equation"><span>FEEDBACK LOOP</span><b>+</b><span>ACCELERATION</span><b>+</b><span>COMPULSION</span><b>=</b><strong>THE HUMAN VARIABLE</strong></div><button class="primary-button" id="restart" type="button">REBOOT THE SIMULATION ↺</button><p class="final-signoff">KNOW YOURSELF TO BE YOURSELF.</p>
 </section>
 </main>
+<footer class="site-footer"><span>GREEN DREAM // AFTER HOURS DIVISION</span><span>KNOW YOURSELF TO BE YOURSELF.</span><span>AN EXPERIMENT IN CRITICAL CURIOSITY</span></footer>
 <script src="/landing-page/capitalism-exe/capitalism.js" defer></script>
 </body>
 </html>
