@@ -14,3 +14,23 @@ main{position:relative;z-index:1}.cinematic{min-height:calc(100svh - 66px);posit
 @media(max-width:390px){.top-meta span:last-child{display:none}.metric-grid,.fieldnotes-grid{grid-template-columns:1fr}.final-stats{justify-content:space-between}.final-stats div{padding-right:7px;margin-right:7px}.final-stats b{font-size:30px}.final-equation{font-size:7px;gap:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#world{display:none}.cinematic.exit,.cinematic.exit .city-scene,.cinematic.exit .intro-copy{animation:none}}
 body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}body.reduce-motion #world{display:none}
+
+/* Narrative beats and progression-map connective tissue. */
+.intro-narrative.scene-change{animation:sceneCut .62s cubic-bezier(.2,.8,.2,1) both}
+.intro-copy h1{animation:titleSignal 1.25s .12s both}
+.skyline-back{animation:cityDrift 26s ease-in-out infinite alternate}
+.skyline-front{animation:cityDrift 19s ease-in-out infinite alternate-reverse}
+body[data-scene="2"] .sun-halo{transform:scale(1.035);opacity:.78}
+body[data-scene="3"] .sun-halo{transform:scale(.97);opacity:.48}
+body[data-scene="4"] .sun-halo{transform:scale(1.08);opacity:.9}
+.tree-nodes{padding-left:4px}
+.tree-nodes:before{content:"";position:absolute;left:28px;top:24px;bottom:24px;border-left:1px dashed currentColor;opacity:.36}
+.tree-node{position:relative;z-index:1}
+.tree-node:before{content:"";position:absolute;left:-5px;top:50%;width:14px;border-top:1px solid currentColor;opacity:.55}
+@keyframes sceneCut{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes titleSignal{0%{opacity:0;clip-path:inset(0 100% 0 0);text-shadow:-4px 0 var(--coral),4px 0 var(--cyan)}35%{opacity:1;clip-path:inset(0 0 0 0);text-shadow:3px 0 var(--coral),-3px 0 var(--cyan)}58%{text-shadow:-1px 0 var(--coral),1px 0 var(--cyan)}100%{text-shadow:0 12px 70px #000}}
+@keyframes cityDrift{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+@media(max-width:1000px){.tree-nodes:before,.tree-node:before{display:none}}
+@media(max-width:700px){.skyline-back,.skyline-front{animation-duration:32s}.tree-nodes:before{display:block}.tree-node:before{display:block}}
+@media(prefers-reduced-motion:reduce){.intro-narrative.scene-change,.intro-copy h1,.skyline-back,.skyline-front{animation:none}}
+body.reduce-motion .intro-narrative.scene-change,body.reduce-motion .intro-copy h1,body.reduce-motion .skyline-back,body.reduce-motion .skyline-front{animation:none}
