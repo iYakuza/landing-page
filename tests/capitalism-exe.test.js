@@ -24,7 +24,7 @@ test("cinematic intro has a real entry and skip path", () => {
   }
   assert.match(js, /function boot\(/);
   assert.match(js, /function finishIntro\(/);
-  assert.match(js, /\\$\\("#skip-intro"\\)\\.addEventListener/);
+  assert.match(js, /\$\("#skip-intro"\)\.addEventListener/);
 });
 
 test("skill tree contains three branches and nine progression nodes", () => {
