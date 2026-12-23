@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-23T14:27:25.602793Z",
-  "last_processed_sha": "199f35781a001edc4c803647bc6a7b4cd1ba5ed4",
+  "updated_at": "2026-12-23T16:30:27.724498Z",
+  "last_processed_sha": "b7f9eee8c7191c9c1feaeed12a92c63a29031bf5",
   "entries": [
+    {
+      "id": "b7f9eee8c7191c9c1feaeed12a92c63a29031bf5",
+      "timestamp": "2026-12-23T17:30:12+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Upgrade CAPITALISM.EXE cinematic RPG. It updates README.md, capitalism.css, capitalism.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "capitalism-exe/README.md",
+        "capitalism-exe/capitalism.css",
+        "capitalism-exe/capitalism.js",
+        "capitalism-exe/index.html",
+        "tests/capitalism-exe.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Upgrade CAPITALISM.EXE cinematic RPG",
+          "url": "https://github.com/iYakuza/landing-page/commit/b7f9eee8c7191c9c1feaeed12a92c63a29031bf5",
+          "files": [
+            "capitalism-exe/README.md",
+            "capitalism-exe/capitalism.css",
+            "capitalism-exe/capitalism.js",
+            "capitalism-exe/index.html",
+            "tests/capitalism-exe.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "199f35781a001edc4c803647bc6a7b4cd1ba5ed4",
       "timestamp": "2026-12-23T15:27:08+01:00",
@@ -1258,45 +1287,6 @@
         {
           "message": "Make Transmissions records use canonical Human Archive presentation (#163)",
           "url": "https://github.com/iYakuza/landing-page/commit/f9b7ac8e30f96caa5d21ab306ef885922c56b6df",
-          "files": [
-            "tests/site-performance.test.js",
-            "transmissions/archive-standard.css",
-            "transmissions/index.html",
-            "transmissions/posts.css",
-            "transmissions/posts.js",
-            "transmissions/the-awakening/index.html",
-            "transmissions/the-descent/index.html",
-            "transmissions/the-reconnection/index.html",
-            "transmissions/the-return/index.html",
-            "transmissions/the-transformation/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ee52b13c84f43a2b3f86992f5c2fd28426b8cb47",
-      "timestamp": "2026-12-11T13:06:47+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Align Transmissions with canonical Human Archive records. It updates site-performance.test.js, archive-standard.css, index.html, posts.css and related project files.",
-      "commit_count": 1,
-      "files": [
-        "tests/site-performance.test.js",
-        "transmissions/archive-standard.css",
-        "transmissions/index.html",
-        "transmissions/posts.css",
-        "transmissions/posts.js",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Align Transmissions with canonical Human Archive records",
-          "url": "https://github.com/iYakuza/landing-page/commit/ee52b13c84f43a2b3f86992f5c2fd28426b8cb47",
           "files": [
             "tests/site-performance.test.js",
             "transmissions/archive-standard.css",
