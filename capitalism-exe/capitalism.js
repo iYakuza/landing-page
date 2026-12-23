@@ -135,7 +135,7 @@ $$("[data-class]").forEach(b=>b.addEventListener("click",()=>openDossier(b.datas
 function openDossier(key){
  currentClass=key;visited.add(key);const p=profiles[key],d=$("#dossier");$("#dashboard").hidden=true;$("#finale").hidden=true;d.hidden=false;
  $("#dossier-index").textContent=p.index;$("#dossier-code").textContent=p.code;$("#dossier-kicker").textContent=p.caption;$("#dossier-title").textContent=p.title;$("#dossier-thesis").textContent=p.thesis;$("#dossier-symbol").textContent=p.symbol;$("#dossier-tags").replaceChildren(...p.tags.map(t=>{const s=document.createElement("span");s.textContent=t;return s}));
- d.dataset.class=key;d.style.setProperty("--class-color",key==="oligo"?"var(--amber)":key==="turbo"?"var(--cyan)":"var(--coral)");
+ d.dataset.class=key;
  $("#mechanism-copy").textContent=p.mechanism;$("#example-copy").textContent=p.example;$("#counter-copy").textContent=p.counter;
  const list=$("#evidence-list");list.replaceChildren(...p.evidence.map(([title,copy])=>{const article=document.createElement("article");article.className="evidence-item";const h=document.createElement("strong");h.textContent=title;const para=document.createElement("p");para.innerHTML=copy;article.append(h,para);return article}));
  setDossierTab("mechanism");window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
@@ -155,11 +155,42 @@ function renderTrees(){
 }
 function showSkill(node){const box=$("#unlock-detail");box.innerHTML='<span class="detail-kicker">INTEL ARCHIVE // '+node.id.toUpperCase()+'</span><b>'+node.name+'</b><p>'+node.detail+'</p>'}
 function renderAttributes(){
- const host=$("#attribute-chart");host.replaceChildren(...attributes.map(([name,desc,values])=>{const row=document.createElement("div");row.className="attribute-row";const label=document.createElement("div");label.className="attribute-label";label.innerHTML="<strong>"+name+"</strong><small>"+desc+"</small>";const bars=document.createElement("div");bars.className="attribute-bars";bars.innerHTML=values.map((v,i)=>'<div class="attribute-bar"><span>'+["OLIGO","TURBO","TURBAT"][i]+'</span><i><b style="--value:'+(v*20)+'%;--bar:'+["var(--amber)","var(--cyan)","var(--coral)"][i]+'"></b></i><em>'+v+'/5</em></div>').join("");row.append(label,bars);return row}));
+ const host=$("#attribute-chart"),names=["oligo","turbo","turbat"];
+ host.replaceChildren(...attributes.map(([name,desc,values])=>{
+  const row=document.createElement("div");row.className="attribute-row";
+  const label=document.createElement("div");label.className="attribute-label";
+  const heading=document.createElement("strong");heading.textContent=name;
+  const detail=document.createElement("small");detail.textContent=desc;label.append(heading,detail);
+  const bars=document.createElement("div");bars.className="attribute-bars";
+  values.forEach((value,index)=>{
+   const bar=document.createElement("div");bar.className="attribute-bar";
+   const faction=document.createElement("span");faction.textContent=["OLIGO","TURBO","TURBAT"][index];
+   const track=document.createElement("i"),fill=document.createElement("b");fill.className="tone-"+names[index];fill.style.width=(value*20)+"%";track.append(fill);
+   const score=document.createElement("em");score.textContent=value+"/5";bar.append(faction,track,score);bars.append(bar);
+  });
+  row.append(label,bars);return row;
+ }));
 }
 function renderComparison(){
  $("#matrix-body").replaceChildren(...matrix.map(row=>{const tr=document.createElement("tr");row.forEach((value,i)=>{const cell=document.createElement(i===0?"th":"td");cell.textContent=value;tr.append(cell)});return tr}));
- $("#metric-grid").replaceChildren(...metrics.map(m=>{const card=document.createElement("article");card.className="metric-card";const left=m.labels?.[0]||"ROMANIA",right=m.labels?.[1]||"EU AVG";const fmt=v=>m.unit==="€"?(v/1000).toFixed(1)+"k":v+"%";card.innerHTML='<span>'+m.label+'</span><strong>'+fmt(m.ro)+' <small>vs</small> '+fmt(m.eu)+'</strong><small>'+m.year+'</small><div class="metric-bars"><div class="metric-line"><span>'+left+'</span><i><b style="--value:'+(m.ro/m.max*100)+'%;--bar:var(--acid)"></b></i><em>'+fmt(m.ro)+'</em></div><div class="metric-line"><span>'+right+'</span><i><b style="--value:'+(m.eu/m.max*100)+'%;--bar:#8ca99a"></b></i><em>'+fmt(m.eu)+'</em></div></div><p>'+m.note+'</p><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">'+m.source+' ↗</a>';return card}));
+ const host=$("#metric-grid"),fmt=m=>m.unit==="€"?(m/1000).toFixed(1)+"k":m+"%";
+ host.replaceChildren(...metrics.map(metric=>{
+  const card=document.createElement("article");card.className="metric-card";
+  const label=document.createElement("span");label.textContent=metric.label;
+  const headline=document.createElement("strong");headline.textContent=fmt(metric.ro)+" vs "+fmt(metric.eu);
+  const period=document.createElement("small");period.textContent=metric.year;
+  const bars=document.createElement("div");bars.className="metric-bars";
+  const labels=metric.labels||["ROMANIA","EU AVG"];
+  [[metric.ro,labels[0],"metric-ro"],[metric.eu,labels[1],"metric-eu"]].forEach(([value,name,tone])=>{
+   const line=document.createElement("div");line.className="metric-line";
+   const title=document.createElement("span");title.textContent=name;
+   const track=document.createElement("i"),fill=document.createElement("b");fill.className=tone;fill.style.width=(value/metric.max*100)+"%";track.append(fill);
+   const amount=document.createElement("em");amount.textContent=fmt(value);line.append(title,track,amount);bars.append(line);
+  });
+  const note=document.createElement("p");note.textContent=metric.note;
+  const source=document.createElement("a");source.href=metric.url;source.target="_blank";source.rel="noopener noreferrer";source.textContent=metric.source+" ↗";
+  card.append(label,headline,period,bars,note,source);return card;
+ }));
 }
 function showFinale(){$("#dashboard").hidden=true;$("#dossier").hidden=true;$("#finale").hidden=false;$("#final-xp").textContent=xp;$("#final-unlocks").textContent=unlocked.size+"/9";window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})}
 $("#restart").addEventListener("click",()=>{xp=0;visited=new Set();rewards=new Set();unlocked=new Set(["oligo-1","turbo-1","turbat-1"]);updateProgress();$("#finale").hidden=true;$("#intro").hidden=false;$("#intro").classList.remove("exit");$("#boot-line").innerHTML="BOOT SEQUENCE INITIATED <span>▮</span>";showView("classes");$("#dashboard").hidden=true;window.scrollTo(0,0);boot()});
