@@ -257,14 +257,17 @@
     return write('public', [{ path, content: json(value) }], message || 'Update public CMS content', head);
   }
 
-  async function listDrafts() {
-    const commitSha = await currentHead('private');
+  async function listDrafts(atCommit) {
+    const commitSha = atCommit || await currentHead('private');
     if (!commitSha) return [];
-    const files = await github().listFiles('private', privatePath('drafts/transmissions'), { atCommit: commitSha });
-    const drafts = await Promise.all(files.filter(item => item.path.endsWith('.json')).map(async file => {
-      const record = await github().readJson('private', file.path, { atCommit: commitSha });
-      return record?.data ? { ...record.data, _path: file.path, _sha: file.sha, _repoCommitSha: commitSha } : null;
-    }));
+    const files = (await github().listFiles('private', privatePath('drafts/transmissions'), { atCommit: commitSha }))
+      .filter(item => item.path.endsWith('.json'));
+    if (!files.length) return [];
+    const records = await github().readJsonFiles('private', files.map(file => file.path), { atCommit: commitSha });
+    const drafts = files.map(file => {
+      const record = records.get(file.path);
+      return record ? { ...record, _path: file.path, _sha: file.sha, _repoCommitSha: commitSha } : null;
+    });
     return drafts.filter(Boolean).sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
   }
 
@@ -744,7 +747,7 @@
   async function createEditDraft(postId) {
     const privateHead = await currentHead('private') || await github().initializePrivateRepository();
     if (privateHead) {
-      const existing = (await listDrafts()).find(item => item.post_id === postId && item.source === 'existing');
+      const existing = (await listDrafts(privateHead)).find(item => item.post_id === postId && item.source === 'existing');
       if (existing) return existing;
     }
     const publicHead = await currentHead('public');
