@@ -10,6 +10,9 @@ const style=read('crystal-lab/universe/universe.css');
 const scene=read('crystal-lab/universe/universe.js');
 const sitemap=read('sitemap.xml');
 const routeConfig=read('shared/storybook/routes.js');
+const crystalRoutes=read('shared/crystal/tools/constellation.js');
+const starPatterns=read('shared/crystal/tools/star-patterns.js');
+const scorecard=read('poetry-scorecard/index.html');
 
 test('universe remains isolated, unlisted and self-hosted',()=>{
   assert.match(page,/name="robots" content="noindex,nofollow"/);
@@ -47,8 +50,23 @@ test('the scene reads public sitemap routes and canonical hierarchy metadata',()
   assert.match(scene,/VAH_PUBLIC_ROUTE_CONFIG/);
   assert.match(scene,/group==="movement"/);
   assert.match(routeConfig,/group:'movement'/);
-  assert.equal((sitemap.match(/<url>/g)||[]).length,13,'the current public sitemap contains 13 destinations');
+  assert.equal((sitemap.match(/<url>/g)||[]).length,14,'the current public sitemap contains 14 destinations');
+  assert.match(sitemap,/poetry-scorecard/);
   assert.equal(sitemap.includes("/cms/"),false);
+});
+
+
+test('Poetry Scorecard is a first-class public Crystal destination',()=>{
+  assert.match(scorecard,/game-ui\.css\?v=20261118-shared-layout-3/);
+  assert.match(scorecard,/game-ui\.js\?v=20261215-old-school-choice-1/);
+  assert.match(scorecard,/rel="canonical" href="https:\/\/iyakuza\.github\.io\/landing-page\/poetry-scorecard\/"/);
+  assert.match(crystalRoutes,/\["POETRY SCORECARD","POETIC ANALYSIS","\/landing-page\/poetry-scorecard\/","poetry","main"\]/);
+  assert.match(crystalRoutes,/poetry:\[84,88\]/);
+  assert.match(crystalRoutes,/main:\[[^\]]*"cv","poetry"\]/);
+  assert.doesNotMatch(routeConfig,/poetry-scorecard/,'the scorecard is a utility, not a Storybook chapter');
+  const patternLines=starPatterns.split('\n').filter(line=>/^\s*"(orion|ursa-major|cassiopeia|cygnus|scorpius|hello-smile|heart-signal|north-star|after-hours|waveform)":/.test(line));
+  assert.equal(patternLines.length,10);
+  for(const line of patternLines)assert.equal((line.match(/\[\d+,\d+\]/g)||[]).length,13,'each constellation preset must position all 13 public stars');
 });
 
 test('selectable constellation presets and cinematic camera sequences are available',()=>{
