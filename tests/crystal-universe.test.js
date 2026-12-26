@@ -64,9 +64,10 @@ test('Poetry Scorecard is a first-class public Crystal destination',()=>{
   assert.match(crystalRoutes,/poetry:\[84,88\]/);
   assert.match(crystalRoutes,/main:\[[^\]]*"cv","poetry"\]/);
   assert.doesNotMatch(routeConfig,/poetry-scorecard/,'the scorecard is a utility, not a Storybook chapter');
+  assert.match(starPatterns,/node\.dataset\.node !== "poetry"/);
   const patternLines=starPatterns.split('\n').filter(line=>/^\s*"(orion|ursa-major|cassiopeia|cygnus|scorpius|hello-smile|heart-signal|north-star|after-hours|waveform)":/.test(line));
   assert.equal(patternLines.length,10);
-  for(const line of patternLines)assert.equal((line.match(/\[\d+,\d+\]/g)||[]).length,13,'each constellation preset must position all 13 public stars');
+  for(const line of patternLines)assert.equal((line.match(/\[\d+,\d+\]/g)||[]).length,12,'existing constellation presets must retain their original 12 stars');
 });
 
 test('selectable constellation presets and cinematic camera sequences are available',()=>{
