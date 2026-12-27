@@ -5,7 +5,7 @@
     radio.className = "gd-radio";
     radio.id = "gd-radio";
     radio.setAttribute("aria-label", "Draggable radio player");
-    radio.innerHTML = '<div class="gd-radio-head" id="gd-drag"><span class="gd-brand-lockup"><b aria-hidden="true">◉</b> V/A RADIO <small>LIVE SIGNAL</small></span><button id="gd-close" aria-label="Minimize radio" aria-expanded="true">−</button></div><div class="gd-radio-body"><div class="gd-radio-code"><span>TRN_TCLAS_B00095</span><span class="gd-radio-network">NET // BROADCAST</span></div><h2 class="gd-radio-heading">RADIO</h2><section class="gd-now-playing" aria-label="Now playing"><div class="gd-cover"><img id="gd-cover" alt="" loading="lazy"><div class="gd-cover-fallback" aria-hidden="true"><span>V/A</span><div class="gd-cover-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="gd-cover-label">LIVE TRANSMISSION</div></div><div class="gd-now-meta"><p class="gd-tiny">NOW PLAYING</p><strong class="gd-track" id="gd-track">Green Dream Playlist</strong><small class="gd-artist" id="gd-artist">Choose a track</small><span class="gd-track-code" id="gd-track-code">V/A CHANNEL // STANDBY</span></div></section><div class="gd-timeline"><span id="gd-elapsed">0:00</span><div class="gd-progress" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gd-progress"><span id="gd-progress-fill"></span></div><span id="gd-duration">0:00</span></div><div class="gd-controls"><button id="gd-prev" class="gd-control" aria-label="Previous track" title="Previous track">|◀</button><button id="gd-play" class="gd-control gd-control-primary" aria-label="Play radio" title="Play">▶</button><button id="gd-next" class="gd-control" aria-label="Next track" title="Next track">▶|</button></div><section class="gd-stations" aria-label="Playlist"><div class="gd-stations-head"><span>FREQUENCIES // PLAYLIST</span><span id="gd-track-count">-- TRACKS</span></div><div class="gd-tracklist" id="gd-tracklist" role="list" aria-label="Green Dream playlist"><div class="gd-tracklist-empty">CONNECTING TO NETWORK…</div></div></section><div class="gd-player" id="gd-player" hidden></div><small class="gd-note" id="gd-radio-note" role="status" aria-live="polite">Radio is idle. Press play to connect.</small></div>';;
+    radio.innerHTML = '<div class="gd-radio-head" id="gd-drag"><span class="gd-brand-lockup"><b aria-hidden="true">◉</b> V/A RADIO <small>LIVE SIGNAL</small></span><button id="gd-close" aria-label="Minimize radio" aria-expanded="true">−</button></div><div class="gd-radio-body"><div class="gd-radio-code"><span>TRN_TCLAS_B00095</span><span class="gd-radio-network">NET // BROADCAST</span></div><h2 class="gd-radio-heading">RADIO</h2><section class="gd-now-playing" aria-label="Now playing"><div class="gd-cover"><img id="gd-cover" alt="" loading="lazy" hidden><div class="gd-cover-fallback" aria-hidden="true"><span>V/A</span><div class="gd-cover-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="gd-cover-label">LIVE TRANSMISSION</div></div><div class="gd-now-meta"><p class="gd-tiny">NOW PLAYING</p><strong class="gd-track" id="gd-track">Green Dream Playlist</strong><small class="gd-artist" id="gd-artist">Choose a track</small><span class="gd-track-code" id="gd-track-code">V/A CHANNEL // STANDBY</span></div></section><div class="gd-timeline"><span id="gd-elapsed">0:00</span><div class="gd-progress" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gd-progress"><span id="gd-progress-fill"></span></div><span id="gd-duration">0:00</span></div><div class="gd-controls"><button id="gd-prev" class="gd-control" aria-label="Previous track" title="Previous track">|◀</button><button id="gd-play" class="gd-control gd-control-primary" aria-label="Play radio" title="Play">▶</button><button id="gd-next" class="gd-control" aria-label="Next track" title="Next track">▶|</button></div><section class="gd-stations" aria-label="Playlist"><div class="gd-stations-head"><span>FREQUENCIES // PLAYLIST</span><span id="gd-track-count">-- TRACKS</span></div><div class="gd-tracklist" id="gd-tracklist" role="group" aria-label="Green Dream playlist"><div class="gd-tracklist-empty">CONNECTING TO NETWORK…</div></div></section><div class="gd-player" id="gd-player" hidden></div><small class="gd-note" id="gd-radio-note" role="status" aria-live="polite">Radio is idle. Press play to connect.</small></div>';;
     document.body.appendChild(radio);
   }
 
@@ -76,14 +76,8 @@
     else if(Number.isInteger(index)&&playlistTitles[index])track.textContent=playlistTitles[index];
     artist.textContent=data.author||'GREEN DREAM // '+String((Number.isInteger(index)?index:0)+1).padStart(2,'0');
     trackCode.textContent='PLAYLIST // '+String((Number.isInteger(index)?index:0)+1).padStart(2,'0')+' OF '+(playlistIds.length||'…');
-    if(data.video_id){
-      const videoId=String(data.video_id);
-      if(cover.dataset.videoId!==videoId){
-        cover.dataset.videoId=videoId;
-        cover.src='https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/mqdefault.jpg';
-      }
-      cover.alt=(data.title||'Current track')+' artwork';
-    }
+    cover.dataset.videoId=data.video_id?String(data.video_id):'';
+    cover.alt='';
     if(Number.isInteger(index)){
       trackList.querySelectorAll('.gd-station').forEach(button=>{
         const active=Number(button.dataset.index)===index;
@@ -119,7 +113,6 @@
       button.className='gd-station';
       button.dataset.index=String(index);
       button.dataset.videoId=id;
-      button.setAttribute('role','listitem');
       button.setAttribute('aria-pressed','false');
       button.innerHTML='<span class="gd-station-no">CH '+String(index+1).padStart(2,'0')+'</span><span class="gd-station-info"><span class="gd-station-name">Loading title…</span><small class="gd-station-meta">GREEN DREAM PLAYLIST</small></span><span class="gd-station-time">--:--</span><span class="gd-station-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
       button.addEventListener('click',()=>selectTrack(index));
@@ -172,6 +165,18 @@
       else if(window.YT?.Player)resolve(window.YT);
     });
     return apiPromise;
+  }
+  function showPlayer(show){
+    host.hidden=false;
+    if(show){
+      host.style.position='relative';host.style.left='auto';host.style.width='100%';host.style.height='auto';host.style.aspectRatio='16 / 9';host.style.opacity='1';host.style.pointerEvents='auto';host.style.overflow='hidden';
+      const width=Math.max(1,host.clientWidth||radio.clientWidth-28);
+      const height=Math.round(width*9/16);
+      host.style.height=height+'px';
+      player?.setSize?.(width,height);
+    }else{
+      host.style.position='absolute';host.style.left='-10000px';host.style.width='1px';host.style.height='1px';host.style.opacity='0';host.style.pointerEvents='none';host.style.overflow='hidden';
+    }
   }
   async function start(playNow=true){
     if(player){
