@@ -888,3 +888,69 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
     height:auto!important;
   }
 }
+
+
+/* Compact split-screen HUD: the left half must own its own nav and pane geometry. */
+@media (max-width:760px){
+  #scorecardHud > .hud-main{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    align-content:start;
+  }
+  #scorecardHud > .hud-main > .hud-nav{
+    display:grid!important;
+    position:relative!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(42px,auto))!important;
+    flex-direction:initial!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    padding:5px!important;
+    gap:5px!important;
+  }
+  #scorecardHud > .hud-main > .hud-nav > .hud-tab{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:42px!important;
+    height:auto!important;
+    padding:4px!important;
+    white-space:normal!important;
+    text-align:center!important;
+    overflow-wrap:anywhere;
+  }
+  #scorecardHud > .hud-main > .hud-stage{
+    grid-row:2!important;
+    position:relative!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:58svh!important;
+    overflow:auto!important;
+    padding:6px!important;
+  }
+  #scorecardHud .hud-pane{
+    display:none;
+    width:100%!important;
+    height:auto!important;
+    min-height:58svh!important;
+    overflow:visible!important;
+  }
+  #scorecardHud .hud-pane.is-active{display:block!important}
+  #scorecardHud .hud-pane > .panel{
+    width:100%!important;
+    height:auto!important;
+    min-height:58svh!important;
+    overflow:visible!important;
+  }
+}
