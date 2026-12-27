@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T12:01:23.889244Z",
-  "last_processed_sha": "016ac9d0f17db31034584d9f91c08c2a2e4cb7a4",
+  "updated_at": "2026-12-27T12:06:58.100917Z",
+  "last_processed_sha": "f0cd2e6892276b644e7cf8ea926d7cd973322bd0",
   "entries": [
+    {
+      "id": "f0cd2e6892276b644e7cf8ea926d7cd973322bd0",
+      "timestamp": "2026-12-27T13:06:40+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Publish Poetry Scorecard first-paint fix (#230). It updates deploy-pages.yml, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Publish Poetry Scorecard first-paint fix (#230)",
+          "url": "https://github.com/iYakuza/landing-page/commit/f0cd2e6892276b644e7cf8ea926d7cd973322bd0",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "016ac9d0f17db31034584d9f91c08c2a2e4cb7a4",
       "timestamp": "2026-12-27T13:01:08+01:00",
@@ -1257,35 +1282,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/f60aa0117b01164ac80d382e8d5d1502c65feb46",
           "files": [
             "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "372f5f4706698d83c4247e751b7b6596c4548d87",
-      "timestamp": "2026-12-13T11:44:07+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Support original large videos in Human Archive. It updates github-client.js, github-store.js, archive.js, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "cms/github-client.js",
-        "cms/github-store.js",
-        "human-archive/archive.js",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Support original large videos in Human Archive",
-          "url": "https://github.com/iYakuza/landing-page/commit/372f5f4706698d83c4247e751b7b6596c4548d87",
-          "files": [
-            "cms/github-client.js",
-            "cms/github-store.js",
-            "human-archive/archive.js",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js"
           ]
         }
       ]
