@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T20:08:17.166670Z",
-  "last_processed_sha": "0ec11e77aebbd7b679e54ab2ac43d052f9b0fc7c",
+  "updated_at": "2026-12-27T21:09:35.257206Z",
+  "last_processed_sha": "d9a18454eaa33b81e978498f1de9905360f89b72",
   "entries": [
+    {
+      "id": "d9a18454eaa33b81e978498f1de9905360f89b72",
+      "timestamp": "2026-12-27T22:09:10+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix compact Poetry Scorecard workspace layout (#257). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix compact Poetry Scorecard workspace layout (#257)",
+          "url": "https://github.com/iYakuza/landing-page/commit/d9a18454eaa33b81e978498f1de9905360f89b72",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "0ec11e77aebbd7b679e54ab2ac43d052f9b0fc7c",
       "timestamp": "2026-12-27T21:07:58+01:00",
@@ -1104,35 +1131,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/45b418b023aec3979fadd14570098faadb04bc95",
           "files": [
             "crystal-lab/universe/README.md",
-            "crystal-lab/universe/universe.js",
-            "tests/crystal-universe.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "282ff5a15be92bb36c58893ba896e65e08108473",
-      "timestamp": "2026-12-17T18:58:38+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add sequential Universe journey navigation and zoom controls. It updates README.md, index.html, universe.css, universe.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/universe/README.md",
-        "crystal-lab/universe/index.html",
-        "crystal-lab/universe/universe.css",
-        "crystal-lab/universe/universe.js",
-        "tests/crystal-universe.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add sequential Universe journey navigation and zoom controls",
-          "url": "https://github.com/iYakuza/landing-page/commit/282ff5a15be92bb36c58893ba896e65e08108473",
-          "files": [
-            "crystal-lab/universe/README.md",
-            "crystal-lab/universe/index.html",
-            "crystal-lab/universe/universe.css",
             "crystal-lab/universe/universe.js",
             "tests/crystal-universe.test.js"
           ]
