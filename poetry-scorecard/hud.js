@@ -3,10 +3,8 @@
 "use strict";
 const main=document.querySelector("main.wrap");
 if(!main||document.getElementById("scorecardHud"))return;
-const original=[...main.children];
 const eyebrow=main.querySelector(":scope > .eyebrow");
 const title=main.querySelector(":scope > .title");
-const subtitle=main.querySelector(":scope > .sub");
 const toolbar=main.querySelector(":scope > .toolbar");
 const layout=main.querySelector(":scope > .layout");
 const workbench=main.querySelector("#verseWorkbench");
@@ -48,12 +46,11 @@ const modes=document.createElement("div");modes.className="analysis-modes";modes
 const analysis=panels[1],children=[...analysis.children];
 const h2s=children.filter(el=>el.tagName==="H2");
 const metrics=analysis.querySelector("#metrics"),metricDetail=analysis.querySelector("#metricDetail"),lineAnalysis=analysis.querySelector("#lineanalysis"),formula=analysis.querySelector("details.formula");
-const firstTiles=analysis.querySelector(".tiles"),secondTiles=firstTiles?.nextElementSibling?.nextElementSibling?.classList.contains("tiles")?firstTiles.nextElementSibling.nextElementSibling:null;
+const firstTiles=analysis.querySelector(".tiles");
 function group(key,label,nodes){const group=document.createElement("div");group.className="analysis-group"+(key==="overview"?" is-active":"");group.dataset.analysisPanel=key;nodes.filter(Boolean).forEach(node=>group.append(node));analysis.append(group);const b=document.createElement("button");b.type="button";b.className="analysis-mode";b.textContent=label;b.setAttribute("aria-pressed",key==="overview"?"true":"false");b.addEventListener("click",()=>{analysis.querySelectorAll(".analysis-group").forEach(g=>g.classList.toggle("is-active",g.dataset.analysisPanel===key));modes.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));});modes.append(b);}
 const firstHeading=h2s[0],soundHeading=h2s[1],lineHeading=h2s[2];
 const introText=firstHeading?.nextElementSibling;
 const soundTiles=soundHeading?.nextElementSibling;
-const lineBox=lineHeading?.nextElementSibling;
 group("overview","Metrics",[firstHeading,introText,firstTiles,metrics,metricDetail]);
 group("sound","Sound",[soundHeading,soundTiles]);
 group("lines","Line analysis",[lineHeading,lineAnalysis]);
