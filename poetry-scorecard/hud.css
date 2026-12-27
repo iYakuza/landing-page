@@ -421,3 +421,5 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .verse-archive-list,.hud-pane .verse-proposal-list,
 .hud-pane .verse-form,.hud-pane .verse-actions,.hud-pane #human,
 .hud-pane .human-row,.hud-pane .hud-pager{pointer-events:auto}
+
+.hud-pane>.panel>*{pointer-events:none}

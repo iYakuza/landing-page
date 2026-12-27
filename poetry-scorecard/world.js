@@ -346,9 +346,11 @@ import * as THREE from "./vendor/three.module.js";
         portal.position.y = portal.userData.desktopPosition.y + Math.sin(elapsed * 0.55 + index * 1.2) * 0.09;
       });
       stars.rotation.y = elapsed * 0.003;
-      camera.position.x += (pointerTarget.x * 0.38 - camera.position.x) * 0.012;
-      camera.position.y += (3.15 - pointerTarget.y * 0.22 - camera.position.y) * 0.012;
-      camera.lookAt(lookTarget);
+      if (!renderer.xr.isPresenting) {
+        camera.position.x += (pointerTarget.x * 0.38 - camera.position.x) * 0.012;
+        camera.position.y += (3.15 - pointerTarget.y * 0.22 - camera.position.y) * 0.012;
+        camera.lookAt(lookTarget);
+      }
     }
     renderer.render(scene, camera);
   }
