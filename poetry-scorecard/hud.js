@@ -7,7 +7,7 @@ const eyebrow=main.querySelector(":scope > .eyebrow");
 const title=main.querySelector(":scope > .title");
 const toolbar=main.querySelector(":scope > .toolbar");
 const layout=main.querySelector(":scope > .layout");
-const workbench=main.querySelector("#verseWorkbench");
+const workbench=document.getElementById("verseWorkbench");
 if(!eyebrow||!title||!toolbar||!layout||!workbench)return;
 const panels=[...layout.querySelectorAll(":scope > .panel")];
 if(panels.length<2)return;

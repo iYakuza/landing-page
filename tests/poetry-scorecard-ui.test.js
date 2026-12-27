@@ -35,6 +35,7 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
  assert.match(hudJs,/function addPager/);
  assert.match(hudJs,/addPager\(document\.querySelector\("#lineanalysis"\)/);
  assert.match(hudJs,/workbenchAnchor\.append\(workbench\)/);
+ assert.match(hudJs,/const workbench=document\.getElementById\("verseWorkbench"\)/);
  assert.match(hudJs,/\["reader","06","Reader assessment"\]/);
  assert.match(hudJs,/closest\("section\.panel"\)/);
  assert.doesNotMatch(hudJs,/PoetryScorecardCore|VerseEvaluator/); // evaluator remains independent
