@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T13:34:43.625368Z",
-  "last_processed_sha": "9d89cdf92bf7f849298dff237f63b8877f61c30a",
+  "updated_at": "2026-12-27T13:42:02.689152Z",
+  "last_processed_sha": "ea718f178ea1a09f1cf3a7f635513278d75d5d3a",
   "entries": [
+    {
+      "id": "ea718f178ea1a09f1cf3a7f635513278d75d5d3a",
+      "timestamp": "2026-12-27T14:41:44+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Make V/A Radio a frameless glass panel. It updates site-safety.yml, radio.js, crystal-radio-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/site-safety.yml",
+        "shared/crystal/tools/radio.js",
+        "tests/crystal-radio-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Make V/A Radio a frameless glass panel",
+          "url": "https://github.com/iYakuza/landing-page/commit/ea718f178ea1a09f1cf3a7f635513278d75d5d3a",
+          "files": [
+            ".github/workflows/site-safety.yml",
+            "shared/crystal/tools/radio.js",
+            "tests/crystal-radio-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "9d89cdf92bf7f849298dff237f63b8877f61c30a",
       "timestamp": "2026-12-27T14:34:26+01:00",
@@ -1105,37 +1130,6 @@
             "crystal-lab/faceted/faceted-crystal.css",
             "crystal-lab/faceted/faceted-crystal.js",
             "crystal-lab/faceted/index.html",
-            "tests/crystal-faceted-lab.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "7ecd104febdd9916cfb8da599f13e95252b6f124",
-      "timestamp": "2026-12-16T19:14:13+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Prototype a faceted Crystal gateway in the isolated lab (#190). It updates README.md, faceted-crystal.css, faceted-crystal.js, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/faceted/README.md",
-        "crystal-lab/faceted/faceted-crystal.css",
-        "crystal-lab/faceted/faceted-crystal.js",
-        "crystal-lab/faceted/index.html",
-        "crystal-lab/faceted/storage-sandbox.js",
-        "tests/crystal-faceted-lab.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Prototype a faceted Crystal gateway in the isolated lab (#190)",
-          "url": "https://github.com/iYakuza/landing-page/commit/7ecd104febdd9916cfb8da599f13e95252b6f124",
-          "files": [
-            "crystal-lab/faceted/README.md",
-            "crystal-lab/faceted/faceted-crystal.css",
-            "crystal-lab/faceted/faceted-crystal.js",
-            "crystal-lab/faceted/index.html",
-            "crystal-lab/faceted/storage-sandbox.js",
             "tests/crystal-faceted-lab.test.js"
           ]
         }
