@@ -30,6 +30,10 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
+ assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
+ assert.match(hudCss,/@media\(max-width:560px\)[\s\S]*?\.hud-tab\{[^}]*font-size:8px/);
+ assert.match(hudCss,/\.hud-tab\{flex:0 0 auto;width:auto;min-width:0;min-height:38px/);
+ assert.match(hudCss,/@media\(max-height:700px\)/);
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/dataset\.analysisPanel/);
  assert.match(hudJs,/function addPager/);
@@ -44,7 +48,7 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js/);
- assert.match(html,/hud\.css\?v=20261227-live-bootstrap-3/);
+ assert.match(html,/hud\.css\?v=20261227-responsive-layout-1/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
