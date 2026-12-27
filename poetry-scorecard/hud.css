@@ -490,6 +490,17 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   .hud-tab{font-size:8px}
   .hud-tab:before{margin-bottom:2px}
 }
+@media(max-height:700px) and (min-width:761px){
+  #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding-top:7px;padding-bottom:6px}
+  .hud-main{gap:7px}
+  .hud-nav{gap:4px;padding:6px}
+  .hud-tab{min-height:42px}
+  .hud-pane>.panel{padding:10px 12px!important}
+  .hud-pane .editor-shell{height:clamp(150px,27vh,230px);min-height:0}
+  .rail-card{padding:8px}
+  .rail-orbit{height:76px}
+  .rail-orbit i:nth-child(3){width:76px;height:76px}
+}
 
 /* Keep essential controls usable when motion is reduced. */
 @media(prefers-reduced-motion:reduce){
