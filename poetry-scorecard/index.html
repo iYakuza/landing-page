@@ -108,10 +108,66 @@ document.addEventListener('keydown',e=>{
 });
 $('metrics').innerHTML=metrics.map((m,i)=>{let v=m[1],p=i===7?v*100:Math.min(100,v*100),val=i===7?(v?'Flagged':'Clear'):v.toFixed(3);return '<article class="metric" data-metric="detail-'+i+'" role="button" tabindex="0"><strong>'+m[0]+'</strong><span class="value">'+val+'</span><div class="bar"><i style="width:'+p+'%"></i></div><small>'+m[2]+'</small></article>'}).join('');
 $('lineanalysis').innerHTML=lines.length?'<table class="line-table"><thead><tr><th>#</th><th>Line</th><th>Syllables*</th><th>Words</th><th>End word</th></tr></thead><tbody>'+lines.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.trim())+'</td><td>'+ls[i]+'</td><td>'+ll[i]+'</td><td>'+esc(ends[i])+'</td></tr>').join('')+'</tbody></table>':'<span class="hint">Add a poem to begin.</span>';
+window.PoetryScorecardCore={lang:l,text:t,words:w,lines,lineRecords,density,mattr:mattr(w),hapax,imageryHits:w.filter(x=>img.has(x)).length,affectHits:w.filter(x=>aff.has(x)).length,cohesion:avg(overlaps),repetition:w.length?1-new Set(w).size/w.length:0,lineLengthSD:sd(ll),syllableSD:sd(ls),closure:closed/Math.max(1,lines.length),dangling:dangle,rhymes:rh,alliteration:allit,assonance:ass,meanSyllables:avg(ls),repeatedWords:Object.entries(freq).filter(([word,count])=>count>1&&!stop.has(word)).sort((a,b)=>b[1]-a[1]).map(([word,count])=>({word,count}))};
 $('langnote').textContent=l==='ro'?'Romanian diacritics · Romanian lexicons · approximate syllables':'English phonetic approximations · English cue lexicons';try{localStorage.setItem('poetry-scorecard-'+l,t);$('saved').textContent='Saved locally · '+new Date().toLocaleTimeString()}catch(e){$('saved').textContent='Local storage unavailable'}}
-$('human').innerHTML=['Meaning / interpretive depth','Emotional resonance','Distinctive voice','Intentional craft'].map((x,i)=>'<div class="human-row"><label>'+x+'</label><input type="range" min="0" max="10" value="5"><output>5</output></div>').join('');$('human').querySelectorAll('input').forEach(x=>x.addEventListener('input',e=>e.target.nextElementSibling.value=e.target.value));
+const readerDimensions=[['metaphor','Metaphor / interpretive depth'],['rhythm','Rhythm / spoken cadence'],['coherence','Coherence / progression'],['originality','Originality / distinctive voice'],['impact','Emotional impact / resonance']];
+let readerRatings={};try{readerRatings=JSON.parse(localStorage.getItem('poetry-reader-ratings')||'{}')}catch(e){}
+$('human').innerHTML=readerDimensions.map(([key,label])=>'<div class="human-row"><label for="reader-'+key+'">'+label+'</label><input id="reader-'+key+'" data-reader-rating="'+key+'" type="range" min="0" max="10" step="1" value="'+(Number.isFinite(readerRatings[key])?readerRatings[key]:5)+'"><output>'+(Number.isFinite(readerRatings[key])?readerRatings[key]:5)+'</output></div>').join('')+'<p class="hint" style="font-size:10px">5 = neutral / not yet assessed. These are your reader judgements, not machine predictions.</p>';
+$('human').querySelectorAll('input[data-reader-rating]').forEach(x=>x.addEventListener('input',e=>{e.target.nextElementSibling.value=e.target.value;readerRatings[e.target.dataset.readerRating]=Number(e.target.value);try{localStorage.setItem('poetry-reader-ratings',JSON.stringify(readerRatings))}catch(err){}if(window.VerseEvaluator)window.VerseEvaluator.refresh()}));
 $('scansion').addEventListener('click',e=>{let b=e.target.closest('button[data-stress-key]');if(!b)return;stressOverrides[b.dataset.stressKey]=Number(b.dataset.stressIndex);try{localStorage.setItem('poetry-stress-overrides',JSON.stringify(stressOverrides))}catch(e){}run()});
 editor.addEventListener('scroll',()=>{$('syllableGutter').scrollTop=editor.scrollTop;$('poemHighlight').style.transform='translate('+(-editor.scrollLeft)+'px,'+(-editor.scrollTop)+'px)'});
 editor.addEventListener('input',run);$('lang').addEventListener('change',()=>{let l=$('lang').value;editor.value=localStorage.getItem('poetry-scorecard-'+l)||'';editor.lang=l;run()});try{editor.value=localStorage.getItem('poetry-scorecard-en')||''}catch(e){}$('copy').addEventListener('click',()=>navigator.clipboard.writeText(editor.value));$('export').addEventListener('click',()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='poem.txt';a.click();URL.revokeObjectURL(u)});$('clear').addEventListener('click',()=>{if(confirm('Clear this draft?')){editor.value='';run()}});run();
-</script></main><script src="/landing-page/game-ui.js?v=20261215-old-school-choice-1" defer></script>
+</script>
+<style>
+.verse-workbench{margin-top:18px}.verse-workbench h2{font:400 25px Georgia,serif;margin:0 0 8px}.verse-intro{font-size:12px;color:var(--muted);max-width:900px}.verse-radar-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:18px;align-items:center;margin-top:12px}.verse-radar{width:100%;max-width:520px;display:block;margin:auto;overflow:visible}.verse-radar text{font:11px system-ui,sans-serif;fill:#cbd5c5}.verse-radar .radar-axis{stroke:#465344;stroke-width:1}.verse-radar .radar-ring{fill:none;stroke:#354132;stroke-width:1}.verse-radar .radar-area{fill:#91d49b22;stroke:#91d49b;stroke-width:2.5}.verse-radar .radar-point{fill:#e8bd70;stroke:#10130f;stroke-width:2;cursor:pointer}.verse-radar .radar-point:focus{stroke:#fff;stroke-width:3}.verse-dimension-list{display:grid;gap:7px}.verse-dimension{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:9px 10px;background:#121811;border:1px solid #303b2e;border-radius:9px;text-align:left;color:var(--ink);cursor:pointer}.verse-dimension:hover,.verse-dimension[aria-pressed=true]{border-color:var(--green);background:#1b251a}.verse-dimension small{display:block;color:var(--muted);font-size:9px}.verse-dimension strong{font:400 17px Georgia,serif}.verse-dimension .source{font-size:9px;color:#b9d6c1}.verse-detail{margin-top:12px;padding:14px;background:#202a20;border:1px solid #52634d;border-radius:12px}.verse-detail h3{font:400 20px Georgia,serif;margin:0 0 6px}.verse-detail p,.verse-detail li{font-size:12px;color:#c5cebd}.verse-detail blockquote{margin:8px 0;padding:9px 12px;border-left:2px solid var(--green);background:#121811;font:14px/1.5 Georgia,serif}.verse-detail label,.verse-form label{display:block;font-size:10px;color:var(--muted);margin:8px 0 4px}.verse-detail textarea,.verse-form textarea,.verse-form input,.verse-form select{width:100%;background:#101610;color:var(--ink);border:1px solid #52604d;border-radius:8px;padding:9px;font:12px/1.5 system-ui,sans-serif}.verse-detail textarea,.verse-form textarea{min-height:62px;resize:vertical}.verse-detail select{max-width:100%}.verse-source-note{font-size:10px!important;color:#dfcda8!important}.verse-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.verse-subpanel{padding:14px;background:#141a13;border:1px solid #303b2e;border-radius:12px;min-width:0}.verse-subpanel h3{font:400 19px Georgia,serif;margin:0 0 8px}.verse-form{display:grid;gap:8px}.verse-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.verse-archive-list,.verse-proposal-list{display:grid;gap:8px;margin-top:10px}.verse-archive-item,.verse-proposal{padding:10px;background:#101610;border:1px solid #354132;border-radius:9px;font-size:11px}.verse-archive-item button,.verse-proposal button{margin:5px 5px 0 0}.verse-compare-result{margin-top:12px}.verse-delta{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-bottom:1px solid #303b2e;font-size:11px}.verse-delta .up{color:#91d49b}.verse-delta .down{color:#e8a39a}.verse-line-diff{padding:8px 10px;margin:6px 0;border-radius:7px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.verse-line-diff.removed{background:#3a201f;color:#f1b1aa;border-left:3px solid #d56e68}.verse-line-diff.added{background:#193323;color:#a8e0b0;border-left:3px solid #65bb7c}.verse-line-diff.same{background:#151d14;color:#bdc9b8}.verse-inline-diff del{background:#512523;color:#ffb5ad;text-decoration:line-through;padding:2px 3px}.verse-inline-diff ins{background:#19452b;color:#b8f0c2;text-decoration:none;padding:2px 3px}.verse-proposal-status{font-size:10px;color:#dfcda8}.verse-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.verse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#91d49b}.verse-dot.human{background:#e8bd70}@media(max-width:850px){.verse-radar-layout,.verse-columns{grid-template-columns:1fr}.verse-radar{max-width:430px}}@media(max-width:520px){.verse-subpanel{padding:10px}.verse-dimension{padding:8px}}
+</style>
+<section class="panel verse-workbench" id="verseWorkbench">
+  <div class="eyebrow">Unified literary profile · transparent evidence</div>
+  <h2>Literary critique & version studio</h2>
+  <p class="verse-intro">One shared profile built from the existing live analysis. The radar separates measurable textual signals from your own literary judgement. Every axis uses a fixed 0–10 scale; a higher indicator means more of the named signal, not automatically a better poem.</p>
+  <div class="verse-radar-layout">
+    <div>
+      <svg id="verseRadar" class="verse-radar" viewBox="0 0 440 380" role="img" aria-label="Interactive eight-dimension literary profile"></svg>
+      <div class="verse-legend"><span><i class="verse-dot"></i>Text-derived signal</span><span><i class="verse-dot human"></i>Reader assessment</span></div>
+    </div>
+    <div>
+      <div id="verseDimensionList" class="verse-dimension-list" aria-label="Literary dimensions"></div>
+      <div id="verseDimensionDetail" class="verse-detail" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="notice">Methodological boundary: this page runs locally and has no AI model or remote literary-analysis service. Imagery, sound and density scores are transparent indicators from the existing lexicons and heuristics. Metaphor, rhythm, coherence, originality and emotional impact remain explicit reader assessments. The app does not pretend to infer them from word counts.</div>
+  <div class="verse-columns">
+    <section class="verse-subpanel">
+      <h3>Version comparator</h3>
+      <p class="hint">Save snapshots of the same poem and compare them against the current draft. Deltas describe changes in the profile; they do not declare a winner.</p>
+      <div class="verse-form">
+        <label for="versePoemTitle">Poem / working title</label><input id="versePoemTitle" maxlength="120" placeholder="Untitled poem">
+        <label for="verseBaseline">Compare current draft with saved version</label><select id="verseBaseline"><option value="">No saved versions yet</option></select>
+      </div>
+      <div class="verse-actions"><button class="btn primary" id="verseSaveVersion" type="button">Save version</button><button class="btn" id="verseCompare" type="button">Compare with current</button></div>
+      <div id="verseCompareResult" class="verse-compare-result" aria-live="polite"></div>
+    </section>
+    <section class="verse-subpanel">
+      <h3>Archive</h3>
+      <p class="hint">Poems, version snapshots, ratings and notes are stored in this browser only. They are not uploaded or synchronised.</p>
+      <div class="verse-actions"><button class="btn" id="verseRefreshArchive" type="button">Refresh archive</button><button class="btn" id="verseExportArchive" type="button">Export archive JSON</button></div>
+      <div id="verseArchiveList" class="verse-archive-list"></div>
+    </section>
+  </div>
+  <section class="verse-subpanel" style="margin-top:14px">
+    <h3>Editorial interventions</h3>
+    <p class="hint">The tool can flag patterns worth reviewing, but it will not invent a replacement and call it a correction. Choose an exact excerpt, enter your alternative and rationale, inspect the red/green diff, then accept or reject that proposal independently.</p>
+    <div id="verseEditorialPrompts" class="verse-proposal-list"></div>
+    <div class="verse-form" style="margin-top:12px">
+      <label for="verseOriginalText">Exact text to reconsider</label><textarea id="verseOriginalText" placeholder="Paste an exact phrase or line from the poem"></textarea>
+      <label for="verseReplacementText">Your proposed alternative</label><textarea id="verseReplacementText" placeholder="Write an alternative while preserving your voice"></textarea>
+      <label for="verseProposalReason">Reason for the intervention</label><textarea id="verseProposalReason" placeholder="What changes in sound, image, meaning, rhythm or emphasis?"></textarea>
+    </div>
+    <div class="verse-actions"><button class="btn primary" id="versePreviewProposal" type="button">Preview intervention</button></div>
+    <div id="verseProposalList" class="verse-proposal-list" aria-live="polite"></div>
+  </section>
+</section>
+
+<script src="/landing-page/poetry-scorecard/verse-evaluator.js?v=20261227-literary-integration-1"></script>
+</main><script src="/landing-page/game-ui.js?v=20261215-old-school-choice-1" defer></script>
 </body></html>
