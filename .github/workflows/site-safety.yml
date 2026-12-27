@@ -97,7 +97,7 @@ jobs:
             exit 1
           fi
           # V/A Radio must remain a Crystal-controlled floating panel,
-          # with content-sized dimensions and header-based pointer dragging.
+          # with content-sized dimensions, frameless glass styling and content-surface pointer dragging.
           grep -Fq "radio.classList.add('vha-radio-floating')" shared/crystal/tools/radio.js
           grep -Fq "radio.style.setProperty('position','fixed','important')" shared/crystal/tools/radio.js
           grep -Fq "radio.style.setProperty('left','50%','important')" shared/crystal/tools/radio.js
@@ -105,8 +105,12 @@ jobs:
           grep -Fq "window.addEventListener('vha-radio-toggle'" shared/crystal/tools/radio.js
           grep -Fq "function setRadioHidden(hidden)" shared/crystal/tools/radio.js
           grep -Fq "document.body.appendChild(radio)" shared/crystal/tools/radio.js
-          grep -Fq "head.addEventListener('pointerdown'" shared/crystal/tools/radio.js
-          grep -Fq "head.addEventListener('pointermove'" shared/crystal/tools/radio.js
+          grep -Fq "dragSurface.addEventListener('pointerdown'" shared/crystal/tools/radio.js
+          grep -Fq "dragSurface.addEventListener('pointermove'" shared/crystal/tools/radio.js
+          grep -Fq 'backdrop-filter:blur(28px) saturate(165%)' shared/crystal/tools/radio.js
+          grep -Fq 'class="gd-radio-dismiss"' shared/crystal/tools/radio.js
+          grep -Fq 'backdrop-filter:blur(28px) saturate(165%)' shared/crystal/tools/radio.js
+          grep -Fq 'class="gd-radio-dismiss"' shared/crystal/tools/radio.js
           grep -Fq "radio.style.setProperty('resize','both','important')" shared/crystal/tools/radio.js
           # Constellation navigation is data-driven: route groups, draggable nodes,
           # persistent positions and ready events are the current public contract.
