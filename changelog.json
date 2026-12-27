@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T04:07:39.324481Z",
-  "last_processed_sha": "43ba842b35b5a2cd755a64d78825a7719995c0b4",
+  "updated_at": "2026-12-27T04:22:43.755765Z",
+  "last_processed_sha": "4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
   "entries": [
+    {
+      "id": "4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
+      "timestamp": "2026-12-27T05:22:27+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard responsive layout. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard responsive layout",
+          "url": "https://github.com/iYakuza/landing-page/commit/4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "43ba842b35b5a2cd755a64d78825a7719995c0b4",
       "timestamp": "2026-12-27T05:07:25+01:00",
@@ -1289,29 +1316,6 @@
           "files": [
             "content/human-archive.json",
             "content/transmissions.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
-      "timestamp": "2026-12-12T18:42:46+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together fix: restore HA-3008 image in Human Archive. It updates human-archive.json, site-performance.test.js.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "tests/site-performance.test.js"
-      ],
-      "commits": [
-        {
-          "message": "fix: restore HA-3008 image in Human Archive",
-          "url": "https://github.com/iYakuza/landing-page/commit/2805cfe29d8a3a27cb2eabf26721d3888e95ce07",
-          "files": [
-            "content/human-archive.json",
-            "tests/site-performance.test.js"
           ]
         }
       ]
