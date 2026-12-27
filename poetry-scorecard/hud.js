@@ -75,6 +75,7 @@ function addPager(container,pageSize,kind){
  render();
 }
 addPager(document.querySelector("#lineanalysis"),8,"line");
+addPager(document.querySelector("#scansion"),5,"scansion");
 addPager(document.querySelector("#verseArchiveList"),3,"archive");
 addPager(document.querySelector("#verseEditorialPrompts"),3,"prompt");
 addPager(document.querySelector("#verseProposalList"),3,"proposal");
