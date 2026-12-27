@@ -63,7 +63,7 @@ group("method","Methodology",[formula]);
 analysis.insertBefore(modes,analysis.firstChild);
 ["tl","tr","bl","br"].forEach(pos=>{const c=document.createElement("i");c.className="hud-corner "+pos;document.body.append(c)});
 const boot=document.createElement("div");boot.className="hud-boot";boot.innerHTML='<div class="hud-boot-inner"><div class="hud-boot-title">VERSE//OS</div><div>INITIALISING LITERARY ANALYSIS CORE</div><div class="hud-boot-track"></div><div style="margin-top:10px;color:#7f9695">LOCAL ENVIRONMENT · READY</div></div>';document.body.append(boot);
-const workbenchAnchor=document.createElement("div");workbenchAnchor.hidden=true;workbenchAnchor.append(workbench);mainArea.append(nav,stage,rail);hud.append(top,mainArea,footer,workbenchAnchor);main.replaceWith(hud);document.documentElement.classList.add("scorecard-hud-ready");
+const workbenchAnchor=document.createElement("div");workbenchAnchor.hidden=true;workbenchAnchor.append(workbench);mainArea.append(nav,stage,rail);hud.append(top,mainArea,footer,workbenchAnchor);main.replaceWith(hud);document.documentElement.classList.remove("scorecard-hud-pending");document.documentElement.classList.add("scorecard-hud-ready");
 function addPager(container,pageSize,kind){
  if(!container)return;
  const pager=document.createElement("div");pager.className="hud-pager";

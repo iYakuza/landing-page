@@ -1,4 +1,6 @@
 /* Poetry Scorecard HUD — isolated page skin, preserving the evaluator and data model */
+/* Hide the legacy document before first paint; hud.js replaces it synchronously. */
+html.scorecard-hud-pending body>main.wrap,html.scorecard-hud-pending body>#verseWorkbench{visibility:hidden!important;}
 :root{color-scheme:dark;--hud-bg:#070a0b;--hud-panel:#0d1416;--hud-panel-2:#111c1e;--hud-line:#294044;--hud-ink:#e8f0ec;--hud-muted:#8da3a0;--hud-acid:#EFF000;--hud-cyan:#69e8ee;--hud-red:#ff5577;--hud-mono:"DM Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
 html,body{width:100%;min-height:100%;margin:0;background:var(--hud-bg)!important;color:var(--hud-ink)!important}
 html.scorecard-hud-ready,html.scorecard-hud-ready body{height:100%;min-height:0;overflow:hidden!important}
