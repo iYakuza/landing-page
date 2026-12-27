@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T12:47:37.565649Z",
-  "last_processed_sha": "98ad842b66b96dd6ad1f81e10f08be9a2c5b0d77",
+  "updated_at": "2026-12-27T12:55:37.488232Z",
+  "last_processed_sha": "e40462779b87e0fa8aa8b58754825f85d0859ad3",
   "entries": [
+    {
+      "id": "e40462779b87e0fa8aa8b58754825f85d0859ad3",
+      "timestamp": "2026-12-27T13:55:19+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Split Poetry Scorecard and 3D Nexus into independent 50/50 viewports (#235). It updates deploy-pages.yml, hud.css, index.html, world.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "poetry-scorecard/world.js",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Split Poetry Scorecard and 3D Nexus into independent 50/50 viewports (#235)",
+          "url": "https://github.com/iYakuza/landing-page/commit/e40462779b87e0fa8aa8b58754825f85d0859ad3",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "poetry-scorecard/world.js",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "98ad842b66b96dd6ad1f81e10f08be9a2c5b0d77",
       "timestamp": "2026-12-27T13:47:21+01:00",
@@ -1197,67 +1226,6 @@
             "docs/DEVELOPMENT_METHODS.md",
             "docs/operations/RECOVERY.md",
             "docs/operations/RELEASE.md"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "10ae014d2d1a233a4a6238d1ae36285f6cd99820",
-      "timestamp": "2026-12-15T09:03:14+01:00",
-      "category": "FEATURE",
-      "component": "Website Experience",
-      "title": "New capabilities for Website Experience",
-      "description": "This update brings together Make Old School opt-in and add archive sorting (#181). It updates site-safety.yml, 404.html, index.html, media.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/site-safety.yml",
-        "404.html",
-        "cms/index.html",
-        "cms/media.html",
-        "cv/index.html",
-        "docs/mood-engine/IMPLEMENTATION_NOTES.md",
-        "docs/mood-engine/README.md",
-        "game-ui.js",
-        "green-dream/guest-notes/architecture-of-harm/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
-        "green-dream/guest-notes/ethical-framework/index.html",
-        "green-dream/guest-notes/ethical-framework/ro/index.html",
-        "green-dream/guest-notes/index.html",
-        "green-dream/guest-notes/integration-without-assimilation/index.html",
-        "green-dream/guest-notes/revision-history/index.html",
-        "green-dream/index.html",
-        "human-archive/archive.js",
-        "human-archive/index.html",
-        "index.html",
-        "poetry-scorecard/index.html",
-        "presentation/index.html",
-        "privacy-policy.html",
-        "secure-your-soul/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Make Old School opt-in and add archive sorting (#181)",
-          "url": "https://github.com/iYakuza/landing-page/commit/10ae014d2d1a233a4a6238d1ae36285f6cd99820",
-          "files": [
-            ".github/workflows/site-safety.yml",
-            "404.html",
-            "cms/index.html",
-            "cms/media.html",
-            "cv/index.html",
-            "docs/mood-engine/IMPLEMENTATION_NOTES.md",
-            "docs/mood-engine/README.md",
-            "game-ui.js",
-            "green-dream/guest-notes/architecture-of-harm/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html"
           ]
         }
       ]
