@@ -14,6 +14,8 @@ test("Poetry Scorecard keeps the existing live evaluator and loads the unified l
  assert.match(html,/id="poem"/);
 assert.match(html,/class="panel verse-workbench"/);
  assert.match(html,/id="verseWorkbench"/);
+ assert.ok(html.indexOf('id="hud-pane-reader"')<html.indexOf("<script>"));
+ assert.ok(html.indexOf('id="poem"')<html.indexOf("<script>"));
  assert.match(html,/verse-evaluator\.js/);
  assert.match(html,/window\.PoetryScorecardCore=/);
 });
