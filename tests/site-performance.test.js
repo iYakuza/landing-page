@@ -172,7 +172,8 @@ test('Crystal storybook recovers when its opening event precedes asynchronous in
 test('shared radio does not initialize YouTube or fetch playlist metadata on page load', () => {
   assert.match(radioSource, /Radio is idle\. Press PLAY or choose a track to connect\./);
   assert.doesNotMatch(radioSource, /status\('Preparing the Green Dream playlist…'\);\s*start\(false\);/);
-  assert.match(radioSource, /select\.addEventListener\('focus',\(\)=>\{if\(!player&&!playerPromise\)start\(false\)\}\)/);
+  assert.match(radioSource, /trackList\.addEventListener\('focusin',\(\)=>\{if\(!player&&!playerPromise\)start\(false\)\}\)/);
+  assert.match(radioSource, /trackList\.addEventListener\('pointerdown',\(\)=>\{if\(!player&&!playerPromise\)start\(false\)\}\)/);
   assert.match(radioSource, /play\.addEventListener\('click',\(\)=>/);
 });
 
