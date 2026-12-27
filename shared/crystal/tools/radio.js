@@ -35,7 +35,7 @@
     return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
   };
   function paintProgress(timestamp){
-    if(!playing||!player){progressFrame=0;return}
+    if(!playing||!player){progressFrame=0;return;}
     if(timestamp-lastProgressPaint>=220){
       const current=player.getCurrentTime?.()||0;
       const total=player.getDuration?.()||0;
