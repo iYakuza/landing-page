@@ -49,6 +49,8 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.ok(hudCss.includes("@media (min-width:1101px)"));
  assert.ok(hudCss.includes("width:50vw"));
  assert.ok(hudCss.includes("inset:0 0 0 50vw"));
+ assert.match(hudCss,/\.hud-pane \.verse-radar-layout\{height:auto;grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(hudCss,/\.hud-pane \.verse-columns\{height:auto;grid-template-columns:minmax\(0,1fr\)/);
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*grid-template-rows:minmax\(0,1fr\)/);
  assert.doesNotMatch(hudCss,/\.hud-nav,\.hud-stage,\.hud-rail\{height:100%;/);
  assert.match(hudCss,/@media\(max-width:760px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
@@ -77,8 +79,12 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(world,/const lookTarget = new THREE\.Vector3\(0, 0, 0\)/);
  assert.match(world,/const worldWidth = window\.innerWidth >= 1101 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
  assert.match(world,/renderer\.setSize\(worldWidth, window\.innerHeight\)/);
- assert.match(world,/canvas\.addEventListener\("wheel"/);
- assert.match(world,/THREE\.MathUtils\.clamp\(camera\.position\.z/);
+ assert.doesNotMatch(world,/canvas\.addEventListener\("wheel"/);
+ assert.match(world,/canvas\.addEventListener\("pointerdown"/);
+ assert.match(world,/orbitYaw = THREE\.MathUtils\.clamp/);
+ assert.match(world,/canvas\.addEventListener\("keydown"/);
+ assert.match(world,/corePulse = 1/);
+ assert.match(world,/world-instructions/);
  assert.match(world,/camera\.position\.copy\(desktopCameraPosition\)/);
  assert.match(world,/requestSession\("immersive-vr"/);
  assert.match(world,/dom-overlay/);
