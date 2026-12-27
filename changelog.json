@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T18:55:15.991912Z",
-  "last_processed_sha": "0ccff030ce1b6ded58c90167da3d19dcd7e7117d",
+  "updated_at": "2026-12-27T19:11:10.585110Z",
+  "last_processed_sha": "356c656b7509438162bcfc8bd8f0c63920defc1a",
   "entries": [
+    {
+      "id": "356c656b7509438162bcfc8bd8f0c63920defc1a",
+      "timestamp": "2026-12-27T20:10:53+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Render Poetry Scorecard HUD shell with Canvas. It updates deploy-pages.yml, hud.css, hud.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Render Poetry Scorecard HUD shell with Canvas",
+          "url": "https://github.com/iYakuza/landing-page/commit/356c656b7509438162bcfc8bd8f0c63920defc1a",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "0ccff030ce1b6ded58c90167da3d19dcd7e7117d",
       "timestamp": "2026-12-27T19:54:56+01:00",
@@ -1106,27 +1135,6 @@
         {
           "message": "Revert accidental Starfield file from production branch",
           "url": "https://github.com/iYakuza/landing-page/commit/d20e3db6cd89ac2f26e11f1fad3b36b5a4d34145",
-          "files": [
-            "crystal-lab/starfield.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "455593012794c9cfe38606057d17061895a23436",
-      "timestamp": "2026-12-17T17:00:01+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Match native additive blend factors. It updates starfield.js.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/starfield.js"
-      ],
-      "commits": [
-        {
-          "message": "Match native additive blend factors",
-          "url": "https://github.com/iYakuza/landing-page/commit/455593012794c9cfe38606057d17061895a23436",
           "files": [
             "crystal-lab/starfield.js"
           ]
