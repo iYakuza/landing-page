@@ -6,6 +6,7 @@ const path=require("node:path");
 const html=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/index.html"),"utf8");
 const hudCss=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.css"),"utf8");
 const hudJs=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.js"),"utf8");
+const deployWorkflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/deploy-pages.yml"),"utf8");
 test("Poetry Scorecard keeps the existing live evaluator and loads the unified literary layer",()=>{
  assert.match(html,/function run\(\)/);
  assert.match(html,/MATTR lexical diversity/);
@@ -52,4 +53,9 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.ok(hudJs.indexOf("const spatialButton")<hudJs.indexOf("top.append(brand,sub,spatialButton,toolbar)"));
  assert.match(hudJs,/scorecard:navigate/);
  assert.match(world,/scorecard:workspace/);
+});
+
+test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
+ assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
+ assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
