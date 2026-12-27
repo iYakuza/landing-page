@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T13:42:02.689152Z",
-  "last_processed_sha": "ea718f178ea1a09f1cf3a7f635513278d75d5d3a",
+  "updated_at": "2026-12-27T14:24:02.386457Z",
+  "last_processed_sha": "f3188e7238879b40533c351a58d27d7e0a91d355",
   "entries": [
+    {
+      "id": "f3188e7238879b40533c351a58d27d7e0a91d355",
+      "timestamp": "2026-12-27T15:23:41+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard desktop HUD height. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard desktop HUD height",
+          "url": "https://github.com/iYakuza/landing-page/commit/f3188e7238879b40533c351a58d27d7e0a91d355",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "ea718f178ea1a09f1cf3a7f635513278d75d5d3a",
       "timestamp": "2026-12-27T14:41:44+01:00",
@@ -1102,33 +1129,6 @@
           "message": "Fix Faceted Crystal lab controls being removed on load (#192)",
           "url": "https://github.com/iYakuza/landing-page/commit/8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
           "files": [
-            "crystal-lab/faceted/index.html",
-            "tests/crystal-faceted-lab.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "93416c18fa5b2c43b2a35b6a5a8d209403628c14",
-      "timestamp": "2026-12-16T19:22:53+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Enlarge the faceted Crystal and add fullscreen control (#191). It updates faceted-crystal.css, faceted-crystal.js, index.html, crystal-faceted-lab.test.js.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/faceted/faceted-crystal.css",
-        "crystal-lab/faceted/faceted-crystal.js",
-        "crystal-lab/faceted/index.html",
-        "tests/crystal-faceted-lab.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Enlarge the faceted Crystal and add fullscreen control (#191)",
-          "url": "https://github.com/iYakuza/landing-page/commit/93416c18fa5b2c43b2a35b6a5a8d209403628c14",
-          "files": [
-            "crystal-lab/faceted/faceted-crystal.css",
-            "crystal-lab/faceted/faceted-crystal.js",
             "crystal-lab/faceted/index.html",
             "tests/crystal-faceted-lab.test.js"
           ]
