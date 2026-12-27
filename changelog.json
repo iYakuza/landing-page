@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T14:24:02.386457Z",
-  "last_processed_sha": "f3188e7238879b40533c351a58d27d7e0a91d355",
+  "updated_at": "2026-12-27T14:35:29.690036Z",
+  "last_processed_sha": "8de2a06b38396b313cf00d116e87f3ee04befd9b",
   "entries": [
+    {
+      "id": "8de2a06b38396b313cf00d116e87f3ee04befd9b",
+      "timestamp": "2026-12-27T15:35:13+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Style V/A Radio with Cyberpunk Redone + SoundDB references. It updates site-safety.yml, radio.js, crystal-radio-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/site-safety.yml",
+        "shared/crystal/tools/radio.js",
+        "tests/crystal-radio-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Style V/A Radio with Cyberpunk Redone + SoundDB references",
+          "url": "https://github.com/iYakuza/landing-page/commit/8de2a06b38396b313cf00d116e87f3ee04befd9b",
+          "files": [
+            ".github/workflows/site-safety.yml",
+            "shared/crystal/tools/radio.js",
+            "tests/crystal-radio-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "f3188e7238879b40533c351a58d27d7e0a91d355",
       "timestamp": "2026-12-27T15:23:41+01:00",
@@ -1107,29 +1132,6 @@
           "files": [
             "crystal-lab/faceted/faceted-crystal.css",
             "crystal-lab/faceted/faceted-crystal.js",
-            "tests/crystal-faceted-lab.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
-      "timestamp": "2026-12-16T19:35:30+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Faceted Crystal lab controls being removed on load (#192). It updates index.html, crystal-faceted-lab.test.js.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/faceted/index.html",
-        "tests/crystal-faceted-lab.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Faceted Crystal lab controls being removed on load (#192)",
-          "url": "https://github.com/iYakuza/landing-page/commit/8715ced15fceb35b9e7b46b3d3c7d19ba06dd893",
-          "files": [
-            "crystal-lab/faceted/index.html",
             "tests/crystal-faceted-lab.test.js"
           ]
         }
