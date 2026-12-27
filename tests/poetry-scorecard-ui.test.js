@@ -193,6 +193,7 @@ test("compact Scorecard split-screen keeps all tabs contained and the active pan
 
 
 test("reference desktop composition keeps the masthead, vertical station rail, editor and Nexus in a half-screen split",()=>{
+ const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.ok(hudCss.includes("#scorecardHud>.hud-top{display:flex!important;}"));
  assert.ok(hudCss.includes("@media (min-width:901px){"));
  assert.ok(hudCss.includes("width:50vw;"));
