@@ -26,7 +26,7 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
 test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator behavior",()=>{
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
- assert.match(hudCss,/overflow:hidden!important/);
+ assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);\n assert.doesNotMatch(hudCss,/^html,body\{[^}]*overflow:hidden!important/m);\n assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/dataset\.analysisPanel/);
