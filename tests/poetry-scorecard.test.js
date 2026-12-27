@@ -49,3 +49,13 @@ test("machine indicators use a neutral placeholder when text is insufficient",()
  assert.equal(profile.sonority,5);
  assert.equal(profile.density,5);
 });
+
+test("sonority evidence includes concrete line-ending examples",()=>{
+ const evidence=evaluator.evidenceFor("sonority",{words:["red","bed"],lines:["The red","A bed"],rhymes:1,alliteration:0,assonance:0,rhymePairs:[{lineA:1,lineB:2,left:"red",right:"bed"}]});
+ assert.match(evidence,/red \/ bed/);
+});
+test("density evidence names the lexical examples used",()=>{
+ const evidence=evaluator.evidenceFor("density",{words:["stone","night","and","rain"],contentWords:3,contentWordSamples:["stone","night","rain"],mattr:.75,hapax:.5,hapaxWords:["stone"]});
+ assert.match(evidence,/stone, night, rain/);
+ assert.match(evidence,/MATTR: 75%/);
+});
