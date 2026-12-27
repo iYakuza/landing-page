@@ -55,7 +55,7 @@ test("sonority evidence includes concrete line-ending examples",()=>{
  assert.match(evidence,/red \/ bed/);
 });
 test("density evidence names the lexical examples used",()=>{
- const evidence=evaluator.evidenceFor("density",{words:["stone","night","and","rain"],contentWords:3,contentWordSamples:["stone","night","rain"],mattr:.75,hapax:.5,hapaxWords:["stone"]});
+ const evidence=evaluator.evidenceFor("density",{words:["stone","night","and","rain","falls"],contentWords:4,contentWordSamples:["stone","night","rain"],mattr:.75,hapax:.5,hapaxWords:["stone"]});
  assert.match(evidence,/stone, night, rain/);
  assert.match(evidence,/MATTR: 75%/);
 });
