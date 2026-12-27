@@ -20,7 +20,7 @@ test('V/A Radio follows the Cyberpunk radio player structure',()=>{
   ])assert.ok(radio.includes(marker),'missing radio UI marker: '+marker);
   assert.match(radio,/aria-label="Play radio"/);
   assert.doesNotMatch(radio,/class="gd-radio-head"|gd-brand-lockup/);
-  assert.match(radio,/backdrop-filter:blur\\(28px\\) saturate\\(165%\\)/);
+  assert.match(radio,/backdrop-filter:blur\(28px\) saturate\\(165%\\)/);
   assert.match(radio,/class="gd-radio-dismiss"/);
   assert.doesNotMatch(radio,/gd-prev|gd-next|Previous station|Next station/);
   assert.match(radio,/role="progressbar"/);
@@ -50,8 +50,8 @@ test('Crystal controls, dragging, resizing and reduced-motion support remain int
   assert.match(radio,/radio\.style\.setProperty\('bottom','calc\(14px \+ 58px \+ 18px\)','important'\)/);
   assert.match(radio,/window\.addEventListener\('vha-radio-toggle'/);
   assert.match(radio,/function setRadioHidden\(hidden\)/);
-  assert.match(radio,/head\.addEventListener\('pointerdown'/);
-  assert.match(radio,/head\.addEventListener\('pointermove'/);
+  assert.match(radio,/dragSurface\.addEventListener\('pointerdown'/);
+  assert.match(radio,/dragSurface\.addEventListener\('pointermove'/);
   assert.match(radio,/radio\.style\.setProperty\('resize','both','important'\)/);
   assert.match(radio,/window\.VHACrystal\?\.registerTool/);
   assert.match(radio,/prefers-reduced-motion:reduce/);
