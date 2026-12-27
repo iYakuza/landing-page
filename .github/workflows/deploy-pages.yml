@@ -73,6 +73,7 @@ jobs:
           for required in \
             index.html \
             cv/index.html \
+            poetry-scorecard/index.html \
             human-archive/index.html \
             transmissions/index.html \
             content/human-archive.json \
@@ -124,7 +125,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$SITE_URL"
-          for route in "" human-archive/ transmissions/ signals/ presentation/ content/human-archive.json; do
+          for route in "" human-archive/ poetry-scorecard/ transmissions/ signals/ presentation/ content/human-archive.json; do
             url="${SITE_URL%/}/$route"
             echo "Checking $url"
             curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "$url" -o /dev/null

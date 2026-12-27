@@ -6,6 +6,8 @@ const path=require("node:path");
 const html=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/index.html"),"utf8");
 const hudCss=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.css"),"utf8");
 const hudJs=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.js"),"utf8");
+const deployWorkflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/deploy-pages.yml"),"utf8");
+const threeCore=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/vendor/three.core.js"),"utf8");
 test("Poetry Scorecard keeps the existing live evaluator and loads the unified literary layer",()=>{
  assert.match(html,/function run\(\)/);
  assert.match(html,/MATTR lexical diversity/);
@@ -34,4 +36,41 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
  assert.match(hudJs,/\["reader","06","Reader assessment"\]/);
  assert.match(hudJs,/closest\("section\.panel"\)/);
  assert.doesNotMatch(hudJs,/PoetryScorecardCore|VerseEvaluator/); // evaluator remains independent
+});
+
+test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
+ const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
+ assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js/);
+ assert.match(html,/hud\.css\?v=20261227-immersive-world-1/);
+ assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
+ assert.match(world,/renderer\.xr\.enabled = true/);
+ assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
+ assert.match(world,/camera\.position\.copy\(desktopCameraPosition\)/);
+ assert.match(world,/requestSession\("immersive-vr"/);
+ assert.match(world,/dom-overlay/);
+ assert.match(world,/scorecard:navigate/);
+ assert.match(world,/prefers-reduced-motion/);
+ assert.match(world,/function syncRenderLoop\(\)/);
+ assert.doesNotMatch(world,/https?:\/\//);
+ assert.match(hudJs,/hud-main/);
+ assert.match(hudJs,/hudSpatialState/);
+ assert.ok(hudJs.indexOf("const spatialButton")<hudJs.indexOf("top.append(brand,sub,spatialButton,toolbar)"));
+ assert.match(hudJs,/scorecard:navigate/);
+ assert.match(hudJs,/setAttribute\("role","tablist"\)/);
+ assert.match(hudJs,/setAttribute\("role","tabpanel"\)/);
+ assert.match(hudJs,/nav\.addEventListener\("keydown"/);
+ assert.match(world,/scorecard:workspace/);
+ assert.match(world,/const skyline = new THREE\.Group\(\)/);
+ assert.match(hudJs,/updateNavOrientation/);
+ assert.doesNotMatch(hudJs,/let target=current/);
+ const uuidStart=threeCore.indexOf("function generateUUID()");
+ const uuidEnd=threeCore.indexOf("\n}",uuidStart)+2;
+ const uuidBody=threeCore.slice(uuidStart,uuidEnd);
+ assert.match(uuidBody,/crypto\.getRandomValues\( uuidWords \)/);
+ assert.doesNotMatch(uuidBody,/Math\.random/);
+});
+
+test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
+ assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
+ assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
