@@ -250,8 +250,8 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 .node-copy small{color:#9ca895;font:8px/1.2 var(--hud-mono);letter-spacing:.025em}
 .node-seed{left:50%;top:2%;transform:translateX(-50%)}
 .node-seed:hover{transform:translate(-50%,-2px)}
-.node-excavation{left:78%;top:23%;transform:translateX(-10%)}
-.node-voice{left:78%;top:66%;transform:translateX(-10%)}
+.node-excavation{right:0;top:23%}
+.node-voice{right:0;top:66%}
 .node-layers{left:50%;bottom:2%;transform:translateX(-50%)}
 .node-layers:hover{transform:translate(-50%,-2px)}
 .node-transformation{left:0;top:66%}
