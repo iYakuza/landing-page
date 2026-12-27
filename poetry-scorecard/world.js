@@ -14,7 +14,7 @@ import * as THREE from "./vendor/three.module.js";
   canvas.setAttribute("aria-label", "Interactive three-dimensional literary environment");
   canvas.setAttribute("role", "img");
   canvas.tabIndex = 0;
-  canvas.title = "Drag to orbit · WASD to explore · click a portal to open its workspace";
+  canvas.title = "Drag to orbit · WASD to look · click a portal to open its workspace";
   document.body.prepend(canvas);
   const worldInstructions = document.createElement("div");
   worldInstructions.className = "world-instructions";
