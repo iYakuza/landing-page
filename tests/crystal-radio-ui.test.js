@@ -63,3 +63,13 @@ test('radio styling retains Green Dream identity without new remote artwork or f
   assert.match(radio,/Segoe UI/);
   assert.doesNotMatch(radio,/i\.ytimg\.com|fonts\.googleapis\.com|cdn\.jsdelivr\.net/);
 });
+
+test('the floating radio uses a compact footprint while keeping the playlist usable',()=>{
+  assert.match(radio,/width:min\\(320px,calc\\(100vw - 20px\\)\\)/);
+  assert.match(radio,/min-width:min\\(260px,calc\\(100vw - 20px\\)\\)/);
+  assert.match(radio,/min-height:0!important/);
+  assert.match(radio,/max-height:min\\(460px,calc\\(100dvh - 88px\\)\\)/);
+  assert.match(radio,/grid-template-columns:76px minmax\\(0,1fr\\)/);
+  assert.match(radio,/max-height:126px!important/);
+  assert.match(radio,/min-height:34px!important/);
+});
