@@ -47,7 +47,8 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\)/);
  assert.match(hudCss,/\.hud-top\{display:flex;min-height:0/);
  assert.match(hudCss,/\.hud-main\{[\s\S]*?display:grid;[\s\S]*?min-height:0;[\s\S]*?height:auto;/);
- assert.doesNotMatch(html,/<footer\\b|hud-footer/);\n assert.doesNotMatch(hudCss,/hud-footer/);
+ assert.doesNotMatch(html,/<footer\b|hud-footer/);
+ assert.doesNotMatch(hudCss,/hud-footer/);
  assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?grid-template-rows:auto auto/);
  assert.match(hudCss,/#scorecardHud\{[^}]*grid-template-rows:62px minmax\(0,1fr\)/);
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*height:100%;/);
