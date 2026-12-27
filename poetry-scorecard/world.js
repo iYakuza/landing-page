@@ -34,7 +34,7 @@ import * as THREE from "./vendor/three.module.js";
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  const worldWidth = window.innerWidth >= 1101 ? window.innerWidth * 0.5 : window.innerWidth;\n  renderer.setSize(worldWidth, window.innerHeight);
   renderer.setClearColor(0x040a0d, 0.08);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -48,7 +48,7 @@ import * as THREE from "./vendor/three.module.js";
   camera.position.set(0, 3.15, 13.5);
   // Reserve the upper viewport for the HUD; keep the Nexus in the clear lower field.
   const desktopLookTarget = new THREE.Vector3(0, 2.4, 0);
-  camera.lookAt(desktopLookTarget);
+  camera.lookAt(lookTarget);
 
   scene.add(new THREE.AmbientLight(0x9bbdb7, 0.72));
   const acidLight = new THREE.PointLight(0xeff000, 28, 22, 2);
