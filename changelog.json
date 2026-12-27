@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T04:32:41.827943Z",
-  "last_processed_sha": "27dbfe3b24d0ee938a3cefe77cf9e95437faf6fe",
+  "updated_at": "2026-12-27T04:39:09.251814Z",
+  "last_processed_sha": "44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
   "entries": [
+    {
+      "id": "44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
+      "timestamp": "2026-12-27T05:38:55+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard tablet workspace collapse. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard tablet workspace collapse",
+          "url": "https://github.com/iYakuza/landing-page/commit/44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "27dbfe3b24d0ee938a3cefe77cf9e95437faf6fe",
       "timestamp": "2026-12-27T05:32:25+01:00",
@@ -1278,45 +1305,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/a403146d46b68ceacfbd323078e90885c1ace586",
           "files": [
             "human-archive/archive.js",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js",
-            "tests/site-performance.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "622fc716bfca8e55749e29726c4bd1ec96d6a5bb",
-      "timestamp": "2026-12-12T19:20:20+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Update legacy WordPress sync ledger [skip ci]; Fix Human Archive direct links and attached media (#168). It updates legacy-wordpress-sync.json, archive.css, archive.js, direct-route.js and related project files.",
-      "commit_count": 2,
-      "files": [
-        ".github/legacy-wordpress-sync.json",
-        "human-archive/archive.css",
-        "human-archive/archive.js",
-        "human-archive/direct-route.js",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js",
-        "tests/site-performance.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Update legacy WordPress sync ledger [skip ci]",
-          "url": "https://github.com/iYakuza/landing-page/commit/ee806c089d0b8d0d618bd3156f6a7883ddb18bee",
-          "files": [
-            ".github/legacy-wordpress-sync.json"
-          ]
-        },
-        {
-          "message": "Fix Human Archive direct links and attached media (#168)",
-          "url": "https://github.com/iYakuza/landing-page/commit/622fc716bfca8e55749e29726c4bd1ec96d6a5bb",
-          "files": [
-            "human-archive/archive.css",
-            "human-archive/archive.js",
-            "human-archive/direct-route.js",
             "human-archive/index.html",
             "tests/github-store-media.test.js",
             "tests/site-performance.test.js"
