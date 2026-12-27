@@ -597,3 +597,49 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
     touch-action:pan-y;
   }
 }
+
+
+/* Fit Scorecard panels to their half-screen column instead of full-width minimums. */
+@media (min-width:1101px){
+  .hud-top{min-width:0;gap:7px}
+  .hud-brand{flex:1 1 0;min-width:0;gap:7px}
+  .hud-brand img{width:28px;height:28px}
+  .hud-brand .eyebrow{font-size:7px;letter-spacing:.08em}
+  .hud-brand .title{font-size:clamp(13px,1.35vw,19px);white-space:nowrap}
+  .hud-toolbar{flex:0 1 auto;gap:5px}
+  .hud-toolbar #langnote{display:none}
+  .hud-main{grid-template-columns:clamp(92px,8.5vw,120px) minmax(0,1fr);gap:7px}
+  .hud-nav{padding:5px;gap:5px}
+  .hud-tab{font-size:clamp(8px,.62vw,9px);padding:6px 5px}
+  .hud-stage{padding:8px 0 6px}
+  .hud-pane>.panel{width:100%;max-width:100%;min-width:0;padding:12px!important}
+  .hud-pane .editor-shell{height:min(32vh,270px);min-height:150px;grid-template-columns:38px minmax(0,1fr)}
+  .hud-pane .editor-visual{left:38px}
+  .hud-pane .editor,.hud-pane .poem-highlight{font-size:11px;padding:10px}
+  .hud-pane .stats,.hud-pane .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-pane .verse-radar-layout{height:auto;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hud-pane .verse-radar-layout>div:first-child{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+  .hud-pane .verse-radar{display:block;width:min(100%,290px);height:230px;max-height:230px}
+  .hud-pane .verse-dimension-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .hud-pane .verse-dimension{min-width:0}
+  .hud-pane .verse-columns{height:auto;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hud-pane .verse-columns .verse-subpanel{overflow:visible}
+  .hud-pane .verse-archive-list,.hud-pane .verse-proposal-list{overflow:visible}
+  .hud-pane .human-row{grid-template-columns:minmax(82px,.65fr) minmax(0,1fr) 22px;font-size:9px}
+  .hud-pane .analysis-group[data-analysis-panel=overview]{overflow:visible;height:auto}
+  .hud-pane .analysis-group[data-analysis-panel=sound],
+  .hud-pane .analysis-group[data-analysis-panel=method]{height:auto}
+  .hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}
+}
+.world-instructions{
+  position:fixed;right:18px;bottom:16px;z-index:1;pointer-events:none;
+  padding:8px 11px;border:1px solid rgba(105,232,238,.32);
+  background:rgba(3,12,15,.72);backdrop-filter:blur(8px);
+  color:#9db7b5;font:9px/1.5 var(--hud-mono);letter-spacing:.12em;
+  text-transform:uppercase;text-align:right;
+}
+.world-instructions strong{color:var(--hud-acid);font-weight:500}
+@media(max-width:1100px){.world-instructions{display:none}}
+
+.world-canvas{cursor:grab}
+.world-canvas.is-dragging{cursor:grabbing}
