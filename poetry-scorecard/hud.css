@@ -583,7 +583,7 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   }
   .hud-nav{padding:6px;gap:6px;overflow-y:auto;overscroll-behavior:contain}
   .hud-tab{min-width:0;padding:7px 5px;font-size:clamp(8px,.68vw,10px);overflow-wrap:anywhere}
-  .hud-stage{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .hud-stage{height:100%;min-height:0;overflow:hidden}
   .hud-pane{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
   .hud-pane>.panel{height:auto;min-height:100%;overflow:visible}
   .hud-rail{display:none}
