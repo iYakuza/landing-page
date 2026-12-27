@@ -34,7 +34,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
 assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardToolbarSlot/);
  assert.ok(hudCss.includes("Scorecard left workspace is statically mounted"));
- assert.doesNotMatch(hudJs,/scorecard-hud-pending/);
+ assert.doesNotMatch(hudJs,/scorecard-hud-pending/);\n assert.match(hudJs,/getContext\\("2d"/);\n assert.match(hudJs,/function drawCanvasHud\\(/);\n assert.match(hudJs,/new ResizeObserver\\(scheduleCanvasDraw\\)/);\n assert.match(hudCss,/\\.scorecard-hud-canvas\\{/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
@@ -95,7 +95,7 @@ assert.match(hudJs,/querySelector\(":scope > \.panel"\)/);
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-static-left-2/);
+ assert.match(html,/hud\.css\?v=20261227-canvas-hud-1/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
@@ -135,7 +135,7 @@ assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("class=\"tool
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.ok(deployWorkflow.includes("hud.css?v=20261227-static-left-2"));
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-hud-1"));
  assert.ok(deployWorkflow.includes("Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
