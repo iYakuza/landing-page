@@ -13,7 +13,13 @@ import * as THREE from "./vendor/three.module.js";
   canvas.className = "world-canvas";
   canvas.setAttribute("aria-label", "Interactive three-dimensional literary environment");
   canvas.setAttribute("role", "img");
+  canvas.tabIndex = 0;
+  canvas.title = "Drag to orbit · WASD to explore · click a portal to open its workspace";
   document.body.prepend(canvas);
+  const worldInstructions = document.createElement("div");
+  worldInstructions.className = "world-instructions";
+  worldInstructions.innerHTML = "<strong>NEXUS CONTROLS</strong><br>DRAG TO ORBIT · WASD TO EXPLORE<br>CLICK A PORTAL TO ENTER";
+  document.body.append(worldInstructions);
 
   let renderer;
   try {
@@ -240,6 +246,13 @@ import * as THREE from "./vendor/three.module.js";
   const pointerTarget = new THREE.Vector2(0, 0);
   let hoveredView = "";
   let activeView = "draft";
+  let dragging = false;
+  let dragMoved = false;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  let orbitYaw = 0;
+  let orbitPitch = 0;
+  let corePulse = 0;
 
   function portalView(object) {
     let current = object;
@@ -271,17 +284,57 @@ import * as THREE from "./vendor/three.module.js";
     pointerTarget.set(pointer.x, pointer.y);
     hitTest();
   }
-  canvas.addEventListener("wheel", event => {
-    if (window.innerWidth < 1101 || renderer.xr.isPresenting) return;
+  canvas.addEventListener("pointerdown", event => {
+    updatePointer(event);
+    if (event.button !== 0 || renderer.xr.isPresenting) return;
+    dragging = true;
+    dragMoved = false;
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+    canvas.setPointerCapture(event.pointerId);
+    canvas.focus({ preventScroll: true });
+    canvas.classList.add("is-dragging");
+  });
+  canvas.addEventListener("pointermove", event => {
+    updatePointer(event);
+    if (!dragging || renderer.xr.isPresenting) return;
+    const dx = event.clientX - lastPointerX;
+    const dy = event.clientY - lastPointerY;
+    if (Math.abs(dx) + Math.abs(dy) > 2) dragMoved = true;
+    orbitYaw = THREE.MathUtils.clamp(orbitYaw - dx * 0.004, -1.05, 1.05);
+    orbitPitch = THREE.MathUtils.clamp(orbitPitch + dy * 0.003, -0.5, 0.55);
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+  }, { passive: true });
+  function stopOrbit(event) {
+    dragging = false;
+    canvas.classList.remove("is-dragging");
+    if (event?.pointerId !== undefined && canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+  }
+  canvas.addEventListener("pointerup", stopOrbit);
+  canvas.addEventListener("pointercancel", stopOrbit);
+  canvas.addEventListener("lostpointercapture", stopOrbit);
+  canvas.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+    const step = event.shiftKey ? 0.14 : 0.07;
+    if (key === "a" || key === "arrowleft") orbitYaw = THREE.MathUtils.clamp(orbitYaw + step, -1.05, 1.05);
+    else if (key === "d" || key === "arrowright") orbitYaw = THREE.MathUtils.clamp(orbitYaw - step, -1.05, 1.05);
+    else if (key === "w" || key === "arrowup") orbitPitch = THREE.MathUtils.clamp(orbitPitch + step, -0.5, 0.55);
+    else if (key === "s" || key === "arrowdown") orbitPitch = THREE.MathUtils.clamp(orbitPitch - step, -0.5, 0.55);
+    else if (key === "r") { orbitYaw = 0; orbitPitch = 0; }
+    else return;
     event.preventDefault();
-    camera.position.z = THREE.MathUtils.clamp(camera.position.z + event.deltaY * 0.008, 7.5, 24);
-  }, { passive: false });
-  canvas.addEventListener("pointermove", updatePointer, { passive: true });
-  canvas.addEventListener("pointerdown", updatePointer, { passive: true });
-
+  });
   canvas.addEventListener("click", () => {
+    if (dragMoved) { dragMoved = false; return; }
     hitTest();
-    if (hoveredView) selectPortal(hoveredView);
+    if (hoveredView) {
+      selectPortal(hoveredView);
+      corePulse = 0.7;
+      return;
+    }
+    raycaster.setFromCamera(pointer, camera);
+    if (raycaster.intersectObject(crystal, false).length) corePulse = 1;
   });
 
   document.addEventListener("scorecard:workspace", event => {
@@ -396,6 +449,8 @@ import * as THREE from "./vendor/three.module.js";
     const elapsed = clock.getElapsedTime();
     if (!reducedMotion.matches) {
       core.rotation.y = elapsed * 0.12;
+      core.scale.setScalar(1 + Math.max(0, corePulse) * 0.12);
+      corePulse *= 0.91;
       core.rotation.x = Math.sin(elapsed * 0.16) * 0.12;
       crystalShell.rotation.y = -elapsed * 0.09;
       crystalShell.rotation.x = elapsed * 0.06;
@@ -408,8 +463,13 @@ import * as THREE from "./vendor/three.module.js";
       });
       stars.rotation.y = elapsed * 0.003;
       if (!renderer.xr.isPresenting) {
-        camera.position.x += (pointerTarget.x * 0.38 - camera.position.x) * 0.012;
-        camera.position.y += (3.15 - pointerTarget.y * 0.22 - camera.position.y) * 0.012;
+        const orbitDistance = 13.5;
+        const desiredPosition = new THREE.Vector3(
+          Math.sin(orbitYaw) * orbitDistance + pointerTarget.x * 0.12,
+          3.15 + Math.sin(orbitPitch) * 3.8 - pointerTarget.y * 0.12,
+          Math.cos(orbitYaw) * orbitDistance
+        );
+        camera.position.lerp(desiredPosition, 0.055);
         camera.lookAt(lookTarget);
       }
     }
@@ -454,5 +514,6 @@ import * as THREE from "./vendor/three.module.js";
       });
     });
     renderer.dispose();
+    worldInstructions.remove();
   }, { once: true });
 })();
