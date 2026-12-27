@@ -40,16 +40,17 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
  assert.ok(hudCss.includes("inset:0 auto 0 0;\n    width:50vw;\n    max-width:50vw;\n    height:auto;"));
- assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr) 22px;"));
+ assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr);"));
  assert.ok(!hudCss.includes(".hud-main{\n  display:grid;\n  flex:1 1 0;"));
  assert.match(hudCss,/#scorecardHud\{[\s\S]*?position:fixed;[\s\S]*?inset:0;/);
  assert.ok(hudCss.includes("body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}"));
- assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\) 24px/);
+ assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\)/);
  assert.match(hudCss,/\.hud-top\{display:flex;min-height:0/);
  assert.match(hudCss,/\.hud-main\{[\s\S]*?display:grid;[\s\S]*?min-height:0;[\s\S]*?height:auto;/);
- assert.match(hudCss,/\.hud-footer\{display:flex;min-height:0/);
- assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?grid-template-rows:auto auto auto/);
- assert.match(hudCss,/#scorecardHud\{[^}]*grid-template-rows:62px minmax\(0,1fr\) 24px/);
+ assert.doesNotMatch(html,/<footer\b|hud-footer/);
+ assert.doesNotMatch(hudCss,/hud-footer/);
+ assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?grid-template-rows:auto auto/);
+ assert.match(hudCss,/#scorecardHud\{[^}]*grid-template-rows:62px minmax\(0,1fr\)/);
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*height:100%;/);
  assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?position:relative;[\s\S]*?height:auto/);
 
