@@ -49,13 +49,13 @@
     const lineRecords=Array.isArray(core.lineRecords)?core.lineRecords:[];
     if(key==="imagery"){
       const lex=Array.isArray(core.imageryWords)?core.imageryWords:[];
-      return lex.length?("Lexical cues: "+lex.slice(0,12).join(", ")+"."):"No words from the current imagery lexicon were detected.";
+      return words.length<3?"Insufficient text for a stable lexical cue estimate; neutral value 5 is shown.":lex.length?("Lexical cues: "+lex.slice(0,12).join(", ")+"."):"No words from the current imagery lexicon were detected.";
     }
     if(key==="sonority"){
-      return "End-rhyme pairs: "+safeNumber(core.rhymes,0)+"; line-initial sound echoes: "+safeNumber(core.alliteration,0)+"; end-vowel echoes: "+safeNumber(core.assonance,0)+".";
+      return pairs<1?"At least two lines are needed to compare adjacent sound patterns; neutral value 5 is shown.":"End-rhyme pairs: "+safeNumber(core.rhymes,0)+"; line-initial sound echoes: "+safeNumber(core.alliteration,0)+"; end-vowel echoes: "+safeNumber(core.assonance,0)+".";
     }
     if(key==="density"){
-      return "Content words: "+safeNumber(core.contentWords,0)+" / "+words.length+"; MATTR: "+round(safeNumber(core.mattr,0)*100)+"%; hapax share: "+round(safeNumber(core.hapax,0)*100)+"%.";
+      return words.length<5?"Insufficient text for a stable lexical-density profile; neutral value 5 is shown.":"Content words: "+safeNumber(core.contentWords,0)+" / "+words.length+"; MATTR: "+round(safeNumber(core.mattr,0)*100)+"%; hapax share: "+round(safeNumber(core.hapax,0)*100)+"%.";
     }
     if(key==="coherence"){
       return "Adjacent-line content-word overlap (Jaccard): "+round(safeNumber(core.cohesion,0)*100)+"%. This is contextual evidence, not the coherence rating.";
