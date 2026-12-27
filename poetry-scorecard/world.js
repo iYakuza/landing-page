@@ -46,7 +46,9 @@ import * as THREE from "./vendor/three.module.js";
   scene.fog = new THREE.FogExp2(0x040a0d, 0.025);
   const camera = new THREE.PerspectiveCamera(43, window.innerWidth / window.innerHeight, 0.1, 90);
   camera.position.set(0, 3.15, 13.5);
-  camera.lookAt(0, 0, 0);
+  // Reserve the upper viewport for the HUD; keep the Nexus in the clear lower field.
+  const desktopLookTarget = new THREE.Vector3(0, 2.4, 0);
+  camera.lookAt(desktopLookTarget);
 
   scene.add(new THREE.AmbientLight(0x9bbdb7, 0.72));
   const acidLight = new THREE.PointLight(0xeff000, 28, 22, 2);
@@ -385,7 +387,6 @@ import * as THREE from "./vendor/three.module.js";
   checkXR();
 
   const clock = new THREE.Clock();
-  const lookTarget = new THREE.Vector3(0, 0, 0);
   function animate() {
     const elapsed = clock.getElapsedTime();
     if (!reducedMotion.matches) {
@@ -404,7 +405,7 @@ import * as THREE from "./vendor/three.module.js";
       if (!renderer.xr.isPresenting) {
         camera.position.x += (pointerTarget.x * 0.38 - camera.position.x) * 0.012;
         camera.position.y += (3.15 - pointerTarget.y * 0.22 - camera.position.y) * 0.012;
-        camera.lookAt(lookTarget);
+        camera.lookAt(desktopLookTarget);
       }
     }
     renderer.render(scene, camera);
