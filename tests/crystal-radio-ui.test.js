@@ -20,8 +20,14 @@ test('V/A Radio follows the Cyberpunk radio player structure',()=>{
   ])assert.ok(radio.includes(marker),'missing radio UI marker: '+marker);
   assert.match(radio,/aria-label="Play radio"/);
   assert.doesNotMatch(radio,/class="gd-radio-head"|gd-brand-lockup/);
-  assert.match(radio,/backdrop-filter:blur\(28px\) saturate\(165%\)/);
+  assert.match(radio,/backdrop-filter:blur\(18px\) saturate\(135%\)/);
   assert.match(radio,/class="gd-radio-dismiss"/);
+  assert.match(radio,/border-radius:0!important/);
+  assert.match(radio,/clip-path:polygon/);
+  assert.match(radio,/repeating-linear-gradient\(to bottom/);
+  assert.match(radio,/--radio-cyan:#5ef6ff/);
+  assert.match(radio,/border:1px solid rgba\(94,246,255/);
+  assert.match(radio,/text-shadow:0 0 12px rgba\(94,246,255/);
   assert.doesNotMatch(radio,/gd-prev|gd-next|Previous station|Next station/);
   assert.match(radio,/role="progressbar"/);
 });
