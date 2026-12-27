@@ -537,3 +537,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   .hud-main{height:auto;min-height:0;grid-template-rows:auto auto}
   .hud-nav,.hud-stage{height:auto}
 }
+
+
+/* The shared site skin hides legacy headers globally; restore this page's HUD header. */
+body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
