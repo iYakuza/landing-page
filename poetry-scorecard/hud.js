@@ -15,6 +15,14 @@ for(const [key] of definitions){
 const journey=document.getElementById("poemJourney");
 const journeyNodes=journey?[...journey.querySelectorAll("[data-view]")]:[];
 const passageNames={draft:"THE SEED",analysis:"THE EXCAVATION",profile:"THE VOICE",versions:"THE LAYERS",editorial:"TRANSFORMATION",reader:"REFLECTION"};
+const passageNotes={
+ draft:"Begin with the text itself. Every other discovery starts here.",
+ analysis:"Follow repetitions, sound and lexical traces. Evidence is a clue, never a verdict.",
+ profile:"Listen for the poem's signature: its images, tensions, rhythm and choices.",
+ versions:"Compare what changed, what survived and what disappeared between drafts.",
+ editorial:"Experiment with a line or image. Keep the original close; decide what deserves to change.",
+ reader:"Step outside the author's intention. Record what another reader actually encounters."
+};
 function activate(key){
  if(!panes[key])return;
  Object.entries(panes).forEach(([name,pane])=>pane.classList.toggle("is-active",name===key));
@@ -30,7 +38,9 @@ function activate(key){
  });
  const passage=definitions.findIndex(([name])=>name===key)+1;
  const current=document.getElementById("journeyCurrentPassage");
+ const note=document.getElementById("journeyPassageNote");
  if(current)current.textContent=String(passage).padStart(2,"0")+" / "+(passageNames[key]||"THE SEED");
+ if(note)note.textContent=passageNotes[key]||passageNotes.draft;
  document.dispatchEvent(new CustomEvent("scorecard:workspace",{detail:{view:key}}));
 }
 journeyNodes.forEach(button=>button.addEventListener("click",()=>activate(button.dataset.view)));
