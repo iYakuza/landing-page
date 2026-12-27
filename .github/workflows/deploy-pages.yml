@@ -134,7 +134,7 @@ jobs:
           scorecard_url="${SITE_URL%/}/poetry-scorecard/"
           html_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "$scorecard_url" -o "$html_file"
-          for marker in "hud.css?v=20261227-workspace-fit-2" "hud.js?v=20261227-static-shell-1" "world.js?v=20261227-nexus-orbit-1"; do
+          for marker in "hud.css?v=20261227-workspace-fit-3" "hud.js?v=20261227-static-shell-1" "world.js?v=20261227-nexus-orbit-1"; do
             grep -Fq "$marker" "$html_file" || { echo "Published Poetry Scorecard is missing $marker" >&2; exit 1; }
           done
           for asset in poetry-scorecard/hud.css poetry-scorecard/hud.js poetry-scorecard/world.js poetry-scorecard/vendor/three.module.js; do
