@@ -71,7 +71,7 @@ test("HUD navigation, diagnostics grouping, paging and local readouts remain wir
 });
 
 test("GitHub Pages checks the narrative Scorecard assets after deployment",()=>{
- for(const marker of ["hud.css?v=20261227-poem-journey-3","hud.js?v=20261227-poem-journey-2"]){
+ for(const marker of ["hud.css?v=20261227-poem-journey-3","hud.js?v=20261227-poem-journey-3"]){
   assert.ok(html.includes(marker));
   assert.ok(workflow.includes(marker));
  }
