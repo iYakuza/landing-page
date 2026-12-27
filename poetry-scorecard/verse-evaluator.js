@@ -102,6 +102,7 @@
 
 (function(){
 "use strict";
+if(typeof window==="undefined")return;
 const api=window.VerseEvaluator;if(!api)return;
 const $=function(id){return document.getElementById(id);};
 const editor=$("poem"),title=$("versePoemTitle"),archiveSelect=$("verseBaseline");
