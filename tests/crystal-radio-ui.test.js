@@ -20,7 +20,7 @@ test('V/A Radio follows the Cyberpunk radio player structure',()=>{
   ])assert.ok(radio.includes(marker),'missing radio UI marker: '+marker);
   assert.match(radio,/aria-label="Play radio"/);
   assert.doesNotMatch(radio,/class="gd-radio-head"|gd-brand-lockup/);
-  assert.match(radio,/backdrop-filter:blur\(28px\) saturate\\(165%\\)/);
+  assert.match(radio,/backdrop-filter:blur\(28px\) saturate\(165%\)/);
   assert.match(radio,/class="gd-radio-dismiss"/);
   assert.doesNotMatch(radio,/gd-prev|gd-next|Previous station|Next station/);
   assert.match(radio,/role="progressbar"/);
