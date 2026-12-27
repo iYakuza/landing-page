@@ -643,3 +643,36 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 
 .world-canvas{cursor:grab}
 .world-canvas.is-dragging{cursor:grabbing}
+
+
+/* The half-screen editor and diagnostics each own their vertical scroll area. */
+@media (min-width:1101px){
+  .hud-stage{padding:8px;overflow:hidden}
+  .hud-pane{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .hud-pane>.panel{box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:100%;overflow:visible;padding:14px!important}
+  .hud-pane[data-pane="draft"]>.panel{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .hud-pane[data-pane="draft"]>.panel>.hint{line-height:1.45}
+  .hud-pane[data-pane="draft"] .editor-shell{flex:0 0 auto;width:100%;height:clamp(210px,38vh,360px);min-height:210px;max-height:42vh;grid-template-columns:38px minmax(0,1fr)}
+  .hud-pane[data-pane="draft"] .editor-visual{left:38px;right:0}
+  .hud-pane[data-pane="draft"] .editor,
+  .hud-pane[data-pane="draft"] .poem-highlight{font-size:clamp(10px,.78vw,12px);line-height:1.6;padding:10px}
+  .hud-pane[data-pane="draft"] .scansion{max-height:clamp(76px,15vh,125px);overflow-y:auto;flex:0 1 auto}
+  .hud-pane[data-pane="draft"] .buttons{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
+  .hud-pane[data-pane="draft"] .buttons .btn{padding:7px 9px!important}
+  .hud-pane[data-pane="draft"] .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+  .hud-pane[data-pane="draft"] .stat{min-width:0;padding:7px}
+  .hud-pane[data-pane="draft"] .stat b{font-size:clamp(14px,1.4vw,19px)}
+  .hud-pane[data-pane="draft"] .stat span{font-size:8px;line-height:1.35}
+  .hud-pane[data-pane="draft"] .notice{margin:0;font-size:9px;line-height:1.45}
+  .hud-pane[data-pane="analysis"]>.panel{display:block}
+  .hud-pane[data-pane="analysis"] .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .hud-pane[data-pane="analysis"] .tile{min-width:0;padding:7px}
+  .hud-pane[data-pane="analysis"] .tile b{font-size:16px}
+  .hud-pane[data-pane="analysis"] #metrics{columns:1;column-gap:0}
+  .hud-pane[data-pane="analysis"] .metric{break-inside:avoid}
+  .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="overview"],
+  .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="sound"],
+  .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="lines"],
+  .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="method"]{height:auto;max-height:none;overflow:visible}
+  .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="lines"] #lineanalysis{max-height:none;overflow:visible}
+}
