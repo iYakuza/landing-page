@@ -42,11 +42,11 @@ function syncJourneyArtifact(){
  const artifactExcerpt=document.getElementById("journeyArtifactExcerpt");
  const artifactState=document.getElementById("journeyArtifactState");
  const text=poem?.value.trim()||"";
- const words=text.match(/[\\p{L}\\p{M}]+/gu)||[];
- const lines=text?text.split(/\\r?\\n/).filter(line=>line.trim()).length:0;
+ const words=text.replaceAll("\\n"," ").replaceAll("\\r"," ").trim().split(" ").filter(Boolean);
+ const lines=text?text.split(String.fromCharCode(10)).filter(line=>line.trim()).length:0;
  if(artifactTitle)artifactTitle.textContent=title?.value.trim()||"Untitled manuscript";
  if(artifactMeta)artifactMeta.textContent=words.length+" WORDS · "+lines+" LINES";
- if(artifactExcerpt)artifactExcerpt.textContent=text?text.slice(0,125).replace(/\\s+/g," ").trim():"A place waiting to be written into existence.";
+ if(artifactExcerpt)artifactExcerpt.textContent=text?text.slice(0,125).replaceAll(String.fromCharCode(10)," ").replaceAll(String.fromCharCode(13)," ").trim():"A place waiting to be written into existence.";
  if(artifactState)artifactState.textContent=text?"MAPPED":"UNMAPPED";
 }
 document.getElementById("poem")?.addEventListener("input",syncJourneyArtifact);
