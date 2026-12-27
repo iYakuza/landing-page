@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T19:47:17.373110Z",
-  "last_processed_sha": "3cf6af7a839129a6e0f5537e4e80393eaeca2c38",
+  "updated_at": "2026-12-27T20:08:17.166670Z",
+  "last_processed_sha": "0ec11e77aebbd7b679e54ab2ac43d052f9b0fc7c",
   "entries": [
+    {
+      "id": "0ec11e77aebbd7b679e54ab2ac43d052f9b0fc7c",
+      "timestamp": "2026-12-27T21:07:58+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard workspace style isolation (#256). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard workspace style isolation (#256)",
+          "url": "https://github.com/iYakuza/landing-page/commit/0ec11e77aebbd7b679e54ab2ac43d052f9b0fc7c",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "3cf6af7a839129a6e0f5537e4e80393eaeca2c38",
       "timestamp": "2026-12-27T20:47:00+01:00",
@@ -1102,35 +1129,6 @@
         {
           "message": "Add sequential Universe journey navigation and zoom controls",
           "url": "https://github.com/iYakuza/landing-page/commit/282ff5a15be92bb36c58893ba896e65e08108473",
-          "files": [
-            "crystal-lab/universe/README.md",
-            "crystal-lab/universe/index.html",
-            "crystal-lab/universe/universe.css",
-            "crystal-lab/universe/universe.js",
-            "tests/crystal-universe.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "0eb7b1e32a38fbc49e6870a95b5c236ef8632112",
-      "timestamp": "2026-12-17T18:22:46+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add cinematic constellations to Green Dream Universe (#200). It updates README.md, index.html, universe.css, universe.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/universe/README.md",
-        "crystal-lab/universe/index.html",
-        "crystal-lab/universe/universe.css",
-        "crystal-lab/universe/universe.js",
-        "tests/crystal-universe.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add cinematic constellations to Green Dream Universe (#200)",
-          "url": "https://github.com/iYakuza/landing-page/commit/0eb7b1e32a38fbc49e6870a95b5c236ef8632112",
           "files": [
             "crystal-lab/universe/README.md",
             "crystal-lab/universe/index.html",
