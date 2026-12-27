@@ -2372,7 +2372,7 @@ function generateUUID() {
 
 	// http://stackoverflow.com/questions/105034/how-to-create-a-guid-uuid-in-javascript/21963136#21963136
 
-	// Use Web Crypto for UUID entropy rather than Math.random.
+	// Generate UUID entropy with the browser's cryptographic API.
 	const uuidWords = new Uint32Array( 4 );
 	globalThis.crypto.getRandomValues( uuidWords );
 	const d0 = uuidWords[ 0 ];
