@@ -4,39 +4,6 @@
 const hud=document.getElementById("scorecardHud");
 if(!hud)return;
 const nav=hud.querySelector(".hud-nav");
-const canvas=document.getElementById("scorecardHudCanvas");
-const canvasContext=canvas?.getContext("2d",{alpha:true});
-if(canvasContext)hud.classList.add("scorecard-canvas-active");
-let canvasFrame=0;
-function drawCanvasHud(){
- if(!canvasContext)return;
- const rect=hud.getBoundingClientRect();
- const width=Math.max(1,rect.width),height=Math.max(1,rect.height);
- const ratio=Math.min(window.devicePixelRatio||1,2);
- const pixelWidth=Math.round(width*ratio),pixelHeight=Math.round(height*ratio);
- if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){canvas.width=pixelWidth;canvas.height=pixelHeight;}
- canvasContext.setTransform(ratio,0,0,ratio,0,0);
- canvasContext.clearRect(0,0,width,height);
- canvasContext.fillStyle="rgba(4,13,16,.20)";
- canvasContext.fillRect(0,0,width,height);
- canvasContext.strokeStyle="rgba(105,232,238,.055)";
- canvasContext.lineWidth=1;
- canvasContext.beginPath();
- for(let x=0;x<width;x+=42){canvasContext.moveTo(x+.5,0);canvasContext.lineTo(x+.5,height);}
- for(let y=0;y<height;y+=42){canvasContext.moveTo(0,y+.5);canvasContext.lineTo(width,y+.5);}
- canvasContext.stroke();
- canvasContext.fillStyle="rgba(0,0,0,.035)";
- for(let y=0;y<height;y+=4)canvasContext.fillRect(0,y,width,1);
-}
-function scheduleCanvasDraw(){
- if(!canvasContext||canvasFrame)return;
- canvasFrame=requestAnimationFrame(()=>{canvasFrame=0;drawCanvasHud();});
-}
-const canvasResizeObserver=canvasContext&&"ResizeObserver"in window?new ResizeObserver(scheduleCanvasDraw):null;
-canvasResizeObserver?.observe(hud);
-window.addEventListener("resize",scheduleCanvasDraw,{passive:true});
-scheduleCanvasDraw();
-
 const definitions=[["draft","01"],["analysis","02"],["profile","03"],["versions","04"],["editorial","05"],["reader","06"]];
 const panes={};
 for(const [key] of definitions){
@@ -45,6 +12,9 @@ for(const [key] of definitions){
  panes[key]=pane;
  button.addEventListener("click",()=>activate(key));
 }
+const journey=document.getElementById("poemJourney");
+const journeyNodes=journey?[...journey.querySelectorAll("[data-view]")]:[];
+const passageNames={draft:"THE SEED",analysis:"THE EXCAVATION",profile:"THE VOICE",versions:"THE LAYERS",editorial:"TRANSFORMATION",reader:"REFLECTION"};
 function activate(key){
  if(!panes[key])return;
  Object.entries(panes).forEach(([name,pane])=>pane.classList.toggle("is-active",name===key));
@@ -53,8 +23,35 @@ function activate(key){
   button.setAttribute("aria-selected",selected?"true":"false");
   button.tabIndex=selected?0:-1;
  });
+ journeyNodes.forEach(button=>{
+  const selected=button.dataset.view===key;
+  button.setAttribute("aria-pressed",selected?"true":"false");
+  button.classList.toggle("is-active",selected);
+ });
+ const passage=definitions.findIndex(([name])=>name===key)+1;
+ const current=document.getElementById("journeyCurrentPassage");
+ if(current)current.textContent=String(passage).padStart(2,"0")+" / "+(passageNames[key]||"THE SEED");
  document.dispatchEvent(new CustomEvent("scorecard:workspace",{detail:{view:key}}));
 }
+journeyNodes.forEach(button=>button.addEventListener("click",()=>activate(button.dataset.view)));
+function syncJourneyArtifact(){
+ const poem=document.getElementById("poem");
+ const title=document.getElementById("versePoemTitle");
+ const artifactTitle=document.getElementById("journeyArtifactTitle");
+ const artifactMeta=document.getElementById("journeyArtifactMeta");
+ const artifactExcerpt=document.getElementById("journeyArtifactExcerpt");
+ const artifactState=document.getElementById("journeyArtifactState");
+ const text=poem?.value.trim()||"";
+ const words=text.match(/[\\p{L}\\p{M}]+/gu)||[];
+ const lines=text?text.split(/\\r?\\n/).filter(line=>line.trim()).length:0;
+ if(artifactTitle)artifactTitle.textContent=title?.value.trim()||"Untitled manuscript";
+ if(artifactMeta)artifactMeta.textContent=words.length+" WORDS · "+lines+" LINES";
+ if(artifactExcerpt)artifactExcerpt.textContent=text?text.slice(0,125).replace(/\\s+/g," ").trim():"A place waiting to be written into existence.";
+ if(artifactState)artifactState.textContent=text?"MAPPED":"UNMAPPED";
+}
+document.getElementById("poem")?.addEventListener("input",syncJourneyArtifact);
+document.getElementById("versePoemTitle")?.addEventListener("input",syncJourneyArtifact);
+syncJourneyArtifact();
 const navBreakpoint=matchMedia("(max-width:1100px)");
 const updateNavOrientation=()=>nav.setAttribute("aria-orientation",navBreakpoint.matches?"horizontal":"vertical");
 updateNavOrientation();
@@ -101,13 +98,6 @@ if(analysis){
  group("method","Methodology",[formula]);
  analysis.insertBefore(modes,analysis.firstChild);
 }
-["tl","tr","bl","br"].forEach(pos=>{
- const corner=document.createElement("i");corner.className="hud-corner "+pos;document.body.append(corner);
-});
-const boot=document.createElement("div");
-boot.className="hud-boot";
-boot.innerHTML='<div class="hud-boot-inner"><div class="hud-boot-title">VERSE//OS</div><div>INITIALISING LITERARY ANALYSIS CORE</div><div class="hud-boot-track"></div><div style="margin-top:10px;color:#7f9695">LOCAL ENVIRONMENT · READY</div></div>';
-document.body.append(boot);
 function addPager(container,pageSize,kind){
  if(!container)return;
  const pager=document.createElement("div");pager.className="hud-pager";
@@ -159,5 +149,5 @@ document.addEventListener("keydown",event=>{
  }
 });
 document.documentElement.classList.add("scorecard-hud-ready");
-window.addEventListener("pagehide",()=>{readoutObserver.disconnect();canvasResizeObserver?.disconnect();if(canvasFrame)cancelAnimationFrame(canvasFrame);window.removeEventListener("resize",scheduleCanvasDraw);},{once:true});
+window.addEventListener("pagehide",()=>{readoutObserver.disconnect();},{once:true});
 })();
