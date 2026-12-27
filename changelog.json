@@ -1,8 +1,45 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T04:39:09.251814Z",
-  "last_processed_sha": "44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
+  "updated_at": "2026-12-27T11:56:07.404343Z",
+  "last_processed_sha": "42d1a8b4bfbc9c044ad355d92b82146cf23074b6",
   "entries": [
+    {
+      "id": "42d1a8b4bfbc9c044ad355d92b82146cf23074b6",
+      "timestamp": "2026-12-27T12:55:51+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard desktop grid sizing; Fix hidden Poetry Scorecard HUD header (#227). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 2,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard desktop grid sizing",
+          "url": "https://github.com/iYakuza/landing-page/commit/575c25fd8e599ee90119482344bf3c3aa898bf4d",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        },
+        {
+          "message": "Fix hidden Poetry Scorecard HUD header (#227)",
+          "url": "https://github.com/iYakuza/landing-page/commit/42d1a8b4bfbc9c044ad355d92b82146cf23074b6",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
       "timestamp": "2026-12-27T05:38:55+01:00",
@@ -1281,33 +1318,6 @@
             "green-dream/guest-notes/architecture-of-harm/index.html",
             "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
             "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "a403146d46b68ceacfbd323078e90885c1ace586",
-      "timestamp": "2026-12-12T20:21:51+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Restore Human Archive after closing a direct-linked Chamber (#169). It updates archive.js, index.html, github-store-media.test.js, site-performance.test.js.",
-      "commit_count": 1,
-      "files": [
-        "human-archive/archive.js",
-        "human-archive/index.html",
-        "tests/github-store-media.test.js",
-        "tests/site-performance.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Restore Human Archive after closing a direct-linked Chamber (#169)",
-          "url": "https://github.com/iYakuza/landing-page/commit/a403146d46b68ceacfbd323078e90885c1ace586",
-          "files": [
-            "human-archive/archive.js",
-            "human-archive/index.html",
-            "tests/github-store-media.test.js",
-            "tests/site-performance.test.js"
           ]
         }
       ]
