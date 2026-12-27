@@ -30,7 +30,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(html,/<div id="scorecardHud">[\s\S]*?<nav class="hud-nav"/);
  assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
  assert.ok(hudCss.includes("#scorecardSource{display:none!important;}"));
- assert.match(hudJs,/classList\.remove\("scorecard-hud-pending"\)/);
+ assert.doesNotMatch(hudJs,/scorecard-hud-pending/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
@@ -58,6 +58,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudJs,/function addPager/);
  assert.match(hudJs,/addPager\(document\.querySelector\("#lineanalysis"\)/);
  assert.match(hudJs,/workbenchAnchor\.append\(workbench\)/);
+ assert.doesNotMatch(hudJs,/main\.replaceWith\(hud\)/);
  assert.match(hudJs,/const workbench=document\.getElementById\("verseWorkbench"\)/);
  assert.match(hudJs,/\["reader","06","Reader assessment"\]/);
  assert.match(hudJs,/closest\("section\.panel"\)/);
