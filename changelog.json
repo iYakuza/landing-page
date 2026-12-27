@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T17:59:33.463924Z",
-  "last_processed_sha": "5d1c22a99c06fedc448f9d6d1fae5ba801381837",
+  "updated_at": "2026-12-27T18:40:48.621873Z",
+  "last_processed_sha": "3a3ba253a8f3fe49b72c0952a9b14b5b14233d8b",
   "entries": [
+    {
+      "id": "3a3ba253a8f3fe49b72c0952a9b14b5b14233d8b",
+      "timestamp": "2026-12-27T19:40:33+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Rebuild Poetry Scorecard left workspace as static UI (#247). It updates deploy-pages.yml, hud.css, hud.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Rebuild Poetry Scorecard left workspace as static UI (#247)",
+          "url": "https://github.com/iYakuza/landing-page/commit/3a3ba253a8f3fe49b72c0952a9b14b5b14233d8b",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "5d1c22a99c06fedc448f9d6d1fae5ba801381837",
       "timestamp": "2026-12-27T18:59:16+01:00",
@@ -1098,35 +1127,6 @@
           "files": [
             ".github/workflows/deploy-pages.yml",
             "crystal-lab/crystal-lab.css"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "eaa65285709798ea623b086abd5e662d6898000a",
-      "timestamp": "2026-12-16T20:09:44+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add Cursor Ring Field to Ambrel Energy Fibres. It updates README.md, cursor-ring-field.js, energy-fibres.css, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/faceted/README.md",
-        "crystal-lab/faceted/cursor-ring-field.js",
-        "crystal-lab/faceted/energy-fibres.css",
-        "crystal-lab/faceted/index.html",
-        "tests/crystal-faceted-lab.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add Cursor Ring Field to Ambrel Energy Fibres",
-          "url": "https://github.com/iYakuza/landing-page/commit/eaa65285709798ea623b086abd5e662d6898000a",
-          "files": [
-            "crystal-lab/faceted/README.md",
-            "crystal-lab/faceted/cursor-ring-field.js",
-            "crystal-lab/faceted/energy-fibres.css",
-            "crystal-lab/faceted/index.html",
-            "tests/crystal-faceted-lab.test.js"
           ]
         }
       ]
