@@ -153,3 +153,10 @@ test("canvas HUD keeps the native workspace interactive and scrollable",()=>{
  assert.match(hudCss,/@media \(max-width:620px\)[\s\S]*?#scorecardHud \.hud-pane > \.panel\{[\s\S]*?overflow:visible/);
  assert.match(html,/hud\.css\?v=20261227-canvas-scroll-2/);
 });
+
+test("Scorecard panel content uses one aligned flow with compact card groups",()=>{
+ assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{[\s\S]*?flex-direction:column;[\s\S]*?align-items:stretch;[\s\S]*?justify-content:flex-start;[\s\S]*?gap:10px/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane \.stats,[\s\S]*?#scorecardHud \.hud-pane \.verse-dimension-list\{[\s\S]*?align-content:start;[\s\S]*?align-items:stretch/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane \.verse-columns\{[\s\S]*?grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,260px\),1fr\)\)/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane \.analysis-group\.is-active\{[\s\S]*?display:grid;[\s\S]*?align-content:start/);
+});
