@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T19:40:12.797460Z",
-  "last_processed_sha": "e976395a616e55a859ae7c150151a1d19e029ffc",
+  "updated_at": "2026-12-27T19:47:17.373110Z",
+  "last_processed_sha": "3cf6af7a839129a6e0f5537e4e80393eaeca2c38",
   "entries": [
+    {
+      "id": "3cf6af7a839129a6e0f5537e4e80393eaeca2c38",
+      "timestamp": "2026-12-27T20:47:00+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Stabilize Poetry Scorecard canvas after load (#255). It updates deploy-pages.yml, hud.css, hud.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Stabilize Poetry Scorecard canvas after load (#255)",
+          "url": "https://github.com/iYakuza/landing-page/commit/3cf6af7a839129a6e0f5537e4e80393eaeca2c38",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "e976395a616e55a859ae7c150151a1d19e029ffc",
       "timestamp": "2026-12-27T20:39:59+01:00",
@@ -1102,35 +1131,6 @@
         {
           "message": "Add cinematic constellations to Green Dream Universe (#200)",
           "url": "https://github.com/iYakuza/landing-page/commit/0eb7b1e32a38fbc49e6870a95b5c236ef8632112",
-          "files": [
-            "crystal-lab/universe/README.md",
-            "crystal-lab/universe/index.html",
-            "crystal-lab/universe/universe.css",
-            "crystal-lab/universe/universe.js",
-            "tests/crystal-universe.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "4d44864ee7424bf4bbef69dbed34f28a407bd7c4",
-      "timestamp": "2026-12-17T18:05:29+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add isolated native 3D Green Dream universe prototype (#198). It updates README.md, index.html, universe.css, universe.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/universe/README.md",
-        "crystal-lab/universe/index.html",
-        "crystal-lab/universe/universe.css",
-        "crystal-lab/universe/universe.js",
-        "tests/crystal-universe.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add isolated native 3D Green Dream universe prototype (#198)",
-          "url": "https://github.com/iYakuza/landing-page/commit/4d44864ee7424bf4bbef69dbed34f28a407bd7c4",
           "files": [
             "crystal-lab/universe/README.md",
             "crystal-lab/universe/index.html",
