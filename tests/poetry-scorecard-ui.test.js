@@ -7,9 +7,7 @@ const root=path.join(__dirname,"..");
 const html=fs.readFileSync(path.join(root,"poetry-scorecard/index.html"),"utf8");
 const css=fs.readFileSync(path.join(root,"poetry-scorecard/hud.css"),"utf8");
 const hudJs=fs.readFileSync(path.join(root,"poetry-scorecard/hud.js"),"utf8");
-const world=fs.readFileSync(path.join(root,"poetry-scorecard/world.js"),"utf8");
 const workflow=fs.readFileSync(path.join(root,".github/workflows/deploy-pages.yml"),"utf8");
-const threeCore=fs.readFileSync(path.join(root,"poetry-scorecard/vendor/three.core.js"),"utf8");
 
 test("Scorecard preserves the live evaluator, editor, archive and all six workspaces",()=>{
  assert.match(html,/function run\(\)/);
@@ -29,61 +27,53 @@ test("Scorecard preserves the live evaluator, editor, archive and all six worksp
  assert.match(html,/not uploaded or synchronised/i);
 });
 
-test("Scorecard uses one clean desktop shell matching the supplied split-screen reference",()=>{
- assert.match(html,/<div id="scorecardHud">[\s\S]*?<header class="hud-top">[\s\S]*?<main class="hud-main">[\s\S]*?<nav class="hud-nav"/);
- assert.match(html,/<canvas id="scorecardHudCanvas" class="scorecard-hud-canvas" aria-hidden="true"><\/canvas>/);
- assert.match(css,/#scorecardHud\{[\s\S]*?position:fixed;inset:0 auto 0 0;[\s\S]*?width:50vw;max-width:50vw/);
- assert.match(css,/#scorecardHud>\.hud-main\{[\s\S]*?grid-template-columns:116px minmax\(0,1fr\)/);
- assert.match(css,/#scorecardHud>\.hud-main>\.hud-nav\{[\s\S]*?flex-direction:column!important/);
- assert.match(css,/#scorecardHud>\.hud-main>\.hud-stage\{[\s\S]*?overflow:hidden/);
- assert.match(css,/\.hud-pane\.is-active\{display:block!important\}/);
- assert.match(css,/#scorecardHud \.hud-pane>\.panel\{[\s\S]*?min-height:100%/);
- assert.match(css,/#scorecardHud \.hud-pane\[data-pane="draft"\]>.panel\{display:flex;flex-direction:column/);
- assert.match(css,/#scorecardHud \.hud-pane \.editor-shell\{[\s\S]*?height:clamp/);
- assert.match(css,/#scorecardHud \.hud-pane \.stats[\s\S]*?grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
- assert.match(css,/#scorecardHud \.hud-rail\{display:none!important\}/);
- assert.match(css,/@media\(max-width:1100px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+test("The six literary passages are navigable from the map and the workspace rail",()=>{
+ assert.match(html,/<aside class="poem-journey" id="poemJourney"/);
+ for(const [view,label] of [["draft","The Seed"],["analysis","The Excavation"],["profile","The Voice"],["versions","The Layers"],["editorial","Transformation"],["reader","Reflection"]]){
+  assert.match(html,new RegExp('class="journey-node[^"]*"[^>]*data-view="'+view+'"'));
+  assert.ok(html.includes(label));
+ }
+ assert.match(html,/id="journeyArtifactTitle"/);
+ assert.match(html,/id="journeyArtifactMeta"/);
+ assert.match(html,/id="journeyArtifactExcerpt"/);
+ assert.match(html,/id="journeyCurrentPassage"/);
+ assert.match(hudJs,/journeyNodes\.forEach\(button=>button\.addEventListener/);
+ assert.match(hudJs,/function syncJourneyArtifact\(\)/);
+ assert.match(hudJs,/journeyCurrentPassage/);
+ assert.match(hudJs,/scorecard:navigate/);
+});
+
+test("The Scorecard uses native HTML and decorative SVG, with no canvas or WebGL Nexus",()=>{
+ assert.doesNotMatch(html,/<canvas\b/i);
+ assert.doesNotMatch(html,/world\.js/);
+ assert.doesNotMatch(html,/scorecardSpatialMode/);
+ assert.doesNotMatch(css,/scorecard-hud-canvas|\.world-canvas|\.world-instructions/);
+ assert.doesNotMatch(hudJs,/getContext\(|requestAnimationFrame|canvas/i);
+ assert.match(css,/\.poem-journey\{position:fixed;inset:0 0 0 50vw/);
+ assert.match(css,/\.journey-route/);
+ assert.match(css,/\.journey-node\[aria-pressed=true\]/);
+ assert.match(css,/@media\(max-width:1100px\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
- assert.doesNotMatch(css,/Unified panel composition|Canvas HUD recovery|Compact split-screen HUD|One layout contract/);
+ assert.match(css,/#scorecardHud\{[\s\S]*?pointer-events:auto/);
 });
 
-test("Nexus remains interactive on the right half and shares the exact desktop breakpoint",()=>{
- assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
- assert.match(world,/renderer\.xr\.enabled = true/);
- assert.match(world,/canvas\.addEventListener\("pointerdown"/);
- assert.match(world,/canvas\.addEventListener\("keydown"/);
- assert.match(world,/scorecard:navigate/);
- assert.match(world,/const worldWidth = window\.innerWidth >= 1101 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
- assert.match(css,/\.world-canvas\{position:fixed;inset:0 0 0 50vw/);
- assert.match(css,/@media\(max-width:1100px\)[\s\S]*?\.world-canvas\{inset:0;width:100%/);
- assert.match(world,/prefers-reduced-motion/);
- assert.match(world,/requestSession\("immersive-vr"/);
- assert.doesNotMatch(world,/https?:\/\//);
- const uuidStart=threeCore.indexOf("function generateUUID()");
- const uuidEnd=threeCore.indexOf("\n}",uuidStart)+2;
- assert.match(threeCore.slice(uuidStart,uuidEnd),/crypto\.getRandomValues\( uuidWords \)/);
- assert.doesNotMatch(threeCore.slice(uuidStart,uuidEnd),/Math\.random/);
-});
-
-test("HUD navigation, analysis grouping, paging and telemetry hooks remain wired",()=>{
+test("HUD navigation, diagnostics grouping, paging and local readouts remain wired",()=>{
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/function activate\(key\)/);
  assert.match(hudJs,/dataset\.analysisPanel/);
  assert.match(hudJs,/function addPager/);
  assert.match(hudJs,/addPager\(document\.querySelector\("#lineanalysis"\)/);
- assert.match(hudJs,/scorecard:navigate/);
  assert.match(hudJs,/hudWordSignal/);
  assert.match(hudJs,/matchMedia\("\(max-width:1100px\)"\)/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
- assert.match(hudJs,/canvasResizeObserver\?\.observe\(hud\)/);
 });
 
-test("GitHub Pages checks the rebuilt Scorecard assets after deployment",()=>{
- for(const marker of ["hud.css?v=20261227-clean-rebuild-9","hud.js?v=20261227-clean-rebuild-9","world.js?v=20261227-clean-rebuild-9"]){
+test("GitHub Pages checks the narrative Scorecard assets after deployment",()=>{
+ for(const marker of ["hud.css?v=20261227-poem-journey-1","hud.js?v=20261227-poem-journey-1"]){
   assert.ok(html.includes(marker));
   assert.ok(workflow.includes(marker));
  }
  assert.match(workflow,/poetry-scorecard\/index\.html/);
- assert.match(workflow,/for route in "" human-archive\/ poetry-scorecard\//);
- assert.ok(workflow.includes("Reference-matched Scorecard shell keeps the native editor and six workspaces in a two-column HUD."));
+ assert.ok(workflow.includes("POEM JOURNEY — semantic HTML/SVG cartography; no canvas or WebGL surface."));
+ assert.match(workflow,/id="poemJourney"/);
 });
