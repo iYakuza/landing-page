@@ -43,7 +43,7 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js/);
- assert.match(html,/hud\.css\?v=20261227-immersive-world-1/);
+ assert.match(html,/hud\.css\?v=20261227-scroll-fallback-2/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
