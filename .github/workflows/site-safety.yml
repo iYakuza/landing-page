@@ -107,10 +107,10 @@ jobs:
           grep -Fq "document.body.appendChild(radio)" shared/crystal/tools/radio.js
           grep -Fq "dragSurface.addEventListener('pointerdown'" shared/crystal/tools/radio.js
           grep -Fq "dragSurface.addEventListener('pointermove'" shared/crystal/tools/radio.js
-          grep -Fq 'backdrop-filter:blur(28px) saturate(165%)' shared/crystal/tools/radio.js
+          grep -Fq 'backdrop-filter:blur(18px) saturate(135%)' shared/crystal/tools/radio.js
           grep -Fq 'class="gd-radio-dismiss"' shared/crystal/tools/radio.js
-          grep -Fq 'backdrop-filter:blur(28px) saturate(165%)' shared/crystal/tools/radio.js
-          grep -Fq 'class="gd-radio-dismiss"' shared/crystal/tools/radio.js
+          grep -Fq 'repeating-linear-gradient(to bottom' shared/crystal/tools/radio.js
+          grep -Fq 'clip-path:polygon' shared/crystal/tools/radio.js
           grep -Fq "radio.style.setProperty('resize','both','important')" shared/crystal/tools/radio.js
           # Constellation navigation is data-driven: route groups, draggable nodes,
           # persistent positions and ready events are the current public contract.
