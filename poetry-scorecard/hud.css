@@ -522,7 +522,6 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   z-index:1;
 }
 .hud-main{
-  height:100%;
   min-height:0;
   align-self:stretch;
 }

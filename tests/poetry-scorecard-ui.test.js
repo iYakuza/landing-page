@@ -31,7 +31,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
  assert.match(hudCss,/#scorecardHud\{[\s\S]*?position:fixed;[\s\S]*?inset:0;/);
- assert.match(hudCss,/\.hud-main\{[\s\S]*?height:100%;[\s\S]*?min-height:0/);
+ assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*height:100%;/);
  assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?position:relative;[\s\S]*?height:auto/);
 
  assert.doesNotMatch(hudCss,/@media\(max-width:(1050|900|560)px\)/);
@@ -60,7 +60,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js/);
- assert.match(html,/hud\.css\?v=20261227-tablet-grid-rows-1/);
+ assert.match(html,/hud\.css\?v=20261227-desktop-grid-sizing-1/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
