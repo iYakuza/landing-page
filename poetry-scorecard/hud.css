@@ -693,3 +693,87 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   #scorecardHud>.hud-main>.hud-stage,
   #scorecardHud>.hud-main>.hud-rail{height:100%;min-height:0}
 }
+
+
+/* Final desktop composition pass: give the half-width workspace a readable navigation
+   rail and consistent control grids instead of squeezing labels into narrow rows. */
+@media (min-width:1101px){
+  .hud-main{
+    grid-template-columns:clamp(116px,9.5vw,138px) minmax(0,1fr);
+    gap:9px;
+  }
+  .hud-nav{
+    justify-content:flex-start;
+    align-content:start;
+    gap:7px;
+    padding:7px;
+  }
+  .hud-tab{
+    display:grid;
+    grid-template-columns:23px minmax(0,1fr);
+    align-items:center;
+    justify-content:stretch;
+    column-gap:7px;
+    min-height:58px;
+    padding:8px 7px;
+    line-height:1.25;
+    white-space:normal;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .hud-tab:before{
+    display:grid;
+    place-items:center;
+    width:23px;
+    height:23px;
+    margin:0;
+    flex:none;
+  }
+  .hud-pane>.panel{
+    padding:14px!important;
+  }
+  .hud-pane[data-pane="draft"]>.panel{
+    gap:9px;
+  }
+  .hud-pane[data-pane="draft"] .editor-shell{
+    height:clamp(190px,34vh,330px);
+    min-height:190px;
+    max-height:40vh;
+  }
+  .hud-pane[data-pane="draft"] .scansion{
+    max-height:clamp(72px,13vh,112px);
+  }
+  .hud-pane[data-pane="draft"] .buttons{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+  .hud-pane[data-pane="draft"] .buttons .btn{
+    min-width:0;
+    width:100%;
+    padding:8px 5px!important;
+    white-space:nowrap;
+  }
+  .hud-pane[data-pane="draft"] .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+  .hud-pane[data-pane="draft"] .stat{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-height:48px;
+    padding:8px 10px;
+  }
+  .hud-pane[data-pane="draft"] .stat b{
+    flex:0 0 auto;
+    font-size:clamp(15px,1.35vw,19px);
+  }
+  .hud-pane[data-pane="draft"] .stat span{
+    text-align:right;
+  }
+  .hud-pane[data-pane="analysis"]>.panel{
+    padding:14px!important;
+  }
+}
