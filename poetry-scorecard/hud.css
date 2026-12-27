@@ -693,3 +693,53 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 #scorecardHud.scorecard-canvas-active .hud-pane>.panel{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #scorecardHud.scorecard-canvas-active .hud-pane>.panel:before{display:none!important}
 #scorecardHud.scorecard-canvas-active .hud-rail .rail-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+
+
+/* Canvas HUD uses native DOM layout, controls and scroll containers. */
+/* Canvas HUD recovery: the canvas is decorative; the DOM workspace owns layout,
+   input, focus and scrolling. Keep the left half independently scrollable. */
+#scorecardHud .hud-main,
+#scorecardHud .hud-stage,
+#scorecardHud .hud-pane,
+#scorecardHud .hud-pane > .panel,
+#scorecardHud .hud-pane > .panel > *{
+  pointer-events:auto!important;
+}
+@media (min-width:621px){
+  #scorecardHud .hud-stage{
+    min-height:0;
+    overflow:hidden;
+  }
+  #scorecardHud .hud-pane{
+    display:none;
+    height:100%;
+    min-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-gutter:stable;
+    pointer-events:auto!important;
+  }
+  #scorecardHud .hud-pane.is-active{display:block}
+  #scorecardHud .hud-pane > .panel{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    height:auto;
+    min-height:100%;
+    overflow:visible;
+    pointer-events:auto!important;
+  }
+}
+@media (max-width:620px){
+  #scorecardHud .hud-stage,
+  #scorecardHud .hud-pane,
+  #scorecardHud .hud-pane > .panel{
+    height:auto;
+    min-height:0;
+    overflow:visible;
+    pointer-events:auto!important;
+  }
+  #scorecardHud .hud-pane.is-active{display:block}
+}

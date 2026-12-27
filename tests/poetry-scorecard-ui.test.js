@@ -101,7 +101,7 @@ assert.match(hudJs,/querySelector\(":scope > \.panel"\)/);
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-canvas-hud-1/);
+ assert.match(html,/hud\.css\?v=20261227-canvas-scroll-2/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
@@ -141,7 +141,14 @@ assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("class=\"tool
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-hud-1"));
- assert.ok(deployWorkflow.includes("Canvas-rendered Scorecard shell; native DOM remains the accessible interaction layer."));
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-scroll-2"));
+ assert.ok(deployWorkflow.includes("Canvas HUD uses native DOM layout, controls and scroll containers."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
+});
+test("canvas HUD keeps the native workspace interactive and scrollable",()=>{
+ assert.match(hudCss,/#scorecardHud \.hud-pane,\s*#scorecardHud \.hud-pane > \.panel,\s*#scorecardHud \.hud-pane > \.panel > \*\{[\s\S]*?pointer-events:auto!important/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane\{[\s\S]*?overflow-y:auto/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{[\s\S]*?height:auto;[\s\S]*?overflow:visible/);
+ assert.match(hudCss,/@media \(max-width:620px\)[\s\S]*?#scorecardHud \.hud-pane > \.panel\{[\s\S]*?overflow:visible/);
+ assert.match(html,/hud\.css\?v=20261227-canvas-scroll-2/);
 });
