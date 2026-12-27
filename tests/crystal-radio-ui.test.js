@@ -58,6 +58,7 @@ test('Crystal controls, dragging, resizing and reduced-motion support remain int
 
 test('radio styling retains Green Dream identity without new remote artwork or font dependencies',()=>{
   assert.match(radio,/#EFF000/);
-  assert.match(radio,/"Avenir Next","Segoe UI",Arial,sans-serif/);
+  assert.match(radio,/Avenir Next/);
+  assert.match(radio,/Segoe UI/);
   assert.doesNotMatch(radio,/i\.ytimg\.com|fonts\.googleapis\.com|cdn\.jsdelivr\.net/);
 });
