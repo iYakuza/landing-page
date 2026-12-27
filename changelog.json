@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T03:18:18.537856Z",
-  "last_processed_sha": "0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
+  "updated_at": "2026-12-27T03:41:51.584976Z",
+  "last_processed_sha": "89337ae400655de1d7f0d5e4a025eaf7d3428b90",
   "entries": [
+    {
+      "id": "89337ae400655de1d7f0d5e4a025eaf7d3428b90",
+      "timestamp": "2026-12-27T04:41:34+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard HUD delivery and verify live assets. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard HUD delivery and verify live assets",
+          "url": "https://github.com/iYakuza/landing-page/commit/89337ae400655de1d7f0d5e4a025eaf7d3428b90",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
       "timestamp": "2026-12-27T04:18:00+01:00",
@@ -1297,35 +1324,6 @@
         {
           "message": "Save Human Archive editor structure 1049",
           "url": "https://github.com/iYakuza/landing-page/commit/4ed7f97d364324ae93ae0c11ae6a8bb27a2f645d",
-          "files": [
-            "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "63ce4304b1b56f0222650c8b8c041ea027925b8a",
-      "timestamp": "2026-12-12T17:42:18+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Upload Human Archive media HA-1049; Save Human Archive editor structure 1049. It updates human-archive.json, 5c6deb90-6d8a-4b79-b4c2-475f6ad3fa9d-Golden-Time_-A-Surreal-Dreamscape.png.",
-      "commit_count": 2,
-      "files": [
-        "content/human-archive.json",
-        "media/human-archive/HA-1049/blocks-image/5c6deb90-6d8a-4b79-b4c2-475f6ad3fa9d-Golden-Time_-A-Surreal-Dreamscape.png"
-      ],
-      "commits": [
-        {
-          "message": "Upload Human Archive media HA-1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/530343f33703f99f0b68376b062f021ae4e60eeb",
-          "files": [
-            "media/human-archive/HA-1049/blocks-image/5c6deb90-6d8a-4b79-b4c2-475f6ad3fa9d-Golden-Time_-A-Surreal-Dreamscape.png"
-          ]
-        },
-        {
-          "message": "Save Human Archive editor structure 1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/63ce4304b1b56f0222650c8b8c041ea027925b8a",
           "files": [
             "content/human-archive.json"
           ]
