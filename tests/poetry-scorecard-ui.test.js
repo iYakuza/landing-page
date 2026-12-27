@@ -36,7 +36,8 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.ok(hudCss.includes("Scorecard left workspace is statically mounted"));
  assert.doesNotMatch(hudJs,/scorecard-hud-pending/);
  assert.match(html,/<canvas id="scorecardHudCanvas" class="scorecard-hud-canvas" aria-hidden="true"><\/canvas>/);
- assert.match(hudJs,/getContext\("2d"/);\n assert.match(hudJs,/scorecard-canvas-active/);
+ assert.match(hudJs,/getContext\("2d"/);
+ assert.match(hudJs,/scorecard-canvas-active/);
  assert.match(hudJs,/function drawCanvasHud\(/);
  assert.match(hudJs,/new ResizeObserver\(scheduleCanvasDraw\)/);
  assert.match(hudCss,/\.scorecard-hud-canvas\{/);
