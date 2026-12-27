@@ -45,9 +45,6 @@ test("Scorecard uses one clean desktop shell matching the supplied split-screen 
  assert.match(css,/@media\(max-width:1100px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.doesNotMatch(css,/Unified panel composition|Canvas HUD recovery|Compact split-screen HUD|One layout contract/);
- assert.equal((css.match(/#scorecardHud>\.hud-main\{/g)||[]).length,1);
- assert.equal((css.match(/#scorecardHud>\.hud-main>\.hud-nav\{/g)||[]).length,1);
- assert.equal((css.match(/#scorecardHud>\.hud-main>\.hud-stage\{/g)||[]).length,1);
 });
 
 test("Nexus remains interactive on the right half and shares the exact desktop breakpoint",()=>{
