@@ -119,9 +119,6 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-boot-track{height:2px;background:#233538;margin-top:12px;overflow:hidden}
 .hud-boot-track:after{content:"";display:block;width:100%;height:100%;background:var(--hud-acid);transform-origin:left;animation:bootLoad .95s .1s both}
 @keyframes bootLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bootFade{to{opacity:0;visibility:hidden}}
-@media(max-width:900px){#scorecardHud{padding:8px 10px 6px;grid-template-rows:58px 44px minmax(0,1fr) 20px}.hud-brand{min-width:0}.hud-subtitle,#langnote{display:none}.hud-toolbar{gap:6px}.hud-pane .verse-radar-layout{grid-template-columns:minmax(180px,.9fr) minmax(220px,1.1fr)}.hud-pane .verse-columns{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){#scorecardHud{grid-template-rows:56px 42px minmax(0,1fr) 18px;padding:6px}.hud-brand img{width:30px;height:30px}.hud-brand .title{font-size:14px}.hud-brand .eyebrow{font-size:8px}.hud-toolbar label{display:none}.hud-toolbar .select{padding:6px;font-size:10px}.hud-tab{padding:0 10px;font-size:9px}.hud-tab:before{margin-right:5px}.hud-stage{padding:8px 0 6px}.hud-pane>.panel{padding:12px!important}.hud-pane .editor-shell{height:30vh;min-height:140px}.hud-pane .stats,.hud-pane .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-pane .verse-radar-layout{display:flex;flex-direction:column;height:calc(100% - 120px);gap:6px;overflow:hidden}.hud-pane .verse-radar{height:220px;max-height:220px}.hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-pane .verse-columns{grid-template-columns:1fr;overflow:hidden}.hud-pane .verse-columns .verse-subpanel{min-height:0}.hud-pane .human-row{grid-template-columns:100px 1fr 20px}.hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}.hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.hud-canvas{display:none}}
 
 .hud-pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 0;font:9px var(--hud-mono);color:var(--hud-muted)}
 .hud-pager[hidden]{display:none}
@@ -131,7 +128,6 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:calc(100% - 36px)}
 .hud-pane .analysis-group[data-analysis-panel=lines] .line-table{font-size:10px}
 .hud-pane .analysis-group[data-analysis-panel=lines] .line-table td,.hud-pane .analysis-group[data-analysis-panel=lines] .line-table th{padding:5px}
-
 
 /* Immersive literary world: spatial composition around the existing evaluator. */
 #scorecardHud{
@@ -368,49 +364,6 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   cursor:crosshair;
 }
 .world-canvas:focus{outline:none}
-@media(max-width:1050px){
-  #scorecardHud{padding:10px 12px 8px}
-  .hud-main{grid-template-columns:128px minmax(0,1fr) 184px;gap:8px}
-  .hud-nav{padding:7px;gap:5px}
-  .hud-tab{min-height:48px;padding:6px;font-size:9px}
-  .hud-tab:before{flex-basis:22px;width:22px;height:22px;margin-right:6px}
-  .rail-card{padding:10px 9px}
-  .rail-title{font-size:16px}
-}
-@media(max-width:760px){
-  #scorecardHud{grid-template-rows:54px minmax(0,1fr) 20px;gap:6px;padding:7px}
-  .hud-top{gap:8px}
-  .hud-brand{gap:7px}
-  .hud-brand img{width:29px;height:29px}
-  .hud-brand .title{font-size:13px}
-  .hud-subtitle{display:none}
-  .hud-spatial-button{padding:6px 7px;font-size:8px}
-  .hud-main{grid-template-columns:104px minmax(0,1fr);gap:7px}
-  .hud-rail{display:none}
-  .hud-nav{padding:5px;gap:4px}
-  .hud-tab{min-height:44px;font-size:8px;letter-spacing:.02em}
-  .hud-stage{padding:6px}
-  .hud-pane>.panel{padding:10px!important}
-}
-@media(max-width:560px){
-  #scorecardHud{grid-template-rows:50px 38px minmax(0,1fr) 18px;gap:5px;padding:5px}
-  .hud-top{grid-row:1}
-  .hud-main{grid-row:2 / 4;grid-template-columns:minmax(0,1fr);grid-template-rows:38px minmax(0,1fr);gap:5px}
-  .hud-nav{grid-row:1;flex-direction:row;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:3px;scrollbar-width:none}
-  .hud-nav::-webkit-scrollbar{display:none}
-  .hud-tab{flex:0 0 auto;width:auto;min-width:44px;min-height:30px;padding:3px 7px;font-size:0;justify-content:center}
-  .hud-tab:before{flex-basis:auto;width:24px;height:24px;margin:0;font-size:9px}
-  .hud-stage{grid-row:2;padding:4px}
-  .hud-pane>.panel{padding:8px!important}
-  .hud-footer{grid-row:4;font-size:7px}
-  .hud-footer span:last-child{display:none}
-  .hud-spatial-button{font-size:0;padding:6px 7px}
-  .hud-spatial-button:after{content:"XR";font:9px var(--hud-mono)}
-}
-@media(prefers-reduced-motion:reduce){
-  .world-canvas{opacity:.55}
-  .rail-orbit i{transform:none}
-}
 
 /* Let the world remain interactive through empty workspace surfaces. */
 .hud-stage,.hud-pane,.hud-pane>.panel{pointer-events:none}
@@ -427,70 +380,117 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 
 .hud-pane .editor{resize:none;overflow:auto}
 
+/* One layout contract: desktop workspace, tablet station grid, scrolling phone layout. */
+#scorecardHud{height:100dvh;min-height:0;grid-template-rows:62px minmax(0,1fr) 24px;gap:10px}
+.hud-top{min-width:0;flex-wrap:nowrap}
+.hud-brand{flex:0 1 auto;min-width:0}
+.hud-brand-copy{min-width:0}
+.hud-toolbar{flex:0 1 auto;gap:8px}
+.hud-main{min-width:0;grid-template-columns:154px minmax(0,1fr) 218px}
+.hud-nav{min-width:0;justify-content:center}
+.hud-tab{min-width:0;overflow-wrap:anywhere}
+.hud-stage{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hud-pane{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hud-pane>.panel{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hud-pane>.panel>*{pointer-events:auto}
+.hud-pane .scansion,.hud-pane .verse-archive-list,.hud-pane .verse-proposal-list{overflow:auto}
+.hud-pane .verse-columns{min-height:0}
+.hud-pane .verse-columns .verse-subpanel{min-width:0;overflow:auto}
+.hud-pane .analysis-group[data-analysis-panel=overview],
+.hud-pane .analysis-group[data-analysis-panel=sound],
+.hud-pane .analysis-group[data-analysis-panel=method],
+.hud-pane .analysis-group[data-analysis-panel=lines]{overflow:auto}
+.hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:100%;overflow:auto}
+.hud-footer{min-width:0;gap:12px}
+.hud-footer span{min-width:0}
 
-/* Responsive composition: keep the complete station menu readable and give
-   the active workspace priority over decorative side columns. */
+/* Tablet and compact desktop: put all six stations above the active workspace. */
 @media(max-width:1100px){
-  #scorecardHud{grid-template-rows:58px minmax(0,1fr) 22px;gap:8px;padding:10px 12px 8px}
-  .hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr);gap:8px}
-  .hud-rail{display:none}
-  .hud-nav{grid-row:1;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:5px;padding:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-  .hud-tab{flex:0 0 auto;width:auto;min-width:0;min-height:38px;padding:6px 12px;white-space:nowrap;font-size:9px}
-  .hud-tab:before{flex:0 0 22px;width:22px;height:22px;margin-right:7px}
-  .hud-stage{grid-row:2;min-width:0;padding:8px}
-  .hud-pane>.panel{padding:14px!important}
-  .hud-pane .verse-radar-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-  .hud-pane .verse-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-}
-@media(max-width:900px){
-  #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding:8px}
-  .hud-top{gap:8px}
-  .hud-brand{gap:7px}
+  #scorecardHud{grid-template-rows:56px minmax(0,1fr) 22px;gap:8px;padding:10px 12px 8px}
+  .hud-top{gap:10px}
+  .hud-brand{min-width:0}
   .hud-brand img{width:30px;height:30px}
-  .hud-brand .title{font-size:14px}
+  .hud-brand .title{font-size:clamp(12px,1.3vw,16px)}
   .hud-subtitle,#langnote{display:none}
   .hud-toolbar{gap:6px}
   .hud-toolbar label{display:none}
   .hud-toolbar .select{padding:6px 8px}
-  .hud-main{grid-template-rows:46px minmax(0,1fr);gap:6px}
-  .hud-nav{gap:4px}
-  .hud-tab{min-height:40px;padding:6px 10px}
+  .hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .hud-rail{display:none}
+  .hud-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(48px,auto);gap:5px;padding:5px;overflow:visible}
+  .hud-tab{display:flex;flex-direction:row;justify-content:center;align-items:center;min-height:48px;padding:5px 6px;font-size:clamp(8px,.9vw,10px);line-height:1.2;letter-spacing:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  .hud-tab:before{flex:0 0 18px;width:18px;height:18px;margin:0 5px 0 0;font-size:8px}
+  .hud-stage{grid-row:2;min-height:0;padding:8px}
+  .hud-pane>.panel{padding:14px!important}
+  .hud-pane .verse-radar-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .hud-pane .verse-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* Narrow tablets: use a balanced 3 × 2 station menu instead of shrinking labels. */
+@media(max-width:760px){
+  #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding:8px}
+  .hud-top{gap:8px}
+  .hud-brand{gap:7px}
+  .hud-brand img{width:29px;height:29px}
+  .hud-brand .title{font-size:clamp(11px,2vw,14px)}
+  .hud-toolbar{gap:5px}
+  .hud-main{grid-template-rows:auto minmax(0,1fr);gap:6px}
+  .hud-nav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(46px,auto));gap:5px}
+  .hud-tab{flex-direction:column;justify-content:center;min-height:46px;padding:4px;font-size:clamp(8px,1.25vw,10px);line-height:1.2;text-align:center}
+  .hud-tab:before{flex:0 0 17px;width:17px;height:17px;margin:0 0 3px;font-size:8px}
+  .hud-stage{padding:6px}
   .hud-pane .editor-shell{height:clamp(170px,30vh,280px);min-height:0}
   .hud-pane .stats,.hud-pane .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hud-pane .verse-radar-layout{height:auto;min-height:0}
+  .hud-pane .human-row{grid-template-columns:minmax(90px,120px) minmax(0,1fr) 20px;gap:7px}
 }
-@media(max-width:560px){
-  #scorecardHud{grid-template-rows:48px minmax(0,1fr) 18px;gap:5px;padding:5px}
-  .hud-top{grid-row:1}
-  .hud-main{grid-row:2}
-  .hud-footer{grid-row:3}
-  .hud-top{min-width:0;gap:5px}
-  .hud-brand{min-width:0;flex:1 1 auto}
+
+/* Phones: let the document grow naturally; never trap the manuscript in a fixed viewport. */
+@media(max-width:620px){
+  html.scorecard-hud-ready,html.scorecard-hud-ready body{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+  #scorecardHud{height:auto;min-height:100svh;grid-template-rows:auto auto auto;gap:7px;padding:7px}
+  .hud-top{min-height:48px;flex-wrap:nowrap;gap:6px}
+  .hud-brand{flex:1 1 auto;gap:6px}
   .hud-brand img{width:27px;height:27px}
-  .hud-brand .title{font-size:11px;letter-spacing:0}
-  .hud-brand .eyebrow{font-size:7px;letter-spacing:.08em}
+  .hud-brand .title{font-size:clamp(10px,3vw,13px);letter-spacing:0}
+  .hud-brand .eyebrow{font-size:7px;letter-spacing:.07em}
   .hud-spatial-button{flex:0 0 auto;min-width:34px;padding:6px;font-size:0}
   .hud-spatial-button:after{content:"XR";font:9px var(--hud-mono)}
-  .hud-toolbar{flex:0 0 auto;margin-left:0}
+  .hud-toolbar{flex:0 0 auto;margin:0;gap:4px}
+  .hud-toolbar label,#saved{display:none}
   .hud-toolbar .select{max-width:76px;padding:5px;font-size:9px}
-  .hud-main{grid-template-rows:44px minmax(0,1fr);gap:5px}
-  .hud-nav{padding:2px;gap:4px;overflow-x:auto;overscroll-behavior-x:contain}
-  .hud-tab{flex:0 0 auto;width:auto;min-width:0;min-height:38px;padding:5px 9px;font-size:8px;letter-spacing:0}
-  .hud-tab:before{flex:0 0 19px;width:19px;height:19px;margin-right:5px;font-size:8px}
-  .hud-stage{padding:4px}
-  .hud-pane>.panel{padding:10px!important}
-  .hud-pane .verse-radar-layout{display:flex;flex-direction:column;height:auto;max-height:none;gap:8px;overflow:visible}
-  .hud-pane .verse-radar{width:100%;height:auto;max-height:210px}
+  .hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:7px;overflow:visible}
+  .hud-nav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(46px,auto));gap:5px;padding:5px;overflow:visible}
+  .hud-tab{min-width:0;min-height:46px;padding:4px;justify-content:center;font-size:clamp(8px,2.2vw,9px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  .hud-tab:before{flex:0 0 16px;width:16px;height:16px;margin:0 0 3px;font-size:8px}
+  .hud-stage{grid-row:2;min-height:58svh;padding:5px;overflow:visible}
+  .hud-pane{height:auto;min-height:58svh;overflow:visible}
+  .hud-pane>.panel{height:auto;min-height:58svh;overflow:visible;padding:12px!important}
+  .hud-pane .editor-shell{height:clamp(190px,34svh,330px);min-height:190px}
+  .hud-pane .scansion{max-height:220px;overflow:auto}
+  .hud-pane .verse-radar-layout{display:grid;grid-template-columns:minmax(0,1fr);height:auto;max-height:none;overflow:visible;gap:10px}
+  .hud-pane .verse-radar{width:100%;height:auto;max-height:240px}
   .hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hud-pane .verse-columns{height:auto;grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible}
-  .hud-pane .verse-columns .verse-subpanel{min-height:120px;overflow:auto}
-  .hud-pane .human-row{grid-template-columns:minmax(72px,100px) minmax(0,1fr) 18px;gap:6px}
+  .hud-pane .verse-columns .verse-subpanel{min-height:130px;overflow:visible}
+  .hud-pane .human-row{grid-template-columns:minmax(76px,100px) minmax(0,1fr) 18px;gap:6px}
   .hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}
   .hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hud-footer{font-size:7px}
+  .hud-pane .analysis-group[data-analysis-panel=overview],
+  .hud-pane .analysis-group[data-analysis-panel=sound],
+  .hud-pane .analysis-group[data-analysis-panel=lines],
+  .hud-pane .analysis-group[data-analysis-panel=method]{height:auto;max-height:none;overflow:visible}
+  .hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:none;overflow:visible}
+  .hud-footer{min-height:18px;font-size:7px}
   .hud-footer span:last-child{display:none}
 }
-@media(max-height:700px) and (min-width:561px){
+@media(max-width:360px){
+  .hud-brand .eyebrow{display:none}
+  .hud-brand .title{font-size:10px}
+  .hud-tab{font-size:8px}
+  .hud-tab:before{margin-bottom:2px}
+}
+@media(max-height:700px) and (min-width:761px){
   #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding-top:7px;padding-bottom:6px}
   .hud-main{gap:7px}
   .hud-nav{gap:4px;padding:6px}
@@ -500,4 +500,12 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   .rail-card{padding:8px}
   .rail-orbit{height:76px}
   .rail-orbit i:nth-child(3){width:76px;height:76px}
+}
+
+/* Keep essential controls usable when motion is reduced. */
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .world-canvas{opacity:.55}
+  .hud-canvas{display:none}
+  .rail-orbit i{transform:none}
 }
