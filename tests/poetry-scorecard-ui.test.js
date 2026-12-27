@@ -13,6 +13,7 @@ test("Poetry Scorecard keeps the existing live evaluator and loads the unified l
  assert.match(html,/MATTR lexical diversity/);
  assert.match(html,/id="poem"/);
 assert.match(html,/class="panel verse-workbench"/);
+ assert.match(html,/id="verseWorkbench"/);
  assert.match(html,/verse-evaluator\.js/);
  assert.match(html,/window\.PoetryScorecardCore=/);
 });
@@ -132,6 +133,6 @@ test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scoreca
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
  assert.ok(deployWorkflow.includes("hud.css?v=20261227-static-left-2"));
- assert.ok(deployWorkflow.includes("Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace"));
+ assert.ok(deployWorkflow.includes("Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
