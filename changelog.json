@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T04:22:43.755765Z",
-  "last_processed_sha": "4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
+  "updated_at": "2026-12-27T04:32:41.827943Z",
+  "last_processed_sha": "27dbfe3b24d0ee938a3cefe77cf9e95437faf6fe",
   "entries": [
+    {
+      "id": "27dbfe3b24d0ee938a3cefe77cf9e95437faf6fe",
+      "timestamp": "2026-12-27T05:32:25+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard viewport anchoring. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard viewport anchoring",
+          "url": "https://github.com/iYakuza/landing-page/commit/27dbfe3b24d0ee938a3cefe77cf9e95437faf6fe",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
       "timestamp": "2026-12-27T05:22:27+01:00",
@@ -1293,29 +1320,6 @@
             "human-archive/index.html",
             "tests/github-store-media.test.js",
             "tests/site-performance.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2ce34f62898fa888c9af7c75f273e3536e937e72",
-      "timestamp": "2026-12-12T19:08:48+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Publish Transmission T-0001. It updates human-archive.json, transmissions.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json",
-        "content/transmissions.json"
-      ],
-      "commits": [
-        {
-          "message": "Publish Transmission T-0001",
-          "url": "https://github.com/iYakuza/landing-page/commit/2ce34f62898fa888c9af7c75f273e3536e937e72",
-          "files": [
-            "content/human-archive.json",
-            "content/transmissions.json"
           ]
         }
       ]
