@@ -66,14 +66,14 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
 });
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
- assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-live-bootstrap-4/);
+ assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-split-screen-1/);
  assert.match(html,/hud\.css\?v=20261227-first-paint-4/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
- assert.match(world,/const desktopLookTarget = new THREE\.Vector3\(0, 2\.4, 0\)/);
- assert.match(world,/camera\.lookAt\(desktopLookTarget\)/);
- assert.doesNotMatch(world,/const lookTarget =/);
+ assert.match(world,/const lookTarget = new THREE\.Vector3\(0, 0, 0\)/);
+ assert.match(world,/const worldWidth = window\.innerWidth >= 1101 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
+ assert.match(world,/renderer\.setSize\(worldWidth, window\.innerHeight\)/);
  assert.match(world,/camera\.position\.copy\(desktopCameraPosition\)/);
  assert.match(world,/requestSession\("immersive-vr"/);
  assert.match(world,/dom-overlay/);
