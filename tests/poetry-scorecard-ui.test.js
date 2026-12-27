@@ -26,7 +26,9 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
 test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator behavior",()=>{
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
- assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);\n assert.doesNotMatch(hudCss,/^html,body\{[^}]*overflow:hidden!important/m);\n assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
+ assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
+ assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
+ assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/dataset\.analysisPanel/);
@@ -64,7 +66,8 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(hudJs,/updateNavOrientation/);
  assert.doesNotMatch(hudJs,/let target=current/);
  const uuidStart=threeCore.indexOf("function generateUUID()");
- const uuidEnd=threeCore.indexOf("\n}",uuidStart)+2;
+ const uuidEnd=threeCore.indexOf("
+}",uuidStart)+2;
  const uuidBody=threeCore.slice(uuidStart,uuidEnd);
  assert.match(uuidBody,/crypto\.getRandomValues\( uuidWords \)/);
  assert.doesNotMatch(uuidBody,/Math\.random/);
