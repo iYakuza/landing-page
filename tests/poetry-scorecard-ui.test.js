@@ -164,3 +164,13 @@ test("Scorecard panel content uses one aligned flow with compact card groups",()
  assert.match(hudCss,/#scorecardHud \.hud-pane \.verse-columns\{[\s\S]*?grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,260px\),1fr\)\)/);
  assert.match(hudCss,/#scorecardHud \.hud-pane \.analysis-group\.is-active\{[\s\S]*?display:grid;[\s\S]*?align-content:start/);
 });
+
+
+test("Scorecard workspace is isolated from shared global main, nav and section layout rules",()=>{
+ assert.match(hudCss,/#scorecardHud > \.hud-main\{[\s\S]*?max-width:none!important;[\s\S]*?margin:0!important;[\s\S]*?padding:0!important/);
+ assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-nav\{[\s\S]*?position:relative!important;[\s\S]*?bottom:auto!important;[\s\S]*?width:auto!important;[\s\S]*?display:flex!important/);
+ assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-stage\{[\s\S]*?height:100%!important;[\s\S]*?padding:8px!important/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane section\{\s*padding-block:0!important/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{\s*margin:0!important;\s*padding:14px!important/);
+ assert.match(html,/hud\.css\?v=20261227-hud-isolation-5/);
+});
