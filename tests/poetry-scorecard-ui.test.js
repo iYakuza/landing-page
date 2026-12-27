@@ -60,7 +60,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudJs,/workbenchAnchor\.append\(workbench\)/);
  assert.doesNotMatch(hudJs,/main\.replaceWith\(hud\)/);
  assert.match(hudJs,/const workbench=document\.getElementById\("verseWorkbench"\)/);
- assert.match(hudJs,/\["reader","06","Reader assessment"\]/);
+ assert.match(html,/id="hud-tab-reader"[^>]*>Reader assessment<\/button>/);
  assert.match(hudJs,/closest\("section\.panel"\)/);
  assert.doesNotMatch(hudJs,/PoetryScorecardCore|VerseEvaluator/); // evaluator remains independent
 });
