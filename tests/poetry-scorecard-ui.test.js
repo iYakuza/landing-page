@@ -26,9 +26,11 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
 test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior",()=>{
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
- assert.match(html,/<html lang="en" class="scorecard-hud-pending">/);
- assert.ok(hudCss.includes("html.scorecard-hud-pending body>main.wrap,html.scorecard-hud-pending body>#verseWorkbench{visibility:hidden!important;}"));
- assert.match(hudJs,/classList\.remove\("scorecard-hud-pending"\)/);
+ assert.match(html,/<html lang="en">/);
+ assert.match(html,/<div id="scorecardHud">[\s\S]*?<nav class="hud-nav"/);
+ assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
+ assert.ok(hudCss.includes("#scorecardSource{display:none!important;}"));
+ assert.doesNotMatch(hudJs,/scorecard-hud-pending/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
@@ -56,8 +58,9 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudJs,/function addPager/);
  assert.match(hudJs,/addPager\(document\.querySelector\("#lineanalysis"\)/);
  assert.match(hudJs,/workbenchAnchor\.append\(workbench\)/);
+ assert.doesNotMatch(hudJs,/main\.replaceWith\(hud\)/);
  assert.match(hudJs,/const workbench=document\.getElementById\("verseWorkbench"\)/);
- assert.match(hudJs,/\["reader","06","Reader assessment"\]/);
+ assert.match(html,/id="hud-tab-reader"[^>]*>Reader assessment<\/button>/);
  assert.match(hudJs,/closest\("section\.panel"\)/);
  assert.doesNotMatch(hudJs,/PoetryScorecardCore|VerseEvaluator/); // evaluator remains independent
 });
@@ -76,11 +79,11 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(world,/function syncRenderLoop\(\)/);
  assert.doesNotMatch(world,/https?:\/\//);
  assert.match(hudJs,/hud-main/);
- assert.match(hudJs,/hudSpatialState/);
- assert.ok(hudJs.indexOf("const spatialButton")<hudJs.indexOf("top.append(brand,sub,spatialButton,toolbar)"));
+ assert.match(html,/id="hudSpatialState"/);
+ assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("id=\"scorecardToolbarSlot\""));
  assert.match(hudJs,/scorecard:navigate/);
- assert.match(hudJs,/setAttribute\("role","tablist"\)/);
- assert.match(hudJs,/setAttribute\("role","tabpanel"\)/);
+ assert.match(html,/role="tablist"/);
+ assert.equal((html.match(/role="tabpanel"/g)||[]).length,6);
  assert.match(hudJs,/nav\.addEventListener\("keydown"/);
  assert.match(world,/scorecard:workspace/);
  assert.match(world,/const skyline = new THREE\.Group\(\)/);
