@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T19:19:14.328248Z",
-  "last_processed_sha": "5373780f4d54f0fcdfc0a94e4d07e532353e082d",
+  "updated_at": "2026-12-27T19:40:12.797460Z",
+  "last_processed_sha": "e976395a616e55a859ae7c150151a1d19e029ffc",
   "entries": [
+    {
+      "id": "e976395a616e55a859ae7c150151a1d19e029ffc",
+      "timestamp": "2026-12-27T20:39:59+01:00",
+      "category": "CONTENT",
+      "component": "Creative Archive",
+      "title": "Fresh additions to Creative Archive",
+      "description": "This update brings together Align Poetry Scorecard panel content and cards (#254). It updates hud.css, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/hud.css",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Align Poetry Scorecard panel content and cards (#254)",
+          "url": "https://github.com/iYakuza/landing-page/commit/e976395a616e55a859ae7c150151a1d19e029ffc",
+          "files": [
+            "poetry-scorecard/hud.css",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "5373780f4d54f0fcdfc0a94e4d07e532353e082d",
       "timestamp": "2026-12-27T20:19:00+01:00",
@@ -1114,35 +1137,6 @@
             "crystal-lab/universe/universe.css",
             "crystal-lab/universe/universe.js",
             "tests/crystal-universe.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "09fec3cb5b7f641ae8b203cde2574d0111434a80",
-      "timestamp": "2026-12-17T17:32:36+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add native WebGL starfield to Crystal Lab. It updates README.md, index.html, starfield.css, starfield.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/README.md",
-        "crystal-lab/index.html",
-        "crystal-lab/starfield.css",
-        "crystal-lab/starfield.js",
-        "tests/crystal-starfield.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Add native WebGL starfield to Crystal Lab",
-          "url": "https://github.com/iYakuza/landing-page/commit/09fec3cb5b7f641ae8b203cde2574d0111434a80",
-          "files": [
-            "crystal-lab/README.md",
-            "crystal-lab/index.html",
-            "crystal-lab/starfield.css",
-            "crystal-lab/starfield.js",
-            "tests/crystal-starfield.test.js"
           ]
         }
       ]
