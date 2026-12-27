@@ -27,7 +27,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
  assert.match(html,/<html lang="en">/);
- assert.match(html,/<div id="scorecardHud">[\\s\\S]*?<nav class="hud-nav"/);
+ assert.match(html,/<div id="scorecardHud">[\s\S]*?<nav class="hud-nav"/);
  assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
  assert.ok(hudCss.includes("#scorecardSource{display:none!important;}"));
  assert.match(hudJs,/classList\.remove\("scorecard-hud-pending"\)/);
