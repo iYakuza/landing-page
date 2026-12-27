@@ -676,3 +676,20 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="method"]{height:auto;max-height:none;overflow:visible}
   .hud-pane[data-pane="analysis"] .analysis-group[data-analysis-panel="lines"] #lineanalysis{max-height:none;overflow:visible}
 }
+
+
+/* Give the desktop workspace an explicit full-height grid track. */
+@media (min-width:1101px){
+  #scorecardHud{grid-template-rows:62px minmax(0,1fr) 24px}
+  #scorecardHud>.hud-main{
+    grid-row:2;
+    height:auto;
+    min-height:0;
+    align-self:stretch;
+    display:grid;
+    grid-template-rows:minmax(0,1fr);
+  }
+  #scorecardHud>.hud-main>.hud-nav,
+  #scorecardHud>.hud-main>.hud-stage,
+  #scorecardHud>.hud-main>.hud-rail{height:100%;min-height:0}
+}
