@@ -34,15 +34,15 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
- assert.match(hudCss,/height:100dvh/);
+ assert.match(hudCss,/height:100dvh/);\n assert.match(hudCss,/#scorecardHud\\{[\\s\\S]*?inset:0 auto 0 0;[\\s\\S]*?height:auto/);\n assert.doesNotMatch(hudCss,/\\.hud-main\\{[^}]*flex:1 1 0/);
  assert.match(hudCss,/#scorecardHud\{[\s\S]*?position:fixed;[\s\S]*?inset:0;/);
  assert.ok(hudCss.includes("body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}"));
- assert.match(hudCss,/#scorecardHud\{[^}]*display:flex;flex-direction:column/);
- assert.match(hudCss,/\.hud-top\{display:flex;flex:0 0 62px/);
- assert.match(hudCss,/\.hud-main\{[\s\S]*?flex:1 1 0;[\s\S]*?min-height:0;[\s\S]*?height:auto;/);
- assert.match(hudCss,/\.hud-footer\{display:flex;flex:0 0 24px/);
- assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?\.hud-main\{flex:0 0 auto/);
- assert.doesNotMatch(hudCss,/#scorecardHud\{[^}]*grid-template-rows/);
+ assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\) 24px/);
+ assert.match(hudCss,/\.hud-top\{display:flex;min-height:0/);
+ assert.match(hudCss,/\.hud-main\{[\s\S]*?display:grid;[\s\S]*?min-height:0;[\s\S]*?height:auto;/);
+ assert.match(hudCss,/\.hud-footer\{display:flex;min-height:0/);
+ assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?grid-template-rows:auto auto auto/);
+ assert.match(hudCss,/#scorecardHud\{[^}]*grid-template-rows:62px minmax\(0,1fr\) 24px/);
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*height:100%;/);
  assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?position:relative;[\s\S]*?height:auto/);
 
@@ -82,7 +82,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-flex-workspace-1/);
+ assert.match(html,/hud\.css\?v=20261227-grid-workspace-2/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
@@ -122,6 +122,6 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(deployWorkflow,/Scorecard workspace fills the remaining viewport height between fixed header and footer/);
+ assert.match(deployWorkflow,/Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace/);
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
