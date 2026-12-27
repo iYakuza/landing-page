@@ -53,7 +53,7 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr);"));
  assert.ok(!hudCss.includes(".hud-main{\n  display:grid;\n  flex:1 1 0;"));
  assert.match(hudCss,/#scorecardHud\{[\s\S]*?position:fixed;[\s\S]*?inset:0;/);
- assert.ok(hudCss.includes("body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}"));
+ assert.ok(hudCss.includes("#scorecardHud>.hud-top{display:flex!important;}"));
  assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\)/);
  assert.match(hudCss,/\.hud-top\{display:flex;min-height:0/);
  assert.match(hudCss,/\.hud-main\{[\s\S]*?display:grid;[\s\S]*?min-height:0;[\s\S]*?height:auto;/);
@@ -64,13 +64,13 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*height:100%;/);
  assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?position:relative;[\s\S]*?height:auto/);
 
- assert.doesNotMatch(hudCss,/@media\(max-width:(1050|900|560)px\)/);
+ assert.doesNotMatch(hudCss,/@media\\(max-width:(1050|560)px\\)/);
  assert.equal((hudCss.match(/@media\(max-width:/g)||[]).length,6);
  assert.match(hudCss,/\.hud-pane>\.panel>\*\{pointer-events:auto\}/);
  assert.match(hudCss,/\.hud-pane>\.panel\{height:100%;min-height:0;overflow:auto/);
- assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
- assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)/);
- assert.ok(hudCss.includes("@media (min-width:1101px)"));
+ assert.match(hudCss,/@media\(max-width:900px\)[\s\S]*?\.hud-rail\{display:none\}/);
+ assert.match(hudCss,/@media\(max-width:900px\)[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)/);
+ assert.ok(hudCss.includes("@media (min-width:901px)"));
  assert.ok(hudCss.includes("width:50vw"));
  assert.ok(hudCss.includes("inset:0 0 0 50vw"));
  assert.match(hudCss,/\.hud-pane \.verse-radar-layout\{height:auto;grid-template-columns:minmax\(0,1fr\)/);
@@ -104,13 +104,13 @@ assert.match(hudJs,/querySelector\(":scope > \.panel"\)/);
 });
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
- assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
+ assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-reference-layout-7/);
+ assert.match(html,/hud\.css\?v=20261227-reference-layout-7/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
  assert.match(world,/const lookTarget = new THREE\.Vector3\(0, 0, 0\)/);
- assert.match(world,/const worldWidth = window\.innerWidth >= 1101 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
+ assert.match(world,/const worldWidth = window\.innerWidth >= 901 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
  assert.match(world,/renderer\.setSize\(worldWidth, window\.innerHeight\)/);
  assert.doesNotMatch(world,/canvas\.addEventListener\("wheel"/);
  assert.match(world,/canvas\.addEventListener\("pointerdown"/);
@@ -144,9 +144,9 @@ assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("class=\"tool
 });
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
- assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.ok(deployWorkflow.includes("hud.css?v=20261227-hud-compact-pane-6"));
- assert.ok(deployWorkflow.includes("hud.js?v=20261227-hud-compact-pane-6"));
+ assert.match(deployWorkflow,/world\.js\?v=20261227-reference-layout-7/);
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-reference-layout-7"));
+ assert.ok(deployWorkflow.includes("hud.js?v=20261227-reference-layout-7"));
  assert.ok(deployWorkflow.includes("Canvas HUD uses native DOM layout, controls and scroll containers."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
@@ -155,7 +155,7 @@ test("canvas HUD keeps the native workspace interactive and scrollable",()=>{
  assert.match(hudCss,/#scorecardHud \.hud-pane\{[\s\S]*?overflow-y:auto/);
  assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{[\s\S]*?height:auto;[\s\S]*?overflow:visible/);
  assert.match(hudCss,/@media \(max-width:620px\)[\s\S]*?#scorecardHud \.hud-pane > \.panel\{[\s\S]*?overflow:visible/);
- assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
+ assert.match(html,/hud\.css\?v=20261227-reference-layout-7/);
 });
 
 test("Scorecard panel content uses one aligned flow with compact card groups",()=>{
@@ -172,7 +172,7 @@ test("Scorecard workspace is isolated from shared global main, nav and section l
  assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-stage\{[\s\S]*?height:100%!important;[\s\S]*?padding:8px!important/);
  assert.match(hudCss,/#scorecardHud \.hud-pane section\{\s*padding-block:0!important/);
  assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{\s*margin:0!important;\s*padding:14px!important/);
- assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
+ assert.match(html,/hud\.css\?v=20261227-reference-layout-7/);
 });
 
 
@@ -188,5 +188,20 @@ test("compact Scorecard split-screen keeps all tabs contained and the active pan
  assert.ok(hudCss.includes("grid-row:2!important;"));
  assert.ok(hudCss.includes("min-height:58svh!important;"));
  assert.ok(hudCss.includes("#scorecardHud .hud-pane.is-active{display:block!important}"));
- assert.ok(html.includes("hud.css?v=20261227-hud-compact-pane-6"));
+ assert.ok(html.includes("hud.css?v=20261227-reference-layout-7"));
+});
+
+
+test("reference desktop composition keeps the masthead, vertical station rail, editor and Nexus in a half-screen split",()=>{
+ const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
+ assert.ok(hudCss.includes("#scorecardHud>.hud-top{display:flex!important;}"));
+ assert.ok(hudCss.includes("@media (min-width:901px){"));
+ assert.ok(hudCss.includes("width:50vw;"));
+ assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr);"));
+ assert.ok(hudCss.includes("grid-template-columns:clamp(104px,10vw,138px) minmax(0,1fr);"));
+ assert.ok(hudCss.includes("flex-direction:column;"));
+ assert.ok(hudCss.includes(".hud-rail{display:none}"));
+ assert.ok(world.includes("const worldWidth = window.innerWidth >= 901 ? window.innerWidth * 0.5 : window.innerWidth"));
+ assert.ok(html.includes("hud.css?v=20261227-reference-layout-7"));
+ assert.ok(html.includes("world.js?v=20261227-reference-layout-7"));
 });
