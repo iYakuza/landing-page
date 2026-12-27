@@ -82,8 +82,8 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(html,/id="hudSpatialState"/);
  assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("id=\"scorecardToolbarSlot\""));
  assert.match(hudJs,/scorecard:navigate/);
- assert.match(hudJs,/setAttribute\("role","tablist"\)/);
- assert.match(hudJs,/setAttribute\("role","tabpanel"\)/);
+ assert.match(html,/role="tablist"/);
+ assert.equal((html.match(/role="tabpanel"/g)||[]).length,6);
  assert.match(hudJs,/nav\.addEventListener\("keydown"/);
  assert.match(world,/scorecard:workspace/);
  assert.match(world,/const skyline = new THREE\.Group\(\)/);
