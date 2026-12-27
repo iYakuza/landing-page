@@ -227,12 +227,14 @@ import * as THREE from "./vendor/three.module.js";
     }
   }
 
-  canvas.addEventListener("pointermove", event => {
+  function updatePointer(event) {
     const rect = canvas.getBoundingClientRect();
     pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
     pointerTarget.set(pointer.x, pointer.y);
     hitTest();
-  }, { passive: true });
+  }
+  canvas.addEventListener("pointermove", updatePointer, { passive: true });
+  canvas.addEventListener("pointerdown", updatePointer, { passive: true });
 
   canvas.addEventListener("click", () => {
     hitTest();
