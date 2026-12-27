@@ -47,6 +47,10 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
  assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)/);
  assert.ok(hudCss.includes("@media (min-width:1101px)"));
+ assert.ok(hudCss.includes("grid-template-columns:clamp(116px,9.5vw,138px) minmax(0,1fr)"));
+ assert.ok(hudCss.includes("grid-template-columns:23px minmax(0,1fr)"));
+ assert.ok(hudCss.includes('.hud-pane[data-pane="draft"] .buttons{') && hudCss.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
+ assert.ok(hudCss.includes('.hud-pane[data-pane="draft"] .stats{') && hudCss.includes('grid-template-columns:repeat(2,minmax(0,1fr))'));
  assert.ok(hudCss.includes("width:50vw"));
  assert.ok(hudCss.includes("inset:0 0 0 50vw"));
  assert.match(hudCss,/\.hud-pane \.verse-radar-layout\{height:auto;grid-template-columns:minmax\(0,1fr\)/);
@@ -76,7 +80,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-workspace-fit-3/);
+ assert.match(html,/hud\.css\?v=20261227-workspace-fit-4/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
