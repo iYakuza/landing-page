@@ -1,8 +1,39 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T21:34:30.398522Z",
-  "last_processed_sha": "37daa024dc2ef170251c769105231c120fb1074e",
+  "updated_at": "2026-12-27T21:45:04.245903Z",
+  "last_processed_sha": "76edd80f1829cdf192b59aeaca0187f955fd0dea",
   "entries": [
+    {
+      "id": "76edd80f1829cdf192b59aeaca0187f955fd0dea",
+      "timestamp": "2026-12-27T22:44:47+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Rebuild Poetry Scorecard workspace to match reference (#260). It updates deploy-pages.yml, hud.css, hud.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "poetry-scorecard/world.js",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Rebuild Poetry Scorecard workspace to match reference (#260)",
+          "url": "https://github.com/iYakuza/landing-page/commit/76edd80f1829cdf192b59aeaca0187f955fd0dea",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "poetry-scorecard/world.js",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "37daa024dc2ef170251c769105231c120fb1074e",
       "timestamp": "2026-12-27T22:34:13+01:00",
@@ -1106,35 +1137,6 @@
             "capitalism-exe/capitalism.css",
             "capitalism-exe/capitalism.js",
             "capitalism-exe/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "c97e3a14903be3525db9128e063c5fe6e834db2e",
-      "timestamp": "2026-12-18T11:09:14+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Brand Crystal Lab Universe with Green Dream identity. It updates README.md, index.html, universe.css, universe.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/universe/README.md",
-        "crystal-lab/universe/index.html",
-        "crystal-lab/universe/universe.css",
-        "crystal-lab/universe/universe.js",
-        "tests/crystal-universe.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Brand Crystal Lab Universe with Green Dream identity",
-          "url": "https://github.com/iYakuza/landing-page/commit/c97e3a14903be3525db9128e063c5fe6e834db2e",
-          "files": [
-            "crystal-lab/universe/README.md",
-            "crystal-lab/universe/index.html",
-            "crystal-lab/universe/universe.css",
-            "crystal-lab/universe/universe.js",
-            "tests/crystal-universe.test.js"
           ]
         }
       ]
