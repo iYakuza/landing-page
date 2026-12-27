@@ -695,6 +695,7 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 #scorecardHud.scorecard-canvas-active .hud-rail .rail-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 
 
+/* Canvas HUD uses native DOM layout, controls and scroll containers. */
 /* Canvas HUD recovery: the canvas is decorative; the DOM workspace owns layout,
    input, focus and scrolling. Keep the left half independently scrollable. */
 #scorecardHud .hud-main,
