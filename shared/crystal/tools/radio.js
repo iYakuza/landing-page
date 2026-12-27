@@ -45,7 +45,7 @@
     #gd-radio .gd-radio-resize:after{background:#EFF000!important;box-shadow:0 0 7px rgba(239,240,0,.55)!important}
     @media(max-width:640px){#gd-radio .gd-radio-body{padding:12px!important}#gd-radio .gd-radio-head{min-height:52px!important;padding:10px 12px!important;font-size:12px!important}}
     @media(prefers-reduced-motion:reduce){#gd-radio .gd-radio-head button,#gd-radio .gd-controls button{transition:none!important}}
-;
+  `;
   if(!document.getElementById("vha-radio-theme"))document.head.appendChild(radioTheme);
   const hiddenStyle=document.createElement('style');
   hiddenStyle.textContent=`
