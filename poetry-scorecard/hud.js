@@ -3,7 +3,7 @@
 "use strict";
 const hud=document.getElementById("scorecardHud");
 if(!hud)return;
-const nav=hud.querySelector(".hud-nav"),stage=hud.querySelector(".hud-stage"),footer=hud.querySelector(".hud-footer");
+const nav=hud.querySelector(".hud-nav"),footer=hud.querySelector(".hud-footer");
 const definitions=[["draft","01"],["analysis","02"],["profile","03"],["versions","04"],["editorial","05"],["reader","06"]];
 const panes={};
 for(const [key] of definitions){
