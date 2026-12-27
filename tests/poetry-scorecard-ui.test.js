@@ -43,6 +43,8 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.match(hudJs,/function drawCanvasHud\(/);
  assert.match(hudJs,/new ResizeObserver\(scheduleCanvasDraw\)/);
  assert.match(hudCss,/\.scorecard-hud-canvas\{/);
+ assert.match(hudCss,/\.scorecard-hud-canvas\{[^}]*height:100%/);
+ assert.doesNotMatch(hudCss,/scorecard-canvas-active \.hud-pane>\.panel\{background:transparent!important/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
