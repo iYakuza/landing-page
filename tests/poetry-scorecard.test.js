@@ -38,3 +38,14 @@ test("snapshots preserve text, ratings, rationales and fixed-scale scores",()=>{
  assert.equal(snap.examples.metaphor,"A poem");
  assert.equal(snap.scores.metaphor,8);
 });
+
+test("line diff aligns unchanged lines after an insertion",()=>{
+ const rows=evaluator.diffLines("first\nsecond","new\nfirst\nsecond");
+ assert.deepEqual(rows,[{type:"added",line:1,text:"new"}]);
+});
+test("machine indicators use a neutral placeholder when text is insufficient",()=>{
+ const profile=evaluator.scoreProfile({words:["one"],lines:["one"],imageryHits:0,density:1,mattr:1},{ });
+ assert.equal(profile.imagery,5);
+ assert.equal(profile.sonority,5);
+ assert.equal(profile.density,5);
+});
