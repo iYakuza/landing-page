@@ -405,7 +405,7 @@ import * as THREE from "./vendor/three.module.js";
       if (!renderer.xr.isPresenting) {
         camera.position.x += (pointerTarget.x * 0.38 - camera.position.x) * 0.012;
         camera.position.y += (3.15 - pointerTarget.y * 0.22 - camera.position.y) * 0.012;
-        camera.lookAt(desktopLookTarget);
+        camera.lookAt(lookTarget);
       }
     }
     renderer.render(scene, camera);
