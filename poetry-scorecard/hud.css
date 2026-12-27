@@ -543,3 +543,10 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 
 /* The shared site skin hides legacy headers globally; restore this page's HUD header. */
 body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
+
+
+/* Keep the desktop workspace from collapsing to the navigation strip. */
+@media (min-width:621px){
+  #scorecardHud{min-height:390px;grid-template-rows:62px minmax(260px,1fr) 24px}
+  .hud-main{height:100%;min-height:260px;align-self:stretch}
+}
