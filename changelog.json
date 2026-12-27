@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T03:09:36.154982Z",
-  "last_processed_sha": "2bcfb65fc659a682e60b87c354ac100d4173346c",
+  "updated_at": "2026-12-27T03:18:18.537856Z",
+  "last_processed_sha": "0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
   "entries": [
+    {
+      "id": "0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
+      "timestamp": "2026-12-27T04:18:00+01:00",
+      "category": "FIX",
+      "component": "Creative Archive",
+      "title": "More reliable Creative Archive",
+      "description": "This update brings together Fix Poetry Scorecard scroll fallback. It updates hud.css, hud.js, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard scroll fallback",
+          "url": "https://github.com/iYakuza/landing-page/commit/0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
+          "files": [
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "2bcfb65fc659a682e60b87c354ac100d4173346c",
       "timestamp": "2026-12-27T04:09:20+01:00",
@@ -1301,27 +1326,6 @@
         {
           "message": "Save Human Archive editor structure 1049",
           "url": "https://github.com/iYakuza/landing-page/commit/63ce4304b1b56f0222650c8b8c041ea027925b8a",
-          "files": [
-            "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
-      "timestamp": "2026-12-12T15:58:31+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Save Human Archive editor structure 1049. It updates human-archive.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json"
-      ],
-      "commits": [
-        {
-          "message": "Save Human Archive editor structure 1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/66ac34c9f67e03b9e93f1d411bcca6dbdab91dab",
           "files": [
             "content/human-archive.json"
           ]
