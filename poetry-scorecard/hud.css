@@ -6,7 +6,7 @@ html.scorecard-hud-ready,html.scorecard-hud-ready body{height:100%;min-height:0;
 body{font-family:Inter,system-ui,sans-serif}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(105,232,238,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(105,232,238,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 92%);opacity:.45}
 body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 4px);opacity:.23}
-#scorecardHud{position:relative;z-index:1;width:100%;height:100dvh;min-height:0;display:grid;grid-template-rows:62px minmax(0,1fr) 24px;gap:10px;padding:12px 18px 8px;overflow:hidden}
+#scorecardHud{position:relative;z-index:1;width:100%;height:100dvh;min-height:0;display:grid;grid-template-rows:62px minmax(0,1fr);gap:10px;padding:12px 18px 8px;overflow:hidden}
 .hud-top{display:flex;min-height:0;align-items:center;gap:18px;border-bottom:1px solid var(--hud-line);min-width:0}
 .hud-brand{display:flex;align-items:center;gap:12px;min-width:260px}
 .hud-brand img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 8px #eff00055)}
@@ -115,8 +115,8 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .analysis-group[data-analysis-panel=overview] .metric{break-inside:avoid}
 .hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:100%;overflow:hidden}
-.hud-footer{display:flex;min-height:0;align-items:center;justify-content:space-between;border-top:1px solid var(--hud-line);font:9px var(--hud-mono);color:#607b7d;letter-spacing:.08em}
-.hud-footer strong{color:var(--hud-acid);font-weight:500}
+
+
 .hud-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
 .hud-corner{position:fixed;z-index:2;width:22px;height:22px;border-color:var(--hud-acid);opacity:.6;pointer-events:none}
 .hud-corner.tl{top:7px;left:7px;border-top:1px solid;border-left:1px solid}.hud-corner.tr{top:7px;right:7px;border-top:1px solid;border-right:1px solid}.hud-corner.bl{bottom:7px;left:7px;border-bottom:1px solid;border-left:1px solid}.hud-corner.br{bottom:7px;right:7px;border-bottom:1px solid;border-right:1px solid}
@@ -143,7 +143,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   isolation:isolate;
   pointer-events:none;
 }
-.hud-top,.hud-main,.hud-footer{pointer-events:none}
+.hud-top,.hud-main{pointer-events:none}
 .hud-top>*{pointer-events:auto}
 .hud-main{
   display:grid;
@@ -409,12 +409,12 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .analysis-group[data-analysis-panel=method],
 .hud-pane .analysis-group[data-analysis-panel=lines]{overflow:auto}
 .hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:100%;overflow:auto}
-.hud-footer{min-width:0;gap:12px}
-.hud-footer span{min-width:0}
+
+
 
 /* Tablet and compact desktop: put all six stations above the active workspace. */
 @media(max-width:1100px){
-  #scorecardHud{grid-template-rows:56px minmax(0,1fr) 22px;gap:8px;padding:10px 12px 8px}
+  #scorecardHud{grid-template-rows:56px minmax(0,1fr);gap:8px;padding:10px 12px 8px}
   .hud-top{gap:10px}
   .hud-brand{min-width:0}
   .hud-brand img{width:30px;height:30px}
@@ -436,7 +436,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 
 /* Narrow tablets: use a balanced 3 × 2 station menu instead of shrinking labels. */
 @media(max-width:760px){
-  #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding:8px}
+  #scorecardHud{grid-template-rows:52px minmax(0,1fr);gap:6px;padding:8px}
   .hud-top{gap:8px}
   .hud-brand{gap:7px}
   .hud-brand img{width:29px;height:29px}
@@ -457,7 +457,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 /* Phones: let the document grow naturally; never trap the manuscript in a fixed viewport. */
 @media(max-width:620px){
   html.scorecard-hud-ready,html.scorecard-hud-ready body{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
-  #scorecardHud{height:auto;min-height:100svh;grid-template-rows:auto auto auto;align-content:start;gap:7px;padding:7px}
+  #scorecardHud{height:auto;min-height:100svh;grid-template-rows:auto auto;align-content:start;gap:7px;padding:7px}
   .hud-top{flex:0 0 auto;min-height:48px;flex-wrap:nowrap;gap:6px}
   .hud-brand{flex:1 1 auto;gap:6px}
   .hud-brand img{width:27px;height:27px}
@@ -490,8 +490,6 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   .hud-pane .analysis-group[data-analysis-panel=lines],
   .hud-pane .analysis-group[data-analysis-panel=method]{height:auto;max-height:none;overflow:visible}
   .hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:none;overflow:visible}
-  .hud-footer{min-height:18px;font-size:7px}
-  .hud-footer span:last-child{display:none}
 }
 @media(max-width:360px){
   .hud-brand .eyebrow{display:none}
@@ -566,7 +564,7 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
     max-width:50vw;
     height:auto;
     min-height:0;
-    grid-template-rows:62px minmax(0,1fr) 22px;
+    grid-template-rows:62px minmax(0,1fr);
     gap:8px;
     padding:10px;
     overflow:hidden;
@@ -591,7 +589,6 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   .hud-pane{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
   .hud-pane>.panel{height:auto;min-height:100%;overflow:visible}
   .hud-rail{display:none}
-  .hud-footer{font-size:8px}
   .world-canvas{
     position:fixed;
     inset:0 0 0 50vw;
@@ -682,4 +679,4 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 }
 
 
-/* Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace. */
+/* Scorecard uses viewport-anchored grid rows: fixed header, expanding workspace. */
