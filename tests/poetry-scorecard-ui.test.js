@@ -38,9 +38,13 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.match(html,/<canvas id="scorecardHudCanvas" class="scorecard-hud-canvas" aria-hidden="true"><\/canvas>/);
  assert.match(hudJs,/getContext\("2d"/);
  assert.match(hudJs,/scorecard-canvas-active/);
+ assert.doesNotMatch(hudJs,/drawCanvasFrame|canvasBounds/);
+ assert.match(hudJs,/canvasResizeObserver\?\.observe\(hud\)/);
  assert.match(hudJs,/function drawCanvasHud\(/);
  assert.match(hudJs,/new ResizeObserver\(scheduleCanvasDraw\)/);
  assert.match(hudCss,/\.scorecard-hud-canvas\{/);
+ assert.match(hudCss,/\.scorecard-hud-canvas\{[^}]*height:100%/);
+ assert.doesNotMatch(hudCss,/scorecard-canvas-active \.hud-pane>\.panel\{background:transparent!important/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
@@ -101,7 +105,7 @@ assert.match(hudJs,/querySelector\(":scope > \.panel"\)/);
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-canvas-scroll-2/);
+ assert.match(html,/hud\.css\?v=20261227-canvas-stable-4/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
@@ -141,8 +145,8 @@ assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("class=\"tool
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-scroll-2"));
- assert.ok(deployWorkflow.includes("hud.js?v=20261227-canvas-scroll-2"));
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-stable-4"));
+ assert.ok(deployWorkflow.includes("hud.js?v=20261227-canvas-stable-4"));
  assert.ok(deployWorkflow.includes("Canvas HUD uses native DOM layout, controls and scroll containers."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
@@ -151,7 +155,7 @@ test("canvas HUD keeps the native workspace interactive and scrollable",()=>{
  assert.match(hudCss,/#scorecardHud \.hud-pane\{[\s\S]*?overflow-y:auto/);
  assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{[\s\S]*?height:auto;[\s\S]*?overflow:visible/);
  assert.match(hudCss,/@media \(max-width:620px\)[\s\S]*?#scorecardHud \.hud-pane > \.panel\{[\s\S]*?overflow:visible/);
- assert.match(html,/hud\.css\?v=20261227-canvas-scroll-2/);
+ assert.match(html,/hud\.css\?v=20261227-canvas-stable-4/);
 });
 
 test("Scorecard panel content uses one aligned flow with compact card groups",()=>{

@@ -8,35 +8,10 @@ const canvas=document.getElementById("scorecardHudCanvas");
 const canvasContext=canvas?.getContext("2d",{alpha:true});
 if(canvasContext)hud.classList.add("scorecard-canvas-active");
 let canvasFrame=0;
-function canvasBounds(node,rootRect){
- if(!node)return null;
- const rect=node.getBoundingClientRect();
- if(!rect.width||!rect.height||getComputedStyle(node).display==="none")return null;
- return {x:rect.left-rootRect.left,y:rect.top-rootRect.top,width:rect.width,height:rect.height};
-}
-function drawCanvasFrame(bounds,fill,stroke,accent){
- if(!bounds)return;
- const {x,y,width,height}=bounds;
- canvasContext.fillStyle=fill;
- canvasContext.fillRect(x,y,width,height);
- canvasContext.strokeStyle=stroke;
- canvasContext.lineWidth=1;
- canvasContext.strokeRect(x+.5,y+.5,Math.max(0,width-1),Math.max(0,height-1));
- if(!accent)return;
- const corner=Math.max(7,Math.min(18,width*.12,height*.12));
- canvasContext.strokeStyle=accent;
- canvasContext.lineWidth=2;
- canvasContext.beginPath();
- canvasContext.moveTo(x,y+corner);canvasContext.lineTo(x,y);canvasContext.lineTo(x+corner,y);
- canvasContext.moveTo(x+width-corner,y);canvasContext.lineTo(x+width,y);canvasContext.lineTo(x+width,y+corner);
- canvasContext.moveTo(x+width,y+height-corner);canvasContext.lineTo(x+width,y+height);canvasContext.lineTo(x+width-corner,y+height);
- canvasContext.moveTo(x+corner,y+height);canvasContext.lineTo(x,y+height);canvasContext.lineTo(x,y+height-corner);
- canvasContext.stroke();
-}
 function drawCanvasHud(){
  if(!canvasContext)return;
- const rootRect=hud.getBoundingClientRect();
- const width=Math.max(1,rootRect.width),height=Math.max(1,rootRect.height);
+ const rect=hud.getBoundingClientRect();
+ const width=Math.max(1,rect.width),height=Math.max(1,rect.height);
  const ratio=Math.min(window.devicePixelRatio||1,2);
  const pixelWidth=Math.round(width*ratio),pixelHeight=Math.round(height*ratio);
  if(canvas.width!==pixelWidth||canvas.height!==pixelHeight){canvas.width=pixelWidth;canvas.height=pixelHeight;}
@@ -52,41 +27,14 @@ function drawCanvasHud(){
  canvasContext.stroke();
  canvasContext.fillStyle="rgba(0,0,0,.035)";
  for(let y=0;y<height;y+=4)canvasContext.fillRect(0,y,width,1);
- const header=canvasBounds(hud.querySelector(".hud-top"),rootRect);
- if(header){
-  canvasContext.strokeStyle="rgba(105,232,238,.35)";
-  canvasContext.beginPath();canvasContext.moveTo(0,header.y+header.height+.5);canvasContext.lineTo(width,header.y+header.height+.5);canvasContext.stroke();
- }
- const navBounds=canvasBounds(nav,rootRect);
- drawCanvasFrame(navBounds,"rgba(5,16,19,.78)","rgba(105,232,238,.34)","rgba(105,232,238,.65)");
- nav.querySelectorAll('[role="tab"]').forEach(tab=>{
-  const bounds=canvasBounds(tab,rootRect);
-  if(!bounds)return;
-  const selected=tab.getAttribute("aria-selected")==="true";
-  drawCanvasFrame(bounds,selected?"rgba(239,240,0,.10)":"rgba(7,18,21,.58)",selected?"rgba(239,240,0,.58)":"rgba(41,65,70,.82)",selected?"#EFF000":null);
-  if(selected){canvasContext.fillStyle="#EFF000";canvasContext.fillRect(bounds.x+5,bounds.y+8,2,Math.max(8,bounds.height-16));}
- });
- const stage=hud.querySelector(".hud-stage");
- drawCanvasFrame(canvasBounds(stage,rootRect),"rgba(4,12,15,.34)","rgba(105,232,238,.42)","rgba(239,240,0,.72)");
- const activePanel=hud.querySelector(".hud-pane.is-active > .panel");
- drawCanvasFrame(canvasBounds(activePanel,rootRect),"rgba(7,16,19,.76)","rgba(56,81,87,.9)","rgba(239,240,0,.58)");
- hud.querySelectorAll(".hud-rail .rail-card").forEach(card=>{
-  drawCanvasFrame(canvasBounds(card,rootRect),"rgba(5,16,19,.72)","rgba(105,232,238,.28)",null);
- });
 }
 function scheduleCanvasDraw(){
  if(!canvasContext||canvasFrame)return;
  canvasFrame=requestAnimationFrame(()=>{canvasFrame=0;drawCanvasHud();});
 }
 const canvasResizeObserver=canvasContext&&"ResizeObserver"in window?new ResizeObserver(scheduleCanvasDraw):null;
-if(canvasResizeObserver){
- [hud,...hud.querySelectorAll(".hud-top,.hud-nav,.hud-stage,.hud-pane,.hud-rail,.rail-card")].forEach(node=>canvasResizeObserver.observe(node));
-}
-const canvasMutationObserver=canvasContext?new MutationObserver(scheduleCanvasDraw):null;
-if(canvasMutationObserver)canvasMutationObserver.observe(hud,{subtree:true,attributes:true,attributeFilter:["class","aria-selected","hidden"]});
-document.addEventListener("scorecard:workspace",scheduleCanvasDraw);
+canvasResizeObserver?.observe(hud);
 window.addEventListener("resize",scheduleCanvasDraw,{passive:true});
-hud.addEventListener("scroll",scheduleCanvasDraw,true);
 scheduleCanvasDraw();
 
 const definitions=[["draft","01"],["analysis","02"],["profile","03"],["versions","04"],["editorial","05"],["reader","06"]];
@@ -211,5 +159,5 @@ document.addEventListener("keydown",event=>{
  }
 });
 document.documentElement.classList.add("scorecard-hud-ready");
-window.addEventListener("pagehide",()=>{readoutObserver.disconnect();canvasResizeObserver?.disconnect();canvasMutationObserver?.disconnect();if(canvasFrame)cancelAnimationFrame(canvasFrame);document.removeEventListener("scorecard:workspace",scheduleCanvasDraw);window.removeEventListener("resize",scheduleCanvasDraw);hud.removeEventListener("scroll",scheduleCanvasDraw,true);},{once:true});
+window.addEventListener("pagehide",()=>{readoutObserver.disconnect();canvasResizeObserver?.disconnect();if(canvasFrame)cancelAnimationFrame(canvasFrame);window.removeEventListener("resize",scheduleCanvasDraw);},{once:true});
 })();
