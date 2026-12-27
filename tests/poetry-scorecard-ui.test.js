@@ -39,7 +39,7 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.match(hudJs,/getContext\("2d"/);
  assert.match(hudJs,/scorecard-canvas-active/);
  assert.doesNotMatch(hudJs,/drawCanvasFrame|canvasBounds/);
- assert.match(hudJs,/canvasResizeObserver\\?\\.observe\\(hud\\)/);
+ assert.match(hudJs,/canvasResizeObserver\?\.observe\(hud\)/);
  assert.match(hudJs,/function drawCanvasHud\(/);
  assert.match(hudJs,/new ResizeObserver\(scheduleCanvasDraw\)/);
  assert.match(hudCss,/\.scorecard-hud-canvas\{/);
