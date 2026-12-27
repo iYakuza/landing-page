@@ -30,7 +30,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
  assert.match(html,/<html lang="en">/);
- assert.match(html,/<div id="scorecardHud">[\s\S]*?<nav class="hud-nav"/);
+ assert.match(html,/<div id="scorecardHud">[\s\S]*?<main class="hud-main">[\s\S]*?<nav class="hud-nav"/);
  assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
 assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardToolbarSlot/);
  assert.ok(hudCss.includes("Scorecard left workspace is statically mounted"));
