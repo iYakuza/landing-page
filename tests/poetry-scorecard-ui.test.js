@@ -125,6 +125,7 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-grid-workspace-2"));
  assert.ok(deployWorkflow.includes("Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace"));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
