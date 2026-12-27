@@ -44,7 +44,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .editor{caret-color:var(--hud-acid)}
 .hud-pane .poem-highlight .poem-unstressed{color:#6e8586;opacity:.65}
 .hud-pane .poem-highlight .poem-stressed{color:var(--hud-acid)}
-.hud-pane .scansion{max-height:clamp(90px,16vh,150px);overflow:auto;background:#091113;border:1px solid #263d42;border-radius:2px;padding:8px 10px;margin-top:8px}
+.hud-pane .scansion{max-height:clamp(90px,16vh,150px);overflow:hidden;background:#091113;border:1px solid #263d42;border-radius:2px;padding:8px 10px;margin-top:8px}
 .hud-pane .syll{color:#d8e6e1;font-size:14px}
 .hud-pane .syll .stress-mark{color:var(--hud-acid)}
 .hud-pane .stats,.hud-pane .tiles{gap:7px;margin-top:9px}
@@ -57,7 +57,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .metric .value{font:16px var(--hud-mono);color:var(--hud-acid)}
 .hud-pane .bar{background:#1d3337;height:3px;border-radius:0}
 .hud-pane .bar i{background:var(--hud-cyan);border-radius:0}
-.hud-pane .metric-detail{position:absolute;inset:auto 16px 16px 16px;z-index:3;max-height:45%;overflow:auto;background:#111e21;border:1px solid var(--hud-cyan);border-radius:2px;box-shadow:0 0 24px #000c}
+.hud-pane .metric-detail{position:absolute;inset:auto 16px 16px 16px;z-index:3;max-height:45%;overflow:hidden;background:#111e21;border:1px solid var(--hud-cyan);border-radius:2px;box-shadow:0 0 24px #000c}
 .hud-pane .line-table td,.hud-pane .line-table th{border-color:#263d42}
 .hud-pane .line-table th{color:var(--hud-cyan)}
 .hud-pane .verse-intro{font-size:11px;color:var(--hud-muted)}
