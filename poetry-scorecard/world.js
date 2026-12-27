@@ -271,6 +271,11 @@ import * as THREE from "./vendor/three.module.js";
     pointerTarget.set(pointer.x, pointer.y);
     hitTest();
   }
+  canvas.addEventListener("wheel", event => {
+    if (window.innerWidth < 1101 || renderer.xr.isPresenting) return;
+    event.preventDefault();
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z + event.deltaY * 0.008, 7.5, 24);
+  }, { passive: false });
   canvas.addEventListener("pointermove", updatePointer, { passive: true });
   canvas.addEventListener("pointerdown", updatePointer, { passive: true });
 
