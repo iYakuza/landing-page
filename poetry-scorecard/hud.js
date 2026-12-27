@@ -6,6 +6,7 @@ if(!hud)return;
 const nav=hud.querySelector(".hud-nav");
 const canvas=document.getElementById("scorecardHudCanvas");
 const canvasContext=canvas?.getContext("2d",{alpha:true});
+if(canvasContext)hud.classList.add("scorecard-canvas-active");
 let canvasFrame=0;
 function canvasBounds(node,rootRect){
  if(!node)return null;
