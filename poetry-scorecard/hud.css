@@ -167,7 +167,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-pane .analysis-group[data-analysis-panel="lines"] #lineanalysis{max-height:none;overflow:visible}
 #scorecardHud .hud-pane .verse-radar-layout>div:first-child{display:grid;justify-items:center}
 
-/* Keep the legacy telemetry IDs alive for the Nexus and evaluator without showing a third column. */
+/* Keep the evaluator's legacy local readout IDs mounted without showing a third column. */
 #scorecardHud .hud-rail{display:none!important}
 .hud-pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 0;color:var(--hud-muted);font:9px var(--hud-mono)}
 .hud-pager[hidden]{display:none}
@@ -175,7 +175,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 .hud-pager button:disabled{opacity:.3;cursor:default}
 .hud-pager span{min-width:42px;text-align:center;color:var(--hud-acid)}
 
-/* Smaller screens use a full-width studio with the same six stations; Nexus remains behind it. */
+/* Smaller screens stack the studio and literary journey map. */
 @media(max-width:1100px){
  html,html body{height:auto;min-height:100%;overflow:auto!important}
  #scorecardHud{position:relative;inset:auto;width:100%;max-width:none;height:auto;min-height:100svh;grid-template-rows:auto minmax(0,1fr);padding:8px;overflow:visible;background:rgba(3,12,15,.94)}
