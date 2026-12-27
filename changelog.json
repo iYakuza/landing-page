@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T21:09:35.257206Z",
-  "last_processed_sha": "d9a18454eaa33b81e978498f1de9905360f89b72",
+  "updated_at": "2026-12-27T21:21:12.862770Z",
+  "last_processed_sha": "4575712c7e460826e0050f411a5ef4457bae98f3",
   "entries": [
+    {
+      "id": "4575712c7e460826e0050f411a5ef4457bae98f3",
+      "timestamp": "2026-12-27T22:20:58+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Restore Poetry Scorecard reference desktop composition (#258). It updates deploy-pages.yml, hud.css, index.html, world.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "poetry-scorecard/world.js",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Restore Poetry Scorecard reference desktop composition (#258)",
+          "url": "https://github.com/iYakuza/landing-page/commit/4575712c7e460826e0050f411a5ef4457bae98f3",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "poetry-scorecard/world.js",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "d9a18454eaa33b81e978498f1de9905360f89b72",
       "timestamp": "2026-12-27T22:09:10+01:00",
@@ -1108,31 +1137,6 @@
             "crystal-lab/campfire-lab.js",
             "crystal-lab/index.html",
             "tests/crystal-starfield.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "45b418b023aec3979fadd14570098faadb04bc95",
-      "timestamp": "2026-12-17T19:20:57+01:00",
-      "category": "FIX",
-      "component": "Website",
-      "title": "More reliable Website",
-      "description": "This update brings together Fix mobile pinch zoom in Universe (#202). It updates README.md, universe.js, crystal-universe.test.js.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/universe/README.md",
-        "crystal-lab/universe/universe.js",
-        "tests/crystal-universe.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix mobile pinch zoom in Universe (#202)",
-          "url": "https://github.com/iYakuza/landing-page/commit/45b418b023aec3979fadd14570098faadb04bc95",
-          "files": [
-            "crystal-lab/universe/README.md",
-            "crystal-lab/universe/universe.js",
-            "tests/crystal-universe.test.js"
           ]
         }
       ]
