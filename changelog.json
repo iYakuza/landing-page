@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T21:21:12.862770Z",
-  "last_processed_sha": "4575712c7e460826e0050f411a5ef4457bae98f3",
+  "updated_at": "2026-12-27T21:34:30.398522Z",
+  "last_processed_sha": "37daa024dc2ef170251c769105231c120fb1074e",
   "entries": [
+    {
+      "id": "37daa024dc2ef170251c769105231c120fb1074e",
+      "timestamp": "2026-12-27T22:34:13+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard masthead hidden by shared Crystal CSS (#259). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard masthead hidden by shared Crystal CSS (#259)",
+          "url": "https://github.com/iYakuza/landing-page/commit/37daa024dc2ef170251c769105231c120fb1074e",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "4575712c7e460826e0050f411a5ef4457bae98f3",
       "timestamp": "2026-12-27T22:20:58+01:00",
@@ -1108,35 +1135,6 @@
             "crystal-lab/universe/universe.css",
             "crystal-lab/universe/universe.js",
             "tests/crystal-universe.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "b10791b5b8148d8c28fb2ee4c35749914484a543",
-      "timestamp": "2026-12-18T10:51:47+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Replace Crystal Lab with Green Dream Campfire Effects. It updates CAMPFIRE-MIT-LICENSE.txt, campfire-lab.css, campfire-lab.js, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/CAMPFIRE-MIT-LICENSE.txt",
-        "crystal-lab/campfire-lab.css",
-        "crystal-lab/campfire-lab.js",
-        "crystal-lab/index.html",
-        "tests/crystal-starfield.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Replace Crystal Lab with Green Dream Campfire Effects",
-          "url": "https://github.com/iYakuza/landing-page/commit/b10791b5b8148d8c28fb2ee4c35749914484a543",
-          "files": [
-            "crystal-lab/CAMPFIRE-MIT-LICENSE.txt",
-            "crystal-lab/campfire-lab.css",
-            "crystal-lab/campfire-lab.js",
-            "crystal-lab/index.html",
-            "tests/crystal-starfield.test.js"
           ]
         }
       ]
