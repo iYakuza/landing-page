@@ -55,7 +55,7 @@ function activate(key){
  });
  document.dispatchEvent(new CustomEvent("scorecard:workspace",{detail:{view:key}}));
 }
-const navBreakpoint=matchMedia("(max-width:560px)");
+const navBreakpoint=matchMedia("(max-width:1100px)");
 const updateNavOrientation=()=>nav.setAttribute("aria-orientation",navBreakpoint.matches?"horizontal":"vertical");
 updateNavOrientation();
 navBreakpoint.addEventListener("change",updateNavOrientation);

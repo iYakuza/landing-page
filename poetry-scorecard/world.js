@@ -40,7 +40,7 @@ import * as THREE from "./vendor/three.module.js";
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  const worldWidth = window.innerWidth >= 901 ? window.innerWidth * 0.5 : window.innerWidth;
+  const worldWidth = window.innerWidth >= 1101 ? window.innerWidth * 0.5 : window.innerWidth;
   renderer.setSize(worldWidth, window.innerHeight);
   renderer.setClearColor(0x040a0d, 0.08);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -491,7 +491,7 @@ import * as THREE from "./vendor/three.module.js";
   syncRenderLoop();
 
   function resize() {
-    const worldWidth = window.innerWidth >= 901 ? window.innerWidth * 0.5 : window.innerWidth;
+    const worldWidth = window.innerWidth >= 1101 ? window.innerWidth * 0.5 : window.innerWidth;
     camera.aspect = worldWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
