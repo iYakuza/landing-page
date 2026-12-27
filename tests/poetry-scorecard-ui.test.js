@@ -36,9 +36,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudCss,/\.hud-pane>\.panel\{height:100%;min-height:0;overflow:auto/);
  assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
  assert.match(hudCss,/@media\(max-width:760px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
- assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?overflow-y:auto!important/);
-
-
+ assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?overflow-y:auto!important/);\n assert.match(hudCss,/@media\(max-height:700px\) and \(min-width:761px\)/);
 
 
  assert.match(hudJs,/definitions=\[\["draft"/);
