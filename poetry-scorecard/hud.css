@@ -93,7 +93,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .verse-workbench .verse-subpanel p{font-size:10px;line-height:1.4;margin:5px 0}
 .hud-pane .human-row{grid-template-columns:170px 1fr 24px;font:10px var(--hud-mono);margin:7px 0}
 .hud-pane .human-row label{color:#9bb2ae}
-.hud-pane .formula{display:none}
+.hud-pane .formula{display:none}.hud-pane .analysis-group[data-analysis-panel=method] .formula{display:block}
 .hud-pane .analysis-modes{display:flex;gap:5px;margin:0 0 10px}
 .hud-pane .analysis-mode{background:#0b1517;border:1px solid #294146;color:#91aaa7;padding:6px 10px;font:9px var(--hud-mono);text-transform:uppercase;cursor:pointer}
 .hud-pane .analysis-mode[aria-pressed=true]{border-color:var(--hud-acid);color:var(--hud-acid)}
