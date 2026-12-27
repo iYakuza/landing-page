@@ -154,7 +154,7 @@
     status(ids.length+' playlist tracks ready. Select a channel to tune in.');
     updateCurrent();
   }
-  function loadApi(){  function loadApi(){
+  function loadApi(){
     if(window.YT?.Player)return Promise.resolve(window.YT);
     if(apiPromise)return apiPromise;
     apiPromise=new Promise((resolve,reject)=>{
