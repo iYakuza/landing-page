@@ -79,7 +79,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .verse-detail blockquote{background:#071012;border-left-color:var(--hud-acid)}
 .hud-pane .verse-columns{height:calc(100% - 40px);margin:0;grid-template-columns:1fr 1fr}
 .hud-pane .verse-columns .verse-subpanel{min-height:0;overflow:hidden}
-.hud-pane .verse-archive-list,.hud-pane .verse-proposal-list{max-height:calc(100% - 150px);overflow:auto}
+.hud-pane .verse-archive-list,.hud-pane .verse-proposal-list{max-height:none;overflow:hidden}
 .hud-pane .verse-form{gap:5px}
 .hud-pane .verse-form label{margin:4px 0 2px;font:9px var(--hud-mono);text-transform:uppercase}
 .hud-pane .verse-form input,.hud-pane .verse-form textarea,.hud-pane .verse-form select,.hud-pane .verse-detail textarea{background:#071012;border:1px solid #36545a;border-radius:2px;color:#e7f2eb;font:11px var(--hud-mono);padding:7px}
@@ -102,11 +102,11 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane .analysis-group[data-analysis-panel=overview]{height:calc(100% - 34px);overflow:hidden}
 .hud-pane .analysis-group[data-analysis-panel=sound]{height:calc(100% - 34px)}
 .hud-pane .analysis-group[data-analysis-panel=lines]{height:calc(100% - 34px);overflow:auto}
-.hud-pane .analysis-group[data-analysis-panel=method]{height:calc(100% - 34px);overflow:auto}
+.hud-pane .analysis-group[data-analysis-panel=method]{height:calc(100% - 34px);overflow:hidden}
 .hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:2;column-gap:12px}
 .hud-pane .analysis-group[data-analysis-panel=overview] .metric{break-inside:avoid}
 .hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
-.hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:100%;overflow:auto}
+.hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:100%;overflow:hidden}
 .hud-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--hud-line);font:9px var(--hud-mono);color:#607b7d;letter-spacing:.08em}
 .hud-footer strong{color:var(--hud-acid);font-weight:500}
 .hud-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
@@ -119,5 +119,14 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-boot-track:after{content:"";display:block;width:100%;height:100%;background:var(--hud-acid);transform-origin:left;animation:bootLoad .95s .1s both}
 @keyframes bootLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bootFade{to{opacity:0;visibility:hidden}}
 @media(max-width:900px){#scorecardHud{padding:8px 10px 6px;grid-template-rows:58px 44px minmax(0,1fr) 20px}.hud-brand{min-width:0}.hud-subtitle,#langnote{display:none}.hud-toolbar{gap:6px}.hud-pane .verse-radar-layout{grid-template-columns:minmax(180px,.9fr) minmax(220px,1.1fr)}.hud-pane .verse-columns{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){#scorecardHud{grid-template-rows:56px 42px minmax(0,1fr) 18px;padding:6px}.hud-brand img{width:30px;height:30px}.hud-brand .title{font-size:14px}.hud-brand .eyebrow{font-size:8px}.hud-toolbar label{display:none}.hud-toolbar .select{padding:6px;font-size:10px}.hud-tab{padding:0 10px;font-size:9px}.hud-tab:before{margin-right:5px}.hud-stage{padding:8px 0 6px}.hud-pane>.panel{padding:12px!important}.hud-pane .editor-shell{height:30vh;min-height:140px}.hud-pane .stats,.hud-pane .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-pane .verse-radar-layout{display:flex;flex-direction:column;height:100%;gap:6px;overflow:auto}.hud-pane .verse-radar{height:220px;max-height:220px}.hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-pane .verse-columns{grid-template-columns:1fr;overflow:auto}.hud-pane .verse-columns .verse-subpanel{min-height:0}.hud-pane .human-row{grid-template-columns:100px 1fr 20px}.hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}.hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#scorecardHud{grid-template-rows:56px 42px minmax(0,1fr) 18px;padding:6px}.hud-brand img{width:30px;height:30px}.hud-brand .title{font-size:14px}.hud-brand .eyebrow{font-size:8px}.hud-toolbar label{display:none}.hud-toolbar .select{padding:6px;font-size:10px}.hud-tab{padding:0 10px;font-size:9px}.hud-tab:before{margin-right:5px}.hud-stage{padding:8px 0 6px}.hud-pane>.panel{padding:12px!important}.hud-pane .editor-shell{height:30vh;min-height:140px}.hud-pane .stats,.hud-pane .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-pane .verse-radar-layout{display:flex;flex-direction:column;height:calc(100% - 120px);gap:6px;overflow:hidden}.hud-pane .verse-radar{height:220px;max-height:220px}.hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}.hud-pane .verse-columns{grid-template-columns:1fr;overflow:hidden}.hud-pane .verse-columns .verse-subpanel{min-height:0}.hud-pane .human-row{grid-template-columns:100px 1fr 20px}.hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}.hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.hud-canvas{display:none}}
+
+.hud-pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 0;font:9px var(--hud-mono);color:var(--hud-muted)}
+.hud-pager[hidden]{display:none}
+.hud-pager button{border:1px solid #38565b;background:#0a1517;color:var(--hud-cyan);padding:5px 9px;font:9px var(--hud-mono);cursor:pointer}
+.hud-pager button:disabled{opacity:.3;cursor:default}
+.hud-pager span{min-width:42px;text-align:center;color:var(--hud-acid)}
+.hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:calc(100% - 36px)}
+.hud-pane .analysis-group[data-analysis-panel=lines] .line-table{font-size:10px}
+.hud-pane .analysis-group[data-analysis-panel=lines] .line-table td,.hud-pane .analysis-group[data-analysis-panel=lines] .line-table th{padding:5px}
