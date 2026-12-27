@@ -4,7 +4,7 @@
 
 ## Design direction
 
-The Scorecard is presented as a navigable literary environment rather than a conventional dashboard. Six stations keep the existing capabilities discoverable: Compose, Diagnostics, Literary Profile, Versions & Archive, Editorial Lab, and Reader Assessment. The scene is an atmospheric layer around the existing DOM interface; it does not replace the evaluator or move manuscript data to a remote service.
+The Scorecard is presented as a navigable literary environment rather than a conventional dashboard. Six stations keep the existing capabilities discoverable: Compose, Diagnostics, Literary Profile, Versions & Archive, Editorial Lab, and Reader Assessment. The scene combines a faceted literary core, orbital structures, a procedural neon skyline, and six spatial station portals. It is an atmospheric layer around the existing DOM interface; it does not replace the evaluator or move manuscript data to a remote service.
 
 The experience is viewport-locked. Workspace navigation is explicit and keyboard accessible; long poems may still require movement within the editor itself because arbitrary-length text cannot fit into a fixed viewport.
 

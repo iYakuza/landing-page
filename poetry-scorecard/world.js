@@ -65,6 +65,42 @@ import * as THREE from "./vendor/three.module.js";
   floor.material.opacity = 0.22;
   scene.add(floor);
 
+  const skyline = new THREE.Group();
+  scene.add(skyline);
+  const towerMaterials = [
+    new THREE.MeshStandardMaterial({ color: 0x07171b, emissive: 0x092a30, emissiveIntensity: 0.55, metalness: 0.78, roughness: 0.38 }),
+    new THREE.MeshStandardMaterial({ color: 0x0b1719, emissive: 0x102126, emissiveIntensity: 0.48, metalness: 0.72, roughness: 0.42 })
+  ];
+  const neonMaterials = [
+    new THREE.MeshBasicMaterial({ color: 0x69e8ee, transparent: true, opacity: 0.72 }),
+    new THREE.MeshBasicMaterial({ color: 0xeff000, transparent: true, opacity: 0.58 })
+  ];
+  for (let index = 0; index < 30; index++) {
+    const side = index % 2 ? 1 : -1;
+    const width = 0.42 + Math.random() * 0.86;
+    const height = 2.1 + Math.random() * 5.2;
+    const depth = 0.48 + Math.random() * 0.9;
+    const group = new THREE.Group();
+    group.position.set(side * (7.8 + Math.random() * 7.5), -3.45, -7 - Math.random() * 19);
+    const tower = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), towerMaterials[index % towerMaterials.length]);
+    tower.position.y = height / 2;
+    group.add(tower);
+    const neon = neonMaterials[index % neonMaterials.length];
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.022, height * 0.74, 0.024), neon);
+    strip.position.set(side * width * 0.34, height * 0.52, depth / 2 + 0.018);
+    group.add(strip);
+    const windows = 2 + Math.floor(Math.random() * 4);
+    for (let row = 0; row < windows; row++) {
+      const windowStrip = new THREE.Mesh(new THREE.BoxGeometry(width * 0.62, 0.018, 0.022), neon);
+      windowStrip.position.set(0, 0.55 + row * ((height - 0.9) / windows), depth / 2 + 0.022);
+      group.add(windowStrip);
+    }
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), neon);
+    beacon.position.set(0, height + 0.08, 0);
+    group.add(beacon);
+    skyline.add(group);
+  }
+
   const starPositions = new Float32Array(1500 * 3);
   for (let i = 0; i < starPositions.length; i += 3) {
     starPositions[i] = (Math.random() - 0.5) * 58;
@@ -373,19 +409,17 @@ import * as THREE from "./vendor/three.module.js";
   window.addEventListener("pagehide", () => {
     renderer.setAnimationLoop(null);
     window.removeEventListener("resize", resize);
+    const disposedMaterials = new Set();
+    scene.traverse(object => {
+      object.geometry?.dispose();
+      const materials = Array.isArray(object.material) ? object.material : object.material ? [object.material] : [];
+      materials.forEach(material => {
+        if (disposedMaterials.has(material)) return;
+        disposedMaterials.add(material);
+        material.map?.dispose();
+        material.dispose();
+      });
+    });
     renderer.dispose();
-    starGeometry.dispose();
-    crystal.geometry.dispose();
-    crystal.material.dispose();
-    crystalShell.geometry.dispose();
-    crystalShell.material.dispose();
-    coreRings.forEach(ring => { ring.geometry.dispose(); ring.material.dispose(); });
-    portals.forEach(portal => portal.traverse(object => {
-      if (object.isMesh || object.isSprite) {
-        object.geometry?.dispose();
-        if (object.material?.map) object.material.map.dispose();
-        object.material?.dispose();
-      }
-    }));
   }, { once: true });
 })();

@@ -21,7 +21,7 @@ title.textContent="Poetry Scorecard";
 brandCopy.append(eyebrow,title);brand.append(logo,brandCopy);
 const sub=document.createElement("div");sub.className="hud-subtitle";sub.textContent="A literary analysis workstation. Measure patterns, preserve the voice.";
 toolbar.classList.add("hud-toolbar");
-const nav=document.createElement("nav");nav.className="hud-nav";nav.setAttribute("aria-label","Scorecard workspaces");nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");
+const nav=document.createElement("nav");nav.className="hud-nav";nav.setAttribute("aria-label","Scorecard workspaces");nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");const navBreakpoint=matchMedia("(max-width:560px)");const updateNavOrientation=()=>nav.setAttribute("aria-orientation",navBreakpoint.matches?"horizontal":"vertical");updateNavOrientation();navBreakpoint.addEventListener("change",updateNavOrientation);
 const stage=document.createElement("section");stage.className="hud-stage";
 const footer=document.createElement("footer");footer.className="hud-footer";footer.innerHTML='<span><strong>VERSE//OS</strong> · THE LITERARY NEXUS</span><span>LOCAL ANALYSIS · DRAFTS STAY IN THIS BROWSER</span>';
 const mainArea=document.createElement("div");mainArea.className="hud-main";

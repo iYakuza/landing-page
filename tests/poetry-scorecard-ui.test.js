@@ -56,6 +56,8 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(hudJs,/setAttribute\("role","tabpanel"\)/);
  assert.match(hudJs,/nav\.addEventListener\("keydown"/);
  assert.match(world,/scorecard:workspace/);
+ assert.match(world,/const skyline = new THREE\.Group\(\)/);
+ assert.match(hudJs,/updateNavOrientation/);
 });
 
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
