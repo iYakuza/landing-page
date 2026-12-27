@@ -45,7 +45,7 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudCss,/\.hud-pane>\.panel>\*\{pointer-events:auto\}/);
  assert.match(hudCss,/\.hud-pane>\.panel\{height:100%;min-height:0;overflow:auto/);
  assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
- assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)/);
+ assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)/);\n assert.match(hudCss,/@media \\(min-width:1101px\\)[\\s\\S]*?width:50vw[\\s\\S]*?grid-template-columns:clamp\\(104px,10vw,138px\\) minmax\\(0,1fr\\)[\\s\\S]*?\\.hud-rail\\{display:none\\}[\\s\\S]*?inset:0 0 0 50vw[\\s\\S]*?width:50vw/);
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*grid-template-rows:minmax\(0,1fr\)/);
  assert.doesNotMatch(hudCss,/\.hud-nav,\.hud-stage,\.hud-rail\{height:100%;/);
  assert.match(hudCss,/@media\(max-width:760px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
