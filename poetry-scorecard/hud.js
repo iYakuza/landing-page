@@ -42,7 +42,7 @@ function syncJourneyArtifact(){
  const artifactExcerpt=document.getElementById("journeyArtifactExcerpt");
  const artifactState=document.getElementById("journeyArtifactState");
  const text=poem?.value.trim()||"";
- const words=text.replaceAll("\\n"," ").replaceAll("\\r"," ").trim().split(" ").filter(Boolean);
+ const words=text.replaceAll(String.fromCharCode(10)," ").replaceAll(String.fromCharCode(13)," ").trim().split(" ").filter(Boolean);
  const lines=text?text.split(String.fromCharCode(10)).filter(line=>line.trim()).length:0;
  if(artifactTitle)artifactTitle.textContent=title?.value.trim()||"Untitled manuscript";
  if(artifactMeta)artifactMeta.textContent=words.length+" WORDS · "+lines+" LINES";
