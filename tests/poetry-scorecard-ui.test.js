@@ -7,6 +7,7 @@ const html=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/index.html")
 const hudCss=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.css"),"utf8");
 const hudJs=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.js"),"utf8");
 const deployWorkflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/deploy-pages.yml"),"utf8");
+const threeCore=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/vendor/three.core.js"),"utf8");
 test("Poetry Scorecard keeps the existing live evaluator and loads the unified literary layer",()=>{
  assert.match(html,/function run\(\)/);
  assert.match(html,/MATTR lexical diversity/);
@@ -61,6 +62,12 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(world,/scorecard:workspace/);
  assert.match(world,/const skyline = new THREE\.Group\(\)/);
  assert.match(hudJs,/updateNavOrientation/);
+ assert.doesNotMatch(hudJs,/let target=current/);
+ const uuidStart=threeCore.indexOf("function generateUUID()");
+ const uuidEnd=threeCore.indexOf("\n}",uuidStart)+2;
+ const uuidBody=threeCore.slice(uuidStart,uuidEnd);
+ assert.match(uuidBody,/crypto\.getRandomValues\( uuidWords \)/);
+ assert.doesNotMatch(uuidBody,/Math\.random/);
 });
 
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
