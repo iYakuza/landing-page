@@ -1,6 +1,7 @@
 /* Poetry Scorecard HUD — isolated page skin, preserving the evaluator and data model */
 :root{color-scheme:dark;--hud-bg:#070a0b;--hud-panel:#0d1416;--hud-panel-2:#111c1e;--hud-line:#294044;--hud-ink:#e8f0ec;--hud-muted:#8da3a0;--hud-acid:#EFF000;--hud-cyan:#69e8ee;--hud-red:#ff5577;--hud-mono:"DM Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
-html,body{width:100%;min-height:100%;margin:0;background:var(--hud-bg)!important;color:var(--hud-ink)!important}\nhtml.scorecard-hud-ready,html.scorecard-hud-ready body{height:100%;min-height:0;overflow:hidden!important}
+html,body{width:100%;min-height:100%;margin:0;background:var(--hud-bg)!important;color:var(--hud-ink)!important}
+html.scorecard-hud-ready,html.scorecard-hud-ready body{height:100%;min-height:0;overflow:hidden!important}
 body{font-family:Inter,system-ui,sans-serif}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(105,232,238,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(105,232,238,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 92%);opacity:.45}
 body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 4px);opacity:.23}
