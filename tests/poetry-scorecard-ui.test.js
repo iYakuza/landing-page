@@ -28,6 +28,7 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
 });
 test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior",()=>{
  assert.match(html,/poetry-scorecard\/hud\.css/);
+ assert.match(html,/hud\\.js\\?v=20261227-js-cache-3/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
  assert.match(html,/<html lang="en">/);
  assert.match(html,/<div id="scorecardHud">[\s\S]*?<main class="hud-main">[\s\S]*?<nav class="hud-nav"/);
@@ -142,7 +143,7 @@ test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scoreca
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
  assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-scroll-2"));
- assert.ok(deployWorkflow.includes("hud.js?v=20261227-canvas-scroll-2"));
+ assert.ok(deployWorkflow.includes("hud.js?v=20261227-js-cache-3"));
  assert.ok(deployWorkflow.includes("Canvas HUD uses native DOM layout, controls and scroll containers."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
