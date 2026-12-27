@@ -501,3 +501,92 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
   .rail-orbit{height:76px}
   .rail-orbit i:nth-child(3){width:76px;height:76px}
 }
+
+
+/* Final layout contract: one responsive grid, readable navigation, scrollable workspaces. */
+#scorecardHud{
+  height:100dvh;
+  min-height:0;
+  grid-template-rows:62px minmax(0,1fr) 24px;
+  gap:10px;
+}
+.hud-top{min-width:0;flex-wrap:nowrap}
+.hud-brand{flex:0 1 auto;min-width:0}
+.hud-brand-copy{min-width:0}
+.hud-subtitle{flex:0 1 250px}
+.hud-toolbar{flex:0 1 auto;gap:8px}
+.hud-main{grid-template-columns:minmax(132px,0.2fr) minmax(0,1fr) minmax(180px,0.27fr);min-width:0}
+.hud-nav{min-width:0;justify-content:center}
+.hud-tab{min-width:0;overflow-wrap:anywhere}
+.hud-stage{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hud-pane{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hud-pane>.panel{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+.hud-pane>.panel>*{pointer-events:auto}
+.hud-pane .scansion,.hud-pane .verse-archive-list,.hud-pane .verse-proposal-list{overflow:auto}
+.hud-pane .verse-columns{min-height:0}
+.hud-pane .verse-columns .verse-subpanel{min-width:0;overflow:auto}
+.hud-pane .analysis-group[data-analysis-panel=overview],
+.hud-pane .analysis-group[data-analysis-panel=sound],
+.hud-pane .analysis-group[data-analysis-panel=method]{overflow:auto}
+.hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{overflow:auto}
+.hud-footer{min-width:0;gap:12px}
+.hud-footer span{min-width:0}
+
+/* Tablet: all six stations remain visible in a balanced two-row menu. */
+@media(max-width:1100px){
+  #scorecardHud{grid-template-rows:56px minmax(0,1fr) 22px;gap:8px;padding:10px 12px 8px}
+  .hud-top{gap:10px}
+  .hud-subtitle,#langnote{display:none}
+  .hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .hud-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(1,minmax(48px,auto));gap:5px;padding:5px;overflow:visible}
+  .hud-tab{display:flex;justify-content:center;min-height:48px;padding:5px 6px;font-size:clamp(7px,.85vw,9px);line-height:1.25;text-align:center;white-space:normal;letter-spacing:0}
+  .hud-tab:before{flex:0 0 19px;width:19px;height:19px;margin:0 5px 0 0}
+  .hud-stage{grid-row:2;min-height:0}
+  .hud-pane>.panel{padding:14px!important}
+}
+
+/* Phones: three columns by two rows, with normal document scrolling. */
+@media(max-width:620px){
+  html.scorecard-hud-ready,html.scorecard-hud-ready body{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+  #scorecardHud{height:auto;min-height:100svh;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;padding:7px}
+  .hud-top{min-height:48px;flex-wrap:nowrap;gap:6px}
+  .hud-brand{flex:1 1 auto;gap:6px}
+  .hud-brand img{width:28px;height:28px}
+  .hud-brand .title{font-size:clamp(10px,3vw,13px);letter-spacing:0}
+  .hud-brand .eyebrow{font-size:7px;letter-spacing:.07em}
+  .hud-spatial-button{flex:0 0 auto;min-width:34px;padding:6px;font-size:0}
+  .hud-spatial-button:after{content:"XR";font:9px var(--hud-mono)}
+  .hud-toolbar{flex:0 0 auto;margin:0;gap:4px}
+  .hud-toolbar label,#saved{display:none}
+  .hud-toolbar .select{max-width:76px;padding:5px;font-size:9px}
+  .hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(58svh,auto);gap:7px;overflow:visible}
+  .hud-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(48px,auto));gap:5px;padding:5px;overflow:visible}
+  .hud-tab{min-width:0;min-height:48px;padding:5px 4px;justify-content:center;font-size:clamp(7px,2.1vw,9px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  .hud-tab:before{flex:0 0 17px;width:17px;height:17px;margin:0 4px 0 0;font-size:8px}
+  .hud-stage{grid-row:2;min-height:58svh;padding:5px;overflow:visible}
+  .hud-pane{height:auto;min-height:58svh;overflow:visible}
+  .hud-pane>.panel{height:auto;min-height:58svh;overflow:visible;padding:12px!important}
+  .hud-pane .editor-shell{height:clamp(190px,34svh,330px);min-height:190px}
+  .hud-pane .scansion{max-height:220px;overflow:auto}
+  .hud-pane .verse-radar-layout{display:grid;grid-template-columns:minmax(0,1fr);height:auto;max-height:none;overflow:visible;gap:10px}
+  .hud-pane .verse-radar{width:100%;height:auto;max-height:240px}
+  .hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-pane .verse-columns{height:auto;grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible}
+  .hud-pane .verse-columns .verse-subpanel{min-height:130px;overflow:visible}
+  .hud-pane .human-row{grid-template-columns:minmax(76px,100px) minmax(0,1fr) 18px;gap:6px}
+  .hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}
+  .hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-pane .analysis-group[data-analysis-panel=overview],
+  .hud-pane .analysis-group[data-analysis-panel=sound],
+  .hud-pane .analysis-group[data-analysis-panel=lines],
+  .hud-pane .analysis-group[data-analysis-panel=method]{height:auto;max-height:none;overflow:visible}
+  .hud-pane .analysis-group[data-analysis-panel=lines] #lineanalysis{max-height:none;overflow:visible}
+  .hud-footer{min-height:18px;font-size:7px}
+  .hud-footer span:last-child{display:none}
+}
+@media(max-width:360px){
+  .hud-brand .eyebrow{display:none}
+  .hud-brand .title{font-size:10px}
+  .hud-tab{font-size:7px}
+  .hud-tab:before{margin-right:3px}
+}
