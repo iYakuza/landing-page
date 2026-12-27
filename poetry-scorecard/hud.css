@@ -413,7 +413,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 
 
 /* Tablet and compact desktop: put all six stations above the active workspace. */
-@media(max-width:1100px){
+@media(max-width:900px){
   #scorecardHud{grid-template-rows:56px minmax(0,1fr);gap:8px;padding:10px 12px 8px}
   .hud-top{gap:10px}
   .hud-brand{min-width:0}
@@ -548,15 +548,15 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 }
 
 
-/* The shared site skin hides legacy headers globally; restore this page's HUD header. */
-body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
+/* Keep the Scorecard's own masthead visible even when the shared Crystal skin hides generic headers. */
+#scorecardHud>.hud-top{display:flex!important;}
 
 
 /* Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs. */
 
 
 /* Desktop split workspace: Scorecard owns the left half; the Nexus owns the right. */
-@media (min-width:1101px){
+@media (min-width:901px){
   #scorecardHud{
     position:fixed;
     inset:0 auto 0 0;
@@ -601,7 +601,7 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 
 
 /* Fit Scorecard panels to their half-screen column instead of full-width minimums. */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hud-top{min-width:0;gap:7px}
   .hud-brand{flex:1 1 0;min-width:0;gap:7px}
   .hud-brand img{width:28px;height:28px}
@@ -640,14 +640,14 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   text-transform:uppercase;text-align:right;
 }
 .world-instructions strong{color:var(--hud-acid);font-weight:500}
-@media(max-width:1100px){.world-instructions{display:none}}
+@media(max-width:900px){.world-instructions{display:none}}
 
 .world-canvas{cursor:grab}
 .world-canvas.is-dragging{cursor:grabbing}
 
 
 /* The half-screen editor and diagnostics each own their vertical scroll area. */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hud-stage{padding:8px;overflow:hidden}
   .hud-pane{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
   .hud-pane>.panel{box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:100%;overflow:visible;padding:14px!important}
