@@ -18,7 +18,7 @@ import * as THREE from "./vendor/three.module.js";
   document.body.prepend(canvas);
   const worldInstructions = document.createElement("div");
   worldInstructions.className = "world-instructions";
-  worldInstructions.innerHTML = "<strong>NEXUS CONTROLS</strong><br>DRAG TO ORBIT · WASD TO EXPLORE<br>CLICK A PORTAL TO ENTER";
+  worldInstructions.innerHTML = "<strong>NEXUS CONTROLS</strong><br>DRAG TO ORBIT · WASD TO LOOK<br>CLICK A PORTAL TO ENTER";
   document.body.append(worldInstructions);
 
   let renderer;
@@ -449,7 +449,7 @@ import * as THREE from "./vendor/three.module.js";
     const elapsed = clock.getElapsedTime();
     if (!reducedMotion.matches) {
       core.rotation.y = elapsed * 0.12;
-      core.scale.setScalar(1 + Math.max(0, corePulse) * 0.12);
+      core.scale.setScalar((renderer.xr.isPresenting ? 0.72 : 1) * (1 + Math.max(0, corePulse) * 0.12));
       corePulse *= 0.91;
       core.rotation.x = Math.sin(elapsed * 0.16) * 0.12;
       crystalShell.rotation.y = -elapsed * 0.09;
