@@ -4,6 +4,8 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const html=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/index.html"),"utf8");
+const hudCss=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.css"),"utf8");
+const hudJs=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.js"),"utf8");
 test("Poetry Scorecard keeps the existing live evaluator and loads the unified literary layer",()=>{
  assert.match(html,/function run\(\)/);
  assert.match(html,/MATTR lexical diversity/);
@@ -18,4 +20,13 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
  assert.match(html,/not uploaded or synchronised/i);
  assert.match(html,/id="verseCompare"/);
  assert.match(html,/id="versePreviewProposal"/);
+});
+test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator behavior",()=>{
+ assert.match(html,/poetry-scorecard\/hud\.css/);
+ assert.match(html,/poetry-scorecard\/hud\.js/);
+ assert.match(hudCss,/overflow:hidden!important/);
+ assert.match(hudCss,/height:100dvh/);
+ assert.match(hudJs,/definitions=\[\["draft"/);
+ assert.match(hudJs,/data-analysis-panel/);
+ assert.match(hudJs,/verse-evaluator/===/never/); // the HUD is a shell, not a replacement evaluator
 });
