@@ -682,17 +682,11 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 /* Scorecard uses viewport-anchored grid rows: fixed header, expanding workspace. */
 
 
-/* Canvas-rendered Scorecard shell; native DOM remains the accessible interaction layer. */
-#scorecardHud.scorecard-canvas-active{isolation:isolate;background:transparent!important}
-.scorecard-hud-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:auto;pointer-events:none}
-#scorecardHud.scorecard-canvas-active>.hud-top,#scorecardHud.scorecard-canvas-active>.hud-main{position:relative;z-index:1}
-#scorecardHud.scorecard-canvas-active>.hud-top{border-bottom-color:transparent}
-#scorecardHud.scorecard-canvas-active .hud-nav{border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
-#scorecardHud.scorecard-canvas-active .hud-tab,#scorecardHud.scorecard-canvas-active .hud-tab[aria-selected=true]{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
-#scorecardHud.scorecard-canvas-active .hud-stage{border:0!important;background:transparent!important;box-shadow:none!important}
-#scorecardHud.scorecard-canvas-active .hud-pane>.panel{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-#scorecardHud.scorecard-canvas-active .hud-pane>.panel:before{display:none!important}
-#scorecardHud.scorecard-canvas-active .hud-rail .rail-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* Canvas-rendered ambient shell; native DOM owns every panel and control surface. */
+#scorecardHud.scorecard-canvas-active{isolation:isolate}
+.scorecard-hud-canvas{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
+#scorecardHud.scorecard-canvas-active>.hud-top,
+#scorecardHud.scorecard-canvas-active>.hud-main{position:relative;z-index:1}
 
 
 /* Canvas HUD uses native DOM layout, controls and scroll containers. */
