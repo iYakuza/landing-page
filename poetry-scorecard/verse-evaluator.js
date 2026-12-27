@@ -75,12 +75,13 @@
   }
   function diffLines(before,after){
     const a=String(before||"").split(/\r?\n/),b=String(after||"").split(/\r?\n/);
-    const rows=[],max=Math.max(a.length,b.length);
-    for(let i=0;i<max;i++){
-      const left=a[i]===undefined?"":a[i],right=b[i]===undefined?"":b[i];
-      if(left===right)continue;
-      if(left)rows.push({type:"removed",line:i+1,text:left});
-      if(right)rows.push({type:"added",line:i+1,text:right});
+    const n=a.length,m=b.length,dp=Array.from({length:n+1},function(){return new Uint32Array(m+1);});
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    const rows=[];let i=0,j=0;
+    while(i<n||j<m){
+      if(i<n&&j<m&&a[i]===b[j]){i++;j++;continue;}
+      if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1])){rows.push({type:"removed",line:i+1,text:a[i]});i++;}
+      else if(j<m){rows.push({type:"added",line:j+1,text:b[j]});j++;}
     }
     return rows;
   }
