@@ -817,3 +817,74 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 #scorecardHud .hud-pane .analysis-group[data-analysis-panel="overview"] .metric{
   margin:0 0 8px;
 }
+
+
+/* Isolate the Scorecard workspace from the shared site's broad main/nav/section rules.
+   game-ui.css styles generic nav elements as a fixed global dock and adds section padding;
+   neither behavior belongs inside this viewport-anchored application shell. */
+#scorecardHud > .hud-main{
+  display:grid!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  filter:none!important;
+}
+#scorecardHud > .hud-main > .hud-nav{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  z-index:auto!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+}
+#scorecardHud > .hud-main > .hud-stage{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  margin:0!important;
+  padding:8px!important;
+  transform:none!important;
+}
+#scorecardHud .hud-pane{
+  margin:0!important;
+  padding:0!important;
+  border:0;
+}
+#scorecardHud .hud-pane section{
+  padding-block:0!important;
+}
+#scorecardHud .hud-pane > .panel{
+  margin:0!important;
+  padding:14px!important;
+}
+#scorecardHud .hud-pane .verse-subpanel{
+  padding:14px!important;
+}
+@media (max-width:760px){
+  #scorecardHud > .hud-main > .hud-nav{
+    flex-direction:row;
+    height:auto!important;
+  }
+}
