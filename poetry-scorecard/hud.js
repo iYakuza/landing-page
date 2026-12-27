@@ -26,7 +26,7 @@ toolbar.classList.add("hud-toolbar");top.append(brand,sub,toolbar);
 const nav=document.createElement("nav");nav.className="hud-nav";nav.setAttribute("aria-label","Scorecard workspaces");
 const stage=document.createElement("section");stage.className="hud-stage";
 const footer=document.createElement("footer");footer.className="hud-footer";footer.innerHTML='<span><strong>VERSE//OS</strong> · LOCAL ANALYSIS ENVIRONMENT</span><span>NO REMOTE MODEL · DRAFTS STAY IN THIS BROWSER</span>';
-const definitions=[["draft","01","Compose"],["analysis","02","Diagnostics"],["profile","03","Literary profile"],["versions","04","Versions & archive"],["editorial","05","Editorial lab"]];
+const definitions=[["draft","01","Compose"],["analysis","02","Diagnostics"],["profile","03","Literary profile"],["versions","04","Versions & archive"],["editorial","05","Editorial lab"],["reader","06","Reader assessment"]];
 const panes={};
 definitions.forEach(([key,index,label],i)=>{
  const button=document.createElement("button");button.type="button";button.className="hud-tab";button.dataset.view=key;button.dataset.index=index;button.textContent=label;button.setAttribute("aria-selected",i===0?"true":"false");nav.append(button);
@@ -43,6 +43,7 @@ const columns=workbench.querySelector(".verse-columns");
 const versions=document.createElement("section");versions.className="panel";versions.innerHTML='<h2>Version control / local archive</h2>';if(columns)versions.append(columns);panes.versions.append(versions);
 const editorial=[...workbench.querySelectorAll(":scope > .verse-subpanel")].find(el=>el.querySelector("#verseEditorialPrompts"));
 if(editorial){const edit=document.createElement("section");edit.className="panel";edit.innerHTML='<h2>Editorial intervention lab</h2>';edit.append(editorial);panes.editorial.append(edit);}
+const readerPanel=document.querySelector("#human")?.closest("section.panel");if(readerPanel)panes.reader.append(readerPanel);
 const modes=document.createElement("div");modes.className="analysis-modes";modes.setAttribute("aria-label","Diagnostic views");
 const analysis=panels[1],children=[...analysis.children];
 const h2s=children.filter(el=>el.tagName==="H2");
@@ -66,7 +67,7 @@ const ctx=canvas.getContext("2d");let width=0,height=0,raf=0,points=[];
 function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);width=innerWidth;height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:Math.min(58,Math.floor(width/24))},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.3+.3,v:Math.random()*.16+.025,a:Math.random()*.42+.08}));}
 function draw(){ctx.clearRect(0,0,width,height);for(const p of points){p.y-=p.v;if(p.y<0){p.y=height;p.x=Math.random()*width;}ctx.fillStyle="rgba(105,232,238,"+p.a+")";ctx.fillRect(p.x,p.y,p.r,p.r);}raf=requestAnimationFrame(draw);}
 if(ctx&&!matchMedia("(prefers-reduced-motion: reduce)").matches){resize();draw();addEventListener("resize",resize,{passive:true});}
-document.addEventListener("keydown",e=>{if(e.altKey&&e.key>="1"&&e.key<="5"){e.preventDefault();activate(definitions[Number(e.key)-1][0]);}});
+document.addEventListener("keydown",e=>{if(e.altKey&&e.key>="1"&&e.key<="6"){e.preventDefault();activate(definitions[Number(e.key)-1][0]);}});
 const mobile=matchMedia("(max-width:620px)");if(mobile.matches)footer.lastElementChild.textContent="LOCAL ONLY · ALT + 1–5 TO SWITCH";
 window.addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
 })();
