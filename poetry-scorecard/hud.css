@@ -461,6 +461,9 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 }
 @media(max-width:560px){
   #scorecardHud{grid-template-rows:48px minmax(0,1fr) 18px;gap:5px;padding:5px}
+  .hud-top{grid-row:1}
+  .hud-main{grid-row:2}
+  .hud-footer{grid-row:3}
   .hud-top{min-width:0;gap:5px}
   .hud-brand{min-width:0;flex:1 1 auto}
   .hud-brand img{width:27px;height:27px}
