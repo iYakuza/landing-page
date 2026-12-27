@@ -142,6 +142,6 @@ test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scoreca
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
  assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-hud-1"));
- assert.ok(deployWorkflow.includes("Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs."));
+ assert.ok(deployWorkflow.includes("Canvas-rendered Scorecard shell; native DOM remains the accessible interaction layer."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
