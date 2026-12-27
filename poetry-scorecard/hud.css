@@ -743,3 +743,83 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   }
   #scorecardHud .hud-pane.is-active{display:block}
 }
+
+
+/* Unified panel composition: keep cards and controls grouped in a deliberate flow.
+   The panel owns vertical rhythm; inner collections own their compact grid layout. */
+#scorecardHud .hud-pane > .panel{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:10px;
+  height:auto;
+  min-height:100%;
+  overflow:visible;
+}
+#scorecardHud .hud-pane > .panel > *{
+  min-width:0;
+  max-width:100%;
+  margin-block:0!important;
+}
+#scorecardHud .hud-pane .stats,
+#scorecardHud .hud-pane .tiles,
+#scorecardHud .hud-pane .verse-radar-layout,
+#scorecardHud .hud-pane .verse-columns,
+#scorecardHud .hud-pane .verse-dimension-list{
+  align-content:start;
+  align-items:stretch;
+  justify-content:start;
+  min-width:0;
+  width:100%;
+  gap:8px;
+}
+#scorecardHud .hud-pane .stat,
+#scorecardHud .hud-pane .tile,
+#scorecardHud .hud-pane .metric,
+#scorecardHud .hud-pane .verse-subpanel,
+#scorecardHud .hud-pane .verse-detail,
+#scorecardHud .hud-pane .verse-dimension{
+  box-sizing:border-box;
+  min-width:0;
+  align-self:stretch;
+}
+#scorecardHud .hud-pane .verse-workbench{
+  height:auto;
+  min-height:100%;
+  overflow:visible;
+}
+#scorecardHud .hud-pane .verse-radar-layout{
+  height:auto;
+  grid-template-columns:minmax(0,1fr);
+  margin:0;
+}
+#scorecardHud .hud-pane .verse-columns{
+  height:auto;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  margin:0;
+}
+#scorecardHud .hud-pane .verse-columns .verse-subpanel{
+  height:auto;
+  overflow:visible;
+}
+#scorecardHud .hud-pane .analysis-group.is-active{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-content:start;
+  gap:8px;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+}
+#scorecardHud .hud-pane .analysis-group > *{
+  min-width:0;
+  margin-block:0!important;
+}
+#scorecardHud .hud-pane .analysis-group[data-analysis-panel="overview"] #metrics{
+  columns:1;
+  column-gap:0;
+}
+#scorecardHud .hud-pane .analysis-group[data-analysis-panel="overview"] .metric{
+  margin:0 0 8px;
+}
