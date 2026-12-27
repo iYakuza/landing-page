@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T18:40:48.621873Z",
-  "last_processed_sha": "3a3ba253a8f3fe49b72c0952a9b14b5b14233d8b",
+  "updated_at": "2026-12-27T18:55:15.991912Z",
+  "last_processed_sha": "0ccff030ce1b6ded58c90167da3d19dcd7e7117d",
   "entries": [
+    {
+      "id": "0ccff030ce1b6ded58c90167da3d19dcd7e7117d",
+      "timestamp": "2026-12-27T19:54:56+01:00",
+      "category": "CONTENT",
+      "component": "Creative Archive",
+      "title": "Fresh additions to Creative Archive",
+      "description": "This update brings together Remove Poetry Scorecard footer (#248). It updates hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Remove Poetry Scorecard footer (#248)",
+          "url": "https://github.com/iYakuza/landing-page/commit/0ccff030ce1b6ded58c90167da3d19dcd7e7117d",
+          "files": [
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "3a3ba253a8f3fe49b72c0952a9b14b5b14233d8b",
       "timestamp": "2026-12-27T19:40:33+01:00",
@@ -1104,29 +1129,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/455593012794c9cfe38606057d17061895a23436",
           "files": [
             "crystal-lab/starfield.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "c4b6ca1f1b6bbc3cebd1b611a2c3f974b021d545",
-      "timestamp": "2026-12-16T20:32:03+01:00",
-      "category": "FEATURE",
-      "component": "Website Updates",
-      "title": "New capabilities for Website Updates",
-      "description": "This update brings together Add circuit-board background to Crystal Lab (#196). It updates deploy-pages.yml, crystal-lab.css.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/deploy-pages.yml",
-        "crystal-lab/crystal-lab.css"
-      ],
-      "commits": [
-        {
-          "message": "Add circuit-board background to Crystal Lab (#196)",
-          "url": "https://github.com/iYakuza/landing-page/commit/c4b6ca1f1b6bbc3cebd1b611a2c3f974b021d545",
-          "files": [
-            ".github/workflows/deploy-pages.yml",
-            "crystal-lab/crystal-lab.css"
           ]
         }
       ]
