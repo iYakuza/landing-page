@@ -18,8 +18,8 @@ test('V/A Radio follows the Cyberpunk radio player structure',()=>{
     'gd-tracklist',
     'gd-station-name'
   ])assert.ok(radio.includes(marker),'missing radio UI marker: '+marker);
-  assert.match(radio,/aria-label="Previous track"/);
-  assert.match(radio,/aria-label="Next track"/);
+  assert.match(radio,/aria-label="Play radio"/);
+  assert.doesNotMatch(radio,/gd-prev|gd-next|Previous station|Next station/);
   assert.match(radio,/role="progressbar"/);
 });
 
@@ -28,8 +28,6 @@ test('the existing YouTube playlist remains the audio source',()=>{
   assert.match(radio,/https:\/\/www\.youtube\.com\/iframe_api/);
   assert.match(radio,/new YT\.Player/);
   assert.match(radio,/player\.playVideoAt\(index\)/);
-  assert.match(radio,/player\.previousVideo\(\)/);
-  assert.match(radio,/player\.nextVideo\(\)/);
   assert.match(radio,/youtube\.com\/oembed/);
   assert.doesNotMatch(radio,/gd-video-select/);
 });
