@@ -43,6 +43,8 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(html,/hud\.css\?v=20261227-immersive-world-1/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
+ assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
+ assert.match(world,/camera\.position\.copy\(desktopCameraPosition\)/);
  assert.match(world,/requestSession\("immersive-vr"/);
  assert.match(world,/dom-overlay/);
  assert.match(world,/scorecard:navigate/);

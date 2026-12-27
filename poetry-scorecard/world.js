@@ -302,7 +302,16 @@ import * as THREE from "./vendor/three.module.js";
   });
   scene.add(controller);
 
+  const desktopCameraPosition = camera.position.clone();
+  const desktopCameraQuaternion = camera.quaternion.clone();
+  const desktopCorePosition = core.position.clone();
+  const desktopCoreScale = core.scale.clone();
   renderer.xr.addEventListener("sessionstart", () => {
+    camera.position.set(0, 0, 0);
+    camera.quaternion.identity();
+    camera.updateMatrixWorld(true);
+    core.position.set(0, -1.25, -4.8);
+    core.scale.setScalar(0.72);
     portals.forEach((portal, index) => {
       const column = index % 3;
       const row = Math.floor(index / 3);
@@ -314,6 +323,11 @@ import * as THREE from "./vendor/three.module.js";
   });
 
   renderer.xr.addEventListener("sessionend", () => {
+    camera.position.copy(desktopCameraPosition);
+    camera.quaternion.copy(desktopCameraQuaternion);
+    camera.updateMatrixWorld(true);
+    core.position.copy(desktopCorePosition);
+    core.scale.copy(desktopCoreScale);
     portals.forEach(portal => {
       portal.position.copy(portal.userData.desktopPosition);
       portal.scale.setScalar(portal.userData.view === activeView ? 1.13 : 1);
