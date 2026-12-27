@@ -62,7 +62,7 @@ analysis.insertBefore(modes,analysis.firstChild);
 const canvas=document.createElement("canvas");canvas.className="hud-canvas";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
 ["tl","tr","bl","br"].forEach(pos=>{const c=document.createElement("i");c.className="hud-corner "+pos;document.body.append(c)});
 const boot=document.createElement("div");boot.className="hud-boot";boot.innerHTML='<div class="hud-boot-inner"><div class="hud-boot-title">VERSE//OS</div><div>INITIALISING LITERARY ANALYSIS CORE</div><div class="hud-boot-track"></div><div style="margin-top:10px;color:#7f9695">LOCAL ENVIRONMENT · READY</div></div>';document.body.append(boot);
-hud.append(top,nav,stage,footer);main.replaceWith(hud);
+const workbenchAnchor=document.createElement("div");workbenchAnchor.hidden=true;workbenchAnchor.append(workbench);hud.append(top,nav,stage,footer,workbenchAnchor);main.replaceWith(hud);
 const ctx=canvas.getContext("2d");let width=0,height=0,raf=0,points=[];
 function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);width=innerWidth;height=innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);points=Array.from({length:Math.min(58,Math.floor(width/24))},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.3+.3,v:Math.random()*.16+.025,a:Math.random()*.42+.08}));}
 function draw(){ctx.clearRect(0,0,width,height);for(const p of points){p.y-=p.v;if(p.y<0){p.y=height;p.x=Math.random()*width;}ctx.fillStyle="rgba(105,232,238,"+p.a+")";ctx.fillRect(p.x,p.y,p.r,p.r);}raf=requestAnimationFrame(draw);}
