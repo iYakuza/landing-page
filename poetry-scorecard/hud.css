@@ -13,7 +13,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-brand-copy{min-width:0}.hud-brand .eyebrow{font:10px var(--hud-mono);letter-spacing:.13em;color:var(--hud-acid);margin:0 0 3px}
 .hud-brand .title{font:600 19px/1.1 var(--hud-mono);letter-spacing:.04em;margin:0;color:#f5f8ee;text-transform:uppercase}
 .hud-subtitle{font-size:10px;color:var(--hud-muted);max-width:290px;line-height:1.35;border-left:1px solid var(--hud-line);padding-left:16px}
-.hud-toolbar{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
+.hud-toolbar{margin:0 0 0 auto;display:flex;align-items:center;gap:12px;min-width:0}
 .hud-toolbar label{font:10px var(--hud-mono);color:var(--hud-muted)}
 .hud-toolbar .select{background:#101a1c;border:1px solid #426166;border-radius:2px;color:var(--hud-acid);font:11px var(--hud-mono);padding:7px 10px}
 #langnote,#saved{font:9px var(--hud-mono);color:var(--hud-muted);white-space:nowrap}
