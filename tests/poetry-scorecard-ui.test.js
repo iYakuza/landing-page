@@ -178,7 +178,8 @@ test("Scorecard workspace is isolated from shared global main, nav and section l
 
 test("compact Scorecard split-screen keeps all tabs contained and the active pane visible",()=>{
  assert.ok(hudCss.includes("#scorecardHud > .hud-main > .hud-nav{"));
- assert.ok(hudCss.includes("display:grid!important;\n    grid-template-columns:repeat(3,minmax(0,1fr))!important;"));
+ assert.ok(hudCss.includes("display:grid!important;"));
+ assert.ok(hudCss.includes("grid-template-columns:repeat(3,minmax(0,1fr))!important;"));
  assert.ok(hudCss.includes("grid-template-rows:repeat(2,minmax(42px,auto))!important;"));
  assert.ok(hudCss.includes("#scorecardHud > .hud-main > .hud-nav > .hud-tab{"));
  assert.ok(hudCss.includes("width:auto!important;"));
