@@ -174,3 +174,13 @@ test("Scorecard workspace is isolated from shared global main, nav and section l
  assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{\s*margin:0!important;\s*padding:14px!important/);
  assert.match(html,/hud\.css\?v=20261227-hud-isolation-5/);
 });
+
+
+test("compact Scorecard split-screen keeps all tabs contained and the active pane visible",()=>{
+ assert.match(hudCss,/@media \(max-width:760px\)\{[\s\S]*?#scorecardHud > \.hud-main\{[\s\S]*?grid-template-columns:minmax\(0,1fr\)!important;[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)!important/);
+ assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-nav\{[\s\S]*?display:grid!important;[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important;[\s\S]*?grid-template-rows:repeat\(2,minmax\(42px,auto\)\)!important/);
+ assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-nav > \.hud-tab\{[\s\S]*?width:auto!important;[\s\S]*?flex-direction:column!important/);
+ assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-stage\{[\s\S]*?grid-row:2!important;[\s\S]*?height:auto!important;[\s\S]*?min-height:58svh!important/);
+ assert.match(hudCss,/#scorecardHud \.hud-pane\.is-active\{display:block!important\}/);
+ assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
+});
