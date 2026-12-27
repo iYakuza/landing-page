@@ -1,0 +1,386 @@
+import * as THREE from "./vendor/three.module.js";
+
+(() => {
+  "use strict";
+
+  const hud = document.getElementById("scorecardHud");
+  const button = document.getElementById("scorecardSpatialMode");
+  const xrState = document.getElementById("hudSpatialState");
+  if (!hud || !button) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canvas = document.createElement("canvas");
+  canvas.className = "world-canvas";
+  canvas.setAttribute("aria-label", "Interactive three-dimensional literary environment");
+  canvas.setAttribute("role", "img");
+  document.body.prepend(canvas);
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+      stencil: false
+    });
+  } catch (error) {
+    canvas.remove();
+    button.disabled = true;
+    button.textContent = "3D UNAVAILABLE";
+    button.title = "This browser or device could not initialise WebGL.";
+    if (xrState) xrState.textContent = "WEBGL UNAVAILABLE · 2D WORKSPACE ACTIVE";
+    return;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x040a0d, 0.08);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.xr.enabled = true;
+  try { renderer.xr.setReferenceSpaceType("local-floor"); } catch (error) {}
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x040a0d, 0.025);
+  const camera = new THREE.PerspectiveCamera(43, window.innerWidth / window.innerHeight, 0.1, 90);
+  camera.position.set(0, 3.15, 13.5);
+  camera.lookAt(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0x9bbdb7, 0.72));
+  const acidLight = new THREE.PointLight(0xeff000, 28, 22, 2);
+  acidLight.position.set(-4, 3, 3);
+  scene.add(acidLight);
+  const cyanLight = new THREE.PointLight(0x35dbe5, 24, 24, 2);
+  cyanLight.position.set(5, 2, -4);
+  scene.add(cyanLight);
+  const coreLight = new THREE.PointLight(0xeff000, 18, 12, 2);
+  coreLight.position.set(0, 0, -1);
+  scene.add(coreLight);
+
+  const floor = new THREE.GridHelper(54, 72, 0x527276, 0x244247);
+  floor.position.y = -3.45;
+  floor.material.transparent = true;
+  floor.material.opacity = 0.22;
+  scene.add(floor);
+
+  const starPositions = new Float32Array(1500 * 3);
+  for (let i = 0; i < starPositions.length; i += 3) {
+    starPositions[i] = (Math.random() - 0.5) * 58;
+    starPositions[i + 1] = (Math.random() - 0.5) * 34;
+    starPositions[i + 2] = -Math.random() * 38 - 5;
+  }
+  const starGeometry = new THREE.BufferGeometry();
+  starGeometry.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+  const stars = new THREE.Points(
+    starGeometry,
+    new THREE.PointsMaterial({ color: 0x9adbd5, size: 0.045, transparent: true, opacity: 0.72, sizeAttenuation: true })
+  );
+  scene.add(stars);
+
+  const core = new THREE.Group();
+  core.position.set(0, 0.05, -1.35);
+  scene.add(core);
+  const crystal = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.28, 1),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xeff000,
+      emissive: 0x687000,
+      emissiveIntensity: 0.48,
+      metalness: 0.82,
+      roughness: 0.2,
+      clearcoat: 0.9,
+      flatShading: true
+    })
+  );
+  core.add(crystal);
+  const crystalShell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.78, 1),
+    new THREE.MeshBasicMaterial({ color: 0x69e8ee, wireframe: true, transparent: true, opacity: 0.2 })
+  );
+  core.add(crystalShell);
+
+  const coreRings = [];
+  [2.15, 2.65, 3.2].forEach((radius, index) => {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(radius, index === 1 ? 0.012 : 0.007, 8, 120),
+      new THREE.MeshBasicMaterial({
+        color: index === 1 ? 0xeff000 : 0x69e8ee,
+        transparent: true,
+        opacity: index === 1 ? 0.56 : 0.27
+      })
+    );
+    ring.rotation.x = Math.PI / 2 + index * 0.17;
+    ring.rotation.y = index * 0.55;
+    core.add(ring);
+    coreRings.push(ring);
+  });
+
+  const portalViews = [
+    ["draft", "COMPOSE", "01"],
+    ["analysis", "DIAGNOSTICS", "02"],
+    ["profile", "LITERARY DNA", "03"],
+    ["versions", "ARCHIVE", "04"],
+    ["editorial", "EDITORIAL LAB", "05"],
+    ["reader", "READER SIGNAL", "06"]
+  ];
+  const portals = [];
+  const portalTargets = [];
+  const linkMaterial = new THREE.LineDashedMaterial({ color: 0x69e8ee, transparent: true, opacity: 0.2, dashSize: 0.14, gapSize: 0.12 });
+
+  function makeLabel(name, number) {
+    const labelCanvas = document.createElement("canvas");
+    labelCanvas.width = 512;
+    labelCanvas.height = 112;
+    const context = labelCanvas.getContext("2d");
+    context.clearRect(0, 0, 512, 112);
+    context.fillStyle = "rgba(4,12,14,.82)";
+    context.fillRect(8, 10, 496, 92);
+    context.strokeStyle = "rgba(105,232,238,.62)";
+    context.lineWidth = 2;
+    context.strokeRect(8, 10, 496, 92);
+    context.fillStyle = "#eff000";
+    context.font = "22px monospace";
+    context.fillText(number + " /", 24, 68);
+    context.fillStyle = "#e7f2eb";
+    context.font = "bold 28px monospace";
+    context.fillText(name, 104, 68);
+    const texture = new THREE.CanvasTexture(labelCanvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
+    sprite.scale.set(2.15, 0.47, 1);
+    sprite.position.y = 0.88;
+    return sprite;
+  }
+
+  portalViews.forEach(([view, label, number], index) => {
+    const angle = (Math.PI * 2 * index) / portalViews.length - Math.PI / 2;
+    const group = new THREE.Group();
+    group.position.set(Math.cos(angle) * 6.7, Math.sin(angle) * 3.05, -2.2 + (index % 2) * 0.45);
+    group.userData.view = view;
+    group.userData.desktopPosition = group.position.clone();
+
+    const accent = index % 2 ? 0x69e8ee : 0xeff000;
+    const portalMaterial = new THREE.MeshStandardMaterial({
+      color: accent,
+      emissive: accent,
+      emissiveIntensity: 0.42,
+      metalness: 0.72,
+      roughness: 0.24,
+      transparent: true,
+      opacity: 0.9
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.026, 10, 64), portalMaterial);
+    ring.rotation.x = Math.PI * 0.18;
+    group.add(ring);
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.7, 0.008, 6, 64),
+      new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.4 })
+    );
+    halo.rotation.x = Math.PI * 0.28;
+    group.add(halo);
+    const beacon = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.13, 1),
+      new THREE.MeshBasicMaterial({ color: accent })
+    );
+    group.add(beacon);
+    group.add(makeLabel(label, number));
+    scene.add(group);
+    portals.push(group);
+    portalTargets.push(ring, halo, beacon);
+
+    const points = [new THREE.Vector3(0, 0, -1.35), group.position.clone()];
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const line = new THREE.Line(geometry, linkMaterial);
+    line.computeLineDistances();
+    scene.add(line);
+  });
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2(2, 2);
+  const pointerTarget = new THREE.Vector2(0, 0);
+  let hoveredView = "";
+  let activeView = "draft";
+
+  function portalView(object) {
+    let current = object;
+    while (current) {
+      if (current.userData && current.userData.view) return current.userData.view;
+      current = current.parent;
+    }
+    return "";
+  }
+
+  function selectPortal(view) {
+    if (!portalViews.some(item => item[0] === view)) return;
+    document.dispatchEvent(new CustomEvent("scorecard:navigate", { detail: { view } }));
+  }
+
+  function hitTest() {
+    raycaster.setFromCamera(pointer, camera);
+    const hit = raycaster.intersectObjects(portalTargets, false)[0];
+    const next = hit ? portalView(hit.object) : "";
+    if (next !== hoveredView) {
+      hoveredView = next;
+      canvas.style.cursor = next ? "pointer" : "crosshair";
+    }
+  }
+
+  canvas.addEventListener("pointermove", event => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    pointerTarget.set(pointer.x, pointer.y);
+    hitTest();
+  }, { passive: true });
+
+  canvas.addEventListener("click", () => {
+    hitTest();
+    if (hoveredView) selectPortal(hoveredView);
+  });
+
+  document.addEventListener("scorecard:workspace", event => {
+    activeView = event.detail?.view || "draft";
+    portals.forEach(portal => {
+      const active = portal.userData.view === activeView;
+      portal.scale.setScalar(active ? 1.13 : 1);
+      portal.children[0].material.emissiveIntensity = active ? 0.95 : 0.42;
+      portal.children[1].material.opacity = active ? 0.85 : 0.4;
+    });
+  });
+
+  const controller = renderer.xr.getController(0);
+  const controllerRay = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1)]),
+    new THREE.LineBasicMaterial({ color: 0xeff000, transparent: true, opacity: 0.82 })
+  );
+  controllerRay.scale.z = 5;
+  controller.add(controllerRay);
+  controller.addEventListener("select", () => {
+    raycaster.setFromXRController(controller);
+    const hit = raycaster.intersectObjects(portalTargets, false)[0];
+    if (hit) selectPortal(portalView(hit.object));
+  });
+  scene.add(controller);
+
+  renderer.xr.addEventListener("sessionstart", () => {
+    portals.forEach((portal, index) => {
+      const column = index % 3;
+      const row = Math.floor(index / 3);
+      portal.position.set((column - 1) * 1.72, 1.85 - row * 1.28, -3.4);
+      portal.scale.setScalar(1.05);
+    });
+    button.textContent = "EXIT SPATIAL";
+    if (xrState) xrState.textContent = "IMMERSIVE SESSION · PORTAL SELECT";
+  });
+
+  renderer.xr.addEventListener("sessionend", () => {
+    portals.forEach(portal => {
+      portal.position.copy(portal.userData.desktopPosition);
+      portal.scale.setScalar(portal.userData.view === activeView ? 1.13 : 1);
+    });
+    button.textContent = "ENTER SPATIAL";
+    if (xrState) xrState.textContent = "WEBXR READY · SIX SPATIAL PORTALS";
+  });
+
+  button.addEventListener("click", async () => {
+    if (!navigator.xr || !renderer.xr.enabled) return;
+    if (renderer.xr.isPresenting) {
+      await renderer.xr.getSession()?.end();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "CONNECTING";
+    try {
+      const session = await navigator.xr.requestSession("immersive-vr", {
+        requiredFeatures: ["local-floor", "dom-overlay"],
+        optionalFeatures: ["bounded-floor", "hand-tracking"],
+        domOverlay: { root: hud }
+      });
+      await renderer.xr.setSession(session);
+    } catch (error) {
+      if (xrState) xrState.textContent = "SPATIAL SESSION UNAVAILABLE · DESKTOP MODE ACTIVE";
+      button.textContent = "XR RETRY";
+      button.title = "This headset or browser could not start a DOM-overlay VR session.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  async function checkXR() {
+    if (!navigator.xr || !renderer.xr.enabled) {
+      button.disabled = true;
+      button.textContent = "XR NOT DETECTED";
+      button.title = "A WebXR-compatible VR browser and headset are required.";
+      if (xrState) xrState.textContent = "WEBXR NOT DETECTED · 3D WORLD ACTIVE";
+      return;
+    }
+    try {
+      const supported = await navigator.xr.isSessionSupported("immersive-vr");
+      button.disabled = !supported;
+      button.textContent = supported ? "ENTER SPATIAL" : "XR NOT DETECTED";
+      button.title = supported ? "Enter the spatial portal environment." : "This browser does not report immersive VR support.";
+      if (xrState) xrState.textContent = supported ? "WEBXR READY · SIX SPATIAL PORTALS" : "WEBXR NOT SUPPORTED · 3D WORLD ACTIVE";
+    } catch (error) {
+      button.disabled = true;
+      button.textContent = "XR NOT DETECTED";
+      if (xrState) xrState.textContent = "WEBXR CHECK FAILED · 3D WORLD ACTIVE";
+    }
+  }
+  checkXR();
+
+  const clock = new THREE.Clock();
+  const lookTarget = new THREE.Vector3(0, 0, 0);
+  function animate() {
+    const elapsed = clock.getElapsedTime();
+    if (!reducedMotion.matches) {
+      core.rotation.y = elapsed * 0.12;
+      core.rotation.x = Math.sin(elapsed * 0.16) * 0.12;
+      crystalShell.rotation.y = -elapsed * 0.09;
+      crystalShell.rotation.x = elapsed * 0.06;
+      coreRings.forEach((ring, index) => {
+        ring.rotation.z = elapsed * (index % 2 ? -0.07 : 0.055);
+      });
+      if (!renderer.xr.isPresenting) portals.forEach((portal, index) => {
+        portal.rotation.z = Math.sin(elapsed * 0.32 + index) * 0.07;
+        portal.position.y = portal.userData.desktopPosition.y + Math.sin(elapsed * 0.55 + index * 1.2) * 0.09;
+      });
+      stars.rotation.y = elapsed * 0.003;
+      camera.position.x += (pointerTarget.x * 0.38 - camera.position.x) * 0.012;
+      camera.position.y += (3.15 - pointerTarget.y * 0.22 - camera.position.y) * 0.012;
+      camera.lookAt(lookTarget);
+    }
+    renderer.render(scene, camera);
+  }
+  renderer.setAnimationLoop(animate);
+
+  function resize() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+  window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !renderer.xr.isPresenting) renderer.setAnimationLoop(null);
+    else renderer.setAnimationLoop(animate);
+  });
+  window.addEventListener("pagehide", () => {
+    renderer.setAnimationLoop(null);
+    window.removeEventListener("resize", resize);
+    renderer.dispose();
+    starGeometry.dispose();
+    crystal.geometry.dispose();
+    crystal.material.dispose();
+    crystalShell.geometry.dispose();
+    crystalShell.material.dispose();
+    coreRings.forEach(ring => { ring.geometry.dispose(); ring.material.dispose(); });
+    portals.forEach(portal => portal.traverse(object => {
+      if (object.isMesh || object.isSprite) {
+        object.geometry?.dispose();
+        if (object.material?.map) object.material.map.dispose();
+        object.material?.dispose();
+      }
+    }));
+  }, { once: true });
+})();
