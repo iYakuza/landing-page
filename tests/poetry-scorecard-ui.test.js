@@ -34,7 +34,12 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
 assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardToolbarSlot/);
  assert.ok(hudCss.includes("Scorecard left workspace is statically mounted"));
- assert.doesNotMatch(hudJs,/scorecard-hud-pending/);\n assert.match(hudJs,/getContext\\("2d"/);\n assert.match(hudJs,/function drawCanvasHud\\(/);\n assert.match(hudJs,/new ResizeObserver\\(scheduleCanvasDraw\\)/);\n assert.match(hudCss,/\\.scorecard-hud-canvas\\{/);
+ assert.doesNotMatch(hudJs,/scorecard-hud-pending/);
+ assert.match(html,/<canvas id="scorecardHudCanvas" class="scorecard-hud-canvas" aria-hidden="true"><\\/canvas>/);
+ assert.match(hudJs,/getContext\\("2d"/);
+ assert.match(hudJs,/function drawCanvasHud\\(/);
+ assert.match(hudJs,/new ResizeObserver\\(scheduleCanvasDraw\\)/);
+ assert.match(hudCss,/\\.scorecard-hud-canvas\\{/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
