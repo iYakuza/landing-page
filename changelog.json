@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T12:06:58.100917Z",
-  "last_processed_sha": "f0cd2e6892276b644e7cf8ea926d7cd973322bd0",
+  "updated_at": "2026-12-27T12:26:04.618770Z",
+  "last_processed_sha": "7aea47195bd2c8d9b8e2e586d485880738c65d52",
   "entries": [
+    {
+      "id": "7aea47195bd2c8d9b8e2e586d485880738c65d52",
+      "timestamp": "2026-12-27T13:25:49+01:00",
+      "category": "CONTENT",
+      "component": "Creative Archive",
+      "title": "Fresh additions to Creative Archive",
+      "description": "This update brings together Build Poetry Scorecard HUD as static first-paint HTML (#231). It updates hud.css, hud.js, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Build Poetry Scorecard HUD as static first-paint HTML (#231)",
+          "url": "https://github.com/iYakuza/landing-page/commit/7aea47195bd2c8d9b8e2e586d485880738c65d52",
+          "files": [
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "f0cd2e6892276b644e7cf8ea926d7cd973322bd0",
       "timestamp": "2026-12-27T13:06:40+01:00",
@@ -1259,27 +1286,6 @@
         {
           "message": "Save Human Archive editor structure 1049",
           "url": "https://github.com/iYakuza/landing-page/commit/0ad9fbf8aa1288eece8780ab4809a29103347edc",
-          "files": [
-            "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "f60aa0117b01164ac80d382e8d5d1502c65feb46",
-      "timestamp": "2026-12-13T12:02:58+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Save Human Archive editor structure 1049. It updates human-archive.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json"
-      ],
-      "commits": [
-        {
-          "message": "Save Human Archive editor structure 1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/f60aa0117b01164ac80d382e8d5d1502c65feb46",
           "files": [
             "content/human-archive.json"
           ]
