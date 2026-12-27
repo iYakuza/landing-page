@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T12:29:06.097478Z",
-  "last_processed_sha": "2a5ea2dade170783fa1f8bb19684dfe5383e738c",
+  "updated_at": "2026-12-27T12:37:43.610779Z",
+  "last_processed_sha": "11f9f45fb87cb7fe21f39208103f9be0953642a9",
   "entries": [
+    {
+      "id": "11f9f45fb87cb7fe21f39208103f9be0953642a9",
+      "timestamp": "2026-12-27T13:37:22+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Poetry Scorecard desktop workspace collapsing to 52px (#233). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Poetry Scorecard desktop workspace collapsing to 52px (#233)",
+          "url": "https://github.com/iYakuza/landing-page/commit/11f9f45fb87cb7fe21f39208103f9be0953642a9",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "2a5ea2dade170783fa1f8bb19684dfe5383e738c",
       "timestamp": "2026-12-27T13:28:51+01:00",
@@ -1271,27 +1298,6 @@
             "green-dream/guest-notes/architecture-of-harm/index.html",
             "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
             "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "7909a8fab7f28da799f100bc060d18300103080a",
-      "timestamp": "2026-12-13T13:27:50+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Save Human Archive editor structure 1049. It updates human-archive.json.",
-      "commit_count": 1,
-      "files": [
-        "content/human-archive.json"
-      ],
-      "commits": [
-        {
-          "message": "Save Human Archive editor structure 1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/7909a8fab7f28da799f100bc060d18300103080a",
-          "files": [
-            "content/human-archive.json"
           ]
         }
       ]
