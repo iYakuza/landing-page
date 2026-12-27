@@ -34,7 +34,8 @@ import * as THREE from "./vendor/three.module.js";
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  const worldWidth = window.innerWidth >= 1101 ? window.innerWidth * 0.5 : window.innerWidth;
+  renderer.setSize(worldWidth, window.innerHeight);
   renderer.setClearColor(0x040a0d, 0.08);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -44,9 +45,10 @@ import * as THREE from "./vendor/three.module.js";
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x040a0d, 0.025);
-  const camera = new THREE.PerspectiveCamera(43, window.innerWidth / window.innerHeight, 0.1, 90);
+  const camera = new THREE.PerspectiveCamera(43, worldWidth / window.innerHeight, 0.1, 90);
   camera.position.set(0, 3.15, 13.5);
-  camera.lookAt(0, 0, 0);
+  const lookTarget = new THREE.Vector3(0, 0, 0);
+  camera.lookAt(lookTarget);
 
   scene.add(new THREE.AmbientLight(0x9bbdb7, 0.72));
   const acidLight = new THREE.PointLight(0xeff000, 28, 22, 2);
@@ -269,6 +271,11 @@ import * as THREE from "./vendor/three.module.js";
     pointerTarget.set(pointer.x, pointer.y);
     hitTest();
   }
+  canvas.addEventListener("wheel", event => {
+    if (window.innerWidth < 1101 || renderer.xr.isPresenting) return;
+    event.preventDefault();
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z + event.deltaY * 0.008, 7.5, 24);
+  }, { passive: false });
   canvas.addEventListener("pointermove", updatePointer, { passive: true });
   canvas.addEventListener("pointerdown", updatePointer, { passive: true });
 
@@ -385,7 +392,6 @@ import * as THREE from "./vendor/three.module.js";
   checkXR();
 
   const clock = new THREE.Clock();
-  const lookTarget = new THREE.Vector3(0, 0, 0);
   function animate() {
     const elapsed = clock.getElapsedTime();
     if (!reducedMotion.matches) {
@@ -425,10 +431,11 @@ import * as THREE from "./vendor/three.module.js";
   syncRenderLoop();
 
   function resize() {
-    camera.aspect = window.innerWidth / window.innerHeight;
+    const worldWidth = window.innerWidth >= 1101 ? window.innerWidth * 0.5 : window.innerWidth;
+    camera.aspect = worldWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(worldWidth, window.innerHeight);
   }
   window.addEventListener("resize", resize, { passive: true });
   document.addEventListener("visibilitychange", syncRenderLoop);

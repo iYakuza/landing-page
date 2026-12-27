@@ -550,3 +550,50 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
   #scorecardHud{min-height:390px;grid-template-rows:62px minmax(260px,1fr) 24px}
   .hud-main{height:100%;min-height:260px;align-self:stretch}
 }
+
+
+/* Desktop split workspace: Scorecard owns the left half; the Nexus owns the right. */
+@media (min-width:1101px){
+  #scorecardHud{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:50vw;
+    max-width:50vw;
+    height:100dvh;
+    min-height:0;
+    grid-template-rows:62px minmax(0,1fr) 24px;
+    gap:8px;
+    padding:10px;
+    overflow:hidden;
+    background:linear-gradient(90deg,rgba(2,12,15,.94),rgba(2,12,15,.78));
+    border-right:1px solid rgba(105,232,238,.32);
+  }
+  .hud-top{gap:8px}
+  .hud-brand{flex:1 1 auto;min-width:0}
+  .hud-brand .eyebrow{font-size:8px}
+  .hud-brand .title{font-size:clamp(15px,1.7vw,23px)}
+  .hud-subtitle{display:none}
+  .hud-toolbar{gap:5px}
+  .hud-main{
+    height:100%;
+    min-height:0;
+    grid-template-columns:clamp(104px,10vw,138px) minmax(0,1fr);
+    gap:8px;
+    overflow:hidden;
+  }
+  .hud-nav{padding:6px;gap:6px;overflow-y:auto;overscroll-behavior:contain}
+  .hud-tab{min-width:0;padding:7px 5px;font-size:clamp(8px,.68vw,10px);overflow-wrap:anywhere}
+  .hud-stage{height:100%;min-height:0;overflow:hidden}
+  .hud-pane{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .hud-pane>.panel{height:auto;min-height:100%;overflow:visible}
+  .hud-rail{display:none}
+  .hud-footer{font-size:8px}
+  .world-canvas{
+    position:fixed;
+    inset:0 0 0 50vw;
+    width:50vw;
+    height:100dvh;
+    z-index:0;
+    touch-action:pan-y;
+  }
+}
