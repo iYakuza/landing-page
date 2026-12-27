@@ -123,12 +123,12 @@ jobs:
           scorecard_url="${SITE_URL%/}/poetry-scorecard/"
           html_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "$scorecard_url" -o "$html_file"
-          for marker in "hud.css?v=20261227-reference-header-fix-8" "hud.js?v=20261227-reference-header-fix-8" "world.js?v=20261227-reference-header-fix-8"; do
+          for marker in "hud.css?v=20261227-clean-rebuild-9" "hud.js?v=20261227-clean-rebuild-9" "world.js?v=20261227-clean-rebuild-9"; do
             grep -Fq "$marker" "$html_file" || { echo "Published Poetry Scorecard is missing $marker" >&2; exit 1; }
           done
           css_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "${SITE_URL%/}/poetry-scorecard/hud.css" -o "$css_file"
-          grep -Fq "Canvas HUD uses native DOM layout, controls and scroll containers." "$css_file" || {
+          grep -Fq "Reference-matched Scorecard shell keeps the native editor and six workspaces in a two-column HUD." "$css_file" || {
             echo "Published Poetry Scorecard stylesheet is missing the canvas HUD contract" >&2
             exit 1
           }
