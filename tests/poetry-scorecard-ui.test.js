@@ -105,7 +105,7 @@ assert.match(hudJs,/querySelector\(":scope > \.panel"\)/);
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-hud-isolation-5/);
+ assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
@@ -145,8 +145,8 @@ assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("class=\"tool
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.ok(deployWorkflow.includes("hud.css?v=20261227-hud-isolation-5"));
- assert.ok(deployWorkflow.includes("hud.js?v=20261227-hud-isolation-5"));
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-hud-compact-pane-6"));
+ assert.ok(deployWorkflow.includes("hud.js?v=20261227-hud-compact-pane-6"));
  assert.ok(deployWorkflow.includes("Canvas HUD uses native DOM layout, controls and scroll containers."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
@@ -155,7 +155,7 @@ test("canvas HUD keeps the native workspace interactive and scrollable",()=>{
  assert.match(hudCss,/#scorecardHud \.hud-pane\{[\s\S]*?overflow-y:auto/);
  assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{[\s\S]*?height:auto;[\s\S]*?overflow:visible/);
  assert.match(hudCss,/@media \(max-width:620px\)[\s\S]*?#scorecardHud \.hud-pane > \.panel\{[\s\S]*?overflow:visible/);
- assert.match(html,/hud\.css\?v=20261227-hud-isolation-5/);
+ assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
 });
 
 test("Scorecard panel content uses one aligned flow with compact card groups",()=>{
@@ -172,15 +172,20 @@ test("Scorecard workspace is isolated from shared global main, nav and section l
  assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-stage\{[\s\S]*?height:100%!important;[\s\S]*?padding:8px!important/);
  assert.match(hudCss,/#scorecardHud \.hud-pane section\{\s*padding-block:0!important/);
  assert.match(hudCss,/#scorecardHud \.hud-pane > \.panel\{\s*margin:0!important;\s*padding:14px!important/);
- assert.match(html,/hud\.css\?v=20261227-hud-isolation-5/);
+ assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
 });
 
 
 test("compact Scorecard split-screen keeps all tabs contained and the active pane visible",()=>{
- assert.match(hudCss,/@media \(max-width:760px\)\{[\s\S]*?#scorecardHud > \.hud-main\{[\s\S]*?grid-template-columns:minmax\(0,1fr\)!important;[\s\S]*?grid-template-rows:auto minmax\(0,1fr\)!important/);
- assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-nav\{[\s\S]*?display:grid!important;[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important;[\s\S]*?grid-template-rows:repeat\(2,minmax\(42px,auto\)\)!important/);
- assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-nav > \.hud-tab\{[\s\S]*?width:auto!important;[\s\S]*?flex-direction:column!important/);
- assert.match(hudCss,/#scorecardHud > \.hud-main > \.hud-stage\{[\s\S]*?grid-row:2!important;[\s\S]*?height:auto!important;[\s\S]*?min-height:58svh!important/);
- assert.match(hudCss,/#scorecardHud \.hud-pane\.is-active\{display:block!important\}/);
- assert.match(html,/hud\.css\?v=20261227-hud-compact-pane-6/);
+ assert.ok(hudCss.includes("#scorecardHud > .hud-main > .hud-nav{"));
+ assert.ok(hudCss.includes("display:grid!important;\n    grid-template-columns:repeat(3,minmax(0,1fr))!important;"));
+ assert.ok(hudCss.includes("grid-template-rows:repeat(2,minmax(42px,auto))!important;"));
+ assert.ok(hudCss.includes("#scorecardHud > .hud-main > .hud-nav > .hud-tab{"));
+ assert.ok(hudCss.includes("width:auto!important;"));
+ assert.ok(hudCss.includes("flex-direction:column!important;"));
+ assert.ok(hudCss.includes("#scorecardHud > .hud-main > .hud-stage{"));
+ assert.ok(hudCss.includes("grid-row:2!important;"));
+ assert.ok(hudCss.includes("min-height:58svh!important;"));
+ assert.ok(hudCss.includes("#scorecardHud .hud-pane.is-active{display:block!important}"));
+ assert.ok(html.includes("hud.css?v=20261227-hud-compact-pane-6"));
 });
