@@ -53,4 +53,4 @@ See [release and branch-protection guidance](docs/operations/RELEASE.md) and the
 
 ## Security
 
-Never commit credentials, private CMS data, or unpublished media. Supabase publishable keys are public client identifiers, not secret keys; access to Supabase data must still be protected by Row Level Security. Secret/service-role keys must never appear in browser code or repository history.
+Never commit credentials, private CMS data, or unpublished media. Owner-only CMS tokens are supplied by the owner at sign-in and kept in browser session storage for the active editing session. Do not put access tokens in source files, commits, URLs, or public content. Keep unpublished data in the private GitHub companion repository.
