@@ -76,7 +76,7 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
  assert.match(world,/const lookTarget = new THREE\.Vector3\(0, 0, 0\)/);
  assert.match(world,/const worldWidth = window\.innerWidth >= 1101 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
- assert.match(world,/renderer\.setSize\(worldWidth, window\.innerHeight\)/);
+ assert.match(world,/renderer\.setSize\(worldWidth, window\.innerHeight\)/);\n assert.match(world,/canvas\.addEventListener\("wheel"/);\n assert.match(world,/THREE\.MathUtils\.clamp\(camera\.position\.z/);
  assert.match(world,/camera\.position\.copy\(desktopCameraPosition\)/);
  assert.match(world,/requestSession\("immersive-vr"/);
  assert.match(world,/dom-overlay/);
