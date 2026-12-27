@@ -5,6 +5,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const html=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/index.html"),"utf8");
 const hudCss=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.css"),"utf8");
+const gameUiCss=fs.readFileSync(path.join(__dirname,"../game-ui.css"),"utf8");
 const hudJs=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/hud.js"),"utf8");
 const deployWorkflow=fs.readFileSync(path.join(__dirname,"../.github/workflows/deploy-pages.yml"),"utf8");
 const threeCore=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/vendor/three.core.js"),"utf8");
