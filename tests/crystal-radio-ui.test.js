@@ -29,6 +29,12 @@ test('V/A Radio follows the Cyberpunk radio player structure',()=>{
   assert.match(radio,/border:1px solid rgba\(94,246,255/);
   assert.match(radio,/text-shadow:0 0 12px rgba\(94,246,255/);
   assert.doesNotMatch(radio,/gd-prev|gd-next|Previous station|Next station/);
+  assert.match(radio,/vha-radio-reference-theme/);
+  assert.match(radio,/SIGNAL \/ ACTIVE/);
+  assert.match(radio,/TRANSPORT CONTROL/);
+  assert.match(radio,/02 \/ /);
+  assert.match(radio,/grid-template-columns:27px minmax\\(0,1fr\\) auto 12px/);
+  assert.match(radio,/border-left:2px solid #EFF000/);
   assert.match(radio,/role="progressbar"/);
 });
 
