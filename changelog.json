@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T13:28:12.966834Z",
-  "last_processed_sha": "a6c0b883381eed5a3517f1755a2c139eec980141",
+  "updated_at": "2026-12-27T13:34:43.625368Z",
+  "last_processed_sha": "9d89cdf92bf7f849298dff237f63b8877f61c30a",
   "entries": [
+    {
+      "id": "9d89cdf92bf7f849298dff237f63b8877f61c30a",
+      "timestamp": "2026-12-27T14:34:26+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix the Poetry Scorecard left workspace layout (#238). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix the Poetry Scorecard left workspace layout (#238)",
+          "url": "https://github.com/iYakuza/landing-page/commit/9d89cdf92bf7f849298dff237f63b8877f61c30a",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "a6c0b883381eed5a3517f1755a2c139eec980141",
       "timestamp": "2026-12-27T14:27:55+01:00",
@@ -1110,72 +1137,6 @@
             "crystal-lab/faceted/index.html",
             "crystal-lab/faceted/storage-sandbox.js",
             "tests/crystal-faceted-lab.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "a6ea971c23e8305b497054543198564b203ac49e",
-      "timestamp": "2026-12-16T18:09:31+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Add isolated cinematic Crystal experiment page; Add reduced-motion-aware Crystal entrance; Isolate cinematic Crystal experiment storage; and 4 more related changes. It updates README.md, cinematic.js, index.html, storage-sandbox.js.",
-      "commit_count": 7,
-      "files": [
-        "crystal-lab/cinematic/README.md",
-        "crystal-lab/cinematic/cinematic.js",
-        "crystal-lab/cinematic/index.html",
-        "crystal-lab/cinematic/storage-sandbox.js"
-      ],
-      "commits": [
-        {
-          "message": "Add isolated cinematic Crystal experiment page",
-          "url": "https://github.com/iYakuza/landing-page/commit/a8a52ec5c1778c8d32d486aa56cfff0eb96dd25d",
-          "files": [
-            "crystal-lab/cinematic/index.html"
-          ]
-        },
-        {
-          "message": "Add reduced-motion-aware Crystal entrance",
-          "url": "https://github.com/iYakuza/landing-page/commit/99fb2128534f4b8ed4042dde139e42e43512e8dc",
-          "files": [
-            "crystal-lab/cinematic/cinematic.js"
-          ]
-        },
-        {
-          "message": "Isolate cinematic Crystal experiment storage",
-          "url": "https://github.com/iYakuza/landing-page/commit/2f5e8a6d0643ac4c51cc3f35a237e1236ca240c1",
-          "files": [
-            "crystal-lab/cinematic/storage-sandbox.js"
-          ]
-        },
-        {
-          "message": "Document cinematic Crystal experiment",
-          "url": "https://github.com/iYakuza/landing-page/commit/ec3be31fcd651323262a258884a1dcd6f0a1f909",
-          "files": [
-            "crystal-lab/cinematic/README.md"
-          ]
-        },
-        {
-          "message": "Clarify the Crystal entry cue",
-          "url": "https://github.com/iYakuza/landing-page/commit/63f5bf1528adaaab7a045b66852a7ffaa5c6c281",
-          "files": [
-            "crystal-lab/cinematic/index.html"
-          ]
-        },
-        {
-          "message": "Harden cinematic lab storage isolation fallback",
-          "url": "https://github.com/iYakuza/landing-page/commit/795436fbde99e4604956891126c288653e84a314",
-          "files": [
-            "crystal-lab/cinematic/storage-sandbox.js"
-          ]
-        },
-        {
-          "message": "Correct storage namespace enumeration fallback",
-          "url": "https://github.com/iYakuza/landing-page/commit/528c59f27523b3f657597916b0f36624a4070f87",
-          "files": [
-            "crystal-lab/cinematic/storage-sandbox.js"
           ]
         }
       ]
