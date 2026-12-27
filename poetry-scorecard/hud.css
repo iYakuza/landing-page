@@ -426,3 +426,75 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 .hud-pane>.panel>*{pointer-events:none}
 
 .hud-pane .editor{resize:none;overflow:auto}
+
+
+/* Responsive composition: keep the complete station menu readable and give
+   the active workspace priority over decorative side columns. */
+@media(max-width:1100px){
+  #scorecardHud{grid-template-rows:58px minmax(0,1fr) 22px;gap:8px;padding:10px 12px 8px}
+  .hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr);gap:8px}
+  .hud-rail{display:none}
+  .hud-nav{grid-row:1;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:5px;padding:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .hud-tab{flex:0 0 auto;width:auto;min-width:0;min-height:38px;padding:6px 12px;white-space:nowrap;font-size:9px}
+  .hud-tab:before{flex:0 0 22px;width:22px;height:22px;margin-right:7px}
+  .hud-stage{grid-row:2;min-width:0;padding:8px}
+  .hud-pane>.panel{padding:14px!important}
+  .hud-pane .verse-radar-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .hud-pane .verse-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:900px){
+  #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding:8px}
+  .hud-top{gap:8px}
+  .hud-brand{gap:7px}
+  .hud-brand img{width:30px;height:30px}
+  .hud-brand .title{font-size:14px}
+  .hud-subtitle,#langnote{display:none}
+  .hud-toolbar{gap:6px}
+  .hud-toolbar label{display:none}
+  .hud-toolbar .select{padding:6px 8px}
+  .hud-main{grid-template-rows:46px minmax(0,1fr);gap:6px}
+  .hud-nav{gap:4px}
+  .hud-tab{min-height:40px;padding:6px 10px}
+  .hud-pane .editor-shell{height:clamp(170px,30vh,280px);min-height:0}
+  .hud-pane .stats,.hud-pane .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-pane .verse-radar-layout{height:auto;min-height:0}
+}
+@media(max-width:560px){
+  #scorecardHud{grid-template-rows:48px minmax(0,1fr) 18px;gap:5px;padding:5px}
+  .hud-top{min-width:0;gap:5px}
+  .hud-brand{min-width:0;flex:1 1 auto}
+  .hud-brand img{width:27px;height:27px}
+  .hud-brand .title{font-size:11px;letter-spacing:0}
+  .hud-brand .eyebrow{font-size:7px;letter-spacing:.08em}
+  .hud-spatial-button{flex:0 0 auto;min-width:34px;padding:6px;font-size:0}
+  .hud-spatial-button:after{content:"XR";font:9px var(--hud-mono)}
+  .hud-toolbar{flex:0 0 auto;margin-left:0}
+  .hud-toolbar .select{max-width:76px;padding:5px;font-size:9px}
+  .hud-main{grid-template-rows:44px minmax(0,1fr);gap:5px}
+  .hud-nav{padding:2px;gap:4px;overflow-x:auto;overscroll-behavior-x:contain}
+  .hud-tab{flex:0 0 auto;width:auto;min-width:0;min-height:38px;padding:5px 9px;font-size:8px;letter-spacing:0}
+  .hud-tab:before{flex:0 0 19px;width:19px;height:19px;margin-right:5px;font-size:8px}
+  .hud-stage{padding:4px}
+  .hud-pane>.panel{padding:10px!important}
+  .hud-pane .verse-radar-layout{display:flex;flex-direction:column;height:auto;max-height:none;gap:8px;overflow:visible}
+  .hud-pane .verse-radar{width:100%;height:auto;max-height:210px}
+  .hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-pane .verse-columns{height:auto;grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible}
+  .hud-pane .verse-columns .verse-subpanel{min-height:120px;overflow:auto}
+  .hud-pane .human-row{grid-template-columns:minmax(72px,100px) minmax(0,1fr) 18px;gap:6px}
+  .hud-pane .analysis-group[data-analysis-panel=overview] #metrics{columns:1}
+  .hud-pane .analysis-group[data-analysis-panel=sound] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud-footer{font-size:7px}
+  .hud-footer span:last-child{display:none}
+}
+@media(max-height:700px) and (min-width:561px){
+  #scorecardHud{grid-template-rows:52px minmax(0,1fr) 20px;gap:6px;padding-top:7px;padding-bottom:6px}
+  .hud-main{gap:7px}
+  .hud-nav{gap:4px;padding:6px}
+  .hud-tab{min-height:42px}
+  .hud-pane>.panel{padding:10px 12px!important}
+  .hud-pane .editor-shell{height:clamp(150px,27vh,230px);min-height:0}
+  .rail-card{padding:8px}
+  .rail-orbit{height:76px}
+  .rail-orbit i:nth-child(3){width:76px;height:76px}
+}
