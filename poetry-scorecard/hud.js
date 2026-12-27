@@ -9,7 +9,7 @@ const workbench=document.getElementById("verseWorkbench");
 if(!toolbar||!layout||!workbench)return;
 const panels=[...layout.querySelectorAll(":scope > .panel")];
 if(panels.length<2)return;
-const hud=document.getElementById("scorecardHud"),top=hud?.querySelector(".hud-top"),brand=hud?.querySelector(".hud-brand"),sub=hud?.querySelector(".hud-subtitle"),spatialButton=document.getElementById("scorecardSpatialMode"),toolbar=main.querySelector(":scope > .toolbar"),toolbarSlot=document.getElementById("scorecardToolbarSlot"),nav=hud?.querySelector(".hud-nav"),stage=hud?.querySelector(".hud-stage"),footer=hud?.querySelector(".hud-footer"),mainArea=hud?.querySelector(".hud-main"),rail=hud?.querySelector(".hud-rail"),workbenchAnchor=document.getElementById("scorecardWorkbenchSource");
+const hud=document.getElementById("scorecardHud"),top=hud?.querySelector(".hud-top"),brand=hud?.querySelector(".hud-brand"),sub=hud?.querySelector(".hud-subtitle"),spatialButton=document.getElementById("scorecardSpatialMode"),toolbarSlot=document.getElementById("scorecardToolbarSlot"),nav=hud?.querySelector(".hud-nav"),stage=hud?.querySelector(".hud-stage"),footer=hud?.querySelector(".hud-footer"),mainArea=hud?.querySelector(".hud-main"),rail=hud?.querySelector(".hud-rail"),workbenchAnchor=document.getElementById("scorecardWorkbenchSource");
 if(!hud||!top||!toolbar||!toolbarSlot||!nav||!stage||!footer||!workbenchAnchor)return;
 toolbar.classList.add("hud-toolbar");toolbarSlot.replaceWith(toolbar);
 const navBreakpoint=matchMedia("(max-width:560px)");const updateNavOrientation=()=>nav.setAttribute("aria-orientation",navBreakpoint.matches?"horizontal":"vertical");updateNavOrientation();navBreakpoint.addEventListener("change",updateNavOrientation);
