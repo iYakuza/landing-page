@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T11:56:07.404343Z",
-  "last_processed_sha": "42d1a8b4bfbc9c044ad355d92b82146cf23074b6",
+  "updated_at": "2026-12-27T12:01:23.889244Z",
+  "last_processed_sha": "016ac9d0f17db31034584d9f91c08c2a2e4cb7a4",
   "entries": [
+    {
+      "id": "016ac9d0f17db31034584d9f91c08c2a2e4cb7a4",
+      "timestamp": "2026-12-27T13:01:08+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Prevent Poetry Scorecard legacy layout flash (#228). It updates deploy-pages.yml, hud.css, hud.js, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Prevent Poetry Scorecard legacy layout flash (#228)",
+          "url": "https://github.com/iYakuza/landing-page/commit/016ac9d0f17db31034584d9f91c08c2a2e4cb7a4",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "42d1a8b4bfbc9c044ad355d92b82146cf23074b6",
       "timestamp": "2026-12-27T12:55:51+01:00",
@@ -1257,67 +1286,6 @@
             "human-archive/archive.js",
             "human-archive/index.html",
             "tests/github-store-media.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "d446083cb2c81d0e7c0e27e31f6d35371cf62d89",
-      "timestamp": "2026-12-12T21:05:27+01:00",
-      "category": "FEATURE",
-      "component": "Website Experience",
-      "title": "New capabilities for Website Experience",
-      "description": "This update brings together Add Old School editorial mood (#171). It updates site-safety.yml, 404.html, index.html, media.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/site-safety.yml",
-        "404.html",
-        "cms/index.html",
-        "cms/media.html",
-        "cv/index.html",
-        "docs/mood-engine/IMPLEMENTATION_NOTES.md",
-        "docs/mood-engine/MOOD_PROFILES.md",
-        "docs/mood-engine/README.md",
-        "game-ui.js",
-        "green-dream/guest-notes/architecture-of-harm/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
-        "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
-        "green-dream/guest-notes/ethical-framework/index.html",
-        "green-dream/guest-notes/ethical-framework/ro/index.html",
-        "green-dream/guest-notes/index.html",
-        "green-dream/guest-notes/integration-without-assimilation/index.html",
-        "green-dream/guest-notes/revision-history/index.html",
-        "green-dream/index.html",
-        "human-archive/index.html",
-        "index.html",
-        "privacy-policy.html",
-        "secure-your-soul/index.html",
-        "shared/crystal/crystal-loader.js",
-        "shared/crystal/tools/mood.js"
-      ],
-      "commits": [
-        {
-          "message": "Add Old School editorial mood (#171)",
-          "url": "https://github.com/iYakuza/landing-page/commit/d446083cb2c81d0e7c0e27e31f6d35371cf62d89",
-          "files": [
-            ".github/workflows/site-safety.yml",
-            "404.html",
-            "cms/index.html",
-            "cms/media.html",
-            "cv/index.html",
-            "docs/mood-engine/IMPLEMENTATION_NOTES.md",
-            "docs/mood-engine/MOOD_PROFILES.md",
-            "docs/mood-engine/README.md",
-            "game-ui.js",
-            "green-dream/guest-notes/architecture-of-harm/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan/index.html",
-            "green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/index.html"
           ]
         }
       ]
