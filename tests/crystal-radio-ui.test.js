@@ -28,7 +28,7 @@ test('the existing YouTube playlist remains the audio source',()=>{
   assert.ok(radio.includes('https://www.youtube.com/iframe_api'));
   assert.match(radio,/new YT\.Player/);
   assert.match(radio,/player\.playVideoAt\(index\)/);
-  assert.match(radio,/youtube\.com\/oembed/);
+  assert.ok(radio.includes('youtube.com/oembed'));
   assert.doesNotMatch(radio,/gd-video-select/);
 });
 
