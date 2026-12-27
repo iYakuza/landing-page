@@ -23,24 +23,24 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
  assert.match(html,/id="verseCompare"/);
  assert.match(html,/id="versePreviewProposal"/);
 });
-test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator behavior",()=>{
+test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior",()=>{
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
- assert.doesNotMatch(hudCss,/@media\\(max-width:(1050|900|560)px\\)/);
- assert.equal((hudCss.match(/@media\\(max-width:/g)||[]).length,4);
- assert.match(hudCss,/\\.hud-pane>\\.panel>\\*\\{pointer-events:auto\\}/);
- assert.match(hudCss,/\\.hud-pane>\\.panel\\{height:100%;min-height:0;overflow:auto/);
- assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
- assert.match(hudCss,/@media\\(max-width:760px\\)[\\s\\S]*?grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
- assert.match(hudCss,/@media\\(max-width:620px\\)[\\s\\S]*?overflow-y:auto!important/);
-
- assert.match(hudCss,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
- assert.match(hudCss,/overflow-y:auto!important/);
+ assert.doesNotMatch(hudCss,/@media\(max-width:(1050|900|560)px\)/);
+ assert.equal((hudCss.match(/@media\(max-width:/g)||[]).length,4);
+ assert.match(hudCss,/\.hud-pane>\.panel>\*\{pointer-events:auto\}/);
  assert.match(hudCss,/\.hud-pane>\.panel\{height:100%;min-height:0;overflow:auto/);
+ assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
+ assert.match(hudCss,/@media\(max-width:760px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?overflow-y:auto!important/);
+
+
+
+
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/dataset\.analysisPanel/);
  assert.match(hudJs,/function addPager/);
