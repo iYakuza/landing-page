@@ -640,3 +640,6 @@ body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 }
 .world-instructions strong{color:var(--hud-acid);font-weight:500}
 @media(max-width:1100px){.world-instructions{display:none}}
+
+.world-canvas{cursor:grab}
+.world-canvas.is-dragging{cursor:grabbing}
