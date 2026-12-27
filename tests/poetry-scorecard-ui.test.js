@@ -12,7 +12,10 @@ test("Poetry Scorecard keeps the existing live evaluator and loads the unified l
  assert.match(html,/function run\(\)/);
  assert.match(html,/MATTR lexical diversity/);
  assert.match(html,/id="poem"/);
+assert.match(html,/class="panel verse-workbench"/);
  assert.match(html,/id="verseWorkbench"/);
+ assert.ok(html.indexOf('id="hud-pane-reader"')<html.indexOf("<script>"));
+ assert.ok(html.indexOf('id="poem"')<html.indexOf("<script>"));
  assert.match(html,/verse-evaluator\.js/);
  assert.match(html,/window\.PoetryScorecardCore=/);
 });
@@ -27,9 +30,10 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
  assert.match(html,/<html lang="en">/);
- assert.match(html,/<div id="scorecardHud">[\s\S]*?<nav class="hud-nav"/);
+ assert.match(html,/<div id="scorecardHud">[\s\S]*?<main class="hud-main">[\s\S]*?<nav class="hud-nav"/);
  assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
- assert.ok(hudCss.includes("#scorecardSource{display:none!important;}"));
+assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardToolbarSlot/);
+ assert.ok(hudCss.includes("Scorecard left workspace is statically mounted"));
  assert.doesNotMatch(hudJs,/scorecard-hud-pending/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
@@ -75,17 +79,22 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.match(hudJs,/dataset\.analysisPanel/);
  assert.match(hudJs,/function addPager/);
  assert.match(hudJs,/addPager\(document\.querySelector\("#lineanalysis"\)/);
- assert.match(hudJs,/workbenchAnchor\.append\(workbench\)/);
+assert.doesNotMatch(hudJs,/workbenchAnchor|append\(workbench\)|scorecardSource/);
  assert.doesNotMatch(hudJs,/main\.replaceWith\(hud\)/);
- assert.match(hudJs,/const workbench=document\.getElementById\("verseWorkbench"\)/);
+assert.match(html,/id="hud-pane-draft"[^>]*>[\s\S]*?<section class="panel">/);
+ assert.match(html,/id="hud-pane-analysis"[^>]*>[\s\S]*?<section class="panel">/);
+ assert.match(html,/id="hud-pane-profile"[^>]*>[\s\S]*?class="panel verse-workbench"/);
+ assert.match(html,/id="hud-pane-versions"[^>]*>[\s\S]*?<section class="panel">/);
+ assert.match(html,/id="hud-pane-editorial"[^>]*>[\s\S]*?<section class="panel">/);
+ assert.match(html,/id="hud-pane-reader"[^>]*>[\s\S]*?<section class="panel">/);
  assert.match(html,/id="hud-tab-reader"[^>]*>Reader assessment<\/button>/);
- assert.match(hudJs,/closest\("section\.panel"\)/);
+assert.match(hudJs,/querySelector\(":scope > \.panel"\)/);
  assert.doesNotMatch(hudJs,/PoetryScorecardCore|VerseEvaluator/); // evaluator remains independent
 });
 test("the immersive world is locally hosted, XR-capable, and keeps the evaluator independent",()=>{
  const world=fs.readFileSync(path.join(__dirname,"../poetry-scorecard/world.js"),"utf8");
  assert.match(html,/type="module" src="\/landing-page\/poetry-scorecard\/world\.js\?v=20261227-nexus-orbit-1/);
- assert.match(html,/hud\.css\?v=20261227-grid-workspace-2/);
+ assert.match(html,/hud\.css\?v=20261227-static-left-2/);
  assert.match(world,/from "\.\/vendor\/three\.module\.js"/);
  assert.match(world,/renderer\.xr\.enabled = true/);
  assert.match(world,/camera\.position\.set\(0, 0, 0\)/);
@@ -105,9 +114,9 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(world,/prefers-reduced-motion/);
  assert.match(world,/function syncRenderLoop\(\)/);
  assert.doesNotMatch(world,/https?:\/\//);
- assert.match(hudJs,/hud-main/);
+assert.match(hudJs,/hud-pane-/);
  assert.match(html,/id="hudSpatialState"/);
- assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("id=\"scorecardToolbarSlot\""));
+assert.ok(html.indexOf("id=\"scorecardSpatialMode\"")<html.indexOf("class=\"toolbar hud-toolbar\""));
  assert.match(hudJs,/scorecard:navigate/);
  assert.match(html,/role="tablist"/);
  assert.equal((html.match(/role="tabpanel"/g)||[]).length,6);
@@ -125,7 +134,7 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
- assert.ok(deployWorkflow.includes("hud.css?v=20261227-grid-workspace-2"));
- assert.ok(deployWorkflow.includes("Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace"));
+ assert.ok(deployWorkflow.includes("hud.css?v=20261227-static-left-2"));
+ assert.ok(deployWorkflow.includes("Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });

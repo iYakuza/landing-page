@@ -123,13 +123,13 @@ jobs:
           scorecard_url="${SITE_URL%/}/poetry-scorecard/"
           html_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "$scorecard_url" -o "$html_file"
-          for marker in "hud.css?v=20261227-grid-workspace-2" "hud.js?v=20261227-static-shell-1" "world.js?v=20261227-nexus-orbit-1"; do
+          for marker in "hud.css?v=20261227-static-left-2" "hud.js?v=20261227-static-left-2" "world.js?v=20261227-nexus-orbit-1"; do
             grep -Fq "$marker" "$html_file" || { echo "Published Poetry Scorecard is missing $marker" >&2; exit 1; }
           done
           css_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "${SITE_URL%/}/poetry-scorecard/hud.css" -o "$css_file"
-          grep -Fq "Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace" "$css_file" || {
-            echo "Published Poetry Scorecard stylesheet is missing the viewport grid workspace contract" >&2
+          grep -Fq "Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs." "$css_file" || {
+            echo "Published Poetry Scorecard stylesheet is missing the static left-workspace contract" >&2
             exit 1
           }
           for asset in poetry-scorecard/hud.js poetry-scorecard/world.js poetry-scorecard/vendor/three.module.js; do
