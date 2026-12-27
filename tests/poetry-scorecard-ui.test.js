@@ -35,8 +35,9 @@ test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
  assert.match(hudJs,/document\.documentElement\.classList\.add\("scorecard-hud-ready"\)/);
  assert.match(hudCss,/height:100dvh/);
- assert.match(hudCss,/#scorecardHud\\{[\\s\\S]*?inset:0 auto 0 0;[\\s\\S]*?height:auto/);
- assert.doesNotMatch(hudCss,/\\.hud-main\\{[^}]*flex:1 1 0/);
+ assert.ok(hudCss.includes("inset:0 auto 0 0;\n    width:50vw;\n    max-width:50vw;\n    height:auto;"));
+ assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr) 22px;"));
+ assert.ok(!hudCss.includes(".hud-main{\n  display:grid;\n  flex:1 1 0;"));
  assert.match(hudCss,/#scorecardHud\{[\s\S]*?position:fixed;[\s\S]*?inset:0;/);
  assert.ok(hudCss.includes("body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}"));
  assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\) 24px/);
