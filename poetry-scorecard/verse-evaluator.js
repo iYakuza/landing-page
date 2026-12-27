@@ -26,10 +26,10 @@
     const words=Array.isArray(core.words)?core.words.length:0;
     const lines=Array.isArray(core.lines)?core.lines.length:0;
     const pairs=Math.max(0,lines-1);
-    const imagery=words?clamp((safeNumber(core.imageryHits,0)/words)/0.15*10,0,10):0;
+    const imagery=words>=3?clamp((safeNumber(core.imageryHits,0)/words)/0.15*10,0,10):5;
     const echoes=safeNumber(core.rhymes,0)+safeNumber(core.alliteration,0)+safeNumber(core.assonance,0);
-    const sonority=pairs?clamp(echoes/(3*pairs)*10,0,10):0;
-    const density=clamp(10*(0.65*safeNumber(core.density,0)+0.35*safeNumber(core.mattr,0)),0,10);
+    const sonority=pairs?clamp(echoes/(3*pairs)*10,0,10):5;
+    const density=words>=5?clamp(10*(0.65*safeNumber(core.density,0)+0.35*safeNumber(core.mattr,0)),0,10):5;
     const values={
       imagery:round(imagery),
       metaphor:round(clamp(safeNumber(ratings.metaphor,5),0,10)),
