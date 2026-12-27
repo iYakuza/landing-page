@@ -52,6 +52,9 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(hudJs,/hudSpatialState/);
  assert.ok(hudJs.indexOf("const spatialButton")<hudJs.indexOf("top.append(brand,sub,spatialButton,toolbar)"));
  assert.match(hudJs,/scorecard:navigate/);
+ assert.match(hudJs,/setAttribute\("role","tablist"\)/);
+ assert.match(hudJs,/setAttribute\("role","tabpanel"\)/);
+ assert.match(hudJs,/nav\.addEventListener\("keydown"/);
  assert.match(world,/scorecard:workspace/);
 });
 

@@ -250,6 +250,7 @@ import * as THREE from "./vendor/three.module.js";
       portal.children[1].material.opacity = active ? 0.85 : 0.4;
     });
   });
+  document.dispatchEvent(new CustomEvent("scorecard:workspace", { detail: { view: document.querySelector(".hud-tab[aria-selected=true]")?.dataset.view || "draft" } }));
 
   const controller = renderer.xr.getController(0);
   const controllerRay = new THREE.Line(

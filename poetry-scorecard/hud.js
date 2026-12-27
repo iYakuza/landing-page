@@ -21,7 +21,7 @@ title.textContent="Poetry Scorecard";
 brandCopy.append(eyebrow,title);brand.append(logo,brandCopy);
 const sub=document.createElement("div");sub.className="hud-subtitle";sub.textContent="A literary analysis workstation. Measure patterns, preserve the voice.";
 toolbar.classList.add("hud-toolbar");
-const nav=document.createElement("nav");nav.className="hud-nav";nav.setAttribute("aria-label","Scorecard workspaces");
+const nav=document.createElement("nav");nav.className="hud-nav";nav.setAttribute("aria-label","Scorecard workspaces");nav.setAttribute("role","tablist");nav.setAttribute("aria-orientation","vertical");
 const stage=document.createElement("section");stage.className="hud-stage";
 const footer=document.createElement("footer");footer.className="hud-footer";footer.innerHTML='<span><strong>VERSE//OS</strong> · THE LITERARY NEXUS</span><span>LOCAL ANALYSIS · DRAFTS STAY IN THIS BROWSER</span>';
 const mainArea=document.createElement("div");mainArea.className="hud-main";
@@ -31,11 +31,12 @@ const spatialButton=document.createElement("button");spatialButton.id="scorecard
 const definitions=[["draft","01","Compose"],["analysis","02","Diagnostics"],["profile","03","Literary profile"],["versions","04","Versions & archive"],["editorial","05","Editorial lab"],["reader","06","Reader assessment"]];
 const panes={};
 definitions.forEach(([key,index,label],i)=>{
- const button=document.createElement("button");button.type="button";button.className="hud-tab";button.dataset.view=key;button.dataset.index=index;button.textContent=label;button.setAttribute("aria-selected",i===0?"true":"false");nav.append(button);
- const pane=document.createElement("section");pane.className="hud-pane"+(i===0?" is-active":"");pane.dataset.pane=key;pane.setAttribute("aria-label",label);stage.append(pane);panes[key]=pane;
+ const button=document.createElement("button");button.type="button";button.className="hud-tab";button.id="hud-tab-"+key;button.setAttribute("role","tab");button.setAttribute("aria-controls","hud-pane-"+key);button.dataset.view=key;button.dataset.index=index;button.textContent=label;button.setAttribute("aria-selected",i===0?"true":"false");button.tabIndex=i===0?0:-1;nav.append(button);
+ const pane=document.createElement("section");pane.id="hud-pane-"+key;pane.className="hud-pane"+(i===0?" is-active":"");pane.dataset.pane=key;pane.setAttribute("role","tabpanel");pane.setAttribute("aria-labelledby",button.id);pane.tabIndex=0;stage.append(pane);panes[key]=pane;
  button.addEventListener("click",()=>activate(key));
 });
-function activate(key){if(!panes[key])return;Object.entries(panes).forEach(([name,pane])=>pane.classList.toggle("is-active",name===key));nav.querySelectorAll("button").forEach(button=>button.setAttribute("aria-selected",button.dataset.view===key?"true":"false"));document.dispatchEvent(new CustomEvent("scorecard:workspace",{detail:{view:key}}));}
+nav.addEventListener("keydown",event=>{const buttons=[...nav.querySelectorAll("[role=tab]")],current=buttons.indexOf(document.activeElement);let target=current;if(event.key==="Home")target=0;else if(event.key==="End")target=buttons.length-1;else if(["ArrowDown","ArrowRight"].includes(event.key))target=(current+1)%buttons.length;else if(["ArrowUp","ArrowLeft"].includes(event.key))target=(current-1+buttons.length)%buttons.length;else return;event.preventDefault();buttons[target].focus();activate(buttons[target].dataset.view);});
+function activate(key){if(!panes[key])return;Object.entries(panes).forEach(([name,pane])=>pane.classList.toggle("is-active",name===key));nav.querySelectorAll("button").forEach(button=>{const selected=button.dataset.view===key;button.setAttribute("aria-selected",selected?"true":"false");button.tabIndex=selected?0:-1;});document.dispatchEvent(new CustomEvent("scorecard:workspace",{detail:{view:key}}));}
 panes.draft.append(panels[0]);
 panes.analysis.append(panels[1]);
 const profile=document.createElement("section");profile.className="panel";profile.innerHTML='<h2>Literary profile / eight dimensions</h2>'; 
