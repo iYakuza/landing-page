@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T14:35:29.690036Z",
-  "last_processed_sha": "8de2a06b38396b313cf00d116e87f3ee04befd9b",
+  "updated_at": "2026-12-27T17:47:41.364276Z",
+  "last_processed_sha": "4553a5bd51a2bb53aba31ea00ceebed1929c5276",
   "entries": [
+    {
+      "id": "4553a5bd51a2bb53aba31ea00ceebed1929c5276",
+      "timestamp": "2026-12-27T18:47:27+01:00",
+      "category": "CONTENT",
+      "component": "Website Updates",
+      "title": "Fresh additions to Website Updates",
+      "description": "This update brings together Make Poetry Scorecard workspace fill the viewport. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Make Poetry Scorecard workspace fill the viewport",
+          "url": "https://github.com/iYakuza/landing-page/commit/4553a5bd51a2bb53aba31ea00ceebed1929c5276",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "8de2a06b38396b313cf00d116e87f3ee04befd9b",
       "timestamp": "2026-12-27T15:35:13+01:00",
@@ -1107,31 +1134,6 @@
             "crystal-lab/faceted/faceted-crystal.js",
             "crystal-lab/faceted/index.html",
             "crystal-lab/faceted/storage-sandbox.js",
-            "tests/crystal-faceted-lab.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6b112c09bd459ab432a2087714c57a62318ccefb",
-      "timestamp": "2026-12-16T19:44:23+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Enlarge and stabilize the Faceted Crystal (#193). It updates faceted-crystal.css, faceted-crystal.js, crystal-faceted-lab.test.js.",
-      "commit_count": 1,
-      "files": [
-        "crystal-lab/faceted/faceted-crystal.css",
-        "crystal-lab/faceted/faceted-crystal.js",
-        "tests/crystal-faceted-lab.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Enlarge and stabilize the Faceted Crystal (#193)",
-          "url": "https://github.com/iYakuza/landing-page/commit/6b112c09bd459ab432a2087714c57a62318ccefb",
-          "files": [
-            "crystal-lab/faceted/faceted-crystal.css",
-            "crystal-lab/faceted/faceted-crystal.js",
             "tests/crystal-faceted-lab.test.js"
           ]
         }
