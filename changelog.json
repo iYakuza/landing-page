@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T01:46:24.857163Z",
-  "last_processed_sha": "6539b3545246f31fe94e69751d12bba05a2840e1",
+  "updated_at": "2026-12-27T02:13:59.039846Z",
+  "last_processed_sha": "b5a4302dd23920c00d5ef88bc9668ec84510bb67",
   "entries": [
+    {
+      "id": "b5a4302dd23920c00d5ef88bc9668ec84510bb67",
+      "timestamp": "2026-12-27T03:13:29+01:00",
+      "category": "CONTENT",
+      "component": "Creative Archive",
+      "title": "Fresh additions to Creative Archive",
+      "description": "This update brings together Unify Poetry Scorecard into an explainable literary critique studio (#214). It updates index.html, verse-evaluator.js, poetry-scorecard-ui.test.js, poetry-scorecard.test.js.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/index.html",
+        "poetry-scorecard/verse-evaluator.js",
+        "tests/poetry-scorecard-ui.test.js",
+        "tests/poetry-scorecard.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Unify Poetry Scorecard into an explainable literary critique studio (#214)",
+          "url": "https://github.com/iYakuza/landing-page/commit/b5a4302dd23920c00d5ef88bc9668ec84510bb67",
+          "files": [
+            "poetry-scorecard/index.html",
+            "poetry-scorecard/verse-evaluator.js",
+            "tests/poetry-scorecard-ui.test.js",
+            "tests/poetry-scorecard.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "6539b3545246f31fe94e69751d12bba05a2840e1",
       "timestamp": "2026-12-27T02:46:11+01:00",
@@ -1279,41 +1306,6 @@
           "url": "https://github.com/iYakuza/landing-page/commit/819120b3fb2a15e31fe4d8805b7ebda548dd96ba",
           "files": [
             "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6468af9b7b90061d3c26c268135ecbe54c12981b",
-      "timestamp": "2026-12-11T14:03:21+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Restore two-column Transmissions layout parity (#164). It updates site-performance.test.js, archive-standard.css, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "tests/site-performance.test.js",
-        "transmissions/archive-standard.css",
-        "transmissions/index.html",
-        "transmissions/the-awakening/index.html",
-        "transmissions/the-descent/index.html",
-        "transmissions/the-reconnection/index.html",
-        "transmissions/the-return/index.html",
-        "transmissions/the-transformation/index.html"
-      ],
-      "commits": [
-        {
-          "message": "Restore two-column Transmissions layout parity (#164)",
-          "url": "https://github.com/iYakuza/landing-page/commit/6468af9b7b90061d3c26c268135ecbe54c12981b",
-          "files": [
-            "tests/site-performance.test.js",
-            "transmissions/archive-standard.css",
-            "transmissions/index.html",
-            "transmissions/the-awakening/index.html",
-            "transmissions/the-descent/index.html",
-            "transmissions/the-reconnection/index.html",
-            "transmissions/the-return/index.html",
-            "transmissions/the-transformation/index.html"
           ]
         }
       ]
