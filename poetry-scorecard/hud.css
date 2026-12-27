@@ -549,7 +549,7 @@ body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;back
 
 
 /* Keep the Scorecard's own masthead visible even when the shared Crystal skin hides generic headers. */
-#scorecardHud>.hud-top{display:flex!important;}
+body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}
 
 
 /* Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs. */
