@@ -111,5 +111,6 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
 });
 test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scorecard",()=>{
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
+ assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
