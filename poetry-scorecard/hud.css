@@ -1,3 +1,4 @@
+/* Reference-matched Scorecard shell keeps the native editor and six workspaces in a two-column HUD. */
 /* Poetry Scorecard — clean reference-matched workspace shell.
    The HTML evaluator owns content and state; this file owns the page composition. */
 :root{
