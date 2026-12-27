@@ -128,7 +128,7 @@ jobs:
           done
           css_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "${SITE_URL%/}/poetry-scorecard/hud.css" -o "$css_file"
-          grep -Fq "Scorecard workspace fills the remaining viewport height between fixed header and footer" "$css_file" || {
+          grep -Fq "Scorecard uses viewport-anchored grid rows: fixed header/footer, expanding workspace" "$css_file" || {
             echo "Published Poetry Scorecard stylesheet is missing the full-height flex workspace contract" >&2
             exit 1
           }
