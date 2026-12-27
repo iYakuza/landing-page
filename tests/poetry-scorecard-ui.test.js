@@ -37,6 +37,8 @@ test("The six literary passages are navigable from the map and the workspace rai
  assert.match(html,/id="journeyArtifactMeta"/);
  assert.match(html,/id="journeyArtifactExcerpt"/);
  assert.match(html,/id="journeyCurrentPassage"/);
+ assert.match(html,/id="journeyPassageNote"/);
+ assert.match(hudJs,/const passageNotes=/);
  assert.match(hudJs,/journeyNodes\.forEach\(button=>button\.addEventListener/);
  assert.match(hudJs,/function syncJourneyArtifact\(\)/);
  assert.match(hudJs,/journeyCurrentPassage/);
