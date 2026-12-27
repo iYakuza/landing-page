@@ -49,6 +49,7 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(world,/dom-overlay/);
  assert.match(world,/scorecard:navigate/);
  assert.match(world,/prefers-reduced-motion/);
+ assert.match(world,/function syncRenderLoop\(\)/);
  assert.doesNotMatch(world,/https?:\/\//);
  assert.match(hudJs,/hud-main/);
  assert.match(hudJs,/hudSpatialState/);

@@ -319,6 +319,7 @@ import * as THREE from "./vendor/three.module.js";
       portal.scale.setScalar(1.05);
     });
     button.textContent = "EXIT SPATIAL";
+    renderer.setAnimationLoop(animate);
     if (xrState) xrState.textContent = "IMMERSIVE SESSION · PORTAL SELECT";
   });
 
@@ -333,6 +334,7 @@ import * as THREE from "./vendor/three.module.js";
       portal.scale.setScalar(portal.userData.view === activeView ? 1.13 : 1);
     });
     button.textContent = "ENTER SPATIAL";
+    syncRenderLoop();
     if (xrState) xrState.textContent = "WEBXR READY · SIX SPATIAL PORTALS";
   });
 
@@ -407,7 +409,20 @@ import * as THREE from "./vendor/three.module.js";
     }
     renderer.render(scene, camera);
   }
-  renderer.setAnimationLoop(animate);
+  function syncRenderLoop() {
+    if (document.hidden && !renderer.xr.isPresenting) {
+      renderer.setAnimationLoop(null);
+      return;
+    }
+    if (reducedMotion.matches && !renderer.xr.isPresenting) {
+      renderer.setAnimationLoop(null);
+      renderer.render(scene, camera);
+      return;
+    }
+    renderer.setAnimationLoop(animate);
+  }
+  reducedMotion.addEventListener("change", syncRenderLoop);
+  syncRenderLoop();
 
   function resize() {
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -416,10 +431,7 @@ import * as THREE from "./vendor/three.module.js";
     renderer.setSize(window.innerWidth, window.innerHeight);
   }
   window.addEventListener("resize", resize, { passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && !renderer.xr.isPresenting) renderer.setAnimationLoop(null);
-    else renderer.setAnimationLoop(animate);
-  });
+  document.addEventListener("visibilitychange", syncRenderLoop);
   window.addEventListener("pagehide", () => {
     renderer.setAnimationLoop(null);
     window.removeEventListener("resize", resize);
