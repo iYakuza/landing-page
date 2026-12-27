@@ -8,7 +8,7 @@ The experience is layered onto the existing static GitHub Pages site. It does no
 - `shared/storybook/storybook.js` supplies the six-beat interactive narrative, attribution, and persistent journey controls.
 - `shared/storybook/storybook.css` supplies the responsive visual and motion system.
 - `game-ui.js` loads the route configuration before the existing Crystal runtime and storybook on all visitor-facing HTML pages, including nested Guest Notes and policy pages, so the persistent Crystal dock and attribution stay available throughout the site.
-- `shared/crystal/tools/constellation.js` consumes the same canonical route configuration, so the constellation and rocket route cannot drift independently.
+- `shared/storybook/routes.js` defines the 12-stop narrative route used by the Storybook. The site-wide Crystal constellation is a separate navigation map in `shared/crystal/tools/constellation.js`; it also includes utility and admin destinations (such as Poetry Scorecard) that are not Storybook chapters.
 - `human-archive/archive.js` and `transmissions/posts.js` render source records in the shared columbarium format while retaining the existing data and publishing flows.
 
 ## Run locally

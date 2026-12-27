@@ -16,7 +16,7 @@
   function applyPattern(patternName) {
     const map = document.getElementById("vha-world-map");
     const pattern = patterns[patternName];
-    const nodes = [...(map?.querySelectorAll(".vha-map-node") || [])].filter(node => node.dataset.node !== "creator");
+    const nodes = [...(map?.querySelectorAll(".vha-map-node") || [])].filter(node => node.dataset.node !== "creator" && node.dataset.node !== "poetry");
     if (!map || !pattern || !nodes.length) return;
     const saved = map.vhaConstellation?.getSavedPositions?.() || {};
     nodes.forEach((node, index) => {

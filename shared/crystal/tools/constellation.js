@@ -25,6 +25,7 @@
     ["/landing-page/transmissions", "TRANSMISSIONS", "SIGNAL ARCHIVE"],
     ["/landing-page/signals", "THE CIRCLE", "COMMUNITY CHANNEL"],
     ["/landing-page/cv", "CV", "PERSONNEL FILE"],
+    ["/landing-page/poetry-scorecard", "POETRY SCORECARD", "POETIC ANALYSIS"],
     ["/landing-page/cms", "CREATOR WORKSHOP", "PRIVATE ACCESS"]
   ];
   const current = pageMap.find(([prefix]) => path.startsWith(prefix)) || ["", "EGO", "PERSONAL NODE"];
@@ -41,6 +42,7 @@
     ["THE CIRCLE","COMMUNITY CHANNEL","/landing-page/signals/","circle","main"],
     ["SECURE YOUR SOUL","RESTRICTED PROGRAM","/landing-page/secure-your-soul/","secure","main"],
     ["CV","PERSONNEL FILE","/landing-page/cv/","cv","main"],
+    ["POETRY SCORECARD","POETIC ANALYSIS","/landing-page/poetry-scorecard/","poetry","main"],
     ["CREATOR WORKSHOP","PRIVATE ACCESS","/landing-page/cms/","creator","admin"],
   ];
   // Remove the page-level header entirely. The shared bottom navigation remains the sole global navigation.
@@ -90,7 +92,7 @@
   const destinationList=map.querySelector(".vha-map-destinations");
   const constellationField=map.querySelector(".vha-constellation-field");
   const constellationRoutes={
-    main:["ego","archive","garden","transmissions","circle","secure","cv"],
+    main:["ego","archive","garden","transmissions","circle","secure","cv","poetry"],
     movements:["transmissions","awakening","descent","reconnection","transformation","return"]
   };
   const constellationPaths={
@@ -100,7 +102,7 @@
   const defaultStarPositions={
     ego:[34,6],archive:[34,18],garden:[34,30],transmissions:[34,42],
     awakening:[67,47],descent:[74,55],reconnection:[78,63],transformation:[74,71],return:[67,79],
-    circle:[34,84],secure:[34,92],cv:[34,98],creator:[88,18],
+    circle:[34,84],secure:[34,92],cv:[34,98],poetry:[84,88],creator:[88,18],
   };
   const constellationPositionKey="stars-v3-journey-tree";
   let savedStarPositions={};
