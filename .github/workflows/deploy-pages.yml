@@ -129,7 +129,7 @@ jobs:
           css_file="$(mktemp)"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 "${SITE_URL%/}/poetry-scorecard/hud.css" -o "$css_file"
           grep -Fq "Scorecard left workspace is statically mounted; all six panes exist before JavaScript runs." "$css_file" || {
-            echo "Published Poetry Scorecard stylesheet is missing the viewport grid workspace contract" >&2
+            echo "Published Poetry Scorecard stylesheet is missing the static left-workspace contract" >&2
             exit 1
           }
           for asset in poetry-scorecard/hud.js poetry-scorecard/world.js poetry-scorecard/vendor/three.module.js; do
