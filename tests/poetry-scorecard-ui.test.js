@@ -26,8 +26,10 @@ test("the unified layer keeps a single fixed eight-axis radar and local-only arc
 test("Poetry Scorecard uses a responsive HUD without changing evaluator behavior",()=>{
  assert.match(html,/poetry-scorecard\/hud\.css/);
  assert.match(html,/poetry-scorecard\/hud\.js/);
- assert.match(html,/<html lang="en" class="scorecard-hud-pending">/);
- assert.ok(hudCss.includes("html.scorecard-hud-pending body>main.wrap,html.scorecard-hud-pending body>#verseWorkbench{visibility:hidden!important;}"));
+ assert.match(html,/<html lang="en">/);
+ assert.match(html,/<div id="scorecardHud">[\\s\\S]*?<nav class="hud-nav"/);
+ assert.equal((html.match(/id="hud-pane-(draft|analysis|profile|versions|editorial|reader)"/g)||[]).length,6);
+ assert.ok(hudCss.includes("#scorecardSource{display:none!important;}"));
  assert.match(hudJs,/classList\.remove\("scorecard-hud-pending"\)/);
  assert.match(hudCss,/html\.scorecard-hud-ready,html\.scorecard-hud-ready body\{height:100%;min-height:0;overflow:hidden!important\}/);
  assert.doesNotMatch(hudCss,/html,body\{[^}]*overflow:hidden!important/);
