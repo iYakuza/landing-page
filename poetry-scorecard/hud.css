@@ -1,5 +1,5 @@
 /* Poetry Scorecard — narrative journey shell. Native HTML owns every control; SVG is decorative only. */
-/* Poetry Scorecard — clean reference-matched workspace shell.
+/* Poetry Scorecard — literary workspace shell.
    The HTML evaluator owns content and state; this file owns the page composition. */
 :root{
  color-scheme:dark;
@@ -10,7 +10,7 @@
  --hud-ink:#e8f0ec;
  --hud-muted:#a2aa90;
  --hud-acid:#EFF000;
- --hud-cyan:#aab58d;
+ --hud-sage:#aab58d;
  --hud-red:#ff5577;
  --hud-mono:"DM Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
 }
