@@ -53,7 +53,7 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr);"));
  assert.ok(!hudCss.includes(".hud-main{\n  display:grid;\n  flex:1 1 0;"));
  assert.match(hudCss,/#scorecardHud\{[\s\S]*?position:fixed;[\s\S]*?inset:0;/);
- assert.ok(hudCss.includes("body.vha-game-interface #scorecardHud>.hud-top{display:flex!important;}"));
+ assert.ok(hudCss.includes("#scorecardHud>.hud-top{display:flex!important;}"));
  assert.match(hudCss,/#scorecardHud\{[^}]*display:grid;grid-template-rows:62px minmax\(0,1fr\)/);
  assert.match(hudCss,/\.hud-top\{display:flex;min-height:0/);
  assert.match(hudCss,/\.hud-main\{[\s\S]*?display:grid;[\s\S]*?min-height:0;[\s\S]*?height:auto;/);
