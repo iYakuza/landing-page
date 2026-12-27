@@ -28,7 +28,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
  width:50vw;max-width:50vw;height:100dvh;min-height:0;
  overflow:hidden;
  background:linear-gradient(110deg,rgba(3,12,15,.97),rgba(3,12,15,.91));
- border-right:1px solid rgba(105,232,238,.36);
+ border-right:1px solid rgba(170,181,141,.28);
  pointer-events:auto;
 }
 #scorecardHud>.hud-top,#scorecardHud>.hud-main{position:relative;z-index:1;pointer-events:auto;min-width:0}
@@ -41,7 +41,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 .hud-subtitle,#langnote{display:none!important}
 .hud-toolbar{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;margin:0 0 0 auto;white-space:nowrap}
 .hud-toolbar label{display:none}
-.hud-toolbar .select{max-width:88px;min-height:30px;padding:5px 7px;border:1px solid #59664a;border-radius:0;background:#101a1c;color:var(--hud-acid);font:9px var(--hud-mono)}
+.hud-toolbar .select{max-width:88px;min-height:30px;padding:5px 7px;border:1px solid #59664a;border-radius:0;background:#151d14;color:var(--hud-acid);font:9px var(--hud-mono)}
 #saved{max-width:82px;overflow:hidden;text-overflow:ellipsis;color:var(--hud-muted);font:8px var(--hud-mono)}
 #scorecardHud>.hud-main{
  display:grid!important;grid-template-columns:116px minmax(0,1fr);grid-template-rows:minmax(0,1fr);
@@ -53,7 +53,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
  align-items:stretch!important;justify-content:flex-start!important;gap:7px;
  width:auto!important;max-width:none!important;min-width:0!important;height:100%!important;min-height:0!important;
  margin:0!important;padding:4px!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
- border:0;border-right:1px solid rgba(105,232,238,.2);background:transparent;
+ border:0;border-right:1px solid rgba(170,181,141,.16);background:transparent;
 }
 .hud-tab{
  position:relative;display:flex;align-items:center;justify-content:flex-start;gap:7px;
@@ -62,7 +62,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
  background:rgba(5,16,19,.78);color:#b3b99e;text-align:left;white-space:normal;
  font:9px/1.3 var(--hud-mono);letter-spacing:.045em;text-transform:uppercase;cursor:pointer;
 }
-.hud-tab:before{content:attr(data-index);display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;margin:0;border:1px solid #394638;color:#628084;font:9px var(--hud-mono)}
+.hud-tab:before{content:attr(data-index);display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;margin:0;border:1px solid #394638;color:#879276;font:9px var(--hud-mono)}
 .hud-tab:hover{color:#fff;background:#aab58d0b;border-color:#73805c}
 .hud-tab[aria-selected=true]{border-color:#647000;border-left-color:var(--hud-acid);background:linear-gradient(100deg,#eff0001b,#aab58d09);color:var(--hud-acid);box-shadow:inset 0 0 18px #eff0000b}
 .hud-tab[aria-selected=true]:before{border-color:#eff00075;background:#eff00012;color:var(--hud-acid);box-shadow:0 0 12px #eff00019}
@@ -70,7 +70,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud>.hud-main>.hud-stage{
  position:relative!important;inset:auto!important;display:block;min-width:0!important;min-height:0!important;
  width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:7px!important;
- overflow:hidden;border:1px solid #43523d;background:linear-gradient(135deg,#07111470,#080f0a42);
+ overflow:hidden;border:1px solid #43523d;background:linear-gradient(135deg,#0a120d70,#080f0a42);
  box-shadow:inset 0 0 35px #aab58d08;
 }
 .hud-stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#eff00008,transparent 24%,transparent 72%,#aab58d08)}
@@ -82,7 +82,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
  box-sizing:border-box;display:block;position:relative;width:100%;max-width:100%;min-width:0;height:auto;min-height:100%;
  margin:0!important;padding:12px!important;overflow:visible;
  border:1px solid #59664a!important;border-radius:2px!important;
- background:linear-gradient(135deg,#071215e8 0%,#071114e8 68%,#0b1719ed 100%)!important;
+ background:linear-gradient(135deg,#0a120de8 0%,#0a120de8 68%,#0e1710ed 100%)!important;
  box-shadow:inset 0 0 32px #aab58d0c,0 8px 26px #0007!important;
 }
 #scorecardHud .hud-pane>.panel:before{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #eff00012}
@@ -92,16 +92,16 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-pane h2{font-size:15px!important;line-height:1.3;text-transform:uppercase;margin:0 0 2px!important}
 #scorecardHud .hud-pane h3{font-size:12px!important}
 #scorecardHud .hud-pane .hint,#scorecardHud .hud-pane small,#scorecardHud .hud-pane .sub{color:var(--hud-muted)!important}
-#scorecardHud .hud-pane .btn,#scorecardHud .hud-pane button.btn{min-height:28px;border:1px solid #59664a!important;border-radius:2px!important;background:#132124!important;color:#c8dcda!important;font:9px var(--hud-mono)!important;letter-spacing:.04em;padding:7px 9px!important;text-transform:uppercase;cursor:pointer}
+#scorecardHud .hud-pane .btn,#scorecardHud .hud-pane button.btn{min-height:28px;border:1px solid #59664a!important;border-radius:2px!important;background:#171f15!important;color:#c8dcda!important;font:9px var(--hud-mono)!important;letter-spacing:.04em;padding:7px 9px!important;text-transform:uppercase;cursor:pointer}
 #scorecardHud .hud-pane .btn:hover{border-color:var(--hud-muted)!important;color:#fff!important;background:#202b1e!important}
 #scorecardHud .hud-pane .btn.primary{border-color:var(--hud-acid)!important;background:var(--hud-acid)!important;color:#111500!important;font-weight:700}
 #scorecardHud .hud-pane input,#scorecardHud .hud-pane textarea,#scorecardHud .hud-pane select{accent-color:var(--hud-acid)}
 #scorecardHud .hud-pane .editor-shell{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:stretch;gap:0;width:100%;height:clamp(185px,34vh,270px);min-height:170px;border:1px solid #43523d;border-radius:2px;background:#080f0a;overflow:hidden}
-#scorecardHud .hud-pane .syllable-gutter{min-height:0;background:#101810;color:#75b5b6;border-color:#303d2d;font:10px/1.65 var(--hud-mono);padding:10px 5px;text-align:right}
+#scorecardHud .hud-pane .syllable-gutter{min-height:0;background:#101810;color:#aab58d;border-color:#303d2d;font:10px/1.65 var(--hud-mono);padding:10px 5px;text-align:right}
 #scorecardHud .hud-pane .editor-visual{left:38px;right:0;background:#080f0a}
 #scorecardHud .hud-pane .poem-highlight,#scorecardHud .hud-pane .editor{min-width:0;min-height:0;height:100%;font:11px/1.65 var(--hud-mono);padding:10px}
 #scorecardHud .hud-pane .editor{caret-color:var(--hud-acid);resize:none;overflow:auto}
-#scorecardHud .hud-pane .poem-highlight .poem-unstressed{color:#6e8586;opacity:.65}
+#scorecardHud .hud-pane .poem-highlight .poem-unstressed{color:#828d79;opacity:.65}
 #scorecardHud .hud-pane .poem-highlight .poem-stressed{color:var(--hud-acid)}
 #scorecardHud .hud-pane .scansion{max-height:clamp(72px,15vh,118px);overflow:auto;background:#091113;border:1px solid #303d2d;border-radius:2px;padding:8px;margin-top:0}
 #scorecardHud .hud-pane .syll{color:#d8e6e1;font-size:13px}
@@ -117,15 +117,15 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-pane .metric .value{font:16px var(--hud-mono);color:var(--hud-acid)}
 #scorecardHud .hud-pane .bar{height:3px;background:#293528}
 #scorecardHud .hud-pane .bar i{background:var(--hud-muted)}
-#scorecardHud .hud-pane .metric-detail{position:relative;z-index:3;max-height:38%;overflow:auto;background:#111e21;border:1px solid var(--hud-muted);box-shadow:0 0 24px #000c}
+#scorecardHud .hud-pane .metric-detail{position:relative;z-index:3;max-height:38%;overflow:auto;background:#141e15;border:1px solid var(--hud-muted);box-shadow:0 0 24px #000c}
 #scorecardHud .hud-pane .line-table td,#scorecardHud .hud-pane .line-table th{border-color:#303d2d}
 #scorecardHud .hud-pane .line-table th{color:var(--hud-muted)}
 #scorecardHud .hud-pane .verse-intro{font-size:10px;color:var(--hud-muted)}
 #scorecardHud .hud-pane .verse-radar-layout{display:grid;height:auto;grid-template-columns:minmax(0,1fr);gap:10px;margin:8px 0 0;align-items:start}
 #scorecardHud .hud-pane .verse-radar{display:block;width:min(100%,290px);height:230px;max-height:230px;margin:auto}
-#scorecardHud .hud-pane .verse-radar text{fill:#b8d2ce;font:9px var(--hud-mono)}
+#scorecardHud .hud-pane .verse-radar text{fill:#c8d0b8;font:9px var(--hud-mono)}
 #scorecardHud .hud-pane .verse-radar .radar-axis{stroke:#43523d}
-#scorecardHud .hud-pane .verse-radar .radar-ring{stroke:#294247}
+#scorecardHud .hud-pane .verse-radar .radar-ring{stroke:#394638}
 #scorecardHud .hud-pane .verse-radar .radar-area{fill:#eff00020;stroke:var(--hud-acid)}
 #scorecardHud .hud-pane .verse-radar .radar-point{fill:var(--hud-muted);stroke:#080f0a}
 #scorecardHud .hud-pane .verse-dimension-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:5px}
@@ -134,7 +134,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-pane .verse-dimension strong{font:15px var(--hud-mono);color:var(--hud-acid)}
 #scorecardHud .hud-pane .verse-dimension small{font:8px var(--hud-mono)}
 #scorecardHud .hud-pane .verse-dimension .source{color:var(--hud-muted)}
-#scorecardHud .hud-pane .verse-detail,#scorecardHud .hud-pane .verse-subpanel{min-width:0;background:#101910;border:1px solid #2c464c;border-radius:2px}
+#scorecardHud .hud-pane .verse-detail,#scorecardHud .hud-pane .verse-subpanel{min-width:0;background:#101910;border:1px solid #394638;border-radius:2px}
 #scorecardHud .hud-pane .verse-detail p,#scorecardHud .hud-pane .verse-detail li{font-size:10px}
 #scorecardHud .hud-pane .verse-detail blockquote{background:#080f0a;border-left-color:var(--hud-acid)}
 #scorecardHud .hud-pane .verse-columns{display:grid;height:auto;grid-template-columns:minmax(0,1fr);gap:9px;margin:0}
@@ -142,7 +142,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-pane .verse-archive-list,#scorecardHud .hud-pane .verse-proposal-list{max-height:260px;overflow:auto}
 #scorecardHud .hud-pane .verse-form{display:grid;gap:5px}
 #scorecardHud .hud-pane .verse-form label{margin:4px 0 2px;font:8px var(--hud-mono);text-transform:uppercase}
-#scorecardHud .hud-pane .verse-form input,#scorecardHud .hud-pane .verse-form textarea,#scorecardHud .hud-pane .verse-form select,#scorecardHud .hud-pane .verse-detail textarea{background:#080f0a;border:1px solid #36545a;border-radius:2px;color:#e7f2eb;font:10px var(--hud-mono);padding:7px}
+#scorecardHud .hud-pane .verse-form input,#scorecardHud .hud-pane .verse-form textarea,#scorecardHud .hud-pane .verse-form select,#scorecardHud .hud-pane .verse-detail textarea{background:#080f0a;border:1px solid #536044;border-radius:2px;color:#e7f2eb;font:10px var(--hud-mono);padding:7px}
 #scorecardHud .hud-pane .verse-form textarea{min-height:48px;resize:vertical}
 #scorecardHud .hud-pane .verse-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 #scorecardHud .hud-pane .verse-workbench{display:block;height:auto;min-height:100%;margin:0;padding:0!important;border:0!important;background:transparent!important;overflow:visible}
@@ -152,11 +152,11 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-pane .verse-workbench .verse-subpanel h3,#scorecardHud .hud-pane[data-pane="versions"] .verse-subpanel h3,#scorecardHud .hud-pane[data-pane="editorial"] .verse-subpanel h3{margin-bottom:6px}
 #scorecardHud .hud-pane .verse-workbench .verse-subpanel p,#scorecardHud .hud-pane[data-pane="versions"] .verse-subpanel p,#scorecardHud .hud-pane[data-pane="editorial"] .verse-subpanel p{font-size:10px;line-height:1.4;margin:5px 0}
 #scorecardHud .hud-pane .human-row{display:grid;grid-template-columns:minmax(82px,.65fr) minmax(0,1fr) 22px;gap:6px;margin:7px 0;font:9px var(--hud-mono)}
-#scorecardHud .hud-pane .human-row label{color:#9bb2ae}
+#scorecardHud .hud-pane .human-row label{color:#b3b99e}
 #scorecardHud .hud-pane .formula{display:none}
 #scorecardHud .hud-pane .analysis-group[data-analysis-panel="method"] .formula{display:block}
 #scorecardHud .hud-pane .analysis-modes{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
-#scorecardHud .hud-pane .analysis-mode{min-height:28px;padding:6px 8px;border:1px solid #394638;background:#101910;color:#91aaa7;font:8px var(--hud-mono);text-transform:uppercase;cursor:pointer}
+#scorecardHud .hud-pane .analysis-mode{min-height:28px;padding:6px 8px;border:1px solid #394638;background:#101910;color:#a2aa90;font:8px var(--hud-mono);text-transform:uppercase;cursor:pointer}
 #scorecardHud .hud-pane .analysis-mode[aria-pressed=true]{border-color:var(--hud-acid);color:var(--hud-acid)}
 #scorecardHud .hud-pane .analysis-group{display:none;min-height:0}
 #scorecardHud .hud-pane .analysis-group.is-active{display:block;height:auto;max-height:none;overflow:visible}
@@ -171,7 +171,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 #scorecardHud .hud-rail{display:none!important}
 .hud-pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 0;color:var(--hud-muted);font:9px var(--hud-mono)}
 .hud-pager[hidden]{display:none}
-.hud-pager button{min-height:26px;padding:5px 9px;border:1px solid #59664a;background:#0a1517;color:var(--hud-muted);font:9px var(--hud-mono);cursor:pointer}
+.hud-pager button{min-height:26px;padding:5px 9px;border:1px solid #59664a;background:#101810;color:var(--hud-muted);font:9px var(--hud-mono);cursor:pointer}
 .hud-pager button:disabled{opacity:.3;cursor:default}
 .hud-pager span{min-width:42px;text-align:center;color:var(--hud-acid)}
 
@@ -186,7 +186,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
  .hud-toolbar{gap:5px}
  #saved{max-width:110px}
  #scorecardHud>.hud-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(58svh,1fr);height:auto!important;overflow:visible;padding-top:7px!important}
- #scorecardHud>.hud-main>.hud-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(42px,auto));height:auto!important;overflow:visible;border:1px solid rgba(105,232,238,.2);padding:5px!important;gap:5px}
+ #scorecardHud>.hud-main>.hud-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(42px,auto));height:auto!important;overflow:visible;border:1px solid rgba(170,181,141,.16);padding:5px!important;gap:5px}
  .hud-tab{min-height:42px;justify-content:center;text-align:center;padding:5px;font-size:8px}
  .hud-tab:before{flex-basis:22px;width:22px;height:22px}
  #scorecardHud>.hud-main>.hud-stage{grid-row:2;height:auto!important;min-height:58svh;padding:6px!important;overflow:visible}
