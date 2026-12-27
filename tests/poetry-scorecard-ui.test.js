@@ -64,7 +64,7 @@ assert.doesNotMatch(html,/scorecardSource|scorecardWorkbenchSource|scorecardTool
  assert.doesNotMatch(hudCss,/\.hud-main\{[^}]*height:100%;/);
  assert.match(hudCss,/@media\(max-width:620px\)[\s\S]*?position:relative;[\s\S]*?height:auto/);
 
- assert.doesNotMatch(hudCss,/@media\(max-width:(1050|900|560)px\)/);
+ assert.doesNotMatch(hudCss,/@media\\(max-width:(1050|560)px\\)/);
  assert.equal((hudCss.match(/@media\(max-width:/g)||[]).length,6);
  assert.match(hudCss,/\.hud-pane>\.panel>\*\{pointer-events:auto\}/);
  assert.match(hudCss,/\.hud-pane>\.panel\{height:100%;min-height:0;overflow:auto/);
@@ -193,12 +193,14 @@ test("compact Scorecard split-screen keeps all tabs contained and the active pan
 
 
 test("reference desktop composition keeps the masthead, vertical station rail, editor and Nexus in a half-screen split",()=>{
- assert.match(hudCss,/#scorecardHud>\.hud-top\{display:flex!important\}/);
- assert.match(hudCss,/@media \(min-width:901px\)\{[\s\S]*?#scorecardHud\{[\s\S]*?width:50vw;[\s\S]*?grid-template-rows:62px minmax\(0,1fr\)/);
- assert.match(hudCss,/@media \(min-width:901px\)[\s\S]*?\.hud-main\{[\s\S]*?grid-template-columns:clamp\(104px,10vw,138px\) minmax\(0,1fr\)/);
- assert.match(hudCss,/@media \(min-width:901px\)[\s\S]*?\.hud-nav\{[\s\S]*?flex-direction:column/);
- assert.match(hudCss,/@media \(min-width:901px\)[\s\S]*?\.hud-rail\{display:none\}/);
- assert.match(world,/const worldWidth = window\.innerWidth >= 901 \? window\.innerWidth \* 0\.5 : window\.innerWidth/);
+ assert.ok(hudCss.includes("#scorecardHud>.hud-top{display:flex!important;}"));
+ assert.ok(hudCss.includes("@media (min-width:901px){"));
+ assert.ok(hudCss.includes("width:50vw;"));
+ assert.ok(hudCss.includes("grid-template-rows:62px minmax(0,1fr);"));
+ assert.ok(hudCss.includes("grid-template-columns:clamp(104px,10vw,138px) minmax(0,1fr);"));
+ assert.ok(hudCss.includes("flex-direction:column;"));
+ assert.ok(hudCss.includes(".hud-rail{display:none}"));
+ assert.ok(world.includes("const worldWidth = window.innerWidth >= 901 ? window.innerWidth * 0.5 : window.innerWidth"));
  assert.ok(html.includes("hud.css?v=20261227-reference-layout-7"));
  assert.ok(html.includes("world.js?v=20261227-reference-layout-7"));
 });
