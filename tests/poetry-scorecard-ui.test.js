@@ -66,8 +66,7 @@ test("the immersive world is locally hosted, XR-capable, and keeps the evaluator
  assert.match(hudJs,/updateNavOrientation/);
  assert.doesNotMatch(hudJs,/let target=current/);
  const uuidStart=threeCore.indexOf("function generateUUID()");
- const uuidEnd=threeCore.indexOf("
-}",uuidStart)+2;
+ const uuidEnd=threeCore.indexOf("\n}",uuidStart)+2;
  const uuidBody=threeCore.slice(uuidStart,uuidEnd);
  assert.match(uuidBody,/crypto\.getRandomValues\( uuidWords \)/);
  assert.doesNotMatch(uuidBody,/Math\.random/);
