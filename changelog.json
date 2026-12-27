@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T02:13:59.039846Z",
-  "last_processed_sha": "b5a4302dd23920c00d5ef88bc9668ec84510bb67",
+  "updated_at": "2026-12-27T02:45:27.026321Z",
+  "last_processed_sha": "8d0dda325c34e5acaaf59c1b5fc67ad3f774e25e",
   "entries": [
+    {
+      "id": "8d0dda325c34e5acaaf59c1b5fc67ad3f774e25e",
+      "timestamp": "2026-12-27T03:45:12+01:00",
+      "category": "CONTENT",
+      "component": "Creative Archive",
+      "title": "Fresh additions to Creative Archive",
+      "description": "This update brings together Transform Poetry Scorecard into a full-screen cyberpunk workstation (#215). It updates hud.css, hud.js, index.html, poetry-scorecard-ui.test.js.",
+      "commit_count": 1,
+      "files": [
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/hud.js",
+        "poetry-scorecard/index.html",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Transform Poetry Scorecard into a full-screen cyberpunk workstation (#215)",
+          "url": "https://github.com/iYakuza/landing-page/commit/8d0dda325c34e5acaaf59c1b5fc67ad3f774e25e",
+          "files": [
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/hud.js",
+            "poetry-scorecard/index.html",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "b5a4302dd23920c00d5ef88bc9668ec84510bb67",
       "timestamp": "2026-12-27T03:13:29+01:00",
@@ -1275,35 +1302,6 @@
         {
           "message": "Save Human Archive editor structure 1049",
           "url": "https://github.com/iYakuza/landing-page/commit/5921e7430b75994a0fdfaff093c9d0dc4eb91e0c",
-          "files": [
-            "content/human-archive.json"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "819120b3fb2a15e31fe4d8805b7ebda548dd96ba",
-      "timestamp": "2026-12-12T15:56:37+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website",
-      "title": "A refined Website",
-      "description": "This update brings together Upload Human Archive media HA-1049; Save Human Archive editor structure 1049. It updates human-archive.json, 794d9fc5-6e23-4519-9ba2-d42700c47225-Fricosul.mp3.",
-      "commit_count": 2,
-      "files": [
-        "content/human-archive.json",
-        "media/human-archive/HA-1049/blocks-audio/794d9fc5-6e23-4519-9ba2-d42700c47225-Fricosul.mp3"
-      ],
-      "commits": [
-        {
-          "message": "Upload Human Archive media HA-1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/816e21b4fb234a48ab33d0f7fa1e1a2512510c80",
-          "files": [
-            "media/human-archive/HA-1049/blocks-audio/794d9fc5-6e23-4519-9ba2-d42700c47225-Fricosul.mp3"
-          ]
-        },
-        {
-          "message": "Save Human Archive editor structure 1049",
-          "url": "https://github.com/iYakuza/landing-page/commit/819120b3fb2a15e31fe4d8805b7ebda548dd96ba",
           "files": [
             "content/human-archive.json"
           ]
