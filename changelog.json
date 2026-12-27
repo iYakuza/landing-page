@@ -1,8 +1,37 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T12:55:37.488232Z",
-  "last_processed_sha": "e40462779b87e0fa8aa8b58754825f85d0859ad3",
+  "updated_at": "2026-12-27T13:22:59.095695Z",
+  "last_processed_sha": "4d2b4fca832f3068111a29ec7ee9c61d795ab226",
   "entries": [
+    {
+      "id": "4d2b4fca832f3068111a29ec7ee9c61d795ab226",
+      "timestamp": "2026-12-27T14:22:42+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Fit the Scorecard half-screen and make the Nexus interactive (#236). It updates deploy-pages.yml, hud.css, index.html, world.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "poetry-scorecard/hud.css",
+        "poetry-scorecard/index.html",
+        "poetry-scorecard/world.js",
+        "tests/poetry-scorecard-ui.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fit the Scorecard half-screen and make the Nexus interactive (#236)",
+          "url": "https://github.com/iYakuza/landing-page/commit/4d2b4fca832f3068111a29ec7ee9c61d795ab226",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "poetry-scorecard/hud.css",
+            "poetry-scorecard/index.html",
+            "poetry-scorecard/world.js",
+            "tests/poetry-scorecard-ui.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "e40462779b87e0fa8aa8b58754825f85d0859ad3",
       "timestamp": "2026-12-27T13:55:19+01:00",
@@ -1167,65 +1196,6 @@
             "crystal-lab/crystal-lab.js",
             "crystal-lab/index.html",
             "crystal-lab/storage-sandbox.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "79af13bfdb56eff16bc7c832973e02db73ab6195",
-      "timestamp": "2026-12-16T12:40:27+01:00",
-      "category": "FEATURE",
-      "component": "Website",
-      "title": "New capabilities for Website",
-      "description": "This update brings together Add pstack Reframe and Sharpen skills (#184); Establish professional engineering quality gates. It updates SKILL.md, openai.yaml and related project files.",
-      "commit_count": 2,
-      "files": [
-        ".agents/skills/reframe/SKILL.md",
-        ".agents/skills/reframe/agents/openai.yaml",
-        ".agents/skills/sharpen/SKILL.md",
-        ".agents/skills/sharpen/agents/openai.yaml",
-        ".github/pull_request_template.md",
-        ".github/workflows/ci.yml",
-        ".github/workflows/deploy-pages.yml",
-        ".github/workflows/site-safety.yml",
-        ".gitleaks.toml",
-        "AGENTS.md",
-        "README.md",
-        "docs/DEVELOPMENT_METHODS.md",
-        "docs/development/AI-WORKFLOW.md",
-        "docs/development/PSTACK-LICENSE.txt",
-        "docs/operations/RECOVERY.md",
-        "docs/operations/RELEASE.md"
-      ],
-      "commits": [
-        {
-          "message": "Add pstack Reframe and Sharpen skills (#184)",
-          "url": "https://github.com/iYakuza/landing-page/commit/63a23cdc40bcfd6754741dbd3b8c4e4c8b6cb831",
-          "files": [
-            ".agents/skills/reframe/SKILL.md",
-            ".agents/skills/reframe/agents/openai.yaml",
-            ".agents/skills/sharpen/SKILL.md",
-            ".agents/skills/sharpen/agents/openai.yaml",
-            "AGENTS.md",
-            "docs/DEVELOPMENT_METHODS.md",
-            "docs/development/AI-WORKFLOW.md",
-            "docs/development/PSTACK-LICENSE.txt"
-          ]
-        },
-        {
-          "message": "Establish professional engineering quality gates",
-          "url": "https://github.com/iYakuza/landing-page/commit/79af13bfdb56eff16bc7c832973e02db73ab6195",
-          "files": [
-            ".github/pull_request_template.md",
-            ".github/workflows/ci.yml",
-            ".github/workflows/deploy-pages.yml",
-            ".github/workflows/site-safety.yml",
-            ".gitleaks.toml",
-            "AGENTS.md",
-            "README.md",
-            "docs/DEVELOPMENT_METHODS.md",
-            "docs/operations/RECOVERY.md",
-            "docs/operations/RELEASE.md"
           ]
         }
       ]
