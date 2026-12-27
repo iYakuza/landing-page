@@ -53,10 +53,16 @@
       return words.length<3?"Insufficient text for a stable lexical cue estimate; neutral value 5 is shown.":lex.length?("Lexical cues: "+lex.slice(0,12).join(", ")+"."):"No words from the current imagery lexicon were detected.";
     }
     if(key==="sonority"){
-      return pairs<1?"At least two lines are needed to compare adjacent sound patterns; neutral value 5 is shown.":"End-rhyme pairs: "+safeNumber(core.rhymes,0)+"; line-initial sound echoes: "+safeNumber(core.alliteration,0)+"; end-vowel echoes: "+safeNumber(core.assonance,0)+".";
+      if(pairs<1)return "At least two lines are needed to compare adjacent sound patterns; neutral value 5 is shown.";
+      const examples=[];
+      (core.rhymePairs||[]).slice(0,4).forEach(function(p){examples.push("Rhyme, lines "+p.lineA+"–"+p.lineB+": "+p.left+" / "+p.right);});
+      (core.alliterationPairs||[]).slice(0,3).forEach(function(p){examples.push("Initial echo, lines "+p.lineA+"–"+p.lineB+": "+p.left+" / "+p.right);});
+      (core.assonancePairs||[]).slice(0,3).forEach(function(p){examples.push("Vowel echo, lines "+p.lineA+"–"+p.lineB+": "+p.left+" / "+p.right);});
+      return "End-rhyme pairs: "+safeNumber(core.rhymes,0)+"; line-initial sound echoes: "+safeNumber(core.alliteration,0)+"; end-vowel echoes: "+safeNumber(core.assonance,0)+"."+ (examples.length?" Examples: "+examples.join("; "):" No adjacent sound echoes were detected by the current approximations.");
     }
     if(key==="density"){
-      return words.length<5?"Insufficient text for a stable lexical-density profile; neutral value 5 is shown.":"Content words: "+safeNumber(core.contentWords,0)+" / "+words.length+"; MATTR: "+round(safeNumber(core.mattr,0)*100)+"%; hapax share: "+round(safeNumber(core.hapax,0)*100)+"%.";
+      return words.length<5?"Insufficient text for a stable lexical-density profile; neutral value 5 is shown.":"Content words: "+safeNumber(core.contentWords,0)+" / "+words.length+"; examples: "+(core.contentWordSamples||[]).join(", ")+"; MATTR: "+round(safeNumber(core.mattr,0)*100)+"%; hapax share: "+round(safeNumber(core.hapax,0)*100)+"%; one-off words: "+(core.hapaxWords||[]).join(", ")+".";
+
     }
     if(key==="coherence"){
       return "Adjacent-line content-word overlap (Jaccard): "+round(safeNumber(core.cohesion,0)*100)+"%. This is contextual evidence, not the coherence rating.";
@@ -65,7 +71,7 @@
       return lineRecords.map(function(r,i){return (i+1)+": "+safeNumber(r.count,0)+" syllables";}).slice(0,8).join(" · ")||"Add lines to inspect syllable estimates.";
     }
     if(key==="metaphor"||key==="originality"||key==="impact"){
-      return "Choose a representative line and record the reason for your assessment. The application does not infer this dimension from word counts.";
+      return "Affect-lexicon hits in the existing analysis: "+safeNumber(core.affectHits,0)+". This is only a vocabulary cue, not an emotional-impact score. Choose a representative line and record the reason for your assessment.";
     }
     return "No additional evidence.";
   }
