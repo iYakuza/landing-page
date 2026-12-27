@@ -80,7 +80,7 @@
     const rows=[];let i=0,j=0;
     while(i<n||j<m){
       if(i<n&&j<m&&a[i]===b[j]){i++;j++;continue;}
-      if(i<n&&(j===m||dp[i+1][j]>=dp[i][j+1])){rows.push({type:"removed",line:i+1,text:a[i]});i++;}
+      if(i<n&&(j===m||dp[i+1][j]>dp[i][j+1]||(dp[i+1][j]===dp[i][j+1]&&(m-j)<=(n-i)))){rows.push({type:"removed",line:i+1,text:a[i]});i++;}
       else if(j<m){rows.push({type:"added",line:j+1,text:b[j]});j++;}
     }
     return rows;
