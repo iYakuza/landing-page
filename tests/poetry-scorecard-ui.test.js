@@ -142,6 +142,7 @@ test("GitHub Pages preflight and post-deploy smoke checks include Poetry Scoreca
  assert.match(deployWorkflow,/poetry-scorecard\/index\.html/);
  assert.match(deployWorkflow,/world\.js\?v=20261227-nexus-orbit-1/);
  assert.ok(deployWorkflow.includes("hud.css?v=20261227-canvas-scroll-2"));
+ assert.ok(deployWorkflow.includes("hud.js?v=20261227-canvas-scroll-2"));
  assert.ok(deployWorkflow.includes("Canvas HUD uses native DOM layout, controls and scroll containers."));
  assert.match(deployWorkflow,/for route in "" human-archive\/ poetry-scorecard\//);
 });
