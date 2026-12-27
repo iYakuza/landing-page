@@ -169,11 +169,6 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 
 /* Keep the legacy telemetry IDs alive for the Nexus and evaluator without showing a third column. */
 #scorecardHud .hud-rail{display:none!important}
-.hud-corner{position:fixed;z-index:4;width:22px;height:22px;border-color:var(--hud-acid);opacity:.6;pointer-events:none}
-.hud-corner.tl{top:7px;left:7px;border-top:1px solid;border-left:1px solid}
-.hud-corner.tr{top:7px;right:7px;border-top:1px solid;border-right:1px solid}
-.hud-corner.bl{bottom:7px;left:7px;border-bottom:1px solid;border-left:1px solid}
-.hud-corner.br{bottom:7px;right:7px;border-bottom:1px solid;border-right:1px solid}
 .hud-boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#05090b;pointer-events:none;animation:bootFade .75s 1.15s forwards}
 .hud-boot-inner{width:min(440px,80vw);font:11px var(--hud-mono);color:var(--hud-acid);letter-spacing:.12em}
 .hud-boot-title{font-size:22px;margin-bottom:18px;text-shadow:0 0 18px #eff00066}
@@ -211,11 +206,9 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
  #scorecardHud .hud-pane .verse-radar-layout{grid-template-columns:minmax(0,1fr)}
  #scorecardHud .hud-pane .verse-columns{grid-template-columns:minmax(0,1fr)}
  #scorecardHud .hud-pane .verse-dimension-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .world-instructions{display:none}
 }
 @media(max-width:520px){
  #scorecardHud>.hud-top{align-items:flex-start}
- .hud-spatial-button{font-size:7px;padding:6px}
  .hud-toolbar .select{max-width:76px}
  #saved{max-width:76px;font-size:7px}
  #scorecardHud .hud-pane>.panel{padding:10px!important}
@@ -232,7 +225,6 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse a
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
- .world-canvas{opacity:.55}
 }
 
 /* POEM JOURNEY — semantic HTML/SVG cartography; no canvas or WebGL surface. */
