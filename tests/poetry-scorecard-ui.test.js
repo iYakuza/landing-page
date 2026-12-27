@@ -34,9 +34,9 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
  assert.match(hudCss,/@media\(max-width:560px\)[\s\S]*?\.hud-tab\{[^}]*font-size:8px/);
  assert.match(hudCss,/\.hud-tab\{flex:0 0 auto;width:auto;min-width:0;min-height:38px/);
  assert.match(hudCss,/@media\(max-height:700px\)/);
- assert.match(hudCss,/@media\\(max-width:620px\\)[\\s\\S]*?grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
- assert.match(hudCss,/html\\.scorecard-hud-ready body\\{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important\\}/);
- assert.match(hudCss,/\\.hud-pane>\\.panel\\{height:100%;min-height:0;overflow:auto/);
+ assert.match(hudCss,/@media\(max-width:620px\)[\\s\\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(hudCss,/html\.scorecard-hud-ready body\\{height:auto;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important\\}/);
+ assert.match(hudCss,/\.hud-pane>\.panel\\{height:100%;min-height:0;overflow:auto/);
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/dataset\.analysisPanel/);
  assert.match(hudJs,/function addPager/);
