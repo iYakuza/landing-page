@@ -140,15 +140,15 @@ function renderDimensionList(){
  $("verseDimensionList").querySelectorAll("button").forEach(function(button){button.addEventListener("click",function(){renderDetail(button.dataset.dimension);});});
 }
 function renderArchive(){
- const items=api.getArchive(),byTitle={};items.forEach(function(item){(byTitle[item.title]||(byTitle[item.title]=[])).push(item);});
+ const items=api.getArchive(),currentTitle=String(title.value||"Untitled poem").trim()||"Untitled poem",eligible=items.filter(function(item){return item.title===currentTitle;});
  $("verseArchiveList").innerHTML=items.length?items.slice().reverse().map(function(item){return '<article class="verse-archive-item"><strong>'+api.escapeHTML(item.title)+'</strong><br><span class="hint">'+new Date(item.createdAt).toLocaleString()+' · '+api.escapeHTML(item.language||"")+'</span><div class="verse-actions"><button class="btn" data-load-snapshot="'+item.id+'">Load</button><button class="btn" data-delete-snapshot="'+item.id+'">Delete version</button></div></article>';}).join(""):'<p class="hint">No saved versions yet.</p>';
- archiveSelect.innerHTML='<option value="">Choose a saved version…</option>'+items.slice().reverse().map(function(item){return '<option value="'+item.id+'">'+api.escapeHTML(item.title)+' · '+new Date(item.createdAt).toLocaleString()+'</option>';}).join("");
+ archiveSelect.innerHTML='<option value="">Choose a saved version of this poem…</option>'+eligible.slice().reverse().map(function(item){return '<option value="'+item.id+'">'+api.escapeHTML(item.title)+' · '+new Date(item.createdAt).toLocaleString()+'</option>';}).join("");
  $("verseArchiveList").querySelectorAll("[data-load-snapshot]").forEach(function(button){button.addEventListener("click",function(){const snap=api.getArchive().find(function(x){return x.id===button.dataset.loadSnapshot;});if(!snap)return;if(!confirm("Load this saved version into the draft editor? The current unsaved draft will be replaced."))return;editor.value=snap.text;$("lang").value=snap.language||"en";editor.lang=snap.language||"en";title.value=snap.title;localStorage.setItem("poetry-reader-ratings",JSON.stringify(snap.ratings||{}));Object.keys(snap.ratings||{}).forEach(function(key){const input=document.querySelector('[data-reader-rating="'+key+'"]');if(input){input.value=snap.ratings[key];input.nextElementSibling.value=snap.ratings[key];}});Object.assign(rationaleState,snap.rationales||{});Object.assign(exampleState,snap.examples||{});localStorage.setItem("poetry-literary-rationales-v1",JSON.stringify(rationaleState));localStorage.setItem("poetry-literary-examples-v1",JSON.stringify(exampleState));editor.dispatchEvent(new Event("input",{bubbles:true}));});});
  $("verseArchiveList").querySelectorAll("[data-delete-snapshot]").forEach(function(button){button.addEventListener("click",function(){if(!confirm("Delete this saved version from this browser's archive?"))return;api.setArchive(api.getArchive().filter(function(x){return x.id!==button.dataset.deleteSnapshot;}));renderArchive();});});
 }
 function renderCompare(){
  const baseline=api.getArchive().find(function(x){return x.id===archiveSelect.value;});
- if(!baseline){$("verseCompareResult").innerHTML='<p class="hint">Choose a saved version to compare.</p>';return;}
+ if(!baseline){$("verseCompareResult").innerHTML='<p class="hint">Save a version of this poem first, then select it here.</p>';return;}if(baseline.language!==(core().lang||"en")){$("verseCompareResult").innerHTML='<p class="notice">These versions use different language settings. Compare versions in the same language so language-specific lexical and sound heuristics remain comparable.</p>';return;}
  const current=api.makeSnapshot(title.value,editor.value,core(),ratings(),rationaleState,exampleState);
  const changes=api.compareProfiles(current.scores,baseline.scores);
  const changed=api.diffLines(baseline.text,current.text);
@@ -186,6 +186,7 @@ $("versePreviewProposal").addEventListener("click",function(){const original=$("
 editor.addEventListener("input",refresh);
 document.querySelectorAll("[data-reader-rating]").forEach(function(input){input.addEventListener("input",refresh);});
 $("lang").addEventListener("change",refresh);
+title.addEventListener("input",renderArchive);
 renderArchive();refresh();
 window.VerseEvaluator.refresh=refresh;
 })();
