@@ -32,7 +32,7 @@ test("Poetry Scorecard uses a viewport-locked HUD without changing evaluator beh
  assert.match(hudCss,/height:100dvh/);
  assert.match(hudCss,/@media\(max-width:1100px\)[\s\S]*?\.hud-rail\{display:none\}/);
  assert.match(hudCss,/@media\(max-width:560px\)[\s\S]*?\.hud-tab\{[^}]*font-size:8px/);
- assert.doesNotMatch(hudCss,/\.hud-tab\{flex:0 0 auto;width:auto;min-width:44px;min-height:30px;padding:3px 7px;font-size:0/);
+ assert.match(hudCss,/\.hud-tab\{flex:0 0 auto;width:auto;min-width:0;min-height:38px/);
  assert.match(hudCss,/@media\(max-height:700px\)/);
  assert.match(hudJs,/definitions=\[\["draft"/);
  assert.match(hudJs,/dataset\.analysisPanel/);
