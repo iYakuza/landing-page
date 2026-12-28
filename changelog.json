@@ -1,8 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T16:31:50.416949Z",
-  "last_processed_sha": "423b9cb253ec163c9f65172230014d331795a1f0",
+  "updated_at": "2026-12-28T17:19:24.260860Z",
+  "last_processed_sha": "845712c0cdf18356c90120ec79acab75fb14e880",
   "entries": [
+    {
+      "id": "845712c0cdf18356c90120ec79acab75fb14e880",
+      "timestamp": "2026-12-28T18:19:07+01:00",
+      "category": "FIX",
+      "component": "Website Updates",
+      "title": "More reliable Website Updates",
+      "description": "This update brings together Fix Inner Atlas runtime visibility and verification. It updates deploy-pages.yml, index.html, inner-atlas.test.js.",
+      "commit_count": 1,
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "self-integration-map/index.html",
+        "tests/inner-atlas.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Fix Inner Atlas runtime visibility and verification",
+          "url": "https://github.com/iYakuza/landing-page/commit/845712c0cdf18356c90120ec79acab75fb14e880",
+          "files": [
+            ".github/workflows/deploy-pages.yml",
+            "self-integration-map/index.html",
+            "tests/inner-atlas.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "423b9cb253ec163c9f65172230014d331795a1f0",
       "timestamp": "2026-12-28T17:31:35+01:00",
@@ -1053,33 +1078,6 @@
             "poetry-scorecard/vendor/three.core.js",
             "poetry-scorecard/vendor/three.module.js",
             "poetry-scorecard/world.js",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "8d0dda325c34e5acaaf59c1b5fc67ad3f774e25e",
-      "timestamp": "2026-12-27T03:45:12+01:00",
-      "category": "CONTENT",
-      "component": "Creative Archive",
-      "title": "Fresh additions to Creative Archive",
-      "description": "This update brings together Transform Poetry Scorecard into a full-screen cyberpunk workstation (#215). It updates hud.css, hud.js, index.html, poetry-scorecard-ui.test.js.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/hud.js",
-        "poetry-scorecard/index.html",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Transform Poetry Scorecard into a full-screen cyberpunk workstation (#215)",
-          "url": "https://github.com/iYakuza/landing-page/commit/8d0dda325c34e5acaaf59c1b5fc67ad3f774e25e",
-          "files": [
-            "poetry-scorecard/hud.css",
-            "poetry-scorecard/hud.js",
-            "poetry-scorecard/index.html",
             "tests/poetry-scorecard-ui.test.js"
           ]
         }
