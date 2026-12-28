@@ -65,9 +65,9 @@ function createAtlas(root){
 }
 document.querySelectorAll("[data-atlas]").forEach(root=>{
   try{scenes.set(root.dataset.atlas,createAtlas(root))}
-  catch(error){root.innerHTML='<p class="atlas-fallback">Modelul 3D nu a putut fi inițializat în acest browser. Harta interactivă alternativă rămâne disponibilă mai jos.</p>';console.error("Inner Atlas 3D initialization failed",error)}
+  catch(error){root.parentElement.classList.add("is-fallback");root.innerHTML='<p class="atlas-fallback">Modelul 3D nu a putut fi inițializat în acest browser. Harta interactivă alternativă rămâne disponibilă mai jos.</p>';console.error("Inner Atlas 3D initialization failed",error)}
 });
 window.addEventListener("atlas:select",event=>scenes.get(event.detail.prefix)?.select(event.detail.index));
 window.addEventListener("atlas:values",event=>scenes.get(event.detail.prefix)?.applyValues(event.detail.values));
 window.addEventListener("pagehide",()=>scenes.forEach(scene=>scene.dispose()));
-}).catch(error=>{document.querySelectorAll("[data-atlas]").forEach(root=>{root.innerHTML='<p class="atlas-fallback">Modelul 3D nu a putut fi încărcat. Verifică conexiunea și reîncarcă pagina; harta de rezervă rămâne disponibilă.</p>'});console.error("Inner Atlas Three.js module failed to load",error)});
+}).catch(error=>{document.querySelectorAll("[data-atlas]").forEach(root=>{root.parentElement.classList.add("is-fallback");root.innerHTML='<p class="atlas-fallback">Modelul 3D nu a putut fi încărcat. Verifică conexiunea și reîncarcă pagina; harta de rezervă rămâne disponibilă.</p>'});console.error("Inner Atlas Three.js module failed to load",error)});
