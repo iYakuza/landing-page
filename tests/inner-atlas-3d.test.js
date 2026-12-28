@@ -13,7 +13,7 @@ test('Inner Atlas provides two Three.js scenes with a native radar fallback', ()
   assert.match(page, /data-atlas="result"/);
   assert.match(page, /radar-fallback/);
   assert.match(page, /atlas-3d\.js/);
-  assert.match(renderer, /three@0\.180\.0/);
+  assert.match(renderer, /poetry-scorecard\/vendor\/three\.module\.js/);
   assert.match(renderer, /new THREE\.WebGLRenderer/);
 });
 
