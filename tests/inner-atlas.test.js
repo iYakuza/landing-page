@@ -30,6 +30,6 @@ test('the six established dimensions remain individually explorable', () => {
   }
   assert.match(appScript, /dimension\.items\.forEach/);
   assert.match(appScript, /EXPLOREAZĂ ACEASTĂ DIMENSIUNE/);
-  assert.match(appScript, /id="radar-detail"/);
-  assert.match(appScript, /id="result-detail"/);
+  assert.match(page, /id="radar-detail"/);
+  assert.match(page, /id="result-detail"/);
 });
