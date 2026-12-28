@@ -88,7 +88,7 @@ test('the complete Inner Atlas app initializes and completes all 24 answers', ()
       const matches = [];
       const visit = node => {
         for (const child of node.children || []) {
-          const match = selector === '[data-dimension]' ? child.getAttribute?.('data-dimension') !== null
+          const match = selector === '[data-dimension]' ? typeof child.getAttribute === 'function' && child.getAttribute('data-dimension') !== null
             : selector === '.vertex-control' ? child.getAttribute?.('class') === 'vertex-control'
             : false;
           if (match) matches.push(child);
