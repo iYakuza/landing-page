@@ -1,4 +1,4 @@
-import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js").then(THREE => {
+import("../poetry-scorecard/vendor/three.module.js").then(THREE => {
 
 const DIMENSIONS=["Roluri","Identitate","Umbră","Contrarii","Proiecții","Integrare"];
 const ACID=0xeff000,CYAN=0x69e8ee;
