@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T21:45:04.245903Z",
-  "last_processed_sha": "76edd80f1829cdf192b59aeaca0187f955fd0dea",
+  "updated_at": "2026-12-28T10:47:19.635355Z",
+  "last_processed_sha": "8d7a64f71be9f96b5171f84e9f9ace41a240450a",
   "entries": [
+    {
+      "id": "8d7a64f71be9f96b5171f84e9f9ace41a240450a",
+      "timestamp": "2026-12-28T11:47:02+01:00",
+      "category": "FEATURE",
+      "component": "Website Experience",
+      "title": "New capabilities for Website Experience",
+      "description": "This update brings together Add INNER ATLAS — Harta interioară. It updates index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "index.html",
+        "self-integration-map/index.html"
+      ],
+      "commits": [
+        {
+          "message": "Add INNER ATLAS — Harta interioară",
+          "url": "https://github.com/iYakuza/landing-page/commit/8d7a64f71be9f96b5171f84e9f9ace41a240450a",
+          "files": [
+            "index.html",
+            "self-integration-map/index.html"
+          ]
+        }
+      ]
+    },
     {
       "id": "76edd80f1829cdf192b59aeaca0187f955fd0dea",
       "timestamp": "2026-12-27T22:44:47+01:00",
@@ -1100,43 +1123,6 @@
             "capitalism-exe/capitalism.js",
             "capitalism-exe/index.html",
             "tests/capitalism-exe.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "199f35781a001edc4c803647bc6a7b4cd1ba5ed4",
-      "timestamp": "2026-12-23T15:27:08+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together fix(security): update CodeQL actions together (#208); Add CAPITALISM.EXE cyberpunk easter egg. It updates dependabot.yml, codeql.yml, README.md, capitalism.css and related project files.",
-      "commit_count": 2,
-      "files": [
-        ".github/dependabot.yml",
-        ".github/workflows/codeql.yml",
-        "capitalism-exe/README.md",
-        "capitalism-exe/capitalism.css",
-        "capitalism-exe/capitalism.js",
-        "capitalism-exe/index.html"
-      ],
-      "commits": [
-        {
-          "message": "fix(security): update CodeQL actions together (#208)",
-          "url": "https://github.com/iYakuza/landing-page/commit/5af71dc337d41f3c57645f9924e18f883182d49d",
-          "files": [
-            ".github/dependabot.yml",
-            ".github/workflows/codeql.yml"
-          ]
-        },
-        {
-          "message": "Add CAPITALISM.EXE cyberpunk easter egg",
-          "url": "https://github.com/iYakuza/landing-page/commit/199f35781a001edc4c803647bc6a7b4cd1ba5ed4",
-          "files": [
-            "capitalism-exe/README.md",
-            "capitalism-exe/capitalism.css",
-            "capitalism-exe/capitalism.js",
-            "capitalism-exe/index.html"
           ]
         }
       ]
