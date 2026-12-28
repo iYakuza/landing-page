@@ -1,4 +1,4 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js").then(THREE => {
 
 const DIMENSIONS=["Roluri","Identitate","Umbră","Contrarii","Proiecții","Integrare"];
 const ACID=0xeff000,CYAN=0x69e8ee;
@@ -51,10 +51,10 @@ function createAtlas(root){
   const observer=new ResizeObserver(resize);observer.observe(root);resize();
   function select(index){state.selected=index;nodes.forEach((node,i)=>{const active=i===index;node.sphere.material.color.setHex(active?ACID:0x9caeaa);node.sphere.material.emissive.setHex(active?ACID:0x142a2c);node.sphere.material.emissiveIntensity=active?1.5:.35;node.halo.material.opacity=active?.38:.1});links.forEach((line,i)=>line.material.opacity=index===i?.72:.16);root.querySelectorAll(".atlas-node").forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));root.querySelector(".atlas-readout").textContent="06 NODES · "+(index===null?"00":String(index+1).padStart(2,"0"))+" ACTIVE"}
   function applyValues(values){nodes.forEach((node,i)=>{const value=values[i];node.score=value;const amount=value===null?0:Math.max(.15,value/100);node.sphere.scale.setScalar(.78+amount*.48);node.halo.scale.setScalar(.8+amount*.65);node.sphere.material.emissiveIntensity=value===null?.35:.3+amount*1.3});}
-  root.querySelectorAll(".atlas-node").forEach(button=>button.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("atlas:select",{detail:{prefix:root.dataset.atlas,index:Number(button.dataset.index)}}))));
+  root.querySelectorAll(".atlas-node").forEach(button=>button.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("atlas:request-select",{detail:{prefix:root.dataset.atlas,index:Number(button.dataset.index)}}))));
   canvas.addEventListener("pointerdown",event=>{dragging=true;downX=lastX=event.clientX;downY=lastY=event.clientY;canvas.setPointerCapture(event.pointerId)});
   canvas.addEventListener("pointermove",event=>{if(!dragging)return;const dx=event.clientX-lastX,dy=event.clientY-lastY;world.rotation.y+=dx*.006;world.rotation.x=Math.max(-.8,Math.min(.8,world.rotation.x+dy*.005));velocityY=dx*.001;velocityX=dy*.001;lastX=event.clientX;lastY=event.clientY});
-  canvas.addEventListener("pointerup",event=>{dragging=false;const moved=Math.hypot(event.clientX-downX,event.clientY-downY);if(moved>7)return;const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(nodes.map(n=>n.group.children[1]),false);if(hits.length){const index=nodes.find(n=>n.sphere===hits[0].object).index;window.dispatchEvent(new CustomEvent("atlas:select",{detail:{prefix:root.dataset.atlas,index}}))}});
+  canvas.addEventListener("pointerup",event=>{dragging=false;const moved=Math.hypot(event.clientX-downX,event.clientY-downY);if(moved>7)return;const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(nodes.map(n=>n.group.children[1]),false);if(hits.length){const index=nodes.find(n=>n.sphere===hits[0].object).index;window.dispatchEvent(new CustomEvent("atlas:request-select",{detail:{prefix:root.dataset.atlas,index}}))}});
   canvas.addEventListener("pointercancel",()=>dragging=false);
   canvas.addEventListener("wheel",event=>{event.preventDefault();camera.position.z=Math.max(7,Math.min(14,camera.position.z+event.deltaY*.008))},{passive:false});
   select(null);
@@ -70,3 +70,4 @@ document.querySelectorAll("[data-atlas]").forEach(root=>{
 window.addEventListener("atlas:select",event=>scenes.get(event.detail.prefix)?.select(event.detail.index));
 window.addEventListener("atlas:values",event=>scenes.get(event.detail.prefix)?.applyValues(event.detail.values));
 window.addEventListener("pagehide",()=>scenes.forEach(scene=>scene.dispose()));
+}).catch(error=>{document.querySelectorAll("[data-atlas]").forEach(root=>{root.innerHTML='<p class="atlas-fallback">Modelul 3D nu a putut fi încărcat. Verifică conexiunea și reîncarcă pagina; harta de rezervă rămâne disponibilă.</p>'});console.error("Inner Atlas Three.js module failed to load",error)});
