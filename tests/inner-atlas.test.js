@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const test = require('node:test');
 
 const page = fs.readFileSync(path.join(__dirname, '..', 'self-integration-map/index.html'), 'utf8');
-const scripts = [...page.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const appScript = scripts.at(-1)?.[1] || '';
 
 test('Inner Atlas interaction script is valid JavaScript', () => {
