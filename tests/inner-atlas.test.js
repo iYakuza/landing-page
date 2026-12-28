@@ -33,3 +33,8 @@ test('the six established dimensions remain individually explorable', () => {
   assert.match(page, /id="radar-detail"/);
   assert.match(page, /id="result-detail"/);
 });
+
+test('the live radar reflects partial answers instead of waiting for all four items', () => {
+  assert.match(appScript, /return vals\.length\?\(\(vals\.reduce\(\(a,b\)=>a\+b,0\)\/vals\.length-1\)\/4\)\*100:null/);
+  assert.match(appScript, /answered\+" \/ 24 răspunsuri · "\+started\+" \/ 6 dimensiuni conturate"/);
+});
