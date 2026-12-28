@@ -1,8 +1,35 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T17:19:24.260860Z",
-  "last_processed_sha": "845712c0cdf18356c90120ec79acab75fb14e880",
+  "updated_at": "2026-12-28T18:56:54.898783Z",
+  "last_processed_sha": "b4e8a798220888ebfd09637ff79b7db4cc7ff81c",
   "entries": [
+    {
+      "id": "b4e8a798220888ebfd09637ff79b7db4cc7ff81c",
+      "timestamp": "2026-12-28T19:56:39+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Build immersive 3D Inner Atlas experience. It updates atlas-3d.js, index.html, inner-atlas-3d.test.js, inner-atlas.test.js.",
+      "commit_count": 1,
+      "files": [
+        "self-integration-map/atlas-3d.js",
+        "self-integration-map/index.html",
+        "tests/inner-atlas-3d.test.js",
+        "tests/inner-atlas.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Build immersive 3D Inner Atlas experience",
+          "url": "https://github.com/iYakuza/landing-page/commit/b4e8a798220888ebfd09637ff79b7db4cc7ff81c",
+          "files": [
+            "self-integration-map/atlas-3d.js",
+            "self-integration-map/index.html",
+            "tests/inner-atlas-3d.test.js",
+            "tests/inner-atlas.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "845712c0cdf18356c90120ec79acab75fb14e880",
       "timestamp": "2026-12-28T18:19:07+01:00",
@@ -1037,47 +1064,6 @@
           "files": [
             "poetry-scorecard/hud.css",
             "poetry-scorecard/hud.js",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2bcfb65fc659a682e60b87c354ac100d4173346c",
-      "timestamp": "2026-12-27T04:09:20+01:00",
-      "category": "CONTENT",
-      "component": "Website Updates",
-      "title": "Fresh additions to Website Updates",
-      "description": "This update brings together Build immersive Poetry Scorecard world. It updates deploy-pages.yml, IMMERSIVE-WORLD.md, hud.css, hud.js and related project files.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/deploy-pages.yml",
-        "poetry-scorecard/IMMERSIVE-WORLD.md",
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/hud.js",
-        "poetry-scorecard/index.html",
-        "poetry-scorecard/vendor/README.md",
-        "poetry-scorecard/vendor/THREE-LICENSE.txt",
-        "poetry-scorecard/vendor/three.core.js",
-        "poetry-scorecard/vendor/three.module.js",
-        "poetry-scorecard/world.js",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Build immersive Poetry Scorecard world",
-          "url": "https://github.com/iYakuza/landing-page/commit/2bcfb65fc659a682e60b87c354ac100d4173346c",
-          "files": [
-            ".github/workflows/deploy-pages.yml",
-            "poetry-scorecard/IMMERSIVE-WORLD.md",
-            "poetry-scorecard/hud.css",
-            "poetry-scorecard/hud.js",
-            "poetry-scorecard/index.html",
-            "poetry-scorecard/vendor/README.md",
-            "poetry-scorecard/vendor/THREE-LICENSE.txt",
-            "poetry-scorecard/vendor/three.core.js",
-            "poetry-scorecard/vendor/three.module.js",
-            "poetry-scorecard/world.js",
             "tests/poetry-scorecard-ui.test.js"
           ]
         }
