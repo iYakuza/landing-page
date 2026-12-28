@@ -50,8 +50,8 @@ test('the live radar reflects partial answers instead of waiting for all four it
 
 test('the published page has a useful no-JavaScript starting state', () => {
   assert.match(page, /id="question-title"[^>]*>Pot adapta felul în care mă comport/);
-  assert.match(page, /id="scale"[\\s\\S]*?id="answer-5"/);
-  assert.match(page, /<noscript>[\\s\\S]*?JavaScript este dezactivat/);
+  assert.match(page, /id="scale"[\s\S]*?id="answer-5"/);
+  assert.match(page, /<noscript>[\s\S]*?JavaScript este dezactivat/);
 });
 
 test('the complete Inner Atlas app initializes and completes all 24 answers', () => {
