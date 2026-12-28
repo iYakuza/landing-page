@@ -1,8 +1,31 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T10:47:19.635355Z",
-  "last_processed_sha": "8d7a64f71be9f96b5171f84e9f9ace41a240450a",
+  "updated_at": "2026-12-28T16:07:33.770237Z",
+  "last_processed_sha": "3ea3da7ab18c9dbda1769582802e27443a6ff371",
   "entries": [
+    {
+      "id": "3ea3da7ab18c9dbda1769582802e27443a6ff371",
+      "timestamp": "2026-12-28T17:07:15+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Updates",
+      "title": "A refined Website Updates",
+      "description": "This update brings together Make Inner Atlas radar dimensions explorable. It updates index.html, inner-atlas.test.js.",
+      "commit_count": 1,
+      "files": [
+        "self-integration-map/index.html",
+        "tests/inner-atlas.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Make Inner Atlas radar dimensions explorable",
+          "url": "https://github.com/iYakuza/landing-page/commit/3ea3da7ab18c9dbda1769582802e27443a6ff371",
+          "files": [
+            "self-integration-map/index.html",
+            "tests/inner-atlas.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "8d7a64f71be9f96b5171f84e9f9ace41a240450a",
       "timestamp": "2026-12-28T11:47:02+01:00",
@@ -1094,35 +1117,6 @@
             "green-dream/guest-notes/ethical-coexistence-initiative/index.html",
             "green-dream/guest-notes/ethical-coexistence-initiative/ro/index.html",
             "green-dream/guest-notes/ethical-framework/index.html"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "b7f9eee8c7191c9c1feaeed12a92c63a29031bf5",
-      "timestamp": "2026-12-23T17:30:12+01:00",
-      "category": "IMPROVEMENT",
-      "component": "Website Updates",
-      "title": "A refined Website Updates",
-      "description": "This update brings together Upgrade CAPITALISM.EXE cinematic RPG. It updates README.md, capitalism.css, capitalism.js, index.html and related project files.",
-      "commit_count": 1,
-      "files": [
-        "capitalism-exe/README.md",
-        "capitalism-exe/capitalism.css",
-        "capitalism-exe/capitalism.js",
-        "capitalism-exe/index.html",
-        "tests/capitalism-exe.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Upgrade CAPITALISM.EXE cinematic RPG",
-          "url": "https://github.com/iYakuza/landing-page/commit/b7f9eee8c7191c9c1feaeed12a92c63a29031bf5",
-          "files": [
-            "capitalism-exe/README.md",
-            "capitalism-exe/capitalism.css",
-            "capitalism-exe/capitalism.js",
-            "capitalism-exe/index.html",
-            "tests/capitalism-exe.test.js"
           ]
         }
       ]
