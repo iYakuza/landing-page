@@ -107,8 +107,9 @@ test('the complete Inner Atlas app initializes and completes all 24 answers', ()
     createElementNS: (_namespace, tag) => new Element(tag),
     createTextNode: text => ({ textContent: String(text), children: [] })
   };
-  const window = { scrollTo() {} };
-  assert.doesNotThrow(() => vm.runInNewContext(appScript, { document, window, Math, Array, String, Number, Object }));
+  const window = { scrollTo() {}, dispatchEvent() {} };
+  class CustomEvent { constructor(type, options = {}) { this.type = type; this.detail = options.detail; } }
+  assert.doesNotThrow(() => vm.runInNewContext(appScript, { document, window, CustomEvent, Math, Array, String, Number, Object }));
   const question = elements.get('question-title');
   const scale = elements.get('scale');
   const next = elements.get('next');
