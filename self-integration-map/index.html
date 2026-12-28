@@ -38,8 +38,15 @@ a{color:var(--acid)}button,input{font:inherit}.shell{max-width:1180px;margin:aut
 <section class="panel" aria-labelledby="question-title">
 <div class="eyebrow">01 / SELF-REPORT</div><h2>Explorează dimensiunile</h2><p class="muted" style="font-size:12px">Răspunde raportându-te la experiența ta obișnuită din ultimele câteva luni. Nu există răspunsuri corecte.</p>
 <div class="progress-wrap"><div class="progress-meta"><span id="dimension-count">DIMENSIUNEA 01 / 06</span><span id="progress-count">ITEM 01 / 24</span></div><div class="progress"><i id="progress-bar"></i></div></div>
-<div class="dimension-kicker" id="dimension-name">ROLURI</div><h3 class="question" id="question-title" tabindex="-1"></h3>
-<p class="tiny answer-hint" id="answer-hint">Alege una dintre cele cinci variante. Selecția va contura imediat harta din dreapta.</p><div class="scale" role="radiogroup" aria-label="Alege cât de mult ești de acord" aria-describedby="answer-hint" id="scale"></div>
+<div class="dimension-kicker" id="dimension-name">ROLURI</div><h3 class="question" id="question-title" tabindex="-1">Pot adapta felul în care mă comport fără să simt că îmi pierd autenticitatea.</h3>
+<p class="tiny answer-hint" id="answer-hint">Alege una dintre cele cinci variante. Selecția va contura imediat harta din dreapta.</p><div class="scale" role="radiogroup" aria-label="Alege cât de mult ești de acord" aria-describedby="answer-hint" id="scale">
+<div class="choice"><input type="radio" name="answer" id="answer-1" value="1"><label for="answer-1"><span>1</span>Deloc de acord</label></div>
+<div class="choice"><input type="radio" name="answer" id="answer-2" value="2"><label for="answer-2"><span>2</span>Mai degrabă nu</label></div>
+<div class="choice"><input type="radio" name="answer" id="answer-3" value="3"><label for="answer-3"><span>3</span>Nici / nici</label></div>
+<div class="choice"><input type="radio" name="answer" id="answer-4" value="4"><label for="answer-4"><span>4</span>Mai degrabă da</label></div>
+<div class="choice"><input type="radio" name="answer" id="answer-5" value="5"><label for="answer-5"><span>5</span>Total de acord</label></div>
+</div>
+<noscript><p class="tiny" role="status">JavaScript este dezactivat. Poți citi prima afirmație, dar pentru a completa chestionarul și genera harta interactivă trebuie activat JavaScript.</p></noscript>
 <div class="nav"><button class="btn" id="prev" type="button" disabled>← ÎNAPOI</button><button class="btn primary" id="next" type="button" disabled>URMĂTORUL →</button></div>
 <p class="privacy">Răspunsurile rămân în memoria temporară a acestei pagini. Nu sunt trimise către un server și nu sunt salvate automat.</p>
 </section>
