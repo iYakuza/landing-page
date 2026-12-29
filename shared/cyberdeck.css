@@ -151,7 +151,7 @@ body.gd-cyberdeck :is(.va-cv-pathway:hover,.va-movement-card:hover,.archive-card
   .gd-cyberdeck-app{min-height:118px;padding:11px 7px;gap:9px}
   .gd-cyberdeck-app-icon{width:46px;height:46px}
 }
-@media(prefers-reduced-motion:reduce){
+@media(max-width:400px){.gd-cyberdeck-state{display:none}}\n@media(prefers-reduced-motion:reduce){
   .gd-cyberdeck-tab,.gd-cyberdeck-app{transition:none!important}
   .gd-cyberdeck-app:hover{transform:none}
 }
