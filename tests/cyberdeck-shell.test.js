@@ -1,0 +1,47 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('shared Cyberdeck bootstrap loads the current shell once', () => {
+  const bootstrap = read('game-ui.js');
+  assert.match(bootstrap, /shared\/cyberdeck\.js\?v=20261229-cyberdeck-v2/);
+  assert.match(read('shared/cyberdeck.js'), /__gdCyberdeckMounted/);
+});
+
+test('Cyberdeck separates global navigation from the route application window', () => {
+  const script = read('shared/cyberdeck.js');
+  const styles = read('shared/cyberdeck.css');
+  assert.match(script, /className="gd-cyberdeck-tabs"/);
+  assert.match(script, /className="gd-cyberdeck-windowbar"/);
+  assert.match(script, /classList\.add\("gd-cyberdeck-main"\)/);
+  assert.match(styles, /\.gd-cyberdeck-tabs\s*\{/);
+  assert.match(styles, /\.gd-cyberdeck-windowbar\s*\{/);
+  assert.doesNotMatch(styles, /body\.gd-cyberdeck\s+main\s*\{/);
+});
+
+test('Cyberdeck preserves the route content and defines deliberate responsive layouts', () => {
+  const script = read('shared/cyberdeck.js');
+  const styles = read('shared/cyberdeck.css');
+  assert.match(script, /main\.prepend\(bar\)/);
+  assert.match(script, /main\.insertBefore\(panel,main\.children\[1\]\|\|null\)/);
+  assert.match(styles, /@media\(max-width:900px\)/);
+  assert.match(styles, /@media\(max-width:640px\)/);
+  assert.match(styles, /prefers-reduced-motion:reduce/);
+  assert.match(styles, /--deck-acid:#EFF000/);
+});
+
+test('homepage application directory retains ten established destinations', () => {
+  const script = read('shared/cyberdeck.js');
+  const appList = script.match(/const apps=\[([\s\S]*?)\n   \];/);
+  assert.ok(appList, 'homepage app directory exists');
+  assert.equal((appList[1].match(/^\s*\[/gm) || []).length, 10);
+  for (const route of ['green-dream/','transmissions/','human-archive/','signals/','self-integration-map/','poetry-scorecard/','cv/','secure-your-soul/','capitalism-exe/','cms/']) {
+    assert.ok(appList[1].includes(route), 'missing application route: ' + route);
+  }
+});
