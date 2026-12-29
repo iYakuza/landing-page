@@ -1,40 +1,26 @@
 # Green Dream AI Delivery Team
 
-**Status:** v1 operating package  
-**Always-on coordinator:** `.agents/skills/green-dream-delivery-team/SKILL.md`
+**Operating standard:** [AI Department Matrix](AI-DEPARTMENT-MATRIX.md) and [AI Departments Handbook](AI-DEPARTMENTS.md).
+**Always-on coordinator:** `../.agents/skills/green-dream-delivery-team/SKILL.md`.
 
-This package adds four complementary specialists around the existing Green Dream Design Studio and Ponytail Full engineering method. It is designed to replace improvised task handling with a repeatable, evidence-led delivery process.
+This document is the short entry point. The matrix is the authoritative inventory of skills and activation status; the handbook defines department missions, responsibilities, handoffs, boundaries and definition of done.
 
-## The team
+## Mandatory order
 
-| Specialist | Responsibility | Primary output |
-|---|---|---|
-| [Web Design Architect](../.agents/skills/web-design-architect/SKILL.md) | Information architecture, page structure, navigation, layout systems, responsive structure, component boundaries | Site/page maps, structural blueprint, component model, acceptance criteria |
-| [Green Dream Scrum Master](../.agents/skills/green-dream-scrum-master/SKILL.md) | Scope, sequencing, dependencies, blockers, delivery tracking, definition of done | Small delivery plan, acceptance criteria, verified completion report |
-| [Green Dream Execution Lead](../.agents/skills/green-dream-execution-lead/SKILL.md) | Hands-on implementation, integration, tests, documentation and authorized delivery | Complete integrated code changes and PR |
-| [Green Dream Debugger](../.agents/skills/green-dream-debugger/SKILL.md) | Reproduction, root-cause analysis, regression tests, failed CI and deployment investigation | Confirmed diagnosis, minimal fix, regression evidence |
+1. **Design Package — first:** Green Dream Design Studio; Web Design Architect when structural expertise is relevant. Every website change receives a design assessment and Design Handoff, or an explicit **No design change required** decision.
+2. **Ponytail Engineering — second:** Ponytail Full receives the Design Handoff and integrates it into the existing codebase. Execution Lead owns hands-on implementation; architecture remains within project constraints.
+3. **Debugging & Quality Assurance:** Debugger and Ponytail Review verify behavior, regressions and acceptance criteria.
+4. **Security & Risk:** selected Trail of Bits methods when relevant; these are documented references, not claims that complete upstream packages are installed.
+5. **Scrum & Delivery Management:** Scrum Master coordinates throughout, manages blockers and approvals, and owns closure. It does not precede Design or Ponytail.
 
-The existing [Green Dream Design Studio](../.agents/skills/green-dream-design-studio/SKILL.md) remains responsible for art direction and visual quality. [Ponytail Full](../skills/ponytail/SKILL.md) remains the default engineering discipline.
+## ChatGPT Project activation
 
-## How work flows
-
-1. Scrum Master clarifies the outcome, scope and pass/fail acceptance criteria.
-2. Web Design Architect maps structure when the task affects information architecture or page composition.
-3. Design Studio defines visual direction when the task affects the user experience.
-4. Execution Lead implements the agreed solution across all required layers.
-5. Debugger & Quality Engineer reproduces and resolves defects, then verifies regression coverage.
-6. Scrum Master closes only when evidence supports the definition of done.
-
-For a small task, the coordinator uses only the relevant specialists and keeps the process lightweight.
-
-## Activation
-
-Compatible coding agents should load the coordinator for every non-trivial Green Dream task. Root `AGENTS.md` routes work to the specialist skills automatically. For ChatGPT Project conversations, add the short routing instruction in [DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt](DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt) to the Project's instructions and add the relevant skill files as Project sources. GitHub cannot change ChatGPT Project settings.
+GitHub cannot change ChatGPT Project settings. Manually paste [DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt](DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt) into the Project instructions and add the relevant skill files as Project sources.
 
 ## Operational boundaries
 
-- No specialist can override the user's scope or repository security, privacy, accessibility, architecture, and brand requirements.
-- No new dependencies, browsers, paid services, or external accounts without approval.
-- No production merge or deployment without explicit user authorization.
-- Never mark an unrun test, unavailable browser review, unresolved blocker, or failed check as passed.
-- A written plan or open PR is not a completed implementation.
+- The user's scope, decisions and approval rules outrank specialist preferences.
+- Preserve Green Dream's logo, exact `#EFF000`, active Crystal Mode, current architecture, accessibility, security and privacy.
+- Do not add dependencies, browsers, paid services or external accounts without approval.
+- Never claim unrun tests, unavailable browser reviews, unresolved blockers or failed checks as passed.
+- An open PR, a written plan or a code draft is not completion.
