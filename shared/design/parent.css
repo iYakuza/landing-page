@@ -34,7 +34,7 @@
   --gd-space-24:96px;
   --gd-page-gutter:clamp(20px,4vw,64px);
   --gd-grid-max:1440px;
-  --gd-reading-measure:68ch;
+  --gd-reading-measure:var(--gd-page-reading-measure,68ch);
   --gd-radius-control:4px;
   --gd-radius-panel:8px;
   --gd-radius-feature:12px;
