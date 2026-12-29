@@ -1,6 +1,6 @@
 # Green Dream AI Department & Skills Matrix
 
-**Status:** Proposed operating standard in PR #274; not yet merged into `main`.
+**Status:** Active operating standard; PR #274 merged into `main`.
 **Authority:** The user's current Project Instructions and approved scope remain supreme.
 **Companion handbook:** [AI Departments & Responsibilities](AI-DEPARTMENTS.md).
 
@@ -77,24 +77,24 @@ Unspecified levels are adapted to scope and risk. If an Off request conflicts wi
 
 ## 2. Installed skills and methods
 
-“Installed” means the skill file is present on the repository's `main` branch. “PR #274” means it is present in the delivery-team feature branch and awaits merge. “Reference only” means a source or method is documented, but the complete upstream skill/tool is not installed.
+“Installed” means the skill file is present on the repository's `main` branch. PR #274 has been merged; those department skill files are installed on `main`. “Reference only” means a source or method is documented, but the complete upstream skill/tool is not installed.
 
 | Skill / method | Department / function | Purpose | Repository status | Activation |
 |---|---|---|---|---|
 | Green Dream Design Studio | Design Package | Visual direction, design system, UX and visual review | Installed | First for every website change |
-| Web Design Architect | Design Package | Information architecture, page hierarchy, navigation and responsive structure | PR #274 | Every website change where structural expertise is relevant; Design Package assesses first regardless |
+| Web Design Architect | Design Package | Information architecture, page hierarchy, navigation and responsive structure | Installed | Every website change where structural expertise is relevant; Design Package assesses first regardless |
 | Unslop | Design Package | Remove generic AI-looking UI and improve visual craft | Installed | Visual audit/refinement |
 | Taste Redesign | Design Package | Improve existing interfaces without unnecessary rewrites | Installed | Existing-page design review |
 | Ponytail Full | Ponytail Engineering | Default engineering workflow; smallest complete safe implementation | Installed | **Second department for every website change** |
-| Green Dream Execution Lead | Ponytail Engineering | Hands-on implementation, integration, tests and authorized delivery | PR #274 | Implementation work |
-| Green Dream Debugger | Debugging & QA | Reproduction, root-cause analysis and regression verification | PR #274 | Defects, regressions and failed checks |
+| Green Dream Execution Lead | Ponytail Engineering | Hands-on implementation, integration, tests and authorized delivery | Installed | Implementation work |
+| Green Dream Debugger | Debugging & QA | Reproduction, root-cause analysis and regression verification | Installed | Defects, regressions and failed checks |
 | Ponytail Review | Debugging & QA | Review changed code, callers, tests, safety and complexity | Installed | Code/PR review |
 | Ponytail Audit | Debugging & QA | Whole-repository quality and risk audit | Installed | Explicit repository audit |
 | Ponytail Debt | Engineering governance | Inventory deliberate shortcuts and upgrade triggers | Installed | Debt review |
 | Ponytail Gain | Engineering metrics | Display published Ponytail benchmark data | Installed | On request |
 | Ponytail Help | Engineering support | Explain Ponytail levels and commands | Installed | On request |
-| Green Dream Scrum Master | Scrum & Delivery Management | Scope, sequencing, dependencies, blockers and definition of done | PR #274 | Multi-step work; lightweight use for small tasks |
-| Green Dream Delivery Team | Coordination | Routes work to the relevant departments and checks the handoffs | PR #274 | Always-on for non-trivial work |
+| Green Dream Scrum Master | Scrum & Delivery Management | Scope, sequencing, dependencies, blockers and definition of done | Installed | Multi-step work; lightweight use for small tasks |
+| Green Dream Delivery Team | Coordination | Routes work to the relevant departments and checks the handoffs | Installed | Always-on for non-trivial work |
 | Reframe | Task discovery | Clarify ambiguous problems and identify expert vocabulary | Installed | Explicitly requested or genuinely unclear task |
 | Sharpen | Task specification | Deepen a specification without broadening scope | Installed | Explicitly requested or consequential specification |
 | Reference Component Replication | Design / Engineering | Reverse-engineer a public reference component | Installed | Explicit replication requests |
