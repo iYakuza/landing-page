@@ -1,7 +1,7 @@
 # Green Dream AI Design Studio
 
 **Status:** v1 operating package  
-**Default activation:** every visual or experience-related website task  
+**Department order:** first for every website change; full design workflow for experience-related work  
 **Primary implementation skill:** `.agents/skills/green-dream-design-studio/SKILL.md`
 
 ## Purpose
@@ -12,7 +12,7 @@ The package is intentionally compatible with Green Dream's current static HTML/C
 
 ## Always-on behavior
 
-The repository's root `AGENTS.md` routes every visual request through the Design Studio. Compatible coding agents should load the skill automatically from `.agents/skills/`. ChatGPT Project instructions must also include the short routing rule in the section below; GitHub cannot change ChatGPT Project settings automatically.
+The Design Package is the first department for every website change, including technical-only fixes. It assesses user-facing and structural implications and supplies a Design Handoff, or explicitly records **No design change required**. For visual or experience-related work, the full Design Studio workflow applies. Ponytail Engineering is second and implements the handoff. Root `AGENTS.md` and the [AI Department Matrix](AI-DEPARTMENT-MATRIX.md) define this sequence. Compatible coding agents load the skill from `.agents/skills/`; ChatGPT Project instructions must be synchronized manually.
 
 ## Design disciplines and upstream sources
 
@@ -48,7 +48,7 @@ The following sources informed the curated design disciplines. This is a source 
 
 Add this rule to the ChatGPT Project's instructions (manual action required):
 
-> **Always-on design workflow:** Whenever I ask to create, change, align, polish, redesign, or review any Green Dream webpage, component, layout, typography, responsive behavior, visual styling, interaction, or motion, apply the Green Dream Design Studio workflow in `docs/AI-DESIGN-STUDIO.md` and `.agents/skills/green-dream-design-studio/SKILL.md`. Inspect the current implementation and, when available, the rendered page before prescribing changes. Apply professional criteria for hierarchy, composition, grid/alignment, typography, color, components, interaction, motion, responsiveness, and accessibility. Preserve the current Brand Identity & Experience Guide, official logo, exact `#EFF000` accent, active Crystal Mode, and existing architecture. Implement, visually review, refine material defects, run applicable checks, and report honestly what was and was not verified. Do not invoke this ceremony for unrelated routine coding tasks.
+> **Department order:** For every Green Dream website change, the Design Package acts first and produces a Design Handoff or explicitly records **No design change required**. Ponytail Engineering acts second, receives that handoff and integrates it into the existing codebase using Ponytail Full. For experience-related work, use the complete Green Dream Design Studio workflow in `docs/AI-DESIGN-STUDIO.md` and `.agents/skills/green-dream-design-studio/SKILL.md`. Scrum Master coordinates throughout but does not precede Design or Ponytail. Preserve the current Brand Identity & Experience Guide, official logo, exact `#EFF000` accent, active Crystal Mode and existing architecture. See `docs/AI-DEPARTMENT-MATRIX.md` and `docs/AI-DEPARTMENTS.md`.
 
 ## How to use it
 
