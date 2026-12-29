@@ -11,7 +11,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 test('shared Cyberdeck bootstrap loads the current shell once', () => {
   const bootstrap = read('game-ui.js');
   assert.match(bootstrap, /shared\/cyberdeck\.js\?v=20261229-cyberdeck-v2/);
-  assert.match(read('shared/cyberdeck.js'), /__gdCyberdeckMounted/);
+  assert.match(read('shared/cyberdeck.js'), /__gdCyberdeckMounted/);\n  const presentation = read('presentation/index.html');\n  assert.match(presentation, /cyberdeck\\.js\\?v=20261229-cyberdeck-v2/);\n  assert.match(presentation, /cyberdeck\\.css\\?v=20261229-cyberdeck-v2/);
 });
 
 test('Cyberdeck separates global navigation from the route application window', () => {
@@ -28,7 +28,7 @@ test('Cyberdeck separates global navigation from the route application window', 
 test('Cyberdeck preserves the route content and defines deliberate responsive layouts', () => {
   const script = read('shared/cyberdeck.js');
   const styles = read('shared/cyberdeck.css');
-  assert.match(script, /main\.prepend\(bar\)/);
+  assert.match(script, /main\.before\(bar\)/);
   assert.match(script, /main\.insertBefore\(panel,main\.children\[1\]\|\|null\)/);
   assert.match(styles, /@media\(max-width:900px\)/);
   assert.match(styles, /@media\(max-width:640px\)/);
