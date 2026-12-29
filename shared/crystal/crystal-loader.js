@@ -13,7 +13,7 @@
     script.onerror = () => reject(new Error("Crystal module failed: " + src));
     document.head.appendChild(script);
   });
-  const styles = ["crystal.css","tools/mood.css"].map(file => new Promise((resolve,reject) => {
+  const styles = ["crystal.css","tools/mood.css","../cyberdeck.css"].map(file => new Promise((resolve,reject) => {
     const link=document.createElement("link");
     link.rel="stylesheet";
     link.href=base+file+"?v="+moodVersion;
@@ -34,6 +34,7 @@
       await load("tools/old-school-layout.js", moodVersion);
       await load("tools/mood.js", moodVersion);
       await load("tools/presentation.js");
+      await load("../cyberdeck.js", "20261229-cyberdeck-1");
       document.documentElement.dataset.vhaCrystalRuntime = "ready";
       window.VHACrystal?.refresh();
     } catch (error) {

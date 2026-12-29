@@ -1,0 +1,149 @@
+/* Green Dream Cyberdeck — shared shell inspired by the in-game computer UI.
+   Existing page content and application behavior remain owned by each route. */
+:root{
+  --gd-deck-cyan:#69f4ef;
+  --gd-deck-cyan-soft:rgba(105,244,239,.58);
+  --gd-deck-red:#ff624f;
+  --gd-deck-ink:#020908;
+  --gd-deck-panel:rgba(2,12,12,.94);
+  --gd-deck-muted:#83a8a6;
+  --gd-deck-acid:#EFF000;
+}
+html{scroll-padding-top:104px}
+body.gd-cyberdeck{
+  position:relative;
+  min-height:100vh;
+  padding-top:88px!important;
+  padding-bottom:42px!important;
+  color:#d5e8e5;
+  background:
+    radial-gradient(ellipse at 50% 24%,rgba(0,82,77,.18),transparent 52%),
+    linear-gradient(180deg,#020908 0%,#030d0d 48%,#020707 100%)!important;
+}
+body.gd-cyberdeck::before{
+  content:"";
+  position:fixed;
+  inset:7px 4.5vw 7px;
+  z-index:9990;
+  pointer-events:none;
+  border-top:2px solid rgba(255,98,79,.88);
+  border-bottom:2px solid rgba(255,98,79,.88);
+  clip-path:polygon(0 0,4% 0,5.5% 1.2%,94.5% 1.2%,96% 0,100% 0,100% 100%,96% 100%,94.5% 98.8%,5.5% 98.8%,4% 100%,0 100%);
+  filter:drop-shadow(0 0 7px rgba(255,75,60,.32));
+}
+body.gd-cyberdeck::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9980;
+  pointer-events:none;
+  opacity:.22;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(100,255,240,.025) 4px);
+}
+.gd-cyberdeck-hud{
+  position:fixed;
+  z-index:10000;
+  top:12px;
+  left:clamp(18px,7vw,100px);
+  right:clamp(18px,7vw,100px);
+  min-height:62px;
+  display:grid;
+  grid-template-columns:minmax(150px,1fr) minmax(0,2.4fr) minmax(150px,1fr);
+  align-items:center;
+  gap:clamp(10px,2vw,26px);
+  padding:7px 13px;
+  color:#c9e6e2;
+  background:linear-gradient(180deg,rgba(2,15,16,.96),rgba(2,9,10,.92));
+  border:1px solid rgba(105,244,239,.48);
+  box-shadow:0 0 18px rgba(0,225,220,.08),inset 0 0 22px rgba(0,110,110,.08);
+  backdrop-filter:blur(12px);
+}
+.gd-cyberdeck-brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.gd-cyberdeck-brand img{width:37px;height:37px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(105,244,239,.22))}
+.gd-cyberdeck-brand span{display:grid;gap:3px;min-width:0}
+.gd-cyberdeck-brand strong{font:700 11px/1.1 "Arial Narrow",Arial,sans-serif;letter-spacing:.18em;color:#d9fffa}
+.gd-cyberdeck-brand small{font:8px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:var(--gd-deck-muted)}
+.gd-cyberdeck-tabs{display:flex;justify-content:center;align-items:stretch;gap:7px;min-width:0}
+.gd-cyberdeck-tab{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:9px;
+  min-width:0;padding:10px clamp(10px,1.8vw,22px);
+  border:1px solid rgba(105,244,239,.25);
+  background:linear-gradient(115deg,rgba(5,36,37,.55),rgba(2,13,14,.68));
+  color:#8db9b6;text-decoration:none;
+  font:600 10px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;
+  transition:border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.gd-cyberdeck-tab::before{content:"";width:5px;height:5px;border:1px solid currentColor;transform:rotate(45deg);opacity:.65}
+.gd-cyberdeck-tab:hover,.gd-cyberdeck-tab:focus-visible{color:#eafffa;border-color:var(--gd-deck-cyan);outline:none;box-shadow:0 0 13px rgba(105,244,239,.13)}
+.gd-cyberdeck-tab[aria-current="page"]{color:#dffffa;border-color:rgba(105,244,239,.8);background:linear-gradient(110deg,rgba(10,83,83,.56),rgba(3,25,26,.8));box-shadow:inset 0 -2px 0 var(--gd-deck-cyan),0 0 13px rgba(105,244,239,.09)}
+.gd-cyberdeck-tab[aria-current="page"]::before{background:var(--gd-deck-cyan);box-shadow:0 0 8px var(--gd-deck-cyan)}
+.gd-cyberdeck-state{justify-self:end;display:flex;align-items:center;gap:8px;color:#7ca5a1;font:8px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-align:right}
+.gd-cyberdeck-state i{width:6px;height:6px;border-radius:50%;background:var(--gd-deck-acid);box-shadow:0 0 9px rgba(239,240,0,.7)}
+.gd-cyberdeck-rail{
+  position:fixed;z-index:9995;left:clamp(18px,7vw,100px);right:clamp(18px,7vw,100px);bottom:11px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:5px 12px;color:#75918e;background:rgba(2,9,9,.88);
+  border-top:1px solid rgba(105,244,239,.24);
+  font:8px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+  pointer-events:none;
+}
+.gd-cyberdeck-rail strong{color:var(--gd-deck-cyan);font-weight:600}
+body.gd-cyberdeck main{
+  position:relative;
+  isolation:isolate;
+  max-width:min(1280px,calc(100vw - 12vw));
+  margin:clamp(18px,3vw,42px) auto!important;
+  padding:clamp(18px,2.8vw,38px)!important;
+  background:linear-gradient(145deg,rgba(3,17,18,.96),rgba(2,10,11,.96))!important;
+  border:1px solid rgba(105,244,239,.52)!important;
+  box-shadow:0 0 0 1px rgba(105,244,239,.07),0 18px 65px rgba(0,0,0,.38),inset 0 0 35px rgba(0,100,100,.045)!important;
+}
+body.gd-cyberdeck main::before{
+  content:"";position:absolute;top:-1px;left:14px;right:14px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gd-deck-cyan),transparent);opacity:.65;pointer-events:none;
+}
+body.gd-cyberdeck :is(h1,h2,h3,h4){text-wrap:balance}
+body.gd-cyberdeck :is(button,input,select,textarea){
+  accent-color:var(--gd-deck-cyan);
+}
+body.gd-cyberdeck :is(button,a,input,select,textarea):focus-visible{
+  outline:2px solid var(--gd-deck-cyan)!important;outline-offset:3px!important;
+}
+body.gd-cyberdeck :is(a,button){transition-color:.18s ease}
+body.gd-cyberdeck :is(.va-topbar,.gd-nav,.ha-nav,.site-header,.mast){
+  border-color:rgba(105,244,239,.32)!important;
+  background:rgba(2,13,14,.88)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.22)!important;
+}
+body.gd-cyberdeck :is(.va-footer,.site-footer,footer.site-footer){
+  border-color:rgba(105,244,239,.2)!important;
+}
+body.gd-cyberdeck :is(.va-brand img,.gd-brand img,.ha-brand img){
+  filter:drop-shadow(0 0 6px rgba(105,244,239,.22));
+}
+body.gd-cyberdeck :is(.va-cv-pathway,.va-movement-card,.archive-card,.ha-card,.post-card,.signal-card,.module){
+  border-color:rgba(105,244,239,.34)!important;
+  box-shadow:inset 0 0 20px rgba(0,100,100,.035),0 8px 22px rgba(0,0,0,.18);
+}
+body.gd-cyberdeck :is(.va-cv-pathway:hover,.va-movement-card:hover,.archive-card:hover,.ha-card:hover,.post-card:hover,.signal-card:hover,.module:hover){
+  border-color:rgba(105,244,239,.78)!important;
+  box-shadow:0 0 18px rgba(105,244,239,.1),0 12px 30px rgba(0,0,0,.28);
+}
+@media(max-width:760px){
+  body.gd-cyberdeck{padding-top:112px!important;padding-bottom:48px!important}
+  body.gd-cyberdeck::before{inset:5px 7px}
+  .gd-cyberdeck-hud{top:8px;left:12px;right:12px;grid-template-columns:1fr auto;gap:8px;min-height:88px;padding:8px}
+  .gd-cyberdeck-brand img{width:30px;height:30px}
+  .gd-cyberdeck-brand strong{font-size:9px}
+  .gd-cyberdeck-brand small{font-size:7px}
+  .gd-cyberdeck-state{font-size:7px}
+  .gd-cyberdeck-tabs{grid-column:1/-1;grid-row:2;justify-content:stretch;gap:4px}
+  .gd-cyberdeck-tab{flex:1;padding:9px 5px;font-size:8px;letter-spacing:.07em}
+  .gd-cyberdeck-tab::before{display:none}
+  .gd-cyberdeck-rail{left:12px;right:12px;bottom:7px;font-size:7px}
+  body.gd-cyberdeck main{max-width:calc(100vw - 24px);margin:14px auto!important;padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .gd-cyberdeck-tab{transition:none}
+  body.gd-cyberdeck :is(a,button){transition:none!important}
+}
