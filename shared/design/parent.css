@@ -52,7 +52,8 @@ html[data-gd-child-style]{
   color:var(--gd-ink);
   scroll-padding-top:88px;
 }
-html[data-gd-child-style] body{
+html[data-gd-child-style] body,
+html[data-gd-child-style] body[class]{
   color:var(--gd-ink);
   background-color:var(--gd-canvas);
   font-family:var(--gd-page-font-body,var(--gd-font-sans));
