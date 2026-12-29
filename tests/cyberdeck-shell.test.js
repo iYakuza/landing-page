@@ -23,7 +23,7 @@ test('all standalone routes load the same cache-busted Cyberdeck assets', () => 
     assert.ok(read(route).includes('cyberdeck.js?v=20261229-parent-child-v1'), 'stale Cyberdeck script in ' + route);
   }
   for (const route of ['capitalism-exe/index.html','self-integration-map/index.html']) {
-    assert.ok(read(route).includes('cyberdeck.css?v=20261229-parent-child-v1'), 'stale Cyberdeck stylesheet in ' + route);
+    assert.ok(read(route).includes('cyberdeck.css?v=20261229-cyberdeck-v2'), 'stale Cyberdeck stylesheet in ' + route);
   }
   assert.match(read('shared/crystal/crystal-loader.js'), /cyberdeck\.js", "20261229-parent-child-v1"/);
 });
