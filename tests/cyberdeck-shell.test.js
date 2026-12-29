@@ -44,7 +44,7 @@ test('homepage application directory retains ten established destinations', () =
   const script = read('shared/cyberdeck.js');
   const appList = script.match(/const apps=\[([\s\S]*?)\n   \];/);
   assert.ok(appList, 'homepage app directory exists');
-  assert.equal((appList[1].match(/^\s*\[/gm) || []).length, 10);
+  assert.equal((appList[1].match(/\["[A-Z]+",/g) || []).length, 10);
   for (const route of ['green-dream/','transmissions/','human-archive/','signals/','self-integration-map/','poetry-scorecard/','cv/','secure-your-soul/','capitalism-exe/','cms/']) {
     assert.ok(appList[1].includes(route), 'missing application route: ' + route);
   }
