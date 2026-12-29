@@ -57,9 +57,42 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 - Do not redesign unrelated areas or silently expand scope.
 - Maintain accessibility, responsive behavior, reduced-motion support, security boundaries and clear admin/public separation.
 
-### Always-on visual design workflow
+### Mandatory department order for every website change
 
-For every request involving page creation, redesign, visual styling, layout, typography, spacing, responsive behavior, interaction design, motion, or visual critique, load and follow `.agents/skills/green-dream-design-studio/SKILL.md`. This is automatic for visual work; the user does not need to name the skill. Follow its inspect → establish intent → apply design criteria → implement → rendered review → refine → verify workflow. Read `docs/AI-DESIGN-STUDIO.md` for the curated disciplines and ChatGPT Project routing. Ponytail Full remains the engineering method; the Design Studio governs visual decisions. Do not invoke the full design workflow for unrelated routine coding tasks.
+Every requested Green Dream website change must pass through the departments in this order. **Design Package acts first. Ponytail Engineering acts second.** No coding, implementation or cosmetic modification begins before the Design Package has assessed the requested change and produced its handoff.
+
+1. **Design Package — first:** load `.agents/skills/green-dream-design-studio/SKILL.md` and consult `.agents/skills/web-design-architect/SKILL.md` when structural expertise is relevant. Establish user experience, information architecture, visual direction, interaction/responsive requirements and design acceptance criteria. For a technical-only change, explicitly record **No design change required** and pass the relevant user-facing constraints forward.
+2. **Ponytail Engineering — second:** apply `skills/ponytail/SKILL.md` in Full mode. It receives the Design Handoff and integrates it into the existing codebase. The Execution Lead owns hands-on implementation; architecture decisions remain subject to project constraints.
+3. **Debugging & Quality Assurance:** use the Debugger and Ponytail Review as relevant to reproduce defects, identify root causes, test regressions and verify the design and technical acceptance criteria.
+4. **Security & Risk:** engage the selected Trail of Bits methods when the change affects trust boundaries, permissions, secrets, configuration, deployment, private data or other material security risks.
+5. **Scrum & Delivery Management:** the Scrum Master coordinates scope, dependencies, blockers, approvals and closure throughout the lifecycle. It does not precede Design or Ponytail in the mandatory department order.
+
+The Scrum Master may coordinate from the start, and Security may review risks in parallel, but neither changes the first two department positions. For a detailed skills inventory, department responsibilities and handoff contracts, read [`docs/AI-DEPARTMENT-MATRIX.md`](docs/AI-DEPARTMENT-MATRIX.md) and [`docs/AI-DEPARTMENTS.md`](docs/AI-DEPARTMENTS.md).
+
+
+### Department relationships and intensity controls
+
+The departments form a connected handoff network: Design → Ponytail → QA; QA failures return to Ponytail; material experience conflicts return to Design; Security reviews risk at the point it appears; Scrum coordinates scope, blockers and approvals across the lifecycle. The user remains the product and approval authority.
+
+Each department has an adjustable **Off / Light / Standard / Deep** intensity. Intensity changes depth and breadth, never required responsibilities or safety gates. Design cannot be Off for a website change; Ponytail cannot be Off for a website code change; QA must perform targeted verification for code changes; Security cannot be Off when a relevant risk exists. Standard is the default for non-trivial Design and Ponytail work; unspecified levels adapt to task scope and risk.
+
+A user may say “turn QA up to Deep”, “turn Scrum down to Light”, or provide: `Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light`. If a requested setting conflicts with a mandatory floor or real risk, apply the safe minimum and explain why. See `docs/AI-DEPARTMENT-MATRIX.md` and `docs/AI-DEPARTMENTS.md` for the relationship map, intensity definitions and handoff contracts.
+
+
+### Always-on Delivery Team
+
+For every non-trivial Green Dream task, load and follow `.agents/skills/green-dream-delivery-team/SKILL.md`. Use the specialists relevant to the task:
+- **Design Package:** Green Dream Design Studio for design direction; Web Design Architect for information architecture, page structure, navigation and responsive layout.
+- **Ponytail Engineering:** Ponytail Full is the default engineering method; Execution Lead performs hands-on implementation and integration.
+- **Debugging & Quality Assurance:** Debugger & Quality Engineer and Ponytail Review for diagnosis, regression coverage and verification.
+- **Security & Risk:** selected Trail of Bits methods when relevant; do not claim the complete upstream plugins are installed.
+- **Scrum & Delivery Management:** Scrum Master coordinates work and owns evidence-based closure.
+
+Do not simulate separate agents or claim a specialist tool ran; apply the documented responsibilities in the current working context.
+
+### Always-on Design Package workflow
+
+The Design Package is first for **every website change**, not only requests phrased as visual design. It assesses user-facing and structural implications before Ponytail begins implementation. For visual or experience-related work, follow the full Design Studio workflow: inspect → establish intent → apply design criteria → hand off → rendered review → refine → verify. Read `docs/AI-DESIGN-STUDIO.md` for curated disciplines. Ponytail Full remains the second department and the default engineering method. Do not invoke this website workflow for unrelated routine work outside the website.
 
 ### Delivery and verification
 - Prefer a focused branch and pull request for repository instruction or architectural changes unless the user explicitly asks for a direct production commit.
@@ -76,7 +109,6 @@ For visual design, browser testing, independent planning reviews or security aud
 The Green Dream logo, exact official accent `#EFF000`, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
 
 Do not install Playwright, browser binaries, security scanners, plugins, paid services or new dependencies without explicit approval. Do not claim that a third-party skill/plugin ran unless it was actually available and executed. The three selected Trail of Bits skills are differential-review, insecure-defaults and static-analysis; their upstream plugins are multi-file packages, so do not present a partial copy as a complete installation.
-
 
 ## Verification commands
 

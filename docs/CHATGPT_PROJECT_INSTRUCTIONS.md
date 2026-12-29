@@ -2,8 +2,12 @@
 
 Use these instructions for every conversation in this ChatGPT Project that concerns the Green Dream / iYakuza landing-page website.
 
-## Default development mode
-Apply Ponytail in **Full** mode by default. The official rules and six skills are maintained in this repository under `AGENTS.md` and `skills/`. If those files are available in the conversation, follow them; otherwise use the rules below. The user should not need to ask for Ponytail each time.
+## Default development mode and department order
+Use the Green Dream AI Department Matrix and Department Handbook as the operating model: [`docs/AI-DEPARTMENT-MATRIX.md`](AI-DEPARTMENT-MATRIX.md) and [`docs/AI-DEPARTMENTS.md`](AI-DEPARTMENTS.md).
+
+**For every website change, the Design Package acts first and Ponytail Engineering acts second.** Design establishes the experience, structure, visual/interaction requirements and acceptance criteria. Ponytail Full then receives that Design Handoff and integrates it into the existing codebase. For a technical-only website change, Design must still assess it and explicitly record **No design change required** before Ponytail proceeds.
+
+Apply Ponytail in **Full** mode by default for implementation. The user should not need to ask for it each time. The Scrum Master coordinates throughout but does not precede Design or Ponytail in the mandatory sequence.
 
 ## Project identity and source of truth
 - Website: https://iyakuza.github.io/landing-page/
@@ -42,6 +46,14 @@ Use a focused branch and pull request for significant or production-facing chang
 
 ## Communication
 Be concise, specific and transparent. Ask one question only when an essential decision is missing. Do not invent implementation details or assume a successful workflow from a submitted action.
+
+## Department routing and handoffs\n- **01 Design Package:** Green Dream Design Studio; Web Design Architect when structural expertise is relevant. Always first for website changes.\n- **02 Ponytail Engineering:** Ponytail Full; Execution Lead for implementation. Always second; receives the Design Handoff and integrates it into code.\n- **03 Debugging & Quality Assurance:** Debugger and Ponytail Review; reproduce, fix and verify defects.\n- **04 Security & Risk:** selected Trail of Bits methods when relevant; complete upstream packages are not necessarily installed.\n- **05 Scrum & Delivery Management:** Scrum Master and Delivery Team coordinator; scope, dependencies, blockers, authorization and closure. Coordinates throughout without changing the first two positions.\n\nUse the matrix and handbook for skill status, activation, deliverables and rules. Reframe/Sharpen remain on-demand methods and do not reorder the website workflow.\n\n## Department relationships and adjustable intensity
+
+The departments work as a connected handoff network: Design → Ponytail → QA; QA failures return to Ponytail; material experience conflicts return to Design; Security joins at the point of risk; Scrum coordinates all departments throughout. The user retains product direction and approval authority.
+
+Scale each department independently with **Off / Light / Standard / Deep**. Off is allowed only when genuinely not applicable. Design cannot be Off for website changes; Ponytail cannot be Off for website code changes; QA must perform targeted verification for code changes; Security cannot be Off when relevant risk exists. Standard is the default for non-trivial Design/Ponytail work. Intensity changes depth, never required ownership, handoffs or safety gates.
+
+Accept natural-language controls such as “turn QA up to Deep” or “turn Scrum down to Light”, or: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. Unspecified levels adapt to scope and risk. If a requested level violates a mandatory floor or real risk, use the safe minimum and explain why. See \`docs/AI-DEPARTMENT-MATRIX.md\` and \`docs/AI-DEPARTMENTS.md\` for the relationship map and full operating rules.
 
 ## Specialist methods
 - Read `docs/DEVELOPMENT_METHODS.md` for the integrated use of Ponytail, Unslop, Taste, Playwright, EGM and the three selected Trail of Bits security skills.
