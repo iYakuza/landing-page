@@ -37,7 +37,7 @@ test('Cyberdeck preserves route-owned content and defines responsive layouts', (
   assert.match(styles, /@media\(max-width:900px\)/);
   assert.match(styles, /@media\(max-width:640px\)/);
   assert.match(styles, /prefers-reduced-motion:reduce/);
-  assert.match(styles, /--deck-acid:#EFF000/);
+  assert.match(styles, /--deck-acid:#EFF000/);\n  assert.match(styles, /\.gd-cyberdeck-hud\{\s*position:fixed;z-index:900/);\n  assert.match(styles, /body\.vha-crystal-open \.gd-cyberdeck-rail\{display:none\}/);
 });
 
 test('homepage application directory retains ten established destinations', () => {
