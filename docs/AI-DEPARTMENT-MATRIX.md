@@ -25,7 +25,7 @@ For a technical-only website defect, the Design Package still performs the first
 
 The departments form one connected delivery system, not five independent queues:
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
   U[User intent and approval] --> S[Scrum and Delivery: intake, scope, coordination]
   S -. coordinates throughout .-> D[01 Design Package]
@@ -40,7 +40,7 @@ flowchart TD
   R -->|Finding and mitigation| P
   R -. assurance evidence .-> S
   S --> O[Closure and authorized release]
-\`\`\`
+```
 
 **Relationship rules**
 - Design defines the intended experience and acceptance criteria; Ponytail integrates them in the existing codebase.
@@ -70,7 +70,7 @@ Set each department independently to **Off / Light / Standard / Deep**. Intensit
 
 Use natural language (“turn QA up to Deep”, “keep Security Light”, “turn Scrum down to Light”) or this compact task vector:
 
-\`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`
+`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light`
 
 Unspecified levels are adapted to scope and risk. If an Off request conflicts with a mandatory floor or identified risk, apply the safe minimum and explain why.
 
