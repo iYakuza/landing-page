@@ -390,3 +390,301 @@ html[data-gd-child-style="not-found"] body .error-shell{
     overflow-x:auto;
   }
 }
+
+
+/* Human Archive: catalogue first, with a portrait-led introduction and clean record rows. */
+html[data-gd-child-style="human-archive"] body .ha-shell{
+  width:min(1440px,calc(100% - 2 * var(--gd-page-gutter)));
+  max-width:1440px;
+  margin-inline:auto;
+}
+html[data-gd-child-style="human-archive"] body .ha-ego-hero{
+  grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+  align-items:center;
+  gap:clamp(24px,4vw,64px);
+}
+html[data-gd-child-style="human-archive"] body .ha-ego-copy .ha-lead{
+  max-width:58ch;
+  font-size:clamp(15px,1.2vw,18px);
+  line-height:1.78;
+}
+html[data-gd-child-style="human-archive"] body .ha-controls{
+  gap:8px;
+  padding:16px 0;
+  border-color:var(--gd-line);
+}
+html[data-gd-child-style="human-archive"] body .ha-controls :is(input,select){
+  min-height:44px;
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+  color:var(--gd-ink);
+  font:12px/1.3 var(--gd-font-sans);
+}
+html[data-gd-child-style="human-archive"] body .ha-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  border:0;
+  background:transparent;
+}
+html[data-gd-child-style="human-archive"] body .ha-list .ha-entry{
+  min-height:144px;
+  padding:20px;
+  border:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-child-style="human-archive"] body .ha-category-entries{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+
+/* Signals: a community submission channel paired with a chronological gallery. */
+html[data-gd-child-style="signals"] body .posts-main{
+  padding-bottom:88px;
+}
+html[data-gd-child-style="signals"] body .posts-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(180px,.46fr);
+  align-items:center;
+  column-gap:clamp(24px,5vw,72px);
+}
+html[data-gd-child-style="signals"] body .posts-hero :is(.gd-kicker,.posts-intro,.posts-meta){
+  grid-column:1;
+}
+html[data-gd-child-style="signals"] body .posts-hero .hero-pixel-art{
+  grid-column:2;
+  grid-row:1/4;
+  width:min(100%,240px);
+  justify-self:center;
+  align-self:center;
+}
+html[data-gd-child-style="signals"] body .posts-intro{
+  max-width:54ch;
+  margin:16px 0 20px;
+}
+html[data-gd-child-style="signals"] body .posts-meta{
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  border-color:var(--gd-line);
+}
+html[data-gd-child-style="signals"] body .transmit-panel{
+  margin:0 0 48px;
+  padding:clamp(18px,3vw,32px);
+  border:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-child-style="signals"] body .posts-content{
+  padding:clamp(24px,4vw,48px) 0;
+  background:transparent;
+}
+html[data-gd-child-style="signals"] body .post-card{
+  min-height:220px;
+  padding:clamp(18px,2.2vw,26px);
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-child-style="signals"] body .post-card:hover{
+  border-color:var(--gd-accent);
+  background:var(--gd-surface-2);
+}
+
+/* Transmissions archive: chapter-led navigation, not a second community feed. */
+html[data-gd-child-style="transmissions"] body .posts-main{
+  padding-bottom:96px;
+}
+html[data-gd-child-style="transmissions"] body .posts-content{
+  padding:clamp(24px,4vw,52px) 0;
+  background:transparent;
+}
+html[data-gd-child-style="transmissions"] body .posts-content .ha-controls{
+  display:flex;
+  align-items:center;
+  gap:8px 12px;
+  padding:16px 0;
+  border-top:1px solid var(--gd-line);
+  border-bottom:1px solid var(--gd-line);
+}
+html[data-gd-child-style="transmissions"] body .posts-content .ha-controls :is(input,select){
+  min-height:44px;
+  border:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+  color:var(--gd-ink);
+  font:12px/1.3 var(--gd-font-sans);
+}
+html[data-gd-child-style="transmissions"] body .posts-list.ha-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  background:transparent;
+}
+html[data-gd-child-style="transmissions"] body .posts-list.ha-list .ha-entry{
+  min-height:148px;
+  padding:20px;
+  border:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-child-style="transmissions"] body .movement-back{
+  min-height:40px;
+  padding:0 14px;
+}
+
+/* CV: an evidence-led profile with a restrained personnel-file motif. */
+html[data-gd-child-style="cv"] body .cv-wrap{
+  width:min(1200px,calc(100% - 2 * var(--gd-page-gutter)))!important;
+  max-width:1200px!important;
+}
+html[data-gd-child-style="cv"] body .cv-hero{
+  padding:clamp(24px,4vw,52px);
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-child-style="cv"] body .cv-name{
+  max-width:12ch;
+  font-size:clamp(44px,6.6vw,82px);
+  line-height:.94;
+  letter-spacing:-.06em;
+}
+html[data-gd-child-style="cv"] body .cv-role{
+  color:var(--gd-accent);
+  font:500 12px/1.6 var(--gd-font-mono);
+  letter-spacing:.04em;
+}
+html[data-gd-child-style="cv"] body .cv-actions a{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-color:var(--gd-line-strong);
+  color:var(--gd-ink);
+}
+html[data-gd-child-style="cv"] body .cv-actions a.cv-primary{
+  border-color:var(--gd-accent);
+  background:var(--gd-accent);
+  color:#090b08;
+}
+html[data-gd-child-style="cv"] body .cv-section{
+  padding:clamp(24px,3vw,40px) 0;
+  border-color:var(--gd-line);
+}
+html[data-gd-child-style="cv"] body .cv-skills span{
+  min-height:56px;
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+  font-size:12px;
+}
+html[data-gd-child-style="cv"] body .cv-job{
+  border-color:var(--gd-line);
+}
+
+/* Guest's Notes: dialogue is legible as two perspectives, not two competing themes. */
+html[data-gd-page-family="research"] body .gn-principles{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+html[data-gd-page-family="research"] body .gn-principle{
+  padding:18px 20px;
+  border-top:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-page-family="research"] body .gn-columns{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+html[data-gd-page-family="research"] body .gn-column{
+  padding:clamp(18px,2.5vw,30px);
+  border:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-page-family="research"] body .gn-column.guest{
+  border-top:2px solid var(--gn-cyan);
+}
+html[data-gd-page-family="research"] body .gn-column.host{
+  border-top:2px solid var(--gd-accent);
+}
+html[data-gd-page-family="research"] body .gn-index{
+  gap:8px;
+}
+html[data-gd-page-family="research"] body .gn-card{
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+}
+html[data-gd-page-family="research"] body .gn-card:hover{
+  border-color:var(--gd-accent);
+  background:var(--gd-surface-2);
+}
+
+/* CMS: private administration is compact, calm and unmistakably task-oriented. */
+html[data-gd-child-style="cms-console"] body .cms-hero,
+html[data-gd-child-style="cms-media"] body .cms-hero{
+  padding:clamp(28px,4vw,52px) var(--gd-page-gutter) 28px;
+  background:var(--gd-surface-1);
+  border-bottom:1px solid var(--gd-line);
+}
+html[data-gd-page-family="admin"] body .cms-layout{
+  width:min(1480px,calc(100% - 2 * var(--gd-page-gutter)));
+  margin-inline:auto;
+  padding:0;
+  grid-template-columns:minmax(240px,.72fr) minmax(0,1.7fr);
+  gap:12px;
+}
+html[data-gd-page-family="admin"] body .cms-panel{
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+  box-shadow:none;
+}
+html[data-gd-page-family="admin"] body .cms-tabs button.selected{
+  background:var(--gd-surface-2);
+  color:var(--gd-accent);
+}
+html[data-gd-page-family="admin"] body :is(.cms-button,.cms-text-button){
+  min-height:40px;
+}
+html[data-gd-child-style="cms-media"] body .media-storage-panel,
+html[data-gd-child-style="cms-media"] body .media-library-panel,
+html[data-gd-child-style="cms-media"] body .media-details-panel{
+  margin-inline:0;
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+  box-shadow:none;
+}
+html[data-gd-child-style="cms-media"] body .media-table-wrap{
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+}
+html[data-gd-child-style="cms-media"] body .media-table tbody tr:hover,
+html[data-gd-child-style="cms-media"] body .media-table tbody tr.selected{
+  background:var(--gd-surface-2);
+}
+
+/* Tablet and mobile adaptations for the more detailed Child compositions. */
+@media(max-width:900px){
+  html[data-gd-child-style="human-archive"] body .ha-ego-hero,
+  html[data-gd-page-family="research"] body .gn-columns{
+    grid-template-columns:minmax(0,1fr);
+  }
+  html[data-gd-child-style="signals"] body .posts-hero{
+    grid-template-columns:minmax(0,1fr) 180px;
+  }
+}
+@media(max-width:640px){
+  html[data-gd-child-style="human-archive"] body .ha-list,
+  html[data-gd-child-style="human-archive"] body .ha-category-entries,
+  html[data-gd-child-style="transmissions"] body .posts-list.ha-list,
+  html[data-gd-child-style="signals"] body .posts-list{
+    grid-template-columns:minmax(0,1fr);
+  }
+  html[data-gd-child-style="signals"] body .posts-hero{
+    grid-template-columns:minmax(0,1fr);
+  }
+  html[data-gd-child-style="signals"] body .posts-hero .hero-pixel-art{
+    grid-column:1;
+    grid-row:auto;
+    width:140px;
+    justify-self:start;
+  }
+  html[data-gd-page-family="research"] body .gn-principles{
+    grid-template-columns:minmax(0,1fr);
+  }
+  html[data-gd-page-family="admin"] body .cms-layout{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
