@@ -31,6 +31,12 @@ The repository includes:
 
 Each skill also includes `agents/openai.yaml` to prevent implicit invocation in Codex while keeping explicit invocation available. In a Codex session opened on this repository, invoke them as `$reframe`, `$sharpen`, and `$reference-component-replication` (or select them from the available skill list). Skill discovery depends on the active agent and repository being opened in a supported way; a ChatGPT Project chat does not automatically load this directory or expose native slash commands.
 
+## Always-on design routing
+
+For every visual or experience-related task, use `.agents/skills/green-dream-design-studio/SKILL.md` and the source register in `docs/AI-DESIGN-STUDIO.md`. This includes requests to create, change, align, polish, redesign, or review any webpage, component, layout, typography, responsive behavior, visual styling, interaction, or motion. The skill is automatic for visual work; it is not an optional on-demand method. Keep it out of unrelated routine coding tasks.
+
+The repository skill is discoverable by compatible coding agents that load project skills. ChatGPT Project conversations do not automatically load repository files. Paste the short routing instruction from `docs/AI-DESIGN-STUDIO-CHATGPT-INSTRUCTIONS.txt` into the ChatGPT Project's instructions and make the skill file available in that Project's sources if you want the same behavior there. GitHub changes cannot modify ChatGPT Project settings.
+
 ## ChatGPT Green Dream Project instructions
 
 Add the following short routing rule to the Green Dream Project's instructions. This is a manual ChatGPT Project setting; a GitHub commit cannot edit ChatGPT's Project settings:
