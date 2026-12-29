@@ -1,8 +1,102 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T11:56:04.284325Z",
-  "last_processed_sha": "2536e2399d39dcc6bbe1477dc7b1da877332bdad",
+  "updated_at": "2026-12-29T13:54:01.452443Z",
+  "last_processed_sha": "150db01c9b1c3d9dfe44d903d6a91ecad05ce1af",
   "entries": [
+    {
+      "id": "150db01c9b1c3d9dfe44d903d6a91ecad05ce1af",
+      "timestamp": "2026-12-29T14:53:38+01:00",
+      "category": "FIX",
+      "component": "Website Experience",
+      "title": "More reliable Website Experience",
+      "description": "This update brings together Add always-on Green Dream Design Studio; Establish Green Dream AI department operating model; docs: prevent missing brand references from blocking work; and 1 more related changes. It updates SKILL.md and related project files.",
+      "commit_count": 4,
+      "files": [
+        ".agents/skills/green-dream-debugger/SKILL.md",
+        ".agents/skills/green-dream-delivery-team/SKILL.md",
+        ".agents/skills/green-dream-design-studio/SKILL.md",
+        ".agents/skills/green-dream-execution-lead/SKILL.md",
+        ".agents/skills/green-dream-scrum-master/SKILL.md",
+        ".agents/skills/reference-component-replication/SKILL.md",
+        ".agents/skills/web-design-architect/SKILL.md",
+        "AGENTS.md",
+        "docs/AI-DEPARTMENT-MATRIX.md",
+        "docs/AI-DEPARTMENTS.md",
+        "docs/AI-DESIGN-STUDIO-CHATGPT-INSTRUCTIONS.txt",
+        "docs/AI-DESIGN-STUDIO.md",
+        "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "docs/DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt",
+        "docs/DELIVERY-TEAM.md",
+        "docs/DEVELOPMENT_METHODS.md",
+        "docs/development/AI-WORKFLOW.md",
+        "game-ui.js",
+        "presentation/index.html",
+        "shared/cyberdeck.css",
+        "shared/cyberdeck.js",
+        "tests/cyberdeck-shell.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Add always-on Green Dream Design Studio",
+          "url": "https://github.com/iYakuza/landing-page/commit/574d5e0d69a2a3f118e6d202e22787e765381e84",
+          "files": [
+            ".agents/skills/green-dream-design-studio/SKILL.md",
+            "AGENTS.md",
+            "docs/AI-DESIGN-STUDIO-CHATGPT-INSTRUCTIONS.txt",
+            "docs/AI-DESIGN-STUDIO.md",
+            "docs/DEVELOPMENT_METHODS.md",
+            "docs/development/AI-WORKFLOW.md"
+          ]
+        },
+        {
+          "message": "Establish Green Dream AI department operating model",
+          "url": "https://github.com/iYakuza/landing-page/commit/0129a945d61c1cb1501a576da0bdd2d9b8c3bb13",
+          "files": [
+            ".agents/skills/green-dream-debugger/SKILL.md",
+            ".agents/skills/green-dream-delivery-team/SKILL.md",
+            ".agents/skills/green-dream-design-studio/SKILL.md",
+            ".agents/skills/green-dream-execution-lead/SKILL.md",
+            ".agents/skills/green-dream-scrum-master/SKILL.md",
+            ".agents/skills/web-design-architect/SKILL.md",
+            "AGENTS.md",
+            "docs/AI-DEPARTMENT-MATRIX.md",
+            "docs/AI-DEPARTMENTS.md",
+            "docs/AI-DESIGN-STUDIO.md",
+            "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+            "docs/DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt"
+          ]
+        },
+        {
+          "message": "docs: prevent missing brand references from blocking work",
+          "url": "https://github.com/iYakuza/landing-page/commit/f351b937ca404910dd914d33e1df7d630b9516f1",
+          "files": [
+            ".agents/skills/green-dream-delivery-team/SKILL.md",
+            ".agents/skills/green-dream-design-studio/SKILL.md",
+            ".agents/skills/green-dream-execution-lead/SKILL.md",
+            ".agents/skills/reference-component-replication/SKILL.md",
+            ".agents/skills/web-design-architect/SKILL.md",
+            "AGENTS.md",
+            "docs/AI-DEPARTMENT-MATRIX.md",
+            "docs/AI-DEPARTMENTS.md",
+            "docs/AI-DESIGN-STUDIO-CHATGPT-INSTRUCTIONS.txt",
+            "docs/AI-DESIGN-STUDIO.md",
+            "docs/CHATGPT_PROJECT_INSTRUCTIONS.md",
+            "docs/DEVELOPMENT_METHODS.md"
+          ]
+        },
+        {
+          "message": "Rebuild Green Dream Cyberdeck shell",
+          "url": "https://github.com/iYakuza/landing-page/commit/150db01c9b1c3d9dfe44d903d6a91ecad05ce1af",
+          "files": [
+            "game-ui.js",
+            "presentation/index.html",
+            "shared/cyberdeck.css",
+            "shared/cyberdeck.js",
+            "tests/cyberdeck-shell.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "2536e2399d39dcc6bbe1477dc7b1da877332bdad",
       "timestamp": "2026-12-29T12:55:50+01:00",
@@ -1051,33 +1145,6 @@
         {
           "message": "Fix Poetry Scorecard responsive layout",
           "url": "https://github.com/iYakuza/landing-page/commit/4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
-          "files": [
-            ".github/workflows/deploy-pages.yml",
-            "poetry-scorecard/hud.css",
-            "poetry-scorecard/index.html",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "43ba842b35b5a2cd755a64d78825a7719995c0b4",
-      "timestamp": "2026-12-27T05:07:25+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Poetry Scorecard responsive layout (#221). It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/deploy-pages.yml",
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/index.html",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Poetry Scorecard responsive layout (#221)",
-          "url": "https://github.com/iYakuza/landing-page/commit/43ba842b35b5a2cd755a64d78825a7719995c0b4",
           "files": [
             ".github/workflows/deploy-pages.yml",
             "poetry-scorecard/hud.css",
