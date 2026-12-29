@@ -65,4 +65,57 @@
   document.body.prepend(header);
   document.body.append(rail);
   document.querySelectorAll("main").forEach(main => main.classList.add("gd-cyberdeck-main"));
+
+  if (path === "/landing-page") {
+    const main = document.querySelector("main");
+    if (main) {
+      const apps = [
+        ["GD","GREEN DREAM","/landing-page/green-dream/","Explore the living project"],
+        ["TX","TRANSMISSIONS","/landing-page/transmissions/","Writing and media archive"],
+        ["HA","HUMAN ARCHIVE","/landing-page/human-archive/","Personal records and fragments"],
+        ["S","SIGNALS","/landing-page/signals/","Community network"],
+        ["IA","INNER ATLAS","/landing-page/self-integration-map/","Self-exploration interface"],
+        ["PS","POETRY SCORECARD","/landing-page/poetry-scorecard/","Literary analysis workstation"],
+        ["CV","PERSONNEL FILE","/landing-page/cv/","Professional profile"],
+        ["MK","MIKOSHI","/landing-page/secure-your-soul/","Secure your soul"],
+        ["EXE","CAPITALISM.EXE","/landing-page/capitalism-exe/","Romanian system dossiers"],
+        ["CMS","CREATOR WORKSHOP","/landing-page/cms/","Private creation tools"]
+      ];
+      const launcher = document.createElement("section");
+      launcher.className = "gd-cyberdeck-launcher";
+      launcher.setAttribute("aria-labelledby", "gd-cyberdeck-launcher-title");
+      const heading = document.createElement("div");
+      heading.className = "gd-cyberdeck-launcher-head";
+      const label = document.createElement("span");
+      label.textContent = "LOCAL INTRANET // APPLICATION DIRECTORY";
+      const title = document.createElement("h1");
+      title.id = "gd-cyberdeck-launcher-title";
+      title.textContent = "Select an application";
+      heading.append(label, title);
+      const grid = document.createElement("div");
+      grid.className = "gd-cyberdeck-app-grid";
+      apps.forEach(([symbol, name, href, description], index) => {
+        const link = document.createElement("a");
+        link.className = "gd-cyberdeck-app";
+        link.href = href;
+        const icon = document.createElement("span");
+        icon.className = "gd-cyberdeck-app-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = symbol;
+        const copy = document.createElement("span");
+        copy.className = "gd-cyberdeck-app-copy";
+        const appName = document.createElement("strong");
+        appName.textContent = name;
+        const appDescription = document.createElement("small");
+        appDescription.textContent = description;
+        copy.append(appName, appDescription);
+        const indexTag = document.createElement("i");
+        indexTag.textContent = String(index + 1).padStart(2, "0");
+        link.append(icon, copy, indexTag);
+        grid.append(link);
+      });
+      launcher.append(heading, grid);
+      main.prepend(launcher);
+    }
+  }
 })();
