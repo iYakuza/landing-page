@@ -10,22 +10,22 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('shared Cyberdeck bootstrap loads the current shell once', () => {
   const bootstrap = read('game-ui.js');
-  assert.match(bootstrap, /shared\/cyberdeck\.js\?v=20261229-cyberdeck-v2/);
+  assert.match(bootstrap, /shared\/cyberdeck\.js\?v=20261229-parent-child-v1/);
   assert.match(read('shared/cyberdeck.js'), /__gdCyberdeckMounted/);
   const presentation = read('presentation/index.html');
-  assert.ok(presentation.includes('cyberdeck.js?v=20261229-cyberdeck-v2'));
-  assert.ok(presentation.includes('cyberdeck.css?v=20261229-cyberdeck-v2'));
+  assert.ok(presentation.includes('cyberdeck.js?v=20261229-parent-child-v1'));
+  assert.ok(presentation.includes('cyberdeck.css?v=20261229-parent-child-v1'));
 });
 
 test('all standalone routes load the same cache-busted Cyberdeck assets', () => {
   const routes = ['404.html','cms/index.html','cms/media.html','cv/index.html','capitalism-exe/index.html','self-integration-map/index.html','green-dream/guest-notes/architecture-of-harm/index.html','crystal-lab/index.html','crystal-lab/cinematic/index.html','crystal-lab/faceted/index.html','crystal-lab/universe/index.html'];
   for (const route of routes) {
-    assert.ok(read(route).includes('cyberdeck.js?v=20261229-cyberdeck-v2'), 'stale Cyberdeck script in ' + route);
+    assert.ok(read(route).includes('cyberdeck.js?v=20261229-parent-child-v1'), 'stale Cyberdeck script in ' + route);
   }
   for (const route of ['capitalism-exe/index.html','self-integration-map/index.html']) {
-    assert.ok(read(route).includes('cyberdeck.css?v=20261229-cyberdeck-v2'), 'stale Cyberdeck stylesheet in ' + route);
+    assert.ok(read(route).includes('cyberdeck.css?v=20261229-parent-child-v1'), 'stale Cyberdeck stylesheet in ' + route);
   }
-  assert.match(read('shared/crystal/crystal-loader.js'), /cyberdeck\.js", "20261229-cyberdeck-v2"/);
+  assert.match(read('shared/crystal/crystal-loader.js'), /cyberdeck\.js", "20261229-parent-child-v1"/);
 });
 
 test('Cyberdeck separates global navigation from the route application window', () => {
