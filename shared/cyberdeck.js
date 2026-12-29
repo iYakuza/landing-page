@@ -21,7 +21,7 @@ const mount=()=>{
  const copy=document.createElement("span"),name=document.createElement("strong"),sub=document.createElement("small");
  name.textContent="GREEN DREAM";sub.textContent="PERSONAL INTRANET // VERSE AFTER HOURS";copy.append(name,sub);brand.append(logo,copy);
  const status=document.createElement("div");status.className="gd-cyberdeck-state";const led=document.createElement("i"),statusText=document.createElement("span");
- led.setAttribute("aria-hidden","true");statusText.textContent="LOCAL NODE // ONLINE";status.append(led,statusText);header.append(brand,status);
+ led.setAttribute("aria-hidden","true");statusText.textContent="LOCAL NODE // ONLINE";const radioLink=document.createElement("a");radioLink.className="gd-cyberdeck-radio";radioLink.href=BASE+"/#gd-radio";radioLink.textContent="V/A RADIO";status.append(led,statusText,radioLink);header.append(brand,status);
  const tabs=document.createElement("nav");tabs.className="gd-cyberdeck-tabs";tabs.setAttribute("aria-label","Computer navigation");
  const activeRoute=routeGroups.find(route=>route.match)||routeGroups[0];
  routeGroups.forEach(route=>{const a=document.createElement("a");a.className="gd-cyberdeck-tab";a.href=route.href;a.textContent=route.label;const code=document.createElement("small");code.textContent=route.code;a.append(code);if(route===activeRoute)a.setAttribute("aria-current","page");tabs.append(a)});
