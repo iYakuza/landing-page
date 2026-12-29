@@ -34,7 +34,7 @@
       await load("tools/old-school-layout.js", moodVersion);
       await load("tools/mood.js", moodVersion);
       await load("tools/presentation.js");
-      await load("../cyberdeck.js", "20261229-cyberdeck-1");
+      await load("../cyberdeck.js", "20261229-cyberdeck-v2");
       document.documentElement.dataset.vhaCrystalRuntime = "ready";
       window.VHACrystal?.refresh();
     } catch (error) {
