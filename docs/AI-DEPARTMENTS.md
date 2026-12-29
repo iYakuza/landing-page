@@ -85,7 +85,7 @@ Define the experience before code changes begin. Establish what the user should 
 
 ### Responsibilities
 
-1. Inspect the current website, relevant routes, page structure, shared components and current Brand Identity & Experience Guide.
+1. Inspect the current website, relevant routes, page structure, shared components and available Brand Identity & Experience Guide, if discoverable; otherwise verified identity facts and current site evidence.
 2. Understand the user's intended outcome, audience, user journey and page purpose.
 3. Assess information architecture, content hierarchy, navigation, layout, visual composition, typography, color, component consistency, interaction, motion, responsiveness and accessibility.
 4. Identify what already works and must be preserved; do not manufacture redesign work.
@@ -110,7 +110,7 @@ For a technical-only change, the Design Package still acts first and records **N
 
 ### Boundaries
 
-- The user's approved scope and current brand guide outrank external design heuristics.
+- The user's approved scope and explicit product decisions outrank any available brand guide and all external heuristics. If no global guide is discoverable, use the verified logo, #EFF000 accent, active Crystal, approved direction and current site; do not block work.
 - Preserve the official emblem, exact `#EFF000` accent and active Crystal Mode.
 - Do not impose a generic Cyberpunk, SaaS, dashboard or template aesthetic across unrelated pages.
 - Do not silently expand scope, add dependencies or authorize production changes.
