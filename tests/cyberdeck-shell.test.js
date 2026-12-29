@@ -17,6 +17,17 @@ test('shared Cyberdeck bootstrap loads the current shell once', () => {
   assert.ok(presentation.includes('cyberdeck.css?v=20261229-cyberdeck-v2'));
 });
 
+test('all standalone routes load the same cache-busted Cyberdeck assets', () => {
+  const routes = ['404.html','cms/index.html','cms/media.html','cv/index.html','capitalism-exe/index.html','self-integration-map/index.html','green-dream/guest-notes/architecture-of-harm/index.html','crystal-lab/index.html','crystal-lab/cinematic/index.html','crystal-lab/faceted/index.html','crystal-lab/universe/index.html'];
+  for (const route of routes) {
+    assert.ok(read(route).includes('cyberdeck.js?v=20261229-cyberdeck-v2'), 'stale Cyberdeck script in ' + route);
+  }
+  for (const route of ['capitalism-exe/index.html','self-integration-map/index.html']) {
+    assert.ok(read(route).includes('cyberdeck.css?v=20261229-cyberdeck-v2'), 'stale Cyberdeck stylesheet in ' + route);
+  }
+  assert.match(read('shared/crystal/crystal-loader.js'), /cyberdeck\.js", "20261229-cyberdeck-v2"/);
+});
+
 test('Cyberdeck separates global navigation from the route application window', () => {
   const script = read('shared/cyberdeck.js');
   const styles = read('shared/cyberdeck.css');
