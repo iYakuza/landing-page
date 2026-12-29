@@ -688,3 +688,31 @@ html[data-gd-child-style="cms-media"] body .media-table tbody tr.selected{
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+html[data-gd-child-style="transmissions"] body .ha-transmissions-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);
+  align-items:center;
+  gap:clamp(24px,5vw,72px);
+  padding:clamp(36px,6vw,84px) 0;
+  border-bottom:1px solid var(--gd-line);
+}
+html[data-gd-child-style="transmissions"] body .ha-transmissions-hero h1{
+  max-width:11ch;
+  font-family:var(--gd-font-editorial);
+  font-size:clamp(48px,7vw,92px);
+  line-height:.92;
+  font-weight:400;
+  letter-spacing:-.055em;
+}
+html[data-gd-child-style="transmissions"] body .ha-transmissions-hero .ha-lead{
+  max-width:58ch;
+  font-size:clamp(15px,1.1vw,17px);
+  line-height:1.8;
+}
+@media(max-width:900px){
+  html[data-gd-child-style="transmissions"] body .ha-transmissions-hero{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
