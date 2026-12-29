@@ -36,7 +36,7 @@ const mount=()=>{
    const appName=document.createElement("strong");appName.textContent="GREEN DREAM // "+title.toUpperCase();brandCell.append(mark,appName);
    const locationCell=document.createElement("div");locationCell.className="gd-cyberdeck-location";locationCell.textContent="LOCAL INTRANET / "+relative.replace(/^\//,"").replaceAll("/"," / ").toUpperCase();
    const state=document.createElement("div");state.className="gd-cyberdeck-windowstate";state.textContent="APPLICATION // ONLINE";
-   bar.append(brandCell,locationCell,state);main.prepend(bar);
+   bar.append(brandCell,locationCell,state);main.before(bar);
   }
  }
  const rail=document.createElement("div");rail.className="gd-cyberdeck-rail";
