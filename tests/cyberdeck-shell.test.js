@@ -13,8 +13,8 @@ test('shared Cyberdeck bootstrap loads the current shell once', () => {
   assert.match(bootstrap, /shared\/cyberdeck\.js\?v=20261229-cyberdeck-v2/);
   assert.match(read('shared/cyberdeck.js'), /__gdCyberdeckMounted/);
   const presentation = read('presentation/index.html');
-  assert.match(presentation, /cyberdeck\\.js\\?v=20261229-cyberdeck-v2/);
-  assert.match(presentation, /cyberdeck\\.css\\?v=20261229-cyberdeck-v2/);
+  assert.ok(presentation.includes('cyberdeck.js?v=20261229-cyberdeck-v2'));
+  assert.ok(presentation.includes('cyberdeck.css?v=20261229-cyberdeck-v2'));
 });
 
 test('Cyberdeck separates global navigation from the route application window', () => {
