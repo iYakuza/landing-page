@@ -53,7 +53,7 @@ Add this rule to the ChatGPT Project's instructions (manual action required):
 ## How to use it
 
 1. For a visual request, load `.agents/skills/green-dream-design-studio/SKILL.md`.
-2. Read the current brand guide and the target page's relevant documentation.
+2. Search repository and Project sources for the current brand guide. If it is not discoverable, do not stop or ask solely for it: use the official logo, exact #EFF000 accent, active Crystal, explicit user direction and current site implementation as verified evidence; state the reference gap.
 3. Follow the skill's inspect → direct → design → implement → review → refine → verify loop.
 4. Use the existing Unslop and Taste skills as supporting critiques, not as competing design authorities.
 5. Keep the final change within the user's scope and the existing architecture.
