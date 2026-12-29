@@ -62,7 +62,7 @@ const mount=()=>{
     const copy=document.createElement("span");copy.className="gd-cyberdeck-app-copy";const strong=document.createElement("strong"),small=document.createElement("small"),number=document.createElement("i");
     strong.textContent=label;small.textContent=description;number.textContent=String(index+1).padStart(2,"0");copy.append(strong,small);a.append(icon,copy,number);grid.append(a);
    });
-   panel.append(head,grid);main.insertBefore(panel,main.children[1]||null);
+   panel.append(head,grid);main.prepend(panel);
   }
  }
 };
