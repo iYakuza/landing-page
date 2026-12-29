@@ -60,7 +60,7 @@ Scale departments independently using **Off / Light / Standard / Deep**. Intensi
 
 Design cannot be Off for a website change; Ponytail cannot be Off for a website code change. Both require at least Light, Standard by default. QA performs at least targeted verification for code changes. Security is Off only when no relevant risk exists; identified security exposure overrides Off. Scrum scales with complexity and may coordinate from the outset without becoming a preliminary gate.
 
-Accept natural-language controls (“turn QA up to Deep”, “keep Security Light”) or: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. Unspecified levels are adaptive. If a requested level violates a mandatory floor or real risk, use the safe minimum and state why.
+Accept natural-language controls (“turn QA up to Deep”, “keep Security Light”) or: `Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light`. Unspecified levels are adaptive. If a requested level violates a mandatory floor or real risk, use the safe minimum and state why.
 
 
 ## Task routing
