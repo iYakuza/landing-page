@@ -20,6 +20,61 @@ The Scrum Master may coordinate and track the work from the outset, but must not
 
 For a technical-only website defect, the Design Package still performs the first assessment and records **No design change required**, together with any user-facing constraints. Ponytail then receives that handoff and proceeds with the code change.
 
+
+## Department relationships and adjustable intensity
+
+The departments form one connected delivery system, not five independent queues:
+
+\`\`\`mermaid
+flowchart TD
+  U[User intent and approval] --> S[Scrum and Delivery: intake, scope, coordination]
+  S -. coordinates throughout .-> D[01 Design Package]
+  D -->|Design Handoff| P[02 Ponytail Engineering]
+  P -->|Implementation Handoff| Q[03 Debugging and QA]
+  Q -->|Pass and evidence| S
+  Q -->|Failure or regression| P
+  P -->|Material experience conflict| D
+  D -. risk surfaced .-> R[04 Security and Risk]
+  P -. risk surfaced .-> R
+  Q -. risk surfaced .-> R
+  R -->|Finding and mitigation| P
+  R -. assurance evidence .-> S
+  S --> O[Closure and authorized release]
+\`\`\`
+
+**Relationship rules**
+- Design defines the intended experience and acceptance criteria; Ponytail integrates them in the existing codebase.
+- Ponytail hands the integrated result and verification evidence to QA.
+- QA challenges the result. Failed criteria and regressions return to Ponytail; material experience conflicts return to Design for a revised handoff.
+- Security is a cross-cutting, risk-triggered overlay. It may review design decisions, implementation diffs or QA evidence; findings return to the responsible department.
+- Scrum coordinates scope, sequencing, dependencies, blockers and approvals across all stages. It does not replace specialist judgment or reorder Design and Ponytail.
+- The user remains the product and approval authority.
+
+### Intensity controls
+
+Set each department independently to **Off / Light / Standard / Deep**. Intensity changes depth and breadth of involvement, not ownership, handoffs, sequence or safety obligations.
+
+| Level | Meaning |
+|---|---|
+| Off | No dedicated pass, only when genuinely not applicable |
+| Light | Focused minimum useful contribution |
+| Standard | Complete task-appropriate contribution; default for non-trivial work |
+| Deep | Expanded inspection, alternatives, edge cases and evidence |
+
+**Mandatory floors**
+- Design cannot be Off for a website change. Minimum Light; Standard by default; Deep for redesigns, new journeys or major structural work.
+- Ponytail cannot be Off for a website code change. Minimum Light; Standard by default; Deep for complex features, refactors or cross-route work.
+- QA must perform at least targeted verification for code changes. Standard for non-trivial changes; Deep for broad or high-risk work.
+- Security may be Off only when no relevant security surface exists. Trust boundaries, permissions, private data, secrets, configuration or deployment risk require at least Light; high risk warrants Deep.
+- Scrum scales from Light for tiny isolated tasks to Deep for major initiatives. It may coordinate throughout but never becomes a preliminary gate before Design.
+
+Use natural language (“turn QA up to Deep”, “keep Security Light”, “turn Scrum down to Light”) or this compact task vector:
+
+\`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`
+
+Unspecified levels are adapted to scope and risk. If an Off request conflicts with a mandatory floor or identified risk, apply the safe minimum and explain why.
+
+
 ## 2. Installed skills and methods
 
 “Installed” means the skill file is present on the repository's `main` branch. “PR #274” means it is present in the delivery-team feature branch and awaits merge. “Reference only” means a source or method is documented, but the complete upstream skill/tool is not installed.
