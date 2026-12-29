@@ -37,7 +37,7 @@ For a tiny isolated fix, use the method silently and proportionally; do not crea
 - Respect the user's approval requirement for production merges and deployment. An explicit "merge and deploy" is authorization for that delivery operation, not permission to broaden scope.
 
 ## Green Dream working agreements
-- Follow `AGENTS.md`, the [AI Department Matrix](../../docs/AI-DEPARTMENT-MATRIX.md), the [Department Handbook](../../docs/AI-DEPARTMENTS.md), Ponytail Full, current brand/architecture docs, and the existing GitHub Pages workflow.\n- Design Package first; Ponytail Engineering second. Scrum coordinates across the sequence but does not precede either department.
+- Follow `AGENTS.md`, the [AI Department Matrix](../../../docs/AI-DEPARTMENT-MATRIX.md), the [Department Handbook](../../../docs/AI-DEPARTMENTS.md), Ponytail Full, current brand/architecture docs, and the existing GitHub Pages workflow.\n- Design Package first; Ponytail Engineering second. Scrum coordinates across the sequence but does not precede either department.
 - Preserve the static-site architecture, brand assets, exact `#EFF000` accent, active Crystal Mode, content IDs, routes, and private/public boundaries.
 - Inspect existing GitHub Actions and tests before production-facing changes.
 - Do not install dependencies, browsers, scanners, external services, or paid tools without explicit approval.
