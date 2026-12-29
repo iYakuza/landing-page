@@ -1,8 +1,52 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T13:54:01.452443Z",
-  "last_processed_sha": "150db01c9b1c3d9dfe44d903d6a91ecad05ce1af",
+  "updated_at": "2026-12-29T13:59:59.729791Z",
+  "last_processed_sha": "984b63be3775ffb3a28dd3abe28504a7c6f28698",
   "entries": [
+    {
+      "id": "984b63be3775ffb3a28dd3abe28504a7c6f28698",
+      "timestamp": "2026-12-29T14:59:43+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together Propagate Cyberdeck v2 to every standalone route. It updates 404.html, index.html, media.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "404.html",
+        "capitalism-exe/index.html",
+        "cms/index.html",
+        "cms/media.html",
+        "crystal-lab/cinematic/index.html",
+        "crystal-lab/faceted/index.html",
+        "crystal-lab/index.html",
+        "crystal-lab/universe/index.html",
+        "cv/index.html",
+        "green-dream/guest-notes/architecture-of-harm/index.html",
+        "self-integration-map/index.html",
+        "shared/crystal/crystal-loader.js",
+        "tests/cyberdeck-shell.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Propagate Cyberdeck v2 to every standalone route",
+          "url": "https://github.com/iYakuza/landing-page/commit/984b63be3775ffb3a28dd3abe28504a7c6f28698",
+          "files": [
+            "404.html",
+            "capitalism-exe/index.html",
+            "cms/index.html",
+            "cms/media.html",
+            "crystal-lab/cinematic/index.html",
+            "crystal-lab/faceted/index.html",
+            "crystal-lab/index.html",
+            "crystal-lab/universe/index.html",
+            "cv/index.html",
+            "green-dream/guest-notes/architecture-of-harm/index.html",
+            "self-integration-map/index.html",
+            "shared/crystal/crystal-loader.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "150db01c9b1c3d9dfe44d903d6a91ecad05ce1af",
       "timestamp": "2026-12-29T14:53:38+01:00",
@@ -1118,33 +1162,6 @@
         {
           "message": "Fix Poetry Scorecard viewport anchoring",
           "url": "https://github.com/iYakuza/landing-page/commit/27dbfe3b24d0ee938a3cefe77cf9e95437faf6fe",
-          "files": [
-            ".github/workflows/deploy-pages.yml",
-            "poetry-scorecard/hud.css",
-            "poetry-scorecard/index.html",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
-      "timestamp": "2026-12-27T05:22:27+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Poetry Scorecard responsive layout. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/deploy-pages.yml",
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/index.html",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Poetry Scorecard responsive layout",
-          "url": "https://github.com/iYakuza/landing-page/commit/4a4ba813cf9d20f06a352e9945ea9dc8d2349fd2",
           "files": [
             ".github/workflows/deploy-pages.yml",
             "poetry-scorecard/hud.css",
