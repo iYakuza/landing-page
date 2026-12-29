@@ -14,7 +14,7 @@ This package adds four complementary specialists around the existing Green Dream
 | [Green Dream Execution Lead](../.agents/skills/green-dream-execution-lead/SKILL.md) | Hands-on implementation, integration, tests, documentation and authorized delivery | Complete integrated code changes and PR |
 | [Green Dream Debugger](../.agents/skills/green-dream-debugger/SKILL.md) | Reproduction, root-cause analysis, regression tests, failed CI and deployment investigation | Confirmed diagnosis, minimal fix, regression evidence |
 
-The existing [Green Dream Design Studio](../.agents/skills/green-dream-design-studio/SKILL.md) remains responsible for art direction and visual quality. [Ponytail Full](../skills/ponytail-full/SKILL.md) remains the default engineering discipline.
+The existing [Green Dream Design Studio](../.agents/skills/green-dream-design-studio/SKILL.md) remains responsible for art direction and visual quality. [Ponytail Full](../skills/ponytail/SKILL.md) remains the default engineering discipline.
 
 ## How work flows
 
