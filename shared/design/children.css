@@ -823,3 +823,20 @@ html[data-gd-child-style="cv"] body .cv-quicklinks a{
 html[data-gd-child-style="cv"] body .cv-targets{
   border-color:var(--gd-line);
 }
+
+
+html[data-gd-child-style="secure-your-soul"] body{
+  background:var(--gd-canvas);
+}
+html[data-gd-child-style="secure-your-soul"] body .panel{
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+  box-shadow:none;
+}
+html[data-gd-child-style="secure-your-soul"] body .panel:before{
+  display:none;
+}
+html[data-gd-child-style="secure-your-soul"] body .systemline,
+html[data-gd-child-style="secure-your-soul"] body .mast{
+  border-color:var(--gd-line);
+}
