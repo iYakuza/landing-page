@@ -50,7 +50,12 @@ function createField(){
   const group=new THREE.Group();group.position.set(...item.position);world.add(group);
   const halo=new THREE.Mesh(new THREE.SphereGeometry(.36,24,16),new THREE.MeshBasicMaterial({color:item.color,transparent:true,opacity:.12,depthWrite:false}));
   const sphere=new THREE.Mesh(new THREE.IcosahedronGeometry(.18,2),new THREE.MeshStandardMaterial({color:item.color,emissive:item.color,emissiveIntensity:.55,metalness:.58,roughness:.22}));
-  group.add(halo,sphere);group.userData.id=item.id;nodeGroups.set(item.id,group);nodeMeshes.set(item.id,sphere);
+  const labelCanvas=document.createElement("canvas");labelCanvas.width=512;labelCanvas.height=96;
+  const labelContext=labelCanvas.getContext("2d");labelContext.font="600 30px ui-monospace,monospace";labelContext.fillStyle="rgba(8,11,9,.78)";labelContext.fillRect(0,12,512,70);labelContext.fillStyle="#dce7dc";labelContext.fillText(item.name,18,59);
+  const labelTexture=new THREE.CanvasTexture(labelCanvas);labelTexture.colorSpace=THREE.SRGBColorSpace;
+  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTexture,transparent:true,depthWrite:false,opacity:.88}));
+  label.position.set(0,.52,0);label.scale.set(1.48,.28,1);
+  group.add(halo,sphere,label);group.userData.id=item.id;nodeGroups.set(item.id,group);nodeMeshes.set(item.id,sphere);
   const points=[new THREE.Vector3(0,0,0),new THREE.Vector3(...item.position)];
   const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:item.color,transparent:true,opacity:.23}));
   world.add(line);
