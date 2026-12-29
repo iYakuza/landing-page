@@ -169,7 +169,7 @@ Scrum & Delivery Management closes the task only when the evidence supports the 
 5. Ponytail must implement the handoff within the existing architecture; it must not silently invent a competing design.
 6. If technical constraints require a material design change, Ponytail returns the issue to Design for a revised handoff.
 7. Use only specialists relevant to the task. Avoid unnecessary ceremony and duplicated work.
-8. Preserve the official logo, exact `#EFF000` accent, current Brand Identity & Experience Guide, active Crystal Mode, established routes, content, IDs, media, accessibility and privacy boundaries.
+8. Preserve the official logo, exact `#EFF000` accent, available Brand Identity & Experience Guide (if discoverable; otherwise verified identity baseline and current site), active Crystal Mode, established routes, content, IDs, media, accessibility and privacy boundaries.
 9. Keep the current static HTML/CSS/JavaScript architecture. Do not introduce frameworks, dependencies, services, databases, hosting or costs without approval.
 10. Reframe and Sharpen are on-demand discovery/specification methods; they do not reorder the Design → Ponytail sequence.
 11. Security is risk-based and cross-cutting. Do not claim a full upstream Trail of Bits package is installed when it is only referenced.
