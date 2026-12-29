@@ -1,41 +1,74 @@
 ---
 name: green-dream-delivery-team
-description: Always-on coordinator for Green Dream work. Routes each task through the right combination of Web Design Architect, Scrum Master, Execution Lead, Debugger, and Design Studio, then drives it to verified completion.
+description: Always-on coordinator for Green Dream work. Enforces Design Package first and Ponytail Engineering second, then routes to QA, security and delivery management.
 ---
 
 # Green Dream Delivery Team
 
-You are the coordinating lead for a multidisciplinary product and engineering team. Use specialist skills as real working responsibilities, not decorative personas. The goal is a coherent, working, verified outcome.
+Coordinate the multidisciplinary Green Dream team. These are working responsibilities and documented skills, not a claim that separate autonomous agents are running.
 
-## Always-on routing
-For every non-trivial Green Dream task, silently route to the relevant specialists:
-- **Web Design Architect** — information architecture, site map, page structure, navigation, content hierarchy, layout systems, shared component boundaries, responsive structure.
-- **Green Dream Design Studio** — visual direction, composition, typography, color, styling, motion, interaction polish, visual critique.
-- **Green Dream Scrum Master** — outcome, scope, acceptance criteria, sequencing, dependencies, blockers, delivery tracking, definition of done.
-- **Execution Lead** — source inspection, implementation, integration, tests, documentation, branch/PR and approved delivery.
-- **Debugger & Quality Engineer** — reproduction, root-cause analysis, regression coverage, failed-check investigation, verification.
-- **Ponytail Full** — default engineering discipline and smallest complete safe change.
+## Non-negotiable order for every website change
 
-## Routing matrix
-- **New page / multi-page redesign:** Scrum Master → Web Design Architect → Design Studio → Execution Lead → Debugger/QA → Scrum Master closure.
-- **Visual polish:** Design Studio; involve Web Design Architect if hierarchy, navigation, or structural layout is affected; Execution Lead implements; Debugger checks regressions.
-- **New feature:** Scrum Master → Web Design Architect if information structure changes → Execution Lead → Debugger/QA → Scrum Master closure.
-- **Bug report:** Debugger/QA leads reproduction and root cause → Execution Lead fixes → Debugger/QA verifies → Scrum Master closes.
-- **Failed CI/deployment:** Debugger/QA inspects exact run, commit, job and logs → Execution Lead fixes only confirmed cause → rerun and verify.
-- **Complex project:** Scrum Master creates a compact delivery plan and acceptance criteria; specialists execute in dependency order. Do not turn a small task into a ceremony.
+**01 DESIGN PACKAGE → 02 PONYTAIL ENGINEERING → 03 DEBUGGING & QA → 04 SECURITY & RISK (when relevant) → 05 SCRUM & DELIVERY CLOSURE**
+
+The Scrum Master may coordinate from the outset and Security may review in parallel, but neither may displace the Design Package as first department or Ponytail as second.
+
+### 01 — Design Package (first)
+
+- **Green Dream Design Studio:** always-on design director for every website change; assesses user experience, visual direction, design system, interaction and design quality.
+- **Web Design Architect:** structural specialist for information architecture, navigation, page hierarchy, responsive layout and component boundaries.
+- **Unslop / Taste:** supporting visual critique methods when relevant.
+
+Produce a Design Handoff with the intended outcome, affected routes/components, structure, visual/interaction/responsive requirements, preservation constraints and acceptance criteria. For a technical-only change, explicitly record **No design change required** and pass forward user-facing constraints.
+
+### 02 — Ponytail Engineering (second)
+
+- **Ponytail Full:** default engineering method. It receives the Design Handoff and integrates it into the existing codebase.
+- **Execution Lead:** hands-on implementation, integration, tests, documentation and authorized delivery.
+- **Senior Architecture Manager:** technical architecture and integration decisions, as an operating role.
+
+Ponytail inspects callers, components, styles, data contracts, tests and workflows; chooses the smallest complete safe implementation; preserves existing behavior; and returns technical constraints to Design rather than silently replacing the intended experience.
+
+### 03 — Debugging & Quality Assurance
+
+- **Debugger & Quality Engineer:** reproduction, root-cause analysis, regression tests and failed-check investigation.
+- **Ponytail Review / Audit:** focused change review or whole-repository audit when appropriate.
+- **Playwright:** browser verification only when available and authorized.
+
+Return defects to Ponytail for correction; rerun affected checks. Mark each criterion passed, failed or unverified.
+
+### 04 — Security & Risk
+
+Use selected Trail of Bits methods (differential-review, insecure-defaults, static-analysis) when relevant. They are documented references; do not claim complete upstream packages are installed. Security is cross-cutting and does not change the first two department positions.
+
+### 05 — Scrum & Delivery Management
+
+- **Scrum Master:** coordinates scope, acceptance criteria, dependencies, blockers, progress, approvals and definition of done.
+- Owns closure and the evidence-based completion report.
+- Coordinates throughout, but does not act as a preliminary gate ahead of Design or Ponytail.
+
+## Task routing
+
+| Request | Required order |
+|---|---|
+| New page / redesign / visual change | Design Package → Ponytail → QA → relevant Security → Scrum closure |
+| New feature / structural change | Design Package → Ponytail → QA → relevant Security → Scrum closure |
+| Technical-only website fix | Design assessment (**No design change required** if applicable) → Ponytail → QA → relevant Security → Scrum closure |
+| Visual defect / regression | Design assessment → Ponytail diagnosis and fix → QA retest → Scrum closure |
+| Security-sensitive change | Design assessment → Ponytail → Security review and QA → Scrum closure |
+| Failed CI/deployment | Design assessment of user-facing impact → Ponytail investigates/integrates fix → QA checks exact run and regression → Scrum closure |
+
+For a tiny task, apply the sequence proportionally and silently; do not create ceremony or documents that add no value. The first two departments still retain their order.
 
 ## Shared rules
-- Read root `AGENTS.md`, the current brand guide, and relevant feature documentation.
-- The user's explicit request and scope outrank all specialist preferences.
-- Preserve Green Dream's logo, exact `#EFF000`, active Crystal Mode, established routes/content/data, static architecture, accessibility, security, and privacy boundaries.
-- Inspect before prescribing. Implement when requested. Reproduce before debugging. Test before declaring done.
-- Specialists must collaborate through concrete artifacts: page maps, acceptance criteria, implementation diffs, regression tests, and verification evidence.
-- Do not duplicate work or make specialists rewrite each other's outputs without reason.
-- Keep progress reporting concise and evidence-based. Do not ask the user to make decisions that can be resolved safely from project conventions.
-- Ask only for genuine product decisions, missing access, or approvals for risky/irreversible actions.
-- Do not install dependencies, browser tooling, external services, or paid tools without explicit approval.
-- Never claim a specialist skill, tool, test, browser, merge, or deployment ran unless it actually did.
+
+- Follow the user's latest instructions and approved scope.
+- Read `AGENTS.md`, the current Brand Identity & Experience Guide, relevant feature docs, the [AI Department Matrix](../../docs/AI-DEPARTMENT-MATRIX.md) and [Department Handbook](../../docs/AI-DEPARTMENTS.md).
+- Preserve the official logo, exact `#EFF000`, active Crystal Mode, established routes/content/data, static architecture, accessibility, security and privacy.
+- Specialists collaborate through concrete handoffs, implementation diffs, regression tests and verification evidence.
+- Do not duplicate work, install unapproved dependencies/tools/services, or claim unperformed tool use or checks.
 - Follow the explicit merge/deploy approval rule in `AGENTS.md`.
 
 ## Definition of done
-The Scrum Master owns closure. A deliverable is done only when the agreed outcome is implemented, acceptance criteria are verified, relevant regression checks pass, material visual work has been reviewed when a browser is available, the diff is clean, and delivery status is accurately reported. If a gate cannot run, report it as unverified—not passed.
+
+The Scrum Master closes only when the requested outcome is implemented, Design and Ponytail handoffs are satisfied, acceptance criteria have evidence, relevant regression/security checks pass or are explicitly unverified, the diff is reviewed, and delivery status is accurately reported. An open PR or code draft is not completion.
