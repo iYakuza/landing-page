@@ -174,4 +174,4 @@ Child Styles may share a family pattern where the content model is shared, but e
 
 ## 8. QA limitations
 
-The current repository documents Playwright as not installed. No browser/screenshot tool is available in this working context. Source-level inspection and automated tests can be performed; rendered visual review must remain **unverified** unless a real browser session becomes available. Do not equate code inspection with pixel-level design QA.
+The repository documents Playwright as not installed. A system Chromium binary is present, but the working container has no local repository checkout and cannot reach GitHub to assemble the actual site; no browser automation or screenshot session is available. Source-level inspection and automated tests can be performed; rendered visual review must remain **unverified** until the actual pages can be loaded in a browser. Do not equate code inspection with pixel-level design QA.
