@@ -12,6 +12,44 @@ This document connects the project's permanent instructions with optional task-f
 
 Keep the same intent across these locations, but do not assume that one location automatically updates or installs the others.
 
+
+## Department relationship map
+
+The workflow is a connected system with explicit handoffs, feedback and cross-cutting coordination:
+
+\`\`\`mermaid
+flowchart TD
+  U[User intent and approval] --> S[Scrum: intake, scope, coordination]
+  S -. coordinates throughout .-> D[01 Design Package]
+  D -->|Design Handoff| P[02 Ponytail Engineering]
+  P -->|Implementation Handoff| Q[03 Debugging and QA]
+  Q -->|Pass and evidence| S
+  Q -->|Fail or regression| P
+  P -->|Material design conflict| D
+  D -. risk .-> R[04 Security and Risk]
+  P -. risk .-> R
+  Q -. risk .-> R
+  R -->|Findings and mitigation| P
+  R -. assurance .-> S
+  S --> O[Closure and authorized release]
+\`\`\`
+
+Design defines what should be experienced; Ponytail integrates it; QA challenges and verifies it; failures loop back to the responsible owner; Security joins at the point of risk; Scrum coordinates all work and closes only on evidence. The user retains scope and approval authority.
+
+## Adjustable department intensity
+
+For each task, set every department to **Off / Light / Standard / Deep**. This is a dial for involvement, not a switch that removes accountability:
+
+- **Off:** no dedicated pass, only when genuinely not applicable.
+- **Light:** focused, minimum useful contribution.
+- **Standard:** complete task-appropriate workflow; default for non-trivial work.
+- **Deep:** expanded inspection, alternatives, edge cases and evidence.
+
+Design must never be Off for a website change; Ponytail must never be Off for a website code change. Both have a Light minimum and Standard default. QA must perform targeted verification for code changes. Security can be Off only when no relevant risk exists; real security exposure overrides Off. Scrum scales with complexity but may coordinate throughout without becoming a gate before Design.
+
+Use: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. The user can also say “turn QA up to Deep” or “turn Scrum down to Light.” Unspecified levels are adapted to scope and risk. If a requested setting violates a mandatory floor, use the safe minimum and explain why.
+
+
 ## Mandatory department order
 
 For every Green Dream website change, **Design Package acts first and Ponytail Engineering acts second**. This order applies even to technical-only fixes: Design assesses user-facing implications and records **No design change required** when appropriate; Ponytail then receives that handoff and integrates the change into the existing code.
