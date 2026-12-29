@@ -23,7 +23,7 @@ Scrum & Delivery Management coordinates across the lifecycle, but it does not di
 
 The departments form a connected handoff network:
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
   U[User: intent, scope, approvals] --> S[Scrum: intake and coordination]
   S -. coordinates throughout .-> D[01 Design Package]
@@ -38,7 +38,7 @@ flowchart TD
   R -->|Mitigation or finding| P
   R -. assurance .-> S
   S --> O[Closure and authorized release]
-\`\`\`
+```
 
 - **Design → Ponytail:** Design translates user intent into experience, structure and acceptance criteria. Ponytail integrates that handoff into the existing codebase.
 - **Ponytail → QA:** Engineering supplies the integrated implementation, requirement mapping, tests and known limitations.
@@ -62,7 +62,7 @@ Set each department's involvement independently: **Off / Light / Standard / Deep
 
 Use natural language (“turn Design up to Deep”, “turn Scrum down to Light”) or:
 
-\`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`
+`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light`
 
 Unspecified levels are selected adaptively. If an Off request conflicts with a mandatory floor or identified risk, the safe minimum applies and the reason is stated.
 
