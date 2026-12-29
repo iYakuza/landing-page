@@ -67,7 +67,7 @@ test('the Parent Style and exactly one Child Style cover every public route', ()
   assert.ok(match, 'route Child Style registry exists');
   const routes = JSON.parse(match[1]);
   const expected = [
-    '/', '/404.html', '/green-dream', '/human-archive', '/signals', '/transmissions',
+    '/', '/404.html', '/green-dream', '/explore', '/human-archive', '/signals', '/transmissions',
     '/transmissions/the-awakening', '/transmissions/the-descent', '/transmissions/the-reconnection',
     '/transmissions/the-transformation', '/transmissions/the-return', '/cv', '/poetry-scorecard',
     '/self-integration-map', '/presentation', '/secure-your-soul', '/capitalism-exe', '/cms',
