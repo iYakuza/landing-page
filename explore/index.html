@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b09">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Explore Green Dream as a living constellation of thought, creation, memory and self-discovery.">
+  <link rel="canonical" href="https://iyakuza.github.io/landing-page/explore/">
+  <link rel="icon" type="image/svg+xml" href="/landing-page/assets/va-logo-green-dream.svg">
+  <link rel="stylesheet" href="explore.css?v=20261229-constellation-1">
+  <title>THE CONSTELLATION — GREEN DREAM</title>
+  <script type="module" src="constellation.js?v=20261229-constellation-1"></script>
+  <script src="/landing-page/game-ui.js?v=20261215-old-school-choice-1&build=20261229-constellation-1" defer></script>
+</head>
+<body>
+  <main class="constellation-page">
+    <header class="constellation-top">
+      <a class="constellation-brand" href="/landing-page/"><img src="/landing-page/assets/va-logo-green-dream.svg" alt="" width="42" height="42"><span><strong>GREEN DREAM</strong><small>AN OPEN SYSTEM OF THOUGHT</small></span></a>
+      <a class="constellation-back" href="/landing-page/green-dream/">PROJECT OVERVIEW <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="constellation-intro" aria-labelledby="constellation-title">
+      <p class="eyebrow">EXPLORATION INTERFACE <span>/// 001</span></p>
+      <h1 id="constellation-title">A living <em>constellation.</em></h1>
+      <p class="constellation-lead">Not a menu. A map of the things that make this world: memory, expression, dialogue, instruments and ideas. Move through it. Follow a connection. Find your own entrance.</p>
+    </section>
+
+    <section class="constellation-workspace" aria-label="Interactive Green Dream map">
+      <div class="map-column">
+        <div class="map-toolbar">
+          <div><span class="live-dot"></span><span id="map-status" aria-live="polite">FIELD ACTIVE / 08 DESTINATIONS</span></div>
+          <div class="map-tools">
+            <button type="button" id="map-reset" class="quiet-control">RE-CENTER</button>
+            <button type="button" id="map-zoom-out" class="icon-control" aria-label="Zoom out">−</button>
+            <button type="button" id="map-zoom-in" class="icon-control" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="constellation-canvas" aria-label="Interactive three-dimensional constellation. Drag to rotate, use the plus and minus controls to zoom, or select a destination from the directory."></canvas>
+          <div class="map-crosshair" aria-hidden="true"></div>
+          <div class="map-coordinates" aria-hidden="true"><span>GD / SPATIAL INDEX</span><span>FIELD 01—08</span></div>
+          <div class="map-hint" id="map-hint">DRAG TO ORBIT <i>·</i> SELECT A NODE</div>
+          <div class="map-loading" id="map-loading">ASSEMBLING THE FIELD<span>•••</span></div>
+        </div>
+        <div class="map-legend"><span><i class="legend-core"></i> CENTRAL IDEA</span><span><i class="legend-node"></i> DESTINATION</span><span><i class="legend-link"></i> RELATIONSHIP</span></div>
+      </div>
+
+      <aside class="destination-panel" aria-label="Selected destination">
+        <div class="panel-topline"><span>DESTINATION FILE</span><span id="node-index">00 / 08</span></div>
+        <div class="panel-symbol" id="node-symbol" aria-hidden="true">✳</div>
+        <p class="panel-category" id="node-category">THE WHOLE</p>
+        <h2 id="node-title">Choose a point of entry.</h2>
+        <p class="panel-description" id="node-description">Every destination reveals a different part of the project. Select a node in the field or use the directory below.</p>
+        <div class="panel-connection"><span>CONNECTED TO</span><div id="node-connections">The whole system</div></div>
+        <a class="destination-open" id="node-open" href="/landing-page/green-dream/">ENTER DESTINATION <span aria-hidden="true">↗</span></a>
+        <div class="panel-foot"><span>GREEN DREAM / INDEX</span><span id="node-code">GD—00</span></div>
+      </aside>
+    </section>
+
+    <section class="directory-section" aria-labelledby="directory-title">
+      <div class="directory-heading">
+        <div><p class="eyebrow">THE FIELD GUIDE</p><h2 id="directory-title">Choose your <em>entrance.</em></h2></div>
+        <label class="search-control"><span class="visually-hidden">Search destinations</span><input id="destination-search" type="search" placeholder="Find a destination…" autocomplete="off"></label>
+      </div>
+      <div class="destination-filters" role="group" aria-label="Filter destinations">
+        <button type="button" data-filter="all" aria-pressed="true">ALL <span>08</span></button>
+        <button type="button" data-filter="memory" aria-pressed="false">MEMORY</button>
+        <button type="button" data-filter="expression" aria-pressed="false">EXPRESSION</button>
+        <button type="button" data-filter="instruments" aria-pressed="false">INSTRUMENTS</button>
+        <button type="button" data-filter="dialogue" aria-pressed="false">DIALOGUE</button>
+      </div>
+      <div class="destination-grid" id="destination-grid">
+        <a href="/landing-page/green-dream/" data-node="world"><span>00 / WORLD</span><strong>Green Dream</strong><small>The project as a whole</small></a>
+        <a href="/landing-page/human-archive/" data-node="archive"><span>01 / MEMORY</span><strong>Human Archive</strong><small>A record of becoming</small></a>
+        <a href="/landing-page/transmissions/" data-node="transmissions"><span>02 / EXPRESSION</span><strong>Transmissions</strong><small>Writing across five movements</small></a>
+        <a href="/landing-page/signals/" data-node="signals"><span>03 / DIALOGUE</span><strong>Signals</strong><small>Ideas in circulation</small></a>
+        <a href="/landing-page/poetry-scorecard/" data-node="scorecard"><span>04 / INSTRUMENTS</span><strong>Poetry Scorecard</strong><small>A literary workstation</small></a>
+        <a href="/landing-page/self-integration-map/" data-node="atlas"><span>05 / INSTRUMENTS</span><strong>Inner Atlas</strong><small>An exploratory map of selfhood</small></a>
+        <a href="/landing-page/green-dream/guest-notes/" data-node="dialogue"><span>06 / DIALOGUE</span><strong>Guest's Notes</strong><small>Human and AI, in conversation</small></a>
+        <a href="/landing-page/presentation/" data-node="manuscript"><span>07 / NARRATIVE</span><strong>Living Manuscript</strong><small>The story behind the system</small></a>
+      </div>
+    </section>
+    <footer class="constellation-footer"><span>KNOW YOURSELF TO BE YOURSELF.</span><a href="/landing-page/">RETURN TO THE GATEWAY ↗</a></footer>
+  </main>
+</body>
+</html>
