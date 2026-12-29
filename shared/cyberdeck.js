@@ -25,7 +25,7 @@ const mount=()=>{
  const tabs=document.createElement("nav");tabs.className="gd-cyberdeck-tabs";tabs.setAttribute("aria-label","Computer navigation");
  routeGroups.forEach(route=>{const a=document.createElement("a");a.className="gd-cyberdeck-tab";a.href=route.href;a.textContent=route.label;const code=document.createElement("small");code.textContent=route.code;a.append(code);if(route.match)a.setAttribute("aria-current","page");tabs.append(a)});
  document.body.classList.add("gd-cyberdeck");document.body.prepend(header,tabs);
- const mains=[...document.querySelectorAll("main")];
+ const mains=[...document.querySelectorAll("main:not(#vha-manuscript)")];
  mains.forEach(main=>main.classList.add("gd-cyberdeck-main"));
  if(mains.length){
   const main=mains[0];
