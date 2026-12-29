@@ -26,8 +26,9 @@ The design must make these different jobs legible without flattening them into o
 - https://www.cssdesignawards.com/wotd-award-winners — current WOTD archive, including https://www.cssdesignawards.com/sites/looking-for-d-v/50883/ and https://www.cssdesignawards.com/sites/where-worlds-take-shape/48947/; useful for purposeful game-like/WebGL storytelling, not as a requirement to add 3D everywhere.
 - https://www.siteinspire.com/ — typographic, art-direction, unusual-layout and grid-layout categories.
 - https://land-book.com/ — editorial, portfolio, product and landing-page patterns.
-- https://recent.design/ — current successor to the Godly gallery; useful for motion and interaction references. The old Godly address now redirects, so Recent is the current destination.
-- https://linear.app/ and https://www.raycast.com/ — product-interface references for command density, predictable controls, restrained chrome and precise state feedback.
+- https://godly.design/ and https://recent.design/ — the Godly gallery and its current Recent Design identity; useful for motion and interaction references.
+- https://www.behance.net/ and https://dribbble.com/ — portfolio and interface exploration; selected references include [K95](https://www.behance.net/gallery/251405469/K95-Portfolio-Website) for a living digital archive with editorial scale and restrained 3D, [WENSDAY](https://www.behance.net/gallery/162051921/WENSDAY) for a typographic grid that gives generative work room, and [Digital Artifacts](https://www.behance.net/gallery/241277335/DIGITAL-ARTIFACTS-25) for a personal archive of experiments.
+- https://linear.app/ and https://www.raycast.com/ — product-interface references for command density, predictable controls, restrained chrome and precise state feedback. Linear’s March 2026 refresh specifically reinforces quieter navigation, fewer unnecessary separators and more predictable header structure.
 - https://stripe.com/ — reference for editorial pacing, structured product storytelling and spacious content composition.
 - https://vercel.com/ — reference for disciplined typography, neutral surfaces and precise developer-tool hierarchy.
 - https://nothing.tech/ — reference for treating the website as an operating environment, using a signature typographic device and product-led composition rather than generic cards.
