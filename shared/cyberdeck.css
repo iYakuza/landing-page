@@ -80,7 +80,7 @@ body.gd-cyberdeck .gd-cyberdeck-main{
   position:relative;isolation:isolate;width:var(--deck-frame);max-width:var(--deck-frame);min-width:0;
   margin:0 auto 48px!important;padding:clamp(22px,2.4vw,32px) var(--deck-gutter) clamp(24px,3vw,36px)!important;
   background:linear-gradient(145deg,rgba(3,17,18,.97),rgba(2,10,11,.97))!important;
-  border:0 1px 1px solid rgba(99,238,232,.62)!important;
+  border:1px solid rgba(99,238,232,.62)!important;border-top:0!important;
   box-shadow:0 0 0 1px rgba(99,238,232,.06),0 18px 58px rgba(0,0,0,.4),inset 0 0 32px rgba(0,100,100,.045)!important;
 }
 .gd-cyberdeck-windowbar{
