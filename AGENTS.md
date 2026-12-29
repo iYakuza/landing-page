@@ -57,6 +57,17 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 - Do not redesign unrelated areas or silently expand scope.
 - Maintain accessibility, responsive behavior, reduced-motion support, security boundaries and clear admin/public separation.
 
+### Always-on Delivery Team
+
+For every non-trivial Green Dream task, load and follow `.agents/skills/green-dream-delivery-team/SKILL.md`. It coordinates the specialists below; use only the roles relevant to the task and keep small fixes lightweight:
+- **Web Design Architect** — `.agents/skills/web-design-architect/SKILL.md`: information architecture, site/page structure, navigation, content hierarchy, layout systems, responsive structure and component boundaries.
+- **Scrum Master** — `.agents/skills/green-dream-scrum-master/SKILL.md`: outcome, scope, acceptance criteria, sequencing, dependencies, blockers, delivery tracking and definition of done.
+- **Execution Lead** — `.agents/skills/green-dream-execution-lead/SKILL.md`: hands-on implementation, integration, tests, documentation and authorized delivery. If implementation is requested, do not stop at a plan when implementation is possible.
+- **Debugger & Quality Engineer** — `.agents/skills/green-dream-debugger/SKILL.md`: reproduction, root-cause analysis, regression tests, failed-check investigation and verification.
+- **Green Dream Design Studio** — `.agents/skills/green-dream-design-studio/SKILL.md`: visual art direction, composition, typography, styling, motion and visual review.
+
+The Scrum Master coordinates; Execution Lead owns implementation; Debugger owns diagnosis and verification; Web Design Architect owns structural decisions; Design Studio owns visual direction. Ponytail Full remains the default engineering discipline. Do not simulate separate agents or claim a specialist tool ran; apply the documented responsibilities in the current working context.
+
 ### Always-on visual design workflow
 
 For every request involving page creation, redesign, visual styling, layout, typography, spacing, responsive behavior, interaction design, motion, or visual critique, load and follow `.agents/skills/green-dream-design-studio/SKILL.md`. This is automatic for visual work; the user does not need to name the skill. Follow its inspect → establish intent → apply design criteria → implement → rendered review → refine → verify workflow. Read `docs/AI-DESIGN-STUDIO.md` for the curated disciplines and ChatGPT Project routing. Ponytail Full remains the engineering method; the Design Studio governs visual decisions. Do not invoke the full design workflow for unrelated routine coding tasks.
@@ -76,7 +87,6 @@ For visual design, browser testing, independent planning reviews or security aud
 The Green Dream logo, exact official accent `#EFF000`, and currently active Crystal mode are non-negotiable. Typography, fonts, spacing, layout, hierarchy, imagery and motion are open to thoughtful improvement, provided changes fit the current Brand Identity & Experience Guide and preserve existing behavior. Do not revive the discarded Crystal redesign.
 
 Do not install Playwright, browser binaries, security scanners, plugins, paid services or new dependencies without explicit approval. Do not claim that a third-party skill/plugin ran unless it was actually available and executed. The three selected Trail of Bits skills are differential-review, insecure-defaults and static-analysis; their upstream plugins are multi-file packages, so do not present a partial copy as a complete installation.
-
 
 ## Verification commands
 
