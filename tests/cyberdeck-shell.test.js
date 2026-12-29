@@ -58,6 +58,48 @@ test('Cyberdeck preserves route-owned content and protects the active Crystal ov
   assert.match(styles, /body\.vha-crystal-open \.gd-cyberdeck-rail\{display:none\}/);
 });
 
+
+test('the Parent Style and exactly one Child Style cover every public route', () => {
+  const script = read('shared/cyberdeck.js');
+  const parent = read('shared/design/parent.css');
+  const children = read('shared/design/children.css');
+  const match = script.match(/const routeStyles=(\[[\s\S]*?\]);/);
+  assert.ok(match, 'route Child Style registry exists');
+  const routes = JSON.parse(match[1]);
+  const expected = [
+    '/', '/404.html', '/green-dream', '/human-archive', '/signals', '/transmissions',
+    '/transmissions/the-awakening', '/transmissions/the-descent', '/transmissions/the-reconnection',
+    '/transmissions/the-transformation', '/transmissions/the-return', '/cv', '/poetry-scorecard',
+    '/self-integration-map', '/presentation', '/secure-your-soul', '/capitalism-exe', '/cms',
+    '/cms/media.html', '/crystal-lab', '/crystal-lab/cinematic', '/crystal-lab/faceted',
+    '/crystal-lab/universe', '/green-dream/guest-notes',
+    '/green-dream/guest-notes/architecture-of-harm',
+    '/green-dream/guest-notes/integration-without-assimilation',
+    '/green-dream/guest-notes/revision-history',
+    '/green-dream/guest-notes/ethical-coexistence-initiative',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/ro',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/first-year-plan',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/foundations/ethical-framework/ro',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/governance-and-accountability',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/governance-and-first-year-plan',
+    '/green-dream/guest-notes/ethical-coexistence-initiative/implementation-blueprint',
+    '/green-dream/guest-notes/ethical-framework',
+    '/green-dream/guest-notes/ethical-framework/ro'
+  ];
+  assert.deepEqual(routes.map(route => route.path).sort(), expected.sort());
+  assert.equal(new Set(routes.map(route => route.id)).size, routes.length, 'Child Style IDs are unique');
+  assert.deepEqual(routes.filter(route => route.computer).map(route => route.path), ['/']);
+  for (const route of routes) {
+    assert.ok(children.includes('data-gd-child-style="' + route.id + '"'), 'missing Child Style: ' + route.id);
+  }
+  assert.match(script, /dataset\.gdChildStyle=routeStyle\.id/);
+  assert.match(script, /addStylesheet\("parent"/);
+  assert.match(script, /addStylesheet\("children"/);
+  assert.match(parent, /--gd-accent:#EFF000/);
+  assert.match(parent, /prefers-reduced-motion:reduce/);
+});
+
 test('homepage application directory retains ten established destinations', () => {
   const script = read('shared/cyberdeck.js');
   const appList = script.match(/const apps=\[([\s\S]*?)\n   \];/);
