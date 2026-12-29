@@ -92,6 +92,9 @@ test('the Parent Style and exactly one Child Style cover every public route', ()
   assert.deepEqual(routes.filter(route => route.computer).map(route => route.path), ['/']);
   for (const route of routes) {
     assert.ok(children.includes('data-gd-child-style="' + route.id + '"'), 'missing Child Style: ' + route.id);
+    const file = route.path === '/' ? 'index.html' : route.path === '/404.html' ? '404.html' : route.path.endsWith('.html') ? route.path.slice(1) : route.path.slice(1) + '/index.html';
+    const html = read(file);
+    assert.ok(html.includes('game-ui.js') || html.includes('shared/cyberdeck.js'), 'route does not load the Parent/Child design bootstrap: ' + route.path);
   }
   assert.match(script, /dataset\.gdChildStyle=routeStyle\.id/);
   assert.match(script, /addStylesheet\("parent"/);
