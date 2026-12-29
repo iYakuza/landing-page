@@ -79,8 +79,8 @@ const addStylesheet=(key,href)=>{
  const link=document.createElement("link");link.rel="stylesheet";link.href=href;link.dataset.gdDesign=key;document.head.append(link);
 };
 const DESIGN_VERSION="20261229-parent-child-v1";
+if(routeStyle.computer&&!document.querySelector('link[href*="cyberdeck.css"]'))addStylesheet("cyberdeck",BASE+"/shared/cyberdeck.css?v=20261229-cyberdeck-v2");
 addStylesheet("parent",BASE+"/shared/design/parent.css?v="+DESIGN_VERSION);
 addStylesheet("children",BASE+"/shared/design/children.css?v="+DESIGN_VERSION);
-if(routeStyle.computer)addStylesheet("cyberdeck",BASE+"/shared/cyberdeck.css?v=20261229-cyberdeck-v2");
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
