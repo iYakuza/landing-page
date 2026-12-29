@@ -57,6 +57,10 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 - Do not redesign unrelated areas or silently expand scope.
 - Maintain accessibility, responsive behavior, reduced-motion support, security boundaries and clear admin/public separation.
 
+### Always-on visual design workflow
+
+For every request involving page creation, redesign, visual styling, layout, typography, spacing, responsive behavior, interaction design, motion, or visual critique, load and follow `.agents/skills/green-dream-design-studio/SKILL.md`. This is automatic for visual work; the user does not need to name the skill. Follow its inspect → establish intent → apply design criteria → implement → rendered review → refine → verify workflow. Read `docs/AI-DESIGN-STUDIO.md` for the curated disciplines and ChatGPT Project routing. Ponytail Full remains the engineering method; the Design Studio governs visual decisions. Do not invoke the full design workflow for unrelated routine coding tasks.
+
 ### Delivery and verification
 - Prefer a focused branch and pull request for repository instruction or architectural changes unless the user explicitly asks for a direct production commit.
 - Before a production-facing change, inspect relevant GitHub Actions and project tests. Run the smallest relevant checks available; do not claim tests passed unless their results were observed.
