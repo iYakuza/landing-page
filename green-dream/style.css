@@ -756,3 +756,22 @@ body.gd-home .gd-radio{
   margin-left:2px!important;
 }
 
+
+
+/* Living Constellation gateway invitation */
+.gd-hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gd-cta-secondary{border-color:#e9f2e855;color:#e9f2e8;background:#05090655}
+.gd-cta-secondary:hover{border-color:var(--acid);color:#091006;background:var(--acid)}
+.gd-constellation-invite{position:relative;isolation:isolate;min-height:430px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:center;gap:40px;padding:76px 8vw;background:radial-gradient(ellipse at 75% 48%,#233827 0,transparent 48%),linear-gradient(115deg,#090f0b,#101a12 58%,#070b08);border-top:1px solid #eff00030;border-bottom:1px solid #eff00030}
+.gd-constellation-copy{position:relative;z-index:2;max-width:620px}
+.gd-constellation-copy h2{margin:0;color:#e9f2e8;font:400 clamp(38px,5.4vw,70px)/.96 Georgia,serif;letter-spacing:-.055em}
+.gd-constellation-copy h2 em{color:var(--acid);font-style:normal}
+.gd-constellation-copy>p:not(.gd-kicker){max-width:560px;color:#b1beb1;font-size:14px;line-height:1.9;margin:22px 0 26px}
+.gd-constellation-copy>a{display:inline-flex;gap:28px;align-items:center;padding:14px 16px;border:1px solid var(--acid);color:var(--acid);font:9px ui-monospace,monospace;letter-spacing:.12em}
+.gd-constellation-copy>a:hover{background:var(--acid);color:#080b09}
+.gd-constellation-mark{position:relative;width:min(34vw,370px);aspect-ratio:1;justify-self:center;border:1px solid #eff00035;border-radius:50%;box-shadow:0 0 0 28px #eff00008,0 0 0 58px #eff00005,inset 0 0 60px #eff0000b;transform:rotate(-18deg)}
+.gd-constellation-mark:before,.gd-constellation-mark:after{content:"";position:absolute;inset:16%;border:1px solid #8faeaa55;border-radius:50%;transform:rotate(55deg) scaleX(.55)}
+.gd-constellation-mark:after{transform:rotate(-48deg) scaleX(.7)}
+.gd-constellation-mark i,.gd-constellation-mark b,.gd-constellation-mark span,.gd-constellation-mark em,.gd-constellation-mark small{position:absolute;width:12px;height:12px;border:1px solid var(--acid);border-radius:50%;background:#101a12;box-shadow:0 0 18px #eff00070}
+.gd-constellation-mark i{top:12%;left:46%}.gd-constellation-mark b{top:43%;right:12%}.gd-constellation-mark span{bottom:15%;left:28%}.gd-constellation-mark em{top:28%;left:18%}.gd-constellation-mark small{top:48%;left:48%;width:30px;height:30px;background:var(--acid);box-shadow:0 0 35px #eff000a0}
+@media(max-width:760px){.gd-hero-actions{align-items:flex-start;flex-direction:column}.gd-constellation-invite{grid-template-columns:1fr;gap:24px;padding:60px 6vw}.gd-constellation-mark{width:min(64vw,280px)}}

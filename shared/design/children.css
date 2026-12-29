@@ -5,6 +5,7 @@
 /* Child style parameters: one unique identity per public route. */
 html[data-gd-child-style="home"]{--gd-page-font-display:var(--gd-font-sans);--gd-page-reading-measure:72ch;--gd-page-density:comfortable}
 html[data-gd-child-style="green-dream"]{--gd-page-font-display:var(--gd-font-editorial);--gd-page-reading-measure:64ch;--gd-page-density:spacious}
+html[data-gd-child-style="living-constellation"]{--gd-page-font-display:var(--gd-font-editorial);--gd-page-reading-measure:78ch;--gd-page-density:spatial}
 html[data-gd-child-style="human-archive"]{--gd-page-font-display:var(--gd-font-editorial);--gd-page-reading-measure:70ch;--gd-page-density:catalogue}
 html[data-gd-child-style="signals"]{--gd-page-font-display:var(--gd-font-sans);--gd-page-reading-measure:74ch;--gd-page-density:stream}
 html[data-gd-child-style="transmissions"]{--gd-page-font-display:var(--gd-font-editorial);--gd-page-reading-measure:68ch;--gd-page-density:editorial}

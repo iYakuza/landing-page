@@ -145,7 +145,7 @@ test('every public and admin HTML route loads the current persistent mood runtim
     'green-dream/guest-notes/ethical-framework/ro/index.html',
     'green-dream/guest-notes/index.html',
     'green-dream/guest-notes/integration-without-assimilation/index.html',
-    'green-dream/guest-notes/revision-history/index.html','green-dream/index.html',
+    'green-dream/guest-notes/revision-history/index.html','green-dream/index.html','explore/index.html',
     'human-archive/index.html','index.html','poetry-scorecard/index.html',
     'privacy-policy.html','secure-your-soul/index.html','signals/index.html','terms-of-service.html',
     'transmissions/index.html','transmissions/the-awakening/index.html','transmissions/the-descent/index.html',
