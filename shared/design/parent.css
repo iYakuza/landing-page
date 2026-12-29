@@ -45,6 +45,22 @@
   --gd-z-sticky:20;
   --gd-z-overlay:100;
   --gd-z-dialog:200;
+  --acid:var(--gd-accent);
+  --cms-acid:var(--gd-accent);
+  --cms-ink:var(--gd-ink);
+  --cms-muted:var(--gd-muted);
+  --cms-line:var(--gd-line);
+  --ml-acid:var(--gd-accent);
+  --ml-line:var(--gd-line);
+  --ml-muted:var(--gd-muted);
+  --ml-panel:var(--gd-surface-1);
+  --gn-bg:var(--gd-canvas);
+  --gn-panel:var(--gd-surface-1);
+  --gn-line:var(--gd-line);
+  --gn-cyan:#8faeaa;
+  --gn-lime:var(--gd-accent);
+  --gn-text:var(--gd-ink);
+  --gn-muted:var(--gd-muted);
 }
 html[data-gd-child-style]{
   color-scheme:dark;
