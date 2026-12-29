@@ -14,7 +14,7 @@ test('shared Cyberdeck bootstrap loads the current shell once', () => {
   assert.match(read('shared/cyberdeck.js'), /__gdCyberdeckMounted/);
   const presentation = read('presentation/index.html');
   assert.ok(presentation.includes('cyberdeck.js?v=20261229-parent-child-v1'));
-  assert.ok(presentation.includes('cyberdeck.css?v=20261229-parent-child-v1'));
+  assert.ok(presentation.includes('cyberdeck.css?v=20261229-cyberdeck-v2'));
 });
 
 test('all standalone routes load the same cache-busted Cyberdeck assets', () => {
