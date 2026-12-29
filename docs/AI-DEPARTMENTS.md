@@ -18,6 +18,55 @@ Scrum & Delivery Management coordinates across the lifecycle, but it does not di
 
 ---
 
+
+## Department relationships and feedback loops
+
+The departments form a connected handoff network:
+
+\`\`\`mermaid
+flowchart TD
+  U[User: intent, scope, approvals] --> S[Scrum: intake and coordination]
+  S -. coordinates throughout .-> D[01 Design Package]
+  D -->|Design Handoff| P[02 Ponytail Engineering]
+  P -->|Integrated implementation| Q[03 Debugging and QA]
+  Q -->|Acceptance evidence| S
+  Q -->|Defect or failed criterion| P
+  P -->|Material experience conflict| D
+  D -. risk review .-> R[04 Security and Risk]
+  P -. risk review .-> R
+  Q -. risk review .-> R
+  R -->|Mitigation or finding| P
+  R -. assurance .-> S
+  S --> O[Closure and authorized release]
+\`\`\`
+
+- **Design → Ponytail:** Design translates user intent into experience, structure and acceptance criteria. Ponytail integrates that handoff into the existing codebase.
+- **Ponytail → QA:** Engineering supplies the integrated implementation, requirement mapping, tests and known limitations.
+- **QA ↔ Ponytail:** QA verifies independently. Failures return to Engineering for correction and are retested.
+- **Ponytail → Design:** material technical constraints that change the intended experience return to Design; Engineering must not silently substitute a different design.
+- **Security ↔ all stages:** Security joins where risk appears and sends actionable findings to the responsible owner. It is not automatically a heavyweight final gate on every task.
+- **Scrum ↔ all stages:** Scrum keeps scope, dependencies, blockers, intensity, decisions and approval status visible. It coordinates but does not perform specialist work or outrank the user.
+
+## Adjustable department intensity
+
+Set each department's involvement independently: **Off / Light / Standard / Deep**. This is a dial for depth and breadth, not a switch that removes accountability.
+
+| Setting | Meaning | Example |
+|---|---|---|
+| Off | No dedicated pass, only if not applicable | Security Off for a content-only change with no relevant security surface |
+| Light | Focused minimum useful pass | Brief design assessment; targeted implementation; narrow QA checks |
+| Standard | Complete task-appropriate pass | Normal default for non-trivial work |
+| Deep | Expanded specialist pass | Wider design exploration, architecture review, edge cases, extensive regression/security review |
+
+**Non-negotiable floors:** Design cannot be Off for a website change; Ponytail cannot be Off for a website code change. Both require at least Light, Standard by default. QA performs at least targeted verification for code changes. Security may be Off only when no relevant risk exists; actual trust-boundary, permission, private-data, secret, configuration or deployment risk requires review. Scrum can scale from Light to Deep and may coordinate from the outset without becoming a preliminary gate.
+
+Use natural language (“turn Design up to Deep”, “turn Scrum down to Light”) or:
+
+\`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`
+
+Unspecified levels are selected adaptively. If an Off request conflicts with a mandatory floor or identified risk, the safe minimum applies and the reason is stated.
+
+
 ## Department 01 — Design Package
 
 **First department to act**
