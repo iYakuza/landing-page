@@ -20,7 +20,7 @@ For every website task, the Design Package acts first and hands its outcome to P
 ## Authority hierarchy
 
 1. User's explicit request and approved scope.
-2. Current Green Dream Brand Identity & Experience Guide and established product decisions.
+2. Any discoverable current Green Dream Brand Identity & Experience Guide and established/explicit product decisions. If no global guide is discoverable, user direction and the verified identity baseline govern.
 3. Repository architecture, accessibility, security, performance, data integrity, and publishing rules in `AGENTS.md`.
 4. This skill's design process.
 5. External design skills and heuristics.
