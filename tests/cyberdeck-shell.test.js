@@ -29,7 +29,7 @@ test('Cyberdeck separates global navigation from the route application window', 
   assert.doesNotMatch(styles, /body\.gd-cyberdeck\s+main\s*\{/);
 });
 
-test('Cyberdeck preserves route-owned content and defines responsive layouts', () => {
+test('Cyberdeck preserves route-owned content and protects the active Crystal overlay', () => {
   const script = read('shared/cyberdeck.js');
   const styles = read('shared/cyberdeck.css');
   assert.match(script, /main\.before\(bar\)/);
@@ -37,7 +37,9 @@ test('Cyberdeck preserves route-owned content and defines responsive layouts', (
   assert.match(styles, /@media\(max-width:900px\)/);
   assert.match(styles, /@media\(max-width:640px\)/);
   assert.match(styles, /prefers-reduced-motion:reduce/);
-  assert.match(styles, /--deck-acid:#EFF000/);\n  assert.match(styles, /\.gd-cyberdeck-hud\{\s*position:fixed;z-index:900/);\n  assert.match(styles, /body\.vha-crystal-open \.gd-cyberdeck-rail\{display:none\}/);
+  assert.match(styles, /--deck-acid:#EFF000/);
+  assert.match(styles, /\.gd-cyberdeck-hud\{\s*position:fixed;z-index:900/);
+  assert.match(styles, /body\.vha-crystal-open \.gd-cyberdeck-rail\{display:none\}/);
 });
 
 test('homepage application directory retains ten established destinations', () => {
