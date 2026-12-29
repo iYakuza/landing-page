@@ -716,3 +716,74 @@ html[data-gd-child-style="transmissions"] body .ha-transmissions-hero .ha-lead{
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+/* ECI charter and framework documents: navigable reference material with clear section hierarchy. */
+html[data-gd-page-family="charter"] body .gn-model-nav{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:8px;
+  margin:28px 0 36px;
+}
+html[data-gd-page-family="charter"] body .gn-model-nav a{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid var(--gd-line);
+  background:var(--gd-surface-1);
+  color:var(--gd-copy);
+  text-decoration:none;
+}
+html[data-gd-page-family="charter"] body .gn-model-nav a:hover{
+  border-color:var(--gd-accent);
+  color:var(--gd-ink);
+}
+html[data-gd-page-family="charter"] body .gn-model{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  gap:16px;
+  padding:24px 0;
+  border-top:1px solid var(--gd-line);
+}
+html[data-gd-page-family="charter"] body .gn-model-number{
+  color:var(--gd-accent);
+  font:500 12px/1.4 var(--gd-font-mono);
+  font-variant-numeric:tabular-nums;
+}
+html[data-gd-page-family="charter"] body .gn-model-heading{
+  margin:0 0 12px;
+  color:var(--gd-ink);
+  font:500 22px/1.2 var(--gd-font-editorial);
+}
+html[data-gd-page-family="charter"] body .gn-model-content{
+  max-width:76ch;
+}
+html[data-gd-page-family="charter"] body .gn-callout{
+  border-left:2px solid var(--gd-accent);
+  background:var(--gd-surface-1);
+}
+html[data-gd-page-family="charter"] body .gn-floating-toc{
+  border-color:var(--gd-line);
+  background:var(--gd-surface-1);
+  box-shadow:none;
+  backdrop-filter:none;
+}
+html[data-gd-page-family="charter"] body .gn-floating-toc>summary{
+  color:var(--gd-ink);
+  letter-spacing:.04em;
+}
+html[data-gd-page-family="charter"] body .gn-floating-toc nav{
+  border-top-color:var(--gd-line);
+}
+html[data-gd-page-family="charter"] body .gn-floating-toc nav a[aria-current="location"]{
+  color:var(--gd-accent);
+}
+@media(max-width:640px){
+  html[data-gd-page-family="charter"] body .gn-model{
+    grid-template-columns:36px minmax(0,1fr);
+    gap:10px;
+    padding:18px 0;
+  }
+}
