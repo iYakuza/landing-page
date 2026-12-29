@@ -50,7 +50,7 @@ test('the scene reads public sitemap routes and canonical hierarchy metadata',()
   assert.match(scene,/VAH_PUBLIC_ROUTE_CONFIG/);
   assert.match(scene,/group==="movement"/);
   assert.match(routeConfig,/group:'movement'/);
-  assert.equal((sitemap.match(/<url>/g)||[]).length,14,'the current public sitemap contains 14 destinations');
+  assert.equal((sitemap.match(/<url>/g)||[]).length,15,'the current public sitemap contains 15 destinations');
   assert.match(sitemap,/poetry-scorecard/);
   assert.equal(sitemap.includes("/cms/"),false);
 });
