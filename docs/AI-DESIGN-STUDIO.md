@@ -48,12 +48,12 @@ The following sources informed the curated design disciplines. This is a source 
 
 Add this rule to the ChatGPT Project's instructions (manual action required):
 
-> **Department order:** For every Green Dream website change, the Design Package acts first and produces a Design Handoff or explicitly records **No design change required**. Ponytail Engineering acts second, receives that handoff and integrates it into the existing codebase using Ponytail Full. For experience-related work, use the complete Green Dream Design Studio workflow in `docs/AI-DESIGN-STUDIO.md` and `.agents/skills/green-dream-design-studio/SKILL.md`. Scrum Master coordinates throughout but does not precede Design or Ponytail. Preserve the current Brand Identity & Experience Guide, official logo, exact `#EFF000` accent, active Crystal Mode and existing architecture. See `docs/AI-DEPARTMENT-MATRIX.md` and `docs/AI-DEPARTMENTS.md`.
+> **Department order:** For every Green Dream website change, the Design Package acts first and produces a Design Handoff or explicitly records **No design change required**. Ponytail Engineering acts second, receives that handoff and integrates it into the existing codebase using Ponytail Full. For experience-related work, use the complete Green Dream Design Studio workflow in `docs/AI-DESIGN-STUDIO.md` and `.agents/skills/green-dream-design-studio/SKILL.md`. Scrum Master coordinates throughout but does not precede Design or Ponytail. Preserve any available Brand Identity & Experience Guide; if none is discoverable, use verified identity facts (official logo, exact `#EFF000`, active Crystal Mode), explicit user direction and current site evidence. Do not block work solely because a guide is absent. See `docs/AI-DEPARTMENT-MATRIX.md` and `docs/AI-DEPARTMENTS.md`.
 
 ## How to use it
 
 1. For a visual request, load `.agents/skills/green-dream-design-studio/SKILL.md`.
-2. Read the current brand guide and the target page's relevant documentation.
+2. Search repository and Project sources for the current brand guide. If it is not discoverable, do not stop or ask solely for it: use the official logo, exact #EFF000 accent, active Crystal, explicit user direction and current site implementation as verified evidence; state the reference gap.
 3. Follow the skill's inspect → direct → design → implement → review → refine → verify loop.
 4. Use the existing Unslop and Taste skills as supporting critiques, not as competing design authorities.
 5. Keep the final change within the user's scope and the existing architecture.

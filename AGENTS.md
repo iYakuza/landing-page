@@ -52,7 +52,7 @@ These rules extend Ponytail for this repository. Keep the upstream Ponytail rule
 - Keep media uploads and publishing intentional. Never upload media repeatedly or publish drafts as a side effect of editing.
 
 ### Design and product constraints
-- Treat the latest Green Dream Brand Identity & Experience Guide in the repository as the design authority; check its current version before visual changes.
+- If a current Green Dream Brand Identity & Experience Guide is discoverable in the repository or supplied Project sources, read it before visual changes. Its absence is not a blocker: use verified identity facts (official logo, exact #EFF000 accent, active Crystal), the user's explicit direction, current site, established tokens/components/assets and approved decisions. Do not invent a guide or stop solely because none is found; disclose the gap and ask only when a consequential protected brand decision cannot be inferred.
 - Preserve the official emblem at `assets/va-logo-green-dream.svg`, the exact official accent `#EFF000`, and the established visual language.
 - Do not redesign unrelated areas or silently expand scope.
 - Maintain accessibility, responsive behavior, reduced-motion support, security boundaries and clear admin/public separation.

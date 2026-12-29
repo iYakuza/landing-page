@@ -79,7 +79,7 @@ For a tiny task, apply the sequence proportionally and silently; do not create c
 ## Shared rules
 
 - Follow the user's latest instructions and approved scope.
-- Read `AGENTS.md`, the current Brand Identity & Experience Guide, relevant feature docs, the [AI Department Matrix](../../../docs/AI-DEPARTMENT-MATRIX.md) and [Department Handbook](../../../docs/AI-DEPARTMENTS.md).
+- Read `AGENTS.md`, the available Brand Identity & Experience Guide (if discoverable; otherwise use verified identity facts, approved direction and current site evidence), relevant feature docs, the [AI Department Matrix](../../../docs/AI-DEPARTMENT-MATRIX.md) and [Department Handbook](../../../docs/AI-DEPARTMENTS.md).
 - Preserve the official logo, exact `#EFF000`, active Crystal Mode, established routes/content/data, static architecture, accessibility, security and privacy.
 - Specialists collaborate through concrete handoffs, implementation diffs, regression tests and verification evidence.
 - Do not duplicate work, install unapproved dependencies/tools/services, or claim unperformed tool use or checks.

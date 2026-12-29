@@ -49,7 +49,7 @@ https://www.originkit.dev/components/wobbling-lattice-sphere
 
 Before touching code:
 
-1. Read the root instructions and current Brand Identity & Experience Guide.
+1. Read root instructions and any discoverable Brand Identity & Experience Guide. If none is available, proceed using verified logo/color/Crystal facts, the user's explicit direction and the existing implementation; absence of the guide is not a blocker.
 2. Inspect the actual Crystal button markup, its listeners, the navigation open/close state, CSS stacking, and all code that depends on the existing SVG.
 3. Identify the exact insertion point and the smallest affected file set.
 4. Record the current behaviour that must remain unchanged.

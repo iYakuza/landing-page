@@ -20,7 +20,7 @@ For every website task, the Design Package acts first and hands its outcome to P
 ## Authority hierarchy
 
 1. User's explicit request and approved scope.
-2. Current Green Dream Brand Identity & Experience Guide and established product decisions.
+2. Any discoverable current Green Dream Brand Identity & Experience Guide and established/explicit product decisions. If no global guide is discoverable, user direction and the verified identity baseline govern.
 3. Repository architecture, accessibility, security, performance, data integrity, and publishing rules in `AGENTS.md`.
 4. This skill's design process.
 5. External design skills and heuristics.
@@ -32,14 +32,14 @@ External skills are advisers, never authorities. They cannot silently replace Gr
 - Preserve `assets/va-logo-green-dream.svg`; do not redraw, replace, recolor, crop destructively, or distort it.
 - Preserve the exact official accent `#EFF000`.
 - Preserve the currently active Crystal Mode. Do not revive the discarded Crystal redesign.
-- Read the current Brand Identity & Experience Guide before substantial visual work.
+- Read the current Brand Identity & Experience Guide if it is discoverable in the repository or supplied Project sources. If not found, continue using verified identity facts, the user's explicit direction, the current site, existing tokens/components/assets and approved decisions; never stop or ask solely because the guide is absent.
 - Do not impose a generic Cyberpunk, SaaS, dashboard, portfolio, or template aesthetic on every page. A Cyberpunk 2077-inspired treatment is appropriate only where the user or product direction calls for it.
 - Preserve established content, IDs, routes, page behavior, post types, data, and media references.
 
 ## Design Handoff to Ponytail Engineering\n\nBefore Ponytail begins implementation, provide a concise handoff containing the intended outcome, affected routes/pages/components, structural blueprint, visual and interaction requirements, responsive/accessibility expectations, preservation constraints, design acceptance criteria and known technical constraints. If no design change is needed, state that explicitly and record the user-facing constraints. Ponytail must implement this handoff rather than invent a competing direction. If technical constraints require a material experience change, return the issue to Design for a revised handoff.\n\n## Design workflow — every visual task
 
 ### 1. Inspect before prescribing
-- Read `AGENTS.md`, `docs/DEVELOPMENT_METHODS.md`, the current brand guide, and the relevant page/feature documentation.
+- Read `AGENTS.md`, `docs/DEVELOPMENT_METHODS.md`, any discoverable brand guide, and relevant page/feature documentation. If no guide exists in accessible sources, use the verified brand baseline and current product evidence; record the missing reference without blocking work.
 - Inspect the actual page implementation, shared components, CSS tokens, responsive rules, and interaction states.
 - When browser access is available, inspect the rendered page at representative desktop and mobile widths. Source-code inspection is not a substitute for visual inspection.
 - Identify what is already working. Do not manufacture redesign work.

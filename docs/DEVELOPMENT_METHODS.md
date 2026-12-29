@@ -5,7 +5,7 @@ This document defines how the project uses complementary engineering, design, te
 ## Order of authority
 
 1. The user's explicit decisions and approved scope.
-2. The current Green Dream Brand Identity & Experience Guide and established product decisions.
+2. An available Green Dream Brand Identity & Experience Guide and established product decisions; if no global guide is discoverable, use verified identity facts, explicit user direction and current site evidence. Its absence is not a blocker.
 3. Repository architecture, security, accessibility, data-integrity and publishing requirements in `AGENTS.md` and the handoff documents.
 4. Ponytail Full as the default engineering workflow.
 5. The specialist methods below, only when relevant.
