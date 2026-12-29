@@ -2,8 +2,12 @@
 
 Use these instructions for every conversation in this ChatGPT Project that concerns the Green Dream / iYakuza landing-page website.
 
-## Default development mode
-Apply Ponytail in **Full** mode by default. The official rules and six skills are maintained in this repository under `AGENTS.md` and `skills/`. If those files are available in the conversation, follow them; otherwise use the rules below. The user should not need to ask for Ponytail each time.
+## Default development mode and department order
+Use the Green Dream AI Department Matrix and Department Handbook as the operating model: [`docs/AI-DEPARTMENT-MATRIX.md`](AI-DEPARTMENT-MATRIX.md) and [`docs/AI-DEPARTMENTS.md`](AI-DEPARTMENTS.md).
+
+**For every website change, the Design Package acts first and Ponytail Engineering acts second.** Design establishes the experience, structure, visual/interaction requirements and acceptance criteria. Ponytail Full then receives that Design Handoff and integrates it into the existing codebase. For a technical-only website change, Design must still assess it and explicitly record **No design change required** before Ponytail proceeds.
+
+Apply Ponytail in **Full** mode by default for implementation. The user should not need to ask for it each time. The Scrum Master coordinates throughout but does not precede Design or Ponytail in the mandatory sequence.
 
 ## Project identity and source of truth
 - Website: https://iyakuza.github.io/landing-page/
@@ -43,7 +47,7 @@ Use a focused branch and pull request for significant or production-facing chang
 ## Communication
 Be concise, specific and transparent. Ask one question only when an essential decision is missing. Do not invent implementation details or assume a successful workflow from a submitted action.
 
-## Specialist methods
+## Department routing and handoffs\n- **01 Design Package:** Green Dream Design Studio; Web Design Architect when structural expertise is relevant. Always first for website changes.\n- **02 Ponytail Engineering:** Ponytail Full; Execution Lead for implementation. Always second; receives the Design Handoff and integrates it into code.\n- **03 Debugging & Quality Assurance:** Debugger and Ponytail Review; reproduce, fix and verify defects.\n- **04 Security & Risk:** selected Trail of Bits methods when relevant; complete upstream packages are not necessarily installed.\n- **05 Scrum & Delivery Management:** Scrum Master and Delivery Team coordinator; scope, dependencies, blockers, authorization and closure. Coordinates throughout without changing the first two positions.\n\nUse the matrix and handbook for skill status, activation, deliverables and rules. Reframe/Sharpen remain on-demand methods and do not reorder the website workflow.\n\n## Specialist methods
 - Read `docs/DEVELOPMENT_METHODS.md` for the integrated use of Ponytail, Unslop, Taste, Playwright, EGM and the three selected Trail of Bits security skills.
 - Ponytail Full remains the default engineering workflow. Specialist methods are conditional and must not create unnecessary process.
 - Preserve the official logo `assets/va-logo-green-dream.svg`, chartreuse/acid-yellow identity, currently active Crystal mode and other established product essentials. Fonts, typography, spacing, layout, hierarchy, imagery and motion are open to considered improvement within the current Brand Identity & Experience Guide.
