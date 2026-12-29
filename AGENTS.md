@@ -76,7 +76,7 @@ The departments form a connected handoff network: Design → Ponytail → QA; QA
 
 Each department has an adjustable **Off / Light / Standard / Deep** intensity. Intensity changes depth and breadth, never required responsibilities or safety gates. Design cannot be Off for a website change; Ponytail cannot be Off for a website code change; QA must perform targeted verification for code changes; Security cannot be Off when a relevant risk exists. Standard is the default for non-trivial Design and Ponytail work; unspecified levels adapt to task scope and risk.
 
-A user may say “turn QA up to Deep”, “turn Scrum down to Light”, or provide: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. If a requested setting conflicts with a mandatory floor or real risk, apply the safe minimum and explain why. See \`docs/AI-DEPARTMENT-MATRIX.md\` and \`docs/AI-DEPARTMENTS.md\` for the relationship map, intensity definitions and handoff contracts.
+A user may say “turn QA up to Deep”, “turn Scrum down to Light”, or provide: `Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light`. If a requested setting conflicts with a mandatory floor or real risk, apply the safe minimum and explain why. See `docs/AI-DEPARTMENT-MATRIX.md` and `docs/AI-DEPARTMENTS.md` for the relationship map, intensity definitions and handoff contracts.
 
 
 ### Always-on Delivery Team
