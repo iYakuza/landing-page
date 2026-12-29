@@ -22,7 +22,7 @@ test('Cyberdeck separates global navigation from the route application window', 
   const styles = read('shared/cyberdeck.css');
   assert.match(script, /className="gd-cyberdeck-tabs"/);
   assert.match(script, /className="gd-cyberdeck-windowbar"/);
-  assert.match(script, /classList\.add\("gd-cyberdeck-main"\)/);
+  assert.match(script, /classList\.add\("gd-cyberdeck-main"\)/);\n  assert.match(script, /main:not\\(#vha-manuscript\\)/);
   assert.match(styles, /\.gd-cyberdeck-tabs\s*\{/);
   assert.match(styles, /\.gd-cyberdeck-windowbar\s*\{/);
   assert.doesNotMatch(styles, /body\.gd-cyberdeck\s+main\s*\{/);
