@@ -1,6 +1,6 @@
 # Green Dream AI Departments — Roles, Responsibilities & Operating Rules
 
-**Status:** Operating handbook proposed in PR #274.
+**Status:** Active operating handbook; PR #274 merged into `main`.
 **Companion matrix:** [AI Department & Skills Matrix](AI-DEPARTMENT-MATRIX.md).
 **Repository:** [iYakuza/landing-page](https://github.com/iYakuza/landing-page).
 
