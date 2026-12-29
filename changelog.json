@@ -1,8 +1,39 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T18:56:54.898783Z",
-  "last_processed_sha": "b4e8a798220888ebfd09637ff79b7db4cc7ff81c",
+  "updated_at": "2026-12-29T11:09:55.304697Z",
+  "last_processed_sha": "b67a46d93e32fea8107d3c75ee799eb340749d7a",
   "entries": [
+    {
+      "id": "b67a46d93e32fea8107d3c75ee799eb340749d7a",
+      "timestamp": "2026-12-29T12:09:40+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together Unify Green Dream with Cyberpunk 2077 computer UI. It updates index.html, crystal-loader.js and related project files.",
+      "commit_count": 1,
+      "files": [
+        "capitalism-exe/index.html",
+        "presentation/index.html",
+        "self-integration-map/index.html",
+        "shared/crystal/crystal-loader.js",
+        "shared/cyberdeck.css",
+        "shared/cyberdeck.js"
+      ],
+      "commits": [
+        {
+          "message": "Unify Green Dream with Cyberpunk 2077 computer UI",
+          "url": "https://github.com/iYakuza/landing-page/commit/b67a46d93e32fea8107d3c75ee799eb340749d7a",
+          "files": [
+            "capitalism-exe/index.html",
+            "presentation/index.html",
+            "self-integration-map/index.html",
+            "shared/crystal/crystal-loader.js",
+            "shared/cyberdeck.css",
+            "shared/cyberdeck.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "b4e8a798220888ebfd09637ff79b7db4cc7ff81c",
       "timestamp": "2026-12-28T19:56:39+01:00",
@@ -1039,31 +1070,6 @@
             ".github/workflows/deploy-pages.yml",
             "poetry-scorecard/hud.css",
             "poetry-scorecard/index.html",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
-      "timestamp": "2026-12-27T04:18:00+01:00",
-      "category": "FIX",
-      "component": "Creative Archive",
-      "title": "More reliable Creative Archive",
-      "description": "This update brings together Fix Poetry Scorecard scroll fallback. It updates hud.css, hud.js, poetry-scorecard-ui.test.js.",
-      "commit_count": 1,
-      "files": [
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/hud.js",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Poetry Scorecard scroll fallback",
-          "url": "https://github.com/iYakuza/landing-page/commit/0a71c20c44b4fe3306de47b6a2f4df867cbb4512",
-          "files": [
-            "poetry-scorecard/hud.css",
-            "poetry-scorecard/hud.js",
             "tests/poetry-scorecard-ui.test.js"
           ]
         }
