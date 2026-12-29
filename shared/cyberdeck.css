@@ -78,16 +78,16 @@ body.gd-cyberdeck::after{
 .gd-cyberdeck-rail strong{color:var(--deck-acid);font-weight:600}
 body.gd-cyberdeck .gd-cyberdeck-main{
   position:relative;isolation:isolate;width:var(--deck-frame);max-width:var(--deck-frame);min-width:0;
-  margin:0 auto 48px!important;padding:0 var(--deck-gutter) clamp(24px,3vw,36px)!important;
+  margin:0 auto 48px!important;padding:clamp(22px,2.4vw,32px) var(--deck-gutter) clamp(24px,3vw,36px)!important;
   background:linear-gradient(145deg,rgba(3,17,18,.97),rgba(2,10,11,.97))!important;
-  border:1px solid rgba(99,238,232,.62)!important;
+  border:0 1px 1px solid rgba(99,238,232,.62)!important;
   box-shadow:0 0 0 1px rgba(99,238,232,.06),0 18px 58px rgba(0,0,0,.4),inset 0 0 32px rgba(0,100,100,.045)!important;
 }
 .gd-cyberdeck-windowbar{
-  min-height:46px;margin:0 calc(-1 * var(--deck-gutter)) clamp(22px,2.5vw,32px);
+  width:var(--deck-frame);max-width:var(--deck-frame);min-height:46px;margin:0 auto;
   padding:0 var(--deck-gutter);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(120px,1fr);
   align-items:center;gap:16px;
-  border-bottom:1px solid rgba(99,238,232,.48);
+  border:1px solid rgba(99,238,232,.62);border-bottom-color:rgba(99,238,232,.48);
   background:linear-gradient(90deg,rgba(7,42,43,.96),rgba(3,21,22,.94));
   color:var(--deck-text);
 }
@@ -142,8 +142,8 @@ body.gd-cyberdeck :is(.va-cv-pathway:hover,.va-movement-card:hover,.archive-card
   .gd-cyberdeck-tab::before{width:5px;height:5px;flex-basis:5px}
   .gd-cyberdeck-tab small{display:none}
   .gd-cyberdeck-rail{bottom:5px;padding:6px 8px;font-size:7px}
-  body.gd-cyberdeck .gd-cyberdeck-main{margin:0 auto 32px!important;padding:0 14px 22px!important}
-  .gd-cyberdeck-windowbar{min-height:42px;margin:0 -14px 18px;padding:0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  body.gd-cyberdeck .gd-cyberdeck-main{margin:0 auto 32px!important;padding:18px 14px 22px!important}
+  .gd-cyberdeck-windowbar{min-height:42px;padding:0 14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   .gd-cyberdeck-location{display:none}
   .gd-cyberdeck-windowstate{font-size:7px}
   .gd-cyberdeck-launcher-head{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:16px;padding-bottom:12px}
