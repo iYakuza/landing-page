@@ -47,6 +47,22 @@ Use selected Trail of Bits methods (differential-review, insecure-defaults, stat
 - Owns closure and the evidence-based completion report.
 - Coordinates throughout, but does not act as a preliminary gate ahead of Design or Ponytail.
 
+
+## Department relationships and adjustable intensity
+
+The relationship model is Design → Ponytail → QA, with QA defects looping back to Ponytail, material experience conflicts looping back to Design, Security joining at the risk point, and Scrum coordinating across all stages. The user retains product direction and approval authority.
+
+Scale departments independently using **Off / Light / Standard / Deep**. Intensity controls depth and breadth, not ownership, handoff order or safety obligations:
+- **Off:** no dedicated pass, only when genuinely not applicable.
+- **Light:** focused minimum useful pass.
+- **Standard:** complete task-appropriate pass; default for non-trivial work.
+- **Deep:** expanded inspection, alternatives, edge cases and evidence.
+
+Design cannot be Off for a website change; Ponytail cannot be Off for a website code change. Both require at least Light, Standard by default. QA performs at least targeted verification for code changes. Security is Off only when no relevant risk exists; identified security exposure overrides Off. Scrum scales with complexity and may coordinate from the outset without becoming a preliminary gate.
+
+Accept natural-language controls (“turn QA up to Deep”, “keep Security Light”) or: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. Unspecified levels are adaptive. If a requested level violates a mandatory floor or real risk, use the safe minimum and state why.
+
+
 ## Task routing
 
 | Request | Required order |
