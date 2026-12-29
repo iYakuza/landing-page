@@ -6,4 +6,8 @@
   script.src = "/landing-page/shared/crystal/crystal-loader.js?v=20261215-old-school-choice-1";
   script.async = false;
   document.head.appendChild(script);
+  const deck = document.createElement("script");
+  deck.src = "/landing-page/shared/cyberdeck.js?v=20261229-2077-1";
+  deck.defer = true;
+  document.head.appendChild(deck);
 })();
