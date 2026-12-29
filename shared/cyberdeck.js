@@ -50,6 +50,6 @@ const mount=()=>{
   }
  }
 };
-const css=document.createElement("link");css.rel="stylesheet";css.href="/landing-page/shared/cyberdeck.css?v=20261229-2077-2";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/landing-page/shared/cyberdeck.css?v=20261229-2077-3";document.head.append(css);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
