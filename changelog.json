@@ -1,8 +1,51 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T11:09:55.304697Z",
-  "last_processed_sha": "b67a46d93e32fea8107d3c75ee799eb340749d7a",
+  "updated_at": "2026-12-29T11:30:18.339915Z",
+  "last_processed_sha": "a4bc6264cb19b622d4011091eda53cd5f68a240f",
   "entries": [
+    {
+      "id": "a4bc6264cb19b622d4011091eda53cd5f68a240f",
+      "timestamp": "2026-12-29T12:30:04+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together Recreate Green Dream as Cyberpunk 2077 computer interface. It updates 404.html, index.html, media.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "404.html",
+        "cms/index.html",
+        "cms/media.html",
+        "crystal-lab/cinematic/index.html",
+        "crystal-lab/faceted/index.html",
+        "crystal-lab/index.html",
+        "crystal-lab/universe/index.html",
+        "cv/index.html",
+        "game-ui.js",
+        "green-dream/guest-notes/architecture-of-harm/index.html",
+        "shared/cyberdeck.css",
+        "shared/cyberdeck.js"
+      ],
+      "commits": [
+        {
+          "message": "Recreate Green Dream as Cyberpunk 2077 computer interface",
+          "url": "https://github.com/iYakuza/landing-page/commit/a4bc6264cb19b622d4011091eda53cd5f68a240f",
+          "files": [
+            "404.html",
+            "cms/index.html",
+            "cms/media.html",
+            "crystal-lab/cinematic/index.html",
+            "crystal-lab/faceted/index.html",
+            "crystal-lab/index.html",
+            "crystal-lab/universe/index.html",
+            "cv/index.html",
+            "game-ui.js",
+            "green-dream/guest-notes/architecture-of-harm/index.html",
+            "shared/cyberdeck.css",
+            "shared/cyberdeck.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "b67a46d93e32fea8107d3c75ee799eb340749d7a",
       "timestamp": "2026-12-29T12:09:40+01:00",
@@ -1042,33 +1085,6 @@
           "files": [
             ".github/workflows/deploy-pages.yml",
             "poetry-scorecard/hud.js",
-            "poetry-scorecard/index.html",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "89337ae400655de1d7f0d5e4a025eaf7d3428b90",
-      "timestamp": "2026-12-27T04:41:34+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Poetry Scorecard HUD delivery and verify live assets. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/deploy-pages.yml",
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/index.html",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Poetry Scorecard HUD delivery and verify live assets",
-          "url": "https://github.com/iYakuza/landing-page/commit/89337ae400655de1d7f0d5e4a025eaf7d3428b90",
-          "files": [
-            ".github/workflows/deploy-pages.yml",
-            "poetry-scorecard/hud.css",
             "poetry-scorecard/index.html",
             "tests/poetry-scorecard-ui.test.js"
           ]
