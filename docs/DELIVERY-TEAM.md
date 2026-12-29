@@ -17,6 +17,12 @@ This document is the short entry point. The matrix is the authoritative inventor
 
 GitHub cannot change ChatGPT Project settings. Manually paste [DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt](DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt) into the Project instructions and add the relevant skill files as Project sources.
 
+## Department relationships and intensity
+
+The delivery flow is a connected network: Design → Ponytail → QA; QA failures return to Ponytail; material experience conflicts return to Design; Security reviews risk at the point it appears; Scrum coordinates scope, blockers and approvals throughout. The user retains product direction and approval authority.
+
+Departments can be independently scaled **Off / Light / Standard / Deep**. Off is permitted only when not applicable. Design cannot be Off for website changes; Ponytail cannot be Off for website code changes; QA must perform targeted verification for code changes; Security cannot be Off when relevant risk exists. Standard is the default for non-trivial Design and Ponytail work. Use natural-language controls or the task vector: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. Intensity adjusts depth, not responsibility or handoff order.
+
 ## Operational boundaries
 
 - The user's scope, decisions and approval rules outrank specialist preferences.
