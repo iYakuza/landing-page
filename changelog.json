@@ -1,8 +1,51 @@
 {
   "version": 1,
-  "updated_at": "2026-12-29T14:40:05.193059Z",
-  "last_processed_sha": "b70d7f9f8136844b2c5221bfd4013ca92db835f2",
+  "updated_at": "2026-12-29T15:17:57.409617Z",
+  "last_processed_sha": "db9a556ed2b403217292216e945d37b8cec4a570",
   "entries": [
+    {
+      "id": "db9a556ed2b403217292216e945d37b8cec4a570",
+      "timestamp": "2026-12-29T16:17:42+01:00",
+      "category": "IMPROVEMENT",
+      "component": "Website Experience",
+      "title": "A refined Website Experience",
+      "description": "This update brings together Build the Living Constellation experience (#281). It updates constellation.js, explore.css, index.html and related project files.",
+      "commit_count": 1,
+      "files": [
+        "explore/constellation.js",
+        "explore/explore.css",
+        "explore/index.html",
+        "green-dream/index.html",
+        "green-dream/style.css",
+        "shared/cyberdeck.js",
+        "shared/design/children.css",
+        "sitemap.xml",
+        "tests/crystal-universe.test.js",
+        "tests/cyberdeck-shell.test.js",
+        "tests/living-constellation.test.js",
+        "tests/site-performance.test.js"
+      ],
+      "commits": [
+        {
+          "message": "Build the Living Constellation experience (#281)",
+          "url": "https://github.com/iYakuza/landing-page/commit/db9a556ed2b403217292216e945d37b8cec4a570",
+          "files": [
+            "explore/constellation.js",
+            "explore/explore.css",
+            "explore/index.html",
+            "green-dream/index.html",
+            "green-dream/style.css",
+            "shared/cyberdeck.js",
+            "shared/design/children.css",
+            "sitemap.xml",
+            "tests/crystal-universe.test.js",
+            "tests/cyberdeck-shell.test.js",
+            "tests/living-constellation.test.js",
+            "tests/site-performance.test.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "b70d7f9f8136844b2c5221bfd4013ca92db835f2",
       "timestamp": "2026-12-29T15:39:46+01:00",
@@ -1158,33 +1201,6 @@
         {
           "message": "Fix hidden Poetry Scorecard HUD header (#227)",
           "url": "https://github.com/iYakuza/landing-page/commit/42d1a8b4bfbc9c044ad355d92b82146cf23074b6",
-          "files": [
-            ".github/workflows/deploy-pages.yml",
-            "poetry-scorecard/hud.css",
-            "poetry-scorecard/index.html",
-            "tests/poetry-scorecard-ui.test.js"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
-      "timestamp": "2026-12-27T05:38:55+01:00",
-      "category": "FIX",
-      "component": "Website Updates",
-      "title": "More reliable Website Updates",
-      "description": "This update brings together Fix Poetry Scorecard tablet workspace collapse. It updates deploy-pages.yml, hud.css, index.html, poetry-scorecard-ui.test.js.",
-      "commit_count": 1,
-      "files": [
-        ".github/workflows/deploy-pages.yml",
-        "poetry-scorecard/hud.css",
-        "poetry-scorecard/index.html",
-        "tests/poetry-scorecard-ui.test.js"
-      ],
-      "commits": [
-        {
-          "message": "Fix Poetry Scorecard tablet workspace collapse",
-          "url": "https://github.com/iYakuza/landing-page/commit/44a13afde52fc3b7c1e7be2cd9560cf5aeaffdc5",
           "files": [
             ".github/workflows/deploy-pages.yml",
             "poetry-scorecard/hud.css",
