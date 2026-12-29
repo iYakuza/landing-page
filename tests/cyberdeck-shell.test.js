@@ -39,6 +39,8 @@ test('Cyberdeck preserves route-owned content and protects the active Crystal ov
   assert.match(styles, /@media\(max-width:640px\)/);
   assert.match(styles, /prefers-reduced-motion:reduce/);
   assert.match(styles, /--deck-acid:#EFF000/);
+  assert.match(styles, /--deck-space:8px/);
+  assert.match(styles, /\.gd-cyberdeck-app-grid\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\);gap:16px\}/);
   assert.match(styles, /\.gd-cyberdeck-hud\{\s*position:fixed;z-index:900/);
   assert.match(styles, /body\.vha-crystal-open \.gd-cyberdeck-rail\{display:none\}/);
 });
