@@ -23,7 +23,8 @@ const mount=()=>{
  const status=document.createElement("div");status.className="gd-cyberdeck-state";const led=document.createElement("i"),statusText=document.createElement("span");
  led.setAttribute("aria-hidden","true");statusText.textContent="LOCAL NODE // ONLINE";status.append(led,statusText);header.append(brand,status);
  const tabs=document.createElement("nav");tabs.className="gd-cyberdeck-tabs";tabs.setAttribute("aria-label","Computer navigation");
- routeGroups.forEach(route=>{const a=document.createElement("a");a.className="gd-cyberdeck-tab";a.href=route.href;a.textContent=route.label;const code=document.createElement("small");code.textContent=route.code;a.append(code);if(route.match)a.setAttribute("aria-current","page");tabs.append(a)});
+ const activeRoute=routeGroups.find(route=>route.match)||routeGroups[0];
+ routeGroups.forEach(route=>{const a=document.createElement("a");a.className="gd-cyberdeck-tab";a.href=route.href;a.textContent=route.label;const code=document.createElement("small");code.textContent=route.code;a.append(code);if(route===activeRoute)a.setAttribute("aria-current","page");tabs.append(a)});
  document.body.classList.add("gd-cyberdeck");document.body.prepend(header,tabs);
  const mains=[...document.querySelectorAll("main:not(#vha-manuscript)")].filter(main=>!main.closest("#scorecardHud"));
  mains.forEach(main=>main.classList.add("gd-cyberdeck-main"));
