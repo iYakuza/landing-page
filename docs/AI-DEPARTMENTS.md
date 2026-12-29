@@ -20,7 +20,7 @@ Scrum & Delivery Management coordinates across the lifecycle, but it does not di
 
 ## Department 01 — Design Package
 
-<badge>First department to act</badge>
+**First department to act**
 
 ### Mission
 
@@ -75,7 +75,7 @@ The Design Package passes its Design Handoff directly to Department 02 — Ponyt
 
 ## Department 02 — Ponytail Engineering
 
-<badge>Second department to act</badge>
+**Second department to act**
 
 ### Mission
 
