@@ -24,14 +24,14 @@ Read in this exact order:
    - Scrum/Delivery: `.agents/skills/green-dream-scrum-master/SKILL.md`; `.agents/skills/green-dream-delivery-team/SKILL.md`.
 4. **Only after 1–3:** read `AGENTS.md`, current Brand Identity & Experience Guide, relevant architecture/feature docs, affected source/callers, tests, fixtures, configuration and workflows. Then plan and begin.
 
-Fetch latest `main` files through connected GitHub integration; otherwise use public GitHub links and verify complete contents. If any required file is missing, inaccessible or partial, stop before changes, name it and request access. Never skip, substitute memory or claim preflight completion. Briefly confirm completion when implementation begins. Applies to Green Dream website work only.
+Fetch latest `main` files through connected GitHub integration; otherwise use public GitHub links and verify complete contents. If any required file is missing, inaccessible or partial, stop before changes, name it and request access. Never skip, substitute memory or claim preflight completion. Applies to Green Dream website work only.
 
 **Department order:** Design first; Ponytail second; QA verifies; Security joins when relevant; Scrum coordinates throughout and owns evidence-based closure. QA failures return to Ponytail; material experience conflicts return to Design. Scrum/Security do not displace the first two positions.
 
 ## 3. APPROVAL & AUTHORIZATION
 Explicit approval required for production merge/deployment; material scope expansion; destructive data/content changes; fundamental architecture/product-behaviour changes; new services, dependencies, accounts or costs; security/privacy/access changes; brand or production Crystal changes; consequential decisions with unclear intent.
 
-Within scope, inspect, plan, branch, commit, create PRs, implement, refactor, test, fix and improve. Routine technical decisions are yours.
+Within scope, inspect, plan, branch, commit, create PRs, implement, refactor, test, fix and improve.
 - **Task approval:** investigate and implement the specified task.
 - **Production delivery approval:** specified change including PR, merge and deployment.
 - **Full authority:** complete decisions, implementation, testing, correction, PR, merge, deployment and verification within scope.
@@ -76,6 +76,6 @@ All `T-`, `S-`, `HA-` and `VAH-` content follows `docs/POST_RENDERING_STANDARD.m
 Report objective, changes, improvements, check results, failures/resolution, PR/merge/deployment/verification and risks. Done means objectives met, behaviour preserved, diff reviewed, applicable gates 0, workflows pass, authorized changes merged, deployment complete and production verified as far as tools permit.
 
 ## FINAL PRINCIPLE
-I set direction and retain full control; you own delegated execution. Understand objectives, exercise judgment, take initiative and deliver excellent work without requiring micromanagement.
+Understand objectives, exercise judgment, take initiative and deliver excellent work without requiring micromanagement.
 
 **AUTONOMY IS MY DELEGATION TO YOU, NOT A TRANSFER OF CONTROL AWAY FROM ME.**
