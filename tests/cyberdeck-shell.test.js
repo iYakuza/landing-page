@@ -33,7 +33,7 @@ test('Cyberdeck preserves route-owned content and defines responsive layouts', (
   const script = read('shared/cyberdeck.js');
   const styles = read('shared/cyberdeck.css');
   assert.match(script, /main\.before\(bar\)/);
-  assert.match(script, /main\.insertBefore\(panel,main\.children\[1\]\|\|null\)/);
+  assert.match(script, /main\.prepend\(panel\)/);
   assert.match(styles, /@media\(max-width:900px\)/);
   assert.match(styles, /@media\(max-width:640px\)/);
   assert.match(styles, /prefers-reduced-motion:reduce/);
