@@ -17,7 +17,7 @@ Keep the same intent across these locations, but do not assume that one location
 
 The workflow is a connected system with explicit handoffs, feedback and cross-cutting coordination:
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
   U[User intent and approval] --> S[Scrum: intake, scope, coordination]
   S -. coordinates throughout .-> D[01 Design Package]
@@ -32,7 +32,7 @@ flowchart TD
   R -->|Findings and mitigation| P
   R -. assurance .-> S
   S --> O[Closure and authorized release]
-\`\`\`
+```
 
 Design defines what should be experienced; Ponytail integrates it; QA challenges and verifies it; failures loop back to the responsible owner; Security joins at the point of risk; Scrum coordinates all work and closes only on evidence. The user retains scope and approval authority.
 
@@ -47,7 +47,7 @@ For each task, set every department to **Off / Light / Standard / Deep**. This i
 
 Design must never be Off for a website change; Ponytail must never be Off for a website code change. Both have a Light minimum and Standard default. QA must perform targeted verification for code changes. Security can be Off only when no relevant risk exists; real security exposure overrides Off. Scrum scales with complexity but may coordinate throughout without becoming a gate before Design.
 
-Use: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. The user can also say “turn QA up to Deep” or “turn Scrum down to Light.” Unspecified levels are adapted to scope and risk. If a requested setting violates a mandatory floor, use the safe minimum and explain why.
+Use: `Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light`. The user can also say “turn QA up to Deep” or “turn Scrum down to Light.” Unspecified levels are adapted to scope and risk. If a requested setting violates a mandatory floor, use the safe minimum and explain why.
 
 
 ## Mandatory department order
