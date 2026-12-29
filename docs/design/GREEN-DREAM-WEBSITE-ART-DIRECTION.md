@@ -40,8 +40,11 @@ The design must make these different jobs legible without flattening them into o
 - Web Design Architect: route map, page purpose, navigation hierarchy, content grouping and component boundaries.
 - Unslop: quiet chrome, deliberate spacing, one restrained brand accent, product-specific moments, reduced decorative effects, no generic template output.
 - Taste Redesign: audit typography, surfaces, layout, motion, states and component consistency; keep existing stack and preserve functional behavior.
+- Reframe: named the design problem in terms of visual grammar, route taxonomy, semantic tokens, compositional invariants, page archetypes, editorial measure, diegetic UI, affordances and state feedback. Borrowed from editorial publishing, operating-system interaction and information architecture; kept each analogy within its limits.
+- Sharpen: reduced the work to the root cause — one universal shell erasing page differences — rather than expanding into new libraries, 3D or a rewrite. The raw material was the current route tree, rendered page source, CSS, assets, design instructions and the supplied Cyberpunk references.
 - Ponytail Full: inspect callers and preserve current architecture; smallest coherent implementation, not a cosmetic patch.
 - QA: separate functional tests from rendered visual inspection; do not claim a browser review without an actual browser.
+- EGM: no EGM skill or method file was present in the current main tree, so it was not claimed as applied.
 
 ### Options explored
 
