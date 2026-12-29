@@ -52,8 +52,8 @@ html[data-gd-child-style]{
   color:var(--gd-ink);
   scroll-padding-top:88px;
 }
-html[data-gd-child-style] body,
-html[data-gd-child-style] body[class]{
+html[data-gd-child-style] body:not(.vha-crystal-open),
+html[data-gd-child-style] body[class]:not(.vha-crystal-open){
   color:var(--gd-ink);
   background-color:var(--gd-canvas);
   font-family:var(--gd-page-font-body,var(--gd-font-sans));
@@ -63,22 +63,22 @@ html[data-gd-child-style] body[class]{
   text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;
 }
-html[data-gd-child-style] :where(h1,h2,h3,h4,h5,h6){
+html[data-gd-child-style] body:not(.vha-crystal-open) :where(h1,h2,h3,h4,h5,h6){
   font-family:var(--gd-page-font-display,var(--gd-font-sans));
   font-weight:var(--gd-page-heading-weight,500);
   text-wrap:balance;
 }
-html[data-gd-child-style] :where(button,input,select,textarea){
+html[data-gd-child-style] body:not(.vha-crystal-open) :where(button,input,select,textarea){
   font-family:var(--gd-font-sans);
 }
-html[data-gd-child-style] :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+html[data-gd-child-style] body:not(.vha-crystal-open) :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
   outline:2px solid var(--gd-accent);
   outline-offset:3px;
 }
-html[data-gd-child-style] :where(button,a,input,select,textarea,summary){
+html[data-gd-child-style] body:not(.vha-crystal-open) :where(button,a,input,select,textarea,summary){
   -webkit-tap-highlight-color:transparent;
 }
-html[data-gd-child-style] :where(button,input,select,textarea){
+html[data-gd-child-style] body:not(.vha-crystal-open) :where(button,input,select,textarea){
   accent-color:var(--gd-accent);
 }
 html[data-gd-child-style] ::selection{
@@ -102,23 +102,24 @@ html[data-gd-child-style] :where(code,pre,kbd,samp){
 html[data-gd-child-style] :where(time,[data-mono="true"],.timestamp,.meta,.eyebrow,.kicker){
   font-variant-numeric:tabular-nums;
 }
-html[data-gd-child-style] :where(a,button){
-  transition:color var(--gd-motion-fast) var(--gd-ease),background-color var(--gd-motion-fast) var(--gd-ease),border-color var(--gd-motion-fast) var(--gd-ease),opacity var(--gd-motion-fast) var(--gd-ease);
+html[data-gd-child-style] body:not(.vha-crystal-open) :where(a,button){
+  transition-duration:var(--gd-motion-fast);
+  transition-timing-function:var(--gd-ease);
 }
-html[data-gd-child-style] body .gd{
+html[data-gd-child-style] body:not(.vha-crystal-open) .gd{
   --acid:var(--gd-accent)!important;
 }
-html[data-gd-child-style] body.vha-game-interface{
+html[data-gd-child-style] body.vha-game-interface:not(.vha-crystal-open){
   --game-accent:var(--gd-accent);
   --game-ink:var(--gd-ink);
   --game-muted:var(--gd-muted);
   --game-line:var(--gd-line);
   --game-line-hot:var(--gd-line-strong);
 }
-html[data-gd-child-style] body.gd-home.va-home{
+html[data-gd-child-style] body.gd-home.va-home:not(.vha-crystal-open){
   --va-yellow:var(--gd-accent);
 }
-html[data-gd-child-style] body.gd-cyberdeck{
+html[data-gd-child-style] body.gd-cyberdeck:not(.vha-crystal-open){
   --deck-acid:var(--gd-accent);
   --deck-text:var(--gd-ink);
   --deck-muted:var(--gd-muted);
