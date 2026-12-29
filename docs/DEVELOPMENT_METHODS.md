@@ -116,14 +116,20 @@ The always-on design package lives at `.agents/skills/green-dream-design-studio/
 - Its upstream design disciplines are curated references, not competing authorities. The current Green Dream brand guide, exact `#EFF000` accent, official logo, active Crystal Mode, accessibility requirements, and existing architecture take precedence.
 - It complements Ponytail Full; it does not replace engineering inspection, testing, scope control, or delivery safeguards.
 
-## Combined workflow
+## Combined workflow and department order
 
-1. For ambiguous problem statements, Reframe clarifies the problem; for complex or consequential tasks, Sharpen refines the specification. Neither is mandatory for routine work.
-2. Ponytail Full inspects, scopes and implements the task.
-3. EGM is used only if the task is substantial enough to benefit from an independently reviewed specification.
-4. Unslop and Taste are consulted for interface work, with the brand and existing product behavior protected.
-5. Trail of Bits skills are selected according to the security risk.
-6. Playwright is used for browser verification when available and approved.
-7. Ponytail closes the loop with tests, diff review and a transparent report.
+For every website change, the mandatory department sequence is **Design Package first → Ponytail Engineering second → Debugging & Quality Assurance → Security & Risk when relevant → Scrum & Delivery closure**. The Scrum Master coordinates throughout but does not precede Design or Ponytail.
+
+1. **Design Package first:** Green Dream Design Studio assesses every website change. For structural work, involve Web Design Architect. Produce a Design Handoff; for a technical-only change explicitly record **No design change required** and pass user-facing constraints forward.
+2. **Ponytail Engineering second:** Ponytail Full receives the Design Handoff, inspects the implementation and integrates it into the existing codebase. The Execution Lead owns hands-on implementation where that skill is available.
+3. **Debugging & QA:** use the Debugger, Ponytail Review and relevant repository checks to reproduce, diagnose, fix and verify regressions.
+4. **Security & Risk:** use Trail of Bits methods according to risk and only where the complete tool/package is actually available or the documented review intent is applied transparently.
+5. **Scrum & Delivery:** Scrum Master coordinates scope, dependencies, blockers, approvals and closure; it must not reorder the first two departments.
+6. **Task framing:** Reframe and Sharpen are on-demand methods for ambiguity or consequential specifications. They do not authorize implementation or change the Design → Ponytail order.
+7. **Independent planning review:** use EGM only for substantial work when a real independent reviewer is available; never simulate independent review.
+8. **Browser verification:** use Playwright only when available and approved. State clearly when rendered/browser verification was not performed.
+9. **Close the loop:** Ponytail and QA provide evidence; Scrum & Delivery reports acceptance, failures, unverified checks and release status.
+
+See [AI Department Matrix](AI-DEPARTMENT-MATRIX.md) and [AI Departments Handbook](AI-DEPARTMENTS.md) for the full inventory, responsibilities and handoffs.
 
 No method authorises merging or deploying to `main`; explicit user approval remains required.
