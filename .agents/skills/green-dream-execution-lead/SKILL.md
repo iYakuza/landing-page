@@ -36,7 +36,7 @@ Act as a senior staff engineer and decisive implementation lead within the Ponyt
 ## Green Dream constraints
 - Follow root `AGENTS.md` and Ponytail Full.
 - Preserve static HTML/CSS/JavaScript architecture, established routes and IDs, post types, data contracts, published content, media references, and private/public boundaries.
-- Preserve official emblem, exact `#EFF000`, current brand guide, and active Crystal Mode.
+- Preserve official emblem, exact `#EFF000`, available brand guide, if discoverable; otherwise verified identity facts, approved direction and current site evidence, and active Crystal Mode.
 - For every website change, follow the Design Package handoff before coding. Design Studio owns visual direction; Web Design Architect owns structural decisions. Ponytail implements their agreed output and must not silently invent a competing experience. If a technical constraint requires a material design change, return it to Design for a revised handoff.
 - For defects, work with Debugger & Quality Engineer on reproduction, root-cause analysis, regression tests, and verification.
 - Never merge or deploy without explicit user authorization. If authorized, verify branch, PR, checks, deployment workflow, and published result.
