@@ -99,6 +99,7 @@ test('the Parent Style and exactly one Child Style cover every public route', ()
   assert.match(script, /dataset\.gdChildStyle=routeStyle\.id/);
   assert.match(script, /addStylesheet\("parent"/);
   assert.match(script, /addStylesheet\("children"/);
+  assert.match(script, /link\[href\*="cyberdeck\.css"\]/);
   assert.match(parent, /--gd-accent:#EFF000/);
   assert.match(parent, /prefers-reduced-motion:reduce/);
 });
