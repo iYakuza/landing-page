@@ -35,7 +35,7 @@ body.gd-cyberdeck::after{
   background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(99,238,232,.035) 4px);
 }
 .gd-cyberdeck-hud{
-  position:fixed;z-index:10000;top:15px;left:50%;transform:translateX(-50%);
+  position:fixed;z-index:900;top:15px;left:50%;transform:translateX(-50%);
   width:var(--deck-frame);min-height:58px;padding:8px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:24px;
   border:1px solid rgba(99,238,232,.48);
@@ -51,7 +51,7 @@ body.gd-cyberdeck::after{
 .gd-cyberdeck-state{display:flex;align-items:center;gap:9px;color:#8da9a5;font:8px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.13em;text-align:right;white-space:nowrap}
 .gd-cyberdeck-state i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--deck-acid);box-shadow:0 0 9px rgba(239,240,0,.72)}
 .gd-cyberdeck-tabs{
-  position:fixed;z-index:10000;top:91px;left:50%;transform:translateX(-50%);
+  position:fixed;z-index:900;top:91px;left:50%;transform:translateX(-50%);
   width:min(820px,calc(100vw - 96px));min-height:46px;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
 }
@@ -69,13 +69,13 @@ body.gd-cyberdeck::after{
 .gd-cyberdeck-tab[aria-current=page]::before{background:var(--deck-cyan);box-shadow:0 0 8px var(--deck-cyan)}
 .gd-cyberdeck-tab small{margin-left:auto;color:rgba(145,185,181,.55);font:8px/1 ui-monospace,Consolas,monospace}
 .gd-cyberdeck-rail{
-  position:fixed;z-index:9995;left:50%;bottom:9px;transform:translateX(-50%);width:var(--deck-frame);
+  position:fixed;z-index:950;left:auto;right:max(4.5vw,24px);bottom:12px;transform:none;width:min(360px,28vw);
   display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 12px;
   border-top:1px solid rgba(99,238,232,.3);background:rgba(2,9,10,.94);
   color:#83a09c;font:8px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;
   pointer-events:none;
 }
-.gd-cyberdeck-rail strong{color:var(--deck-acid);font-weight:600}
+.gd-cyberdeck-rail strong{color:var(--deck-acid);font-weight:600}\nbody.vha-crystal-open .gd-cyberdeck-rail{display:none}
 body.gd-cyberdeck .gd-cyberdeck-main{
   position:relative;isolation:isolate;width:var(--deck-frame);max-width:var(--deck-frame);min-width:0;
   margin:0 auto 48px!important;padding:clamp(22px,2.4vw,32px) var(--deck-gutter) clamp(24px,3vw,36px)!important;
@@ -121,7 +121,7 @@ body.gd-cyberdeck :is(.va-cv-pathway:hover,.va-movement-card:hover,.archive-card
 .gd-cyberdeck-app-copy small{color:#83aaa5;font:8px/1.4 ui-monospace,Consolas,monospace}
 .gd-cyberdeck-app>i{position:absolute;top:9px;right:10px;color:rgba(99,238,232,.58);font:8px/1 ui-monospace,Consolas,monospace;font-style:normal}
 @media(max-width:900px){
-  :root{--deck-frame:calc(100vw - 40px);--deck-gutter:24px}
+  .gd-cyberdeck-rail{display:none}\n  :root{--deck-frame:calc(100vw - 40px);--deck-gutter:24px}
   .gd-cyberdeck-hud{padding-inline:14px}
   .gd-cyberdeck-tabs{width:min(760px,calc(100vw - 64px))}
   .gd-cyberdeck-app-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
