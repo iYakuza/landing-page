@@ -106,6 +106,16 @@ Operational limits:
 - Report languages, files, tools and rules actually covered, skipped checks, errors and limitations. A clean or empty report is not proof that the code is secure.
 - Keep scans read-only unless the user separately approves remediation.
 
+## 7. Green Dream Design Studio — always-on for visual work
+
+The always-on design package lives at `.agents/skills/green-dream-design-studio/SKILL.md`, with its source register and ChatGPT Project instructions in `docs/AI-DESIGN-STUDIO.md`.
+
+- Automatically apply it to every request about page creation, visual changes, layout, typography, responsive behavior, interaction design, motion, or visual critique. Do not wait for the user to invoke it by name.
+- It provides a repeatable design process covering hierarchy, composition, grid/alignment, typography, color, component consistency, interaction, motion, responsiveness, and accessibility.
+- Inspect the rendered page when a real browser is available. If not, disclose that visual verification was not performed.
+- Its upstream design disciplines are curated references, not competing authorities. The current Green Dream brand guide, exact `#EFF000` accent, official logo, active Crystal Mode, accessibility requirements, and existing architecture take precedence.
+- It complements Ponytail Full; it does not replace engineering inspection, testing, scope control, or delivery safeguards.
+
 ## Combined workflow
 
 1. For ambiguous problem statements, Reframe clarifies the problem; for complex or consequential tasks, Sharpen refines the specification. Neither is mandatory for routine work.
