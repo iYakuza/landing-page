@@ -69,6 +69,16 @@ Every requested Green Dream website change must pass through the departments in 
 
 The Scrum Master may coordinate from the start, and Security may review risks in parallel, but neither changes the first two department positions. For a detailed skills inventory, department responsibilities and handoff contracts, read [`docs/AI-DEPARTMENT-MATRIX.md`](docs/AI-DEPARTMENT-MATRIX.md) and [`docs/AI-DEPARTMENTS.md`](docs/AI-DEPARTMENTS.md).
 
+
+### Department relationships and intensity controls
+
+The departments form a connected handoff network: Design → Ponytail → QA; QA failures return to Ponytail; material experience conflicts return to Design; Security reviews risk at the point it appears; Scrum coordinates scope, blockers and approvals across the lifecycle. The user remains the product and approval authority.
+
+Each department has an adjustable **Off / Light / Standard / Deep** intensity. Intensity changes depth and breadth, never required responsibilities or safety gates. Design cannot be Off for a website change; Ponytail cannot be Off for a website code change; QA must perform targeted verification for code changes; Security cannot be Off when a relevant risk exists. Standard is the default for non-trivial Design and Ponytail work; unspecified levels adapt to task scope and risk.
+
+A user may say “turn QA up to Deep”, “turn Scrum down to Light”, or provide: \`Departments: Design=Standard | Ponytail=Standard | QA=Light | Security=Off (N/A) | Scrum=Light\`. If a requested setting conflicts with a mandatory floor or real risk, apply the safe minimum and explain why. See \`docs/AI-DEPARTMENT-MATRIX.md\` and \`docs/AI-DEPARTMENTS.md\` for the relationship map, intensity definitions and handoff contracts.
+
+
 ### Always-on Delivery Team
 
 For every non-trivial Green Dream task, load and follow `.agents/skills/green-dream-delivery-team/SKILL.md`. Use the specialists relevant to the task:
