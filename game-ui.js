@@ -7,7 +7,7 @@
   script.async = false;
   document.head.appendChild(script);
   const deck = document.createElement("script");
-  deck.src = "/landing-page/shared/cyberdeck.js?v=20261229-2077-1";
+  deck.src = "/landing-page/shared/cyberdeck.js?v=20261229-cyberdeck-v2";
   deck.defer = true;
   document.head.appendChild(deck);
 })();
