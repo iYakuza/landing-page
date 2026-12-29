@@ -7,12 +7,11 @@ const normalizePath=value=>{let path=value||"/";while(path.length>1&&path.endsWi
 const currentPath=normalizePath(location.pathname);
 const relativePath=currentPath.startsWith(BASE)?currentPath.slice(BASE.length)||"/":currentPath;
 const mount=()=>{
- if(!document.body||document.body.dataset.cyberdeckMounted)return;
+ if(!document.body||document.body.dataset.cyberdeckMounted||!routeStyle.computer)return;
  document.body.dataset.cyberdeckMounted="true";
  const path=currentPath;
  const relative=relativePath;
  const title=(document.title.split(/[|·—]/)[0]||"Green Dream").trim();
- if(!routeStyle.computer)return;
  const routeGroups=[
   {label:"NEWS",code:"01",href:BASE+"/",match:relative==="/"||relative==="/404.html"},
   {label:"FILES",code:"02",href:BASE+"/transmissions/",match:["/transmissions","/human-archive","/cv","/poetry-scorecard","/cms"].some(part=>relative.startsWith(part))},
