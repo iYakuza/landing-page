@@ -787,3 +787,39 @@ html[data-gd-page-family="charter"] body .gn-floating-toc nav a[aria-current="lo
     padding:18px 0;
   }
 }
+
+
+/* Legacy page palettes now consume the same Parent roles instead of drifting independently. */
+html[data-gd-child-style="secure-your-soul"]{
+  --bg:var(--gd-canvas);
+  --panel:var(--gd-surface-1);
+  --panel2:var(--gd-surface-2);
+  --line:var(--gd-line);
+  --line2:var(--gd-line-strong);
+  --ink:var(--gd-ink);
+  --muted:var(--gd-muted);
+  --green:var(--gd-accent);
+}
+html[data-gd-child-style="capitalism-exe"]{
+  --bg:var(--gd-canvas);
+  --bg2:var(--gd-surface-1);
+  --panel:var(--gd-surface-1);
+  --panel2:var(--gd-surface-2);
+  --line:var(--gd-line);
+  --line2:var(--gd-line-strong);
+  --ink:var(--gd-ink);
+  --muted:var(--gd-muted);
+  --quiet:#737e73;
+  --acid:var(--gd-accent);
+}
+html[data-gd-child-style="human-archive"]{--jade:var(--gd-muted)}
+html[data-gd-child-style="cv"] body .cv-hero:after{color:var(--gd-muted)}
+html[data-gd-child-style="cv"] body :is(.cv-role,.cv-targets strong,.cv-section h2 em,.cv-date,.cv-columns h3,.cv-back){
+  color:var(--gd-accent);
+}
+html[data-gd-child-style="cv"] body .cv-quicklinks a{
+  border-color:var(--gd-line);
+}
+html[data-gd-child-style="cv"] body .cv-targets{
+  border-color:var(--gd-line);
+}
