@@ -12,18 +12,21 @@ This document connects the project's permanent instructions with optional task-f
 
 Keep the same intent across these locations, but do not assume that one location automatically updates or installs the others.
 
-## Always-on delivery routing
+## Mandatory department order
 
-For every non-trivial Green Dream request, use `.agents/skills/green-dream-delivery-team/SKILL.md` as the coordinator. It routes work to:
-- **Web Design Architect** — `.agents/skills/web-design-architect/SKILL.md` for information architecture, page structure, navigation, content hierarchy, responsive layout systems and component boundaries.
-- **Scrum Master** — `.agents/skills/green-dream-scrum-master/SKILL.md` for scope, acceptance criteria, sequencing, dependencies, blockers, progress and definition of done.
-- **Execution Lead** — `.agents/skills/green-dream-execution-lead/SKILL.md` for hands-on implementation, integration, testing, documentation and approved delivery.
-- **Debugger & Quality Engineer** — `.agents/skills/green-dream-debugger/SKILL.md` for reproductions, root-cause analysis, regression tests, failed CI/deployment diagnosis and verification.
-- **Green Dream Design Studio** — `.agents/skills/green-dream-design-studio/SKILL.md` for visual art direction, composition, typography, styling, motion and visual review.
+For every Green Dream website change, **Design Package acts first and Ponytail Engineering acts second**. This order applies even to technical-only fixes: Design assesses user-facing implications and records **No design change required** when appropriate; Ponytail then receives that handoff and integrates the change into the existing code.
 
-Use only the specialists relevant to the task. Keep trivial changes lightweight. The Scrum Master coordinates; Execution Lead implements; Debugger verifies; Web Design Architect handles structural decisions; Design Studio handles visual direction. Do not claim that separate agents or specialist tools ran unless they actually did.
+1. **Design Package:** Green Dream Design Studio is the design authority; Web Design Architect is used for information architecture, page structure, navigation, hierarchy, responsive layout and component boundaries.
+2. **Ponytail Engineering:** Ponytail Full is the default implementation method. Green Dream Execution Lead performs hands-on implementation, integration, tests and documentation.
+3. **Debugging & Quality Assurance:** Debugger & Quality Engineer and Ponytail Review reproduce, diagnose, fix and verify regressions.
+4. **Security & Risk:** selected Trail of Bits methods are engaged for relevant security-sensitive changes.
+5. **Scrum & Delivery Management:** Scrum Master coordinates scope, sequencing, dependencies, blockers, approvals and closure throughout the work. It does not precede Design or Ponytail in the mandatory sequence.
 
-For ChatGPT Project conversations, add the text in `docs/DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt` to the Project's instructions and add the specialist skill files as Project sources. GitHub cannot change ChatGPT Project settings, and a ChatGPT Project chat does not automatically load repository skill files.
+The coordinator skill is `.agents/skills/green-dream-delivery-team/SKILL.md`. Keep trivial tasks lightweight and use only relevant specialists. Read [the AI Department Matrix](../AI-DEPARTMENT-MATRIX.md) for the full skill inventory and [the Department Handbook](../AI-DEPARTMENTS.md) for responsibilities, handoffs and operating rules.
+
+The Design Handoff is the contract Ponytail implements. If a technical constraint requires a material change to the intended experience, return it to Design for a revised handoff rather than silently changing the design.
+
+For ChatGPT Project conversations, manually add the department-order rule from `docs/DELIVERY-TEAM-CHATGPT-INSTRUCTIONS.txt` to Project settings and add the relevant skill files as Project sources. GitHub cannot change ChatGPT Project settings, and Project chats do not automatically load repository skill files.
 
 ## Task framing
 
