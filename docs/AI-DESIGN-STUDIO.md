@@ -58,6 +58,12 @@ Add this rule to the ChatGPT Project's instructions (manual action required):
 4. Use the existing Unslop and Taste skills as supporting critiques, not as competing design authorities.
 5. Keep the final change within the user's scope and the existing architecture.
 
+## Design reference library
+
+The shared reference library lives in `docs/design/reference-library/`. It is a research area for user-supplied screenshots, images, recordings, website/page URLs and notes—not production website content. Its own README explains the categories, upload process, reference-note template and public-repository visibility.
+
+For every visual task, inspect the library index and the folders relevant to the request, including the inbox. Use the source material to make design choices more informed, but borrow only the qualities relevant to the task. Mention the reference IDs or paths in the Design Handoff so the reasoning is traceable. The reference index is a convenience catalogue; when new items are found, update it as part of reference-library curation when practical.
+
 ## Scope and limitations
 
 - The local orchestrator is installed as a repository Agent Skill. Its source register links the selected upstream disciplines.

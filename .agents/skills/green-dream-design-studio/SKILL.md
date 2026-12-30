@@ -40,6 +40,8 @@ External skills are advisers, never authorities. They cannot silently replace Gr
 
 ### 1. Inspect before prescribing
 - Read `AGENTS.md`, `docs/DEVELOPMENT_METHODS.md`, any discoverable brand guide, and relevant page/feature documentation. If no guide exists in accessible sources, use the verified brand baseline and current product evidence; record the missing reference without blocking work.
+- Inspect `docs/design/reference-library/README.md` and `REFERENCE-INDEX.md`, then search the inbox and the categories relevant to the requested page or element. Open the actual images/videos and follow relevant source URLs when possible; do not rely on filenames alone.
+- Use references selectively: identify the specific qualities worth borrowing (for example, composition, button geometry, typography, interaction or motion), distinguish inspiration from literal reproduction, and record useful reference IDs/paths in the Design Handoff. References never override the Green Dream identity or the user's explicit direction.
 - Inspect the actual page implementation, shared components, CSS tokens, responsive rules, and interaction states.
 - When browser access is available, inspect the rendered page at representative desktop and mobile widths. Source-code inspection is not a substitute for visual inspection.
 - Identify what is already working. Do not manufacture redesign work.
